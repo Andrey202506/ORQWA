@@ -63,6 +63,7 @@ def main():
         ("path_card_render", 90, ["--rendering-driver", "vulkan", "--resolution", "320x240"]),
         ("sky_render", 120, ["--rendering-driver", "vulkan", "--resolution", "320x240"]),
         ("shadow_render", 120, ["--rendering-driver", "vulkan", "--resolution", "640x360"]),
+        ("cover_fade_render", 120, ["--rendering-driver", "vulkan", "--resolution", "320x240"]),
         ("idle_pointer", 90, []),
     ):
         run_check(
