@@ -335,3 +335,16 @@ to ORQWA.
 - **Unchanged.** The release key and its alias, and the signature: scheme v2 only, as Godot's
   Gradle build signed 0.7.0, so riders' updates install as before. A tag's APK is still
   Godot's release export and every other build its debug export.
+
+## Amendment 2026-12-14: 64-bit Android only (#772)
+
+A rider could not install the APK on a Galaxy Tab A 10.1 (2019, SM-T510): Android said only "App
+not installed". The tablet has a 64-bit Exynos 7904, but Samsung ships it with 32-bit Android (its
+vendor partition is 32-bit), and the APK carries only `arm64-v8a` libraries.
+
+- **No 32-bit build.** The preset keeps `armeabi-v7a` off. Adding it would mean building the
+  core, FFmpeg and every native library for `armv7-linux-androideabi` too, for tablets that could
+  not ride anyway: such tablets have 2 to 3 GB of RAM, and a world peaks at about 2.8 to 3.2 GB
+  on Low (the worlds' `memory.md`, Galaxy S25 Ultra for Android).
+- **Requirement.** The usage wiki asks for 64-bit Android, not a 64-bit tablet, and explains
+  "App not installed" on 32-bit Android.
