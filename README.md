@@ -37,7 +37,7 @@ on your smart trainer, through a 3D world or along the video, alone or with frie
       <sub>A ride video, played at your speed</sub>
     </td>
     <td width="50%" align="center">
-      <a href="docs/images/readme/overlay.jpg"><img src="docs/images/readme/overlay.jpg" alt="ORQWA's ride figures in a compact overlay window" width="250"></a><br>
+      <a href="docs/images/readme/overlay-vlc.jpg"><img src="docs/images/readme/overlay-vlc.jpg" alt="ORQWA's ride figures in a compact overlay window on top of VLC" width="400"></a><br>
       <sub>Your ride figures over another window</sub>
     </td>
   </tr>
