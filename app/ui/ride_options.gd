@@ -231,12 +231,20 @@ func show_direction(shown: bool) -> void:
 func set_reversed(reversed: bool) -> void:
 	_forward.set_pressed_no_signal(not reversed)
 	_reverse.set_pressed_no_signal(reversed)
+	_mark_disabled_direction()
 
 
 ## While a world is built for one direction, the other cannot be chosen.
 func set_direction_disabled(disabled: bool) -> void:
 	for chip: Button in [_forward, _reverse]:
 		chip.disabled = disabled
+	_mark_disabled_direction()
+
+
+## A disabled chip has one look, pressed or not: the direction being built stays highlighted.
+func _mark_disabled_direction() -> void:
+	for chip: Button in [_forward, _reverse]:
+		chip.add_theme_stylebox_override("disabled", UiTheme.chip(chip.button_pressed))
 
 
 ## Shows group voice's volume (`volume`, a percentage) beside the other sounds while the rider

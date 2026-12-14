@@ -297,6 +297,8 @@ static func toggle_chip(text: String) -> Button:
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", chip(true))
 	button.add_theme_stylebox_override("hover_pressed", chip(true))
+	# The theme's own is larger: a chip disabled for a moment would grow and move its row.
+	button.add_theme_stylebox_override("disabled", chip(false))
 	return button
 
 
