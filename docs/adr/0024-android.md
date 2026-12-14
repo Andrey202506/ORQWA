@@ -342,9 +342,14 @@ A rider could not install the APK on a Galaxy Tab A 10.1 (2019, SM-T510): Androi
 not installed". The tablet has a 64-bit Exynos 7904, but Samsung ships it with 32-bit Android (its
 vendor partition is 32-bit), and the APK carries only `arm64-v8a` libraries.
 
-- **No 32-bit build.** The preset keeps `armeabi-v7a` off. Adding it would mean building the
-  core, FFmpeg and every native library for `armv7-linux-androideabi` too, for tablets that could
-  not ride anyway: such tablets have 2 to 3 GB of RAM, and a world peaks at about 2.8 to 3.2 GB
-  on Low (the worlds' `memory.md`, Galaxy S25 Ultra for Android).
+- **No 32-bit build for now.** The preset keeps `armeabi-v7a` off. Adding it would mean building
+  the core, FFmpeg and every native library for `armv7-linux-androideabi` too, and a CI job, for
+  tablets that could ride little: those on 32-bit Android have 2 to 3 GB of RAM, much of it
+  Android's own. On top of the running app and the reserve it leaves Android (at least 512 MB,
+  R255), a course needs on Low about 0.9 GB for a small route (Twann – Chasseral from its GPX) to
+  2.4 GB for a dense one (Wada) by the admission estimate
+  ([world memory](../benchmarks/world-memory.md#available-memory-admission-r255)), so most
+  courses would be refused or end for low memory. The app as a whole riding a course has not
+  been measured on such a tablet; revisit if one shows small courses fit.
 - **Requirement.** The usage wiki asks for 64-bit Android, not a 64-bit tablet, and explains
   "App not installed" on 32-bit Android.
