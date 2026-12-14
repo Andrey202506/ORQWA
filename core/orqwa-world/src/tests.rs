@@ -8312,6 +8312,91 @@ fn chunks_needed_first_come_first_then_ahead_of_the_rider_then_behind() {
     assert_eq!(order, [5, 6, 7, 8, 9, 4, 3, 2, 1, 0]);
 }
 
+#[test]
+fn a_chunk_is_needed_once_the_riders_surroundings_reach_it_not_once_the_route_comes_near() {
+    // Road samples every 240 m: 2.4 km north, 2.4 km east, then south back to the start's
+    // latitude. The chunk at the end, 4.8 km east of the start, is in the corridor of the
+    // way back south only (sample 23), but a rider's surroundings of 4 km reach it from the
+    // fourth sample east (14).
+    let mut samples: Vec<(f64, f64)> = (0..=10).map(|i| (0.0, f64::from(i) * 240.0)).collect();
+    samples.extend((1..=10).map(|i| (f64::from(i) * 240.0, 2400.0)));
+    samples.extend((1..=10).map(|i| (4800.0, 2400.0 - f64::from(i) * 240.0)));
+    let centres = [[4800.0, 0.0, 0.0], [0.0, 0.0, -1200.0]];
+    let radius = Meters(4000.0);
+    assert_eq!(cells_near_route_sample(&samples, centres[0]), Some(23));
+
+    assert_eq!(
+        needed_from(&centres, &samples, 0, radius),
+        [Some(14), Some(0)]
+    );
+    assert_eq!(
+        needed_from(&centres, &samples, 16, radius),
+        [Some(16), Some(16)],
+        "still within the surroundings further on"
+    );
+    assert_eq!(
+        needed_from(&centres, &samples, 30, Meters(1000.0)),
+        [Some(30), Some(14)],
+        "left behind: the last sample whose surroundings reached it"
+    );
+}
+
+/// The first of `samples` whose corridor reaches the chunk at `centre`, as
+/// [`cells_near_route`] counts it.
+fn cells_near_route_sample(samples: &[(f64, f64)], centre: [f32; 3]) -> Option<usize> {
+    let reach = CORRIDOR + CHUNK_SIZE / 2.0 * std::f64::consts::SQRT_2;
+    samples.iter().position(|&(east, north)| {
+        (f64::from(centre[0]) - east).hypot(-f64::from(centre[2]) - north) <= reach
+    })
+}
+
+#[tokio::test]
+async fn a_ride_starts_with_its_surroundings_finished_some_way_ahead() {
+    // 3 km north; the ride starts at the start and its world is handed over with the
+    // surroundings of the first kilometre finished, not only those of the start (R340).
+    let points: Vec<(f64, f64, f64)> = (0..=300)
+        .map(|i| (0.0, f64::from(i) * 10.0, 500.0))
+        .collect();
+    let mut map = MapData::default();
+    let route = route_through(&points, &mut map).await;
+    let radius = Meters(100.0);
+    let sunk = Mutex::new(Vec::new());
+    let mut told = None;
+    generate_into(
+        &route,
+        &mut EastwardSlope,
+        &map,
+        &mut |_, _| {},
+        &|index, _| sunk.lock().unwrap().push(index),
+        Ahead {
+            from: Meters(0.0),
+            at: (Meters(0.0), Meters(0.0)),
+            radius,
+            lead: Meters(1000.0),
+            ready: &mut |_, centres| told = Some((centres.to_vec(), sunk.lock().unwrap().clone())),
+            structures: &mut |_| {},
+            pace: None,
+            written: &[],
+        },
+    )
+    .await;
+
+    let (centres, finished) = told.expect("handed over");
+    for north in (0..=1000).step_by(50) {
+        let plan = chunk_plan(&centres, Meters(0.0), Meters(f64::from(north)), radius);
+        for index in &plan.indices[..plan.nearby] {
+            assert!(
+                finished.contains(index),
+                "chunk {index} around {north} m along not finished"
+            );
+        }
+    }
+    assert!(
+        finished.len() < centres.len(),
+        "the rest is built while riding"
+    );
+}
+
 #[tokio::test]
 async fn a_ride_starts_once_its_surroundings_are_finished_and_the_world_comes_out_the_same() {
     // A railway bridge over the road 300 m along a 1 km route, which the rider enters at its
@@ -8346,6 +8431,7 @@ async fn a_ride_starts_once_its_surroundings_are_finished_and_the_world_comes_ou
             from: Meters(1000.0),
             at,
             radius,
+            lead: Meters(0.0),
             ready: &mut |world, centres| {
                 let finished: Vec<usize> = sunk.lock().unwrap().iter().map(|(i, _)| *i).collect();
                 told = Some((world, centres.to_vec(), finished));
@@ -8430,6 +8516,7 @@ async fn a_build_turned_to_a_late_entry_finishes_its_surroundings_first_and_come
             from: Meters(0.0),
             at: (Meters(0.0), Meters(0.0)),
             radius: Meters(0.0),
+            lead: Meters(0.0),
             ready: &mut |world, centres| {
                 pace.turn_to(entry);
                 ready = Some((world, centres.to_vec(), sunk.lock().unwrap().len()));
@@ -8514,6 +8601,7 @@ async fn a_world_built_while_its_pace_changes_comes_out_the_same() {
             from: Meters(0.0),
             at: (Meters(0.0), Meters(0.0)),
             radius: Meters(0.0),
+            lead: Meters(0.0),
             ready: &mut |world, _| ready = Some(world),
             structures: &mut |_| {},
             pace: Some(&pace),
@@ -8567,6 +8655,7 @@ async fn a_world_built_under_a_ride_gives_way_to_it_and_comes_out_the_same() {
             from: Meters(0.0),
             at: (Meters(0.0), Meters(0.0)),
             radius: Meters(0.0),
+            lead: Meters(0.0),
             ready: &mut |world, _| ready = Some(world),
             structures: &mut |_| {},
             pace: Some(&pace),
@@ -8622,6 +8711,7 @@ async fn a_bridge_over_the_start_is_there_when_the_ride_starts() {
             from: Meters(300.0),
             at: (Meters(0.0), Meters(300.0)),
             radius: Meters(0.0),
+            lead: Meters(0.0),
             ready: &mut |world, _| told = Some(world.structures),
             structures: &mut |_| {},
             pace: None,
@@ -8687,6 +8777,7 @@ async fn a_build_taken_up_from_what_a_stopped_one_wrote_finishes_only_the_rest_t
                 from: Meters(0.0),
                 at: (Meters(0.0), Meters(0.0)),
                 radius: Meters(100.0),
+                lead: Meters(0.0),
                 ready: &mut |world, _| parts = Some(world),
                 structures: &mut |_| {},
                 pace: None,
@@ -8736,6 +8827,7 @@ async fn a_sink_failure_stops_generation_before_handing_over_an_incomplete_start
             from: Meters(0.0),
             at: (Meters(0.0), Meters(0.0)),
             radius: Meters(0.0),
+            lead: Meters(0.0),
             ready: &mut |_, _| ready = true,
             structures: &mut |_| {},
             pace: None,
@@ -8767,6 +8859,7 @@ async fn stopping_a_build_after_ready_works_without_any_async_io() {
             from: Meters(0.0),
             at: (Meters(0.0), Meters(0.0)),
             radius: Meters(0.0),
+            lead: Meters(0.0),
             ready: &mut |_, centres| {
                 total = centres.len();
                 pace.stop();
