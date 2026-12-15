@@ -7,6 +7,7 @@ global uniform float wind_time;
 uniform bool winter_broadleaf = false;
 #include "res://shaders/spring.gdshaderinc"
 #include "res://shaders/autumn.gdshaderinc"
+#include "res://shaders/tree_fade.gdshaderinc"
 // Foliage cards of trees and bushes (art/vegetation, R89, ADR 0020): clusters of leaves or
 // sprays of needles cut out by their alpha, seen from both sides, tinted per plant (COLOR, sRGB,
 // chosen by the world from the palette), lit through from behind when the sun is beyond them,
@@ -23,6 +24,9 @@ varying vec3 winter_position;
 varying vec3 winter_normal;
 varying float winter_dormancy;
 varying float flowering;
+// The tree's level fading in or out (tree_fade.gdshaderinc), the same for all its cards.
+varying flat float coverage;
+varying flat float parity;
 
 vec3 to_linear(vec3 srgb) {
 	return mix(srgb / 12.92, pow((srgb + 0.055) / 1.055, vec3(2.4)), step(0.04045, srgb));
@@ -31,6 +35,9 @@ vec3 to_linear(vec3 srgb) {
 void vertex() {
 	// As vegetation.gdshader, so cards stay on their branches.
 	vec2 place = (MODEL_MATRIX[3].xz + world_shift);
+	// The fade is by distance in the scene, where the camera is.
+	coverage = tree_fade_coverage(INSTANCE_CUSTOM, distance(MODEL_MATRIX[3].xz, MAIN_CAM_INV_VIEW_MATRIX[3].xz));
+	parity = mod(INSTANCE_CUSTOM.z, 2.0);
 	float phase = place.x * 0.13 + place.y * 0.07;
 	float bend = max(VERTEX.y, 0.0) / 10.0;
 	vec2 push = vec2(sin(wind_time * 1.3 + phase), cos(wind_time * 1.1 + phase * 1.7)) * bend * bend;
@@ -51,6 +58,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (tree_fade_hides(coverage, parity, FRAGCOORD.xy)) {
+		discard;
+	}
 	vec4 texel = texture(albedo_texture, UV);
 	if (flowering > 0.0) {
 		texel = mix(texel, texture(spring_blossom_texture, UV), flowering);

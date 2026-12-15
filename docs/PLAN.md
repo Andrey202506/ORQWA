@@ -640,6 +640,8 @@ physically based materials and light, restyled group by group.
 - [x] Authored tree LODs (R43, R108): retain nearby detail and forest population, simplify
   distant canopies and their shadows, with screen-size selection and bounded spatial batches;
   verify native FPS and Low's rendering cost without changing kept worlds.
+  - [x] Each tree at the level its own distance asks for, nearer in a crowd, cross-faded by a
+    dither instead of popping (ADR 0047, [per-tree levels](benchmarks/tree-levels.md))
   - [x] Tall and broad conifers have one short, slender leader, blended into upper whorls at
     every detail level, with front, side, rear and elevated model renders for silhouette review.
 - [x] Distant land under the corridor too (R266, #560): the coarse land stands in for every
@@ -1404,6 +1406,8 @@ UHD 620, the Galaxy Tab S7 and the M5 Pro, at the same places and cameras.
 - [ ] Shaders by distance: terrain, road and world-file ground in three tiers (full to ~100 m,
   one scale without normal maps to 1 km, colour and canopy beyond); the world pipelines atlas
   village materials and the per-section horizon backdrops in blocks
+- [ ] The interface at the display's logical size on Low (R337): a quarter of the 2D pixels on a
+  200 % display, where the UHD 620 spent 13 to 16 ms a frame before any 3D
 - [ ] Presets last, from the numbers: Low for tablets and integrated GPUs (no sun shadows,
   render scale ~0.5, half the view, trees to 400 m, grass off, cheap shader tiers), Medium
   roughly today's Low, High roughly today's Medium and High, Ultra unchanged near the rider;
