@@ -115,6 +115,7 @@ impl Reader {
         let outer = self.rings(area.get("outer"));
         (!outer.is_empty()).then(|| Area {
             cover,
+            lake: false,
             outer,
             inner: self.rings(area.get("inner")),
         })

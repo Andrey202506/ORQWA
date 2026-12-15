@@ -54,3 +54,19 @@ their existing rules. Generator 40 offers regeneration; stored format remains 3.
 The lake meshes from Moorgarte's saved inputs at 81.17 km show the exposed strips
 [before](../images/lake-bed/moorgarte-before.jpg) and the submerged bed
 [after](../images/lake-bed/moorgarte-after.jpg), with the same camera and materials.
+
+## Brooks ending in a lake (2026-12-15)
+
+A water area took the profile of every stream with a point inside it. The last metres of a brook
+that runs down a hillside into a lake lie in the lake, so the lake took the brook's heights: each
+point of it took the height of the brook's nearest sample, which lay up the hillside wherever that
+part of the brook was nearer than its mouth. On Lake Brienz at Oberried, the piece of the lake
+one map tile holds stood tens of metres above the piece beside it, a wall of water along the
+tile's edge (#716, R267). On the first 20 km of the lake's north shore, seven pieces of the lake
+took a brook's heights.
+
+The map now keeps the vector tiles' water class: every water area but a river is standing water
+(`Area::lake`: a lake, pond, reservoir, the sea). Standing water never takes a stream's profile
+and keeps its own level, one interior elevation when broad, a profile along its axis when long.
+Rivers keep the profiles of the centre lines inside them, as before. Generator 54 offers
+regeneration; stored format remains 3. World files keep their own water.

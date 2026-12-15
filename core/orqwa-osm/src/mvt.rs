@@ -431,9 +431,12 @@ fn add_area(
     let Some(cover) = land_cover(layer, tags.text("class")) else {
         return;
     };
+    // `OpenMapTiles` water is a lake, the sea, a dock or a pool unless it is a river.
+    let lake = cover == LandCover::Water && tags.text("class") != "river";
     for polygon in polygons(geometry) {
         data.areas.push(Area {
             cover,
+            lake,
             outer: vec![projection.ring(polygon.exterior())],
             inner: polygon
                 .interiors()
@@ -979,6 +982,25 @@ mod tests {
                 "{class}"
             );
         }
+    }
+
+    #[test]
+    fn rivers_are_told_from_standing_water() {
+        let data = test_tile();
+        let water = |lake| {
+            data.areas
+                .iter()
+                .any(|a| a.cover == LandCover::Water && a.lake == lake)
+        };
+        // #716: the Aare at Wabern flows, the ponds and lakes around it lie level.
+        assert!(water(false), "no river");
+        assert!(water(true), "no standing water");
+        assert!(
+            data.areas
+                .iter()
+                .all(|a| !a.lake || a.cover == LandCover::Water),
+            "only water is a lake"
+        );
     }
 
     #[test]

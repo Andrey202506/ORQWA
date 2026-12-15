@@ -28,6 +28,7 @@ async fn river_is_level_across_a_steep_valley_and_its_bed_stays_submerged() {
         }],
         areas: vec![Area {
             cover: LandCover::Water,
+            lake: false,
             outer: vec![rectangle(590.0, 505.0, 510.0, 25.0)],
             inner: vec![],
         }],
@@ -110,6 +111,7 @@ async fn river_area_without_a_center_line_stays_level_across_its_width() {
     let map = MapData {
         areas: vec![Area {
             cover: LandCover::Water,
+            lake: false,
             outer: vec![rectangle(590.0, 500.0, 510.0, 20.0)],
             inner: vec![],
         }],
@@ -221,6 +223,7 @@ async fn lake_remains_level_when_terrain_rises_across_it() {
     let map = MapData {
         areas: vec![Area {
             cover: LandCover::Water,
+            lake: true,
             outer: vec![square(400.0, 500.0, 200.0)],
             inner: vec![],
         }],
@@ -249,6 +252,7 @@ async fn lake_bed_stays_submerged_around_streams_far_from_the_shore() {
     let map = MapData {
         areas: vec![Area {
             cover: LandCover::Water,
+            lake: true,
             outer: vec![rectangle(600.0, 500.0, 400.0, 400.0)],
             inner: vec![],
         }],
@@ -269,6 +273,56 @@ async fn lake_bed_stays_submerged_around_streams_far_from_the_shore() {
             assert!(
                 bed < water - 0.05,
                 "exposed lakebed beside the stream at {x}, {north}: bed {bed}, water {water}"
+            );
+        }
+    }
+}
+
+/// A lake on a valley floor at 500 m, with the hillside rising north of its shore.
+struct Lakeside;
+
+impl ElevationModel for Lakeside {
+    fn elevation(
+        &mut self,
+        lat: f64,
+        _lon: f64,
+    ) -> impl std::future::Future<Output = Result<f64, String>> + Send {
+        let north = (lat - 46.0) * METERS_PER_DEGREE;
+        std::future::ready(Ok(500.0 + (north - 700.0).max(0.0) * 0.3))
+    }
+}
+
+/// #716, R267: a brook running down the hillside into a lake is not the lake's river. The lake
+/// stays at its own level all over, also where the brook's upper course is nearer than its
+/// mouth; it took the brook's heights before, and stood as a wall of water above the shore.
+#[tokio::test]
+async fn a_brook_flowing_into_a_lake_leaves_it_level() {
+    let route = route_north(&[]).await;
+    let map = MapData {
+        areas: vec![Area {
+            cover: LandCover::Water,
+            lake: true,
+            outer: vec![square(300.0, 500.0, 200.0)],
+            inner: vec![],
+        }],
+        waterways: vec![Waterway {
+            width: 3.0,
+            line: vec![at(100.0, 950.0), at(350.0, 650.0)],
+        }],
+        ..MapData::default()
+    };
+    let world = generate(&route, &mut Lakeside, &map, &mut |_, _| {}).await;
+    let reference = height_on(&world, |c| &c.water, 300.0, -400.0).expect("lake");
+    assert!(
+        (reference - 500.0).abs() < 1.0,
+        "the lake lies at its shore's height: {reference}"
+    );
+    for x in [120.0, 200.0, 300.0, 420.0, 480.0] {
+        for north in [320.0, 450.0, 600.0, 690.0] {
+            let water = height_on(&world, |c| &c.water, x, -north).expect("lake");
+            assert!(
+                (water - reference).abs() < 0.01,
+                "lake not level at {x}, {north}: {water} vs {reference}"
             );
         }
     }

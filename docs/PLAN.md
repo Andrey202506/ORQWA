@@ -648,6 +648,8 @@ physically based materials and light, restyled group by group.
   hang below each other, so no crack opens where the two meet
 - [x] Lakes cover all the detailed ground they reach, also where map tiles cut them into
   pieces, and the clouds show no seam (R267, #560)
+  - [x] A brook flowing into a lake no longer lifts the lake to its own heights, so the pieces of a
+    lake meet at one level (R267, #716; generator 54)
 - [ ] Distant woods read as dense forest (R146, [measurements](benchmarks/distant-forest.md)):
   - [x] Forest ground turns into a baked canopy of crowns with distance, nearer the fewer trees
     are drawn, out to the horizon; tracks and paths end at 1 km

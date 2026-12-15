@@ -797,6 +797,7 @@ async fn railways_run_smoothly_level_across_and_keep_the_forest_off() {
     }
     let forest = Area {
         cover: LandCover::Forest,
+        lake: false,
         outer: vec![square(300.0, 500.0, 120.0)],
         inner: vec![],
     };
@@ -2107,6 +2108,7 @@ async fn without_terrain_data_the_world_follows_the_road() {
 async fn land_cover_colours_the_ground() {
     let forest = Area {
         cover: LandCover::Forest,
+        lake: false,
         outer: vec![square(300.0, 500.0, 100.0)],
         inner: vec![],
     };
@@ -2144,6 +2146,7 @@ async fn forests_get_trees_but_not_on_the_road() {
     // A forest across the road; open meadow around it.
     let forest = Area {
         cover: LandCover::Forest,
+        lake: false,
         outer: vec![square(0.0, 500.0, 100.0)],
         inner: vec![],
     };
@@ -2190,6 +2193,7 @@ async fn forests_get_trees_but_not_on_the_road() {
 async fn distant_forests_still_have_a_canopy_and_keep_their_clearings() {
     let forest = Area {
         cover: LandCover::Forest,
+        lake: false,
         outer: vec![square(550.0, 500.0, 100.0)],
         inner: vec![square(550.0, 500.0, 30.0)],
     };
@@ -2228,6 +2232,7 @@ async fn mapped_forests_stay_wooded_on_steep_hillsides() {
     let map = MapData {
         areas: vec![Area {
             cover: LandCover::Forest,
+            lake: false,
             outer: vec![square(150.0, 500.0, 100.0)],
             inner: vec![],
         }],
@@ -2257,16 +2262,19 @@ async fn ferns_grow_on_the_nearby_forest_floor_and_keep_clear_of_obstacles() {
         areas: vec![
             Area {
                 cover: LandCover::Forest,
+                lake: false,
                 outer: vec![square(0.0, 500.0, 100.0)],
                 inner: vec![square(30.0, 530.0, 15.0)],
             },
             Area {
                 cover: LandCover::Water,
+                lake: false,
                 outer: vec![square(-30.0, 470.0, 15.0)],
                 inner: vec![],
             },
             Area {
                 cover: LandCover::Forest,
+                lake: false,
                 outer: vec![square(550.0, 500.0, 100.0)],
                 inner: vec![],
             },
@@ -2336,6 +2344,7 @@ async fn rocks_lie_on_rocky_ground_off_the_road_and_out_of_buildings() {
     // Scree beside the road, a house on it; the gentle slope elsewhere has no rocks.
     let scree = Area {
         cover: LandCover::Rock,
+        lake: false,
         outer: vec![square(60.0, 400.0, 50.0)],
         inner: vec![],
     };
@@ -2403,11 +2412,13 @@ async fn grass_and_flowers_line_the_road_but_not_lakes_or_the_road_itself() {
     // A pond beside the road at 300 m, a forest beside it at 700 m; open ground elsewhere.
     let pond = Area {
         cover: LandCover::Water,
+        lake: false,
         outer: vec![square(15.0, 300.0, 8.0)],
         inner: vec![],
     };
     let forest = Area {
         cover: LandCover::Forest,
+        lake: false,
         outer: vec![square(15.0, 700.0, 60.0)],
         inner: vec![],
     };
@@ -3532,6 +3543,7 @@ async fn buildings_are_what_the_map_says_they_are() {
     // 25 × 20 m, which by its size alone would be a block of flats.
     let town = Area {
         cover: LandCover::Residential,
+        lake: false,
         outer: vec![square(80.0, 500.0, 60.0)],
         inner: vec![],
     };
@@ -3620,6 +3632,7 @@ async fn kinds_buildings_render_fixture() {
     // only by what the map says it is.
     let town = Area {
         cover: LandCover::Residential,
+        lake: false,
         outer: vec![square(80.0, 485.0, 70.0)],
         inner: vec![],
     };
@@ -4196,6 +4209,7 @@ async fn tall_blocks_have_flat_roofs_behind_a_parapet() {
 async fn halls_on_industrial_land_are_low_and_clad_in_metal() {
     let estate = Area {
         cover: LandCover::Industrial,
+        lake: false,
         outer: vec![square(150.0, 500.0, 100.0)],
         inner: vec![],
     };
@@ -4241,6 +4255,7 @@ async fn offices_hotels_and_public_buildings_come_from_the_map() {
     };
     let land = |cover: LandCover, east: f64, north: f64| Area {
         cover,
+        lake: false,
         outer: vec![square(east, north, 45.0)],
         inner: vec![],
     };
@@ -5386,6 +5401,7 @@ async fn non_ridden_bridges_are_solid_from_below() {
         // must preserve complete vertex arrays as well as the bridge geometry.
         areas: vec![Area {
             cover: LandCover::Water,
+            lake: false,
             outer: vec![square(250.0, 820.0, 35.0)],
             inner: vec![],
         }],
@@ -6471,11 +6487,13 @@ async fn ground_never_covers_a_bridge_deck() {
 async fn minimap_draws_map_features_near_the_route_only() {
     let forest = Area {
         cover: LandCover::Forest,
+        lake: false,
         outer: vec![square(300.0, 500.0, 100.0)],
         inner: vec![],
     };
     let far_lake = Area {
         cover: LandCover::Water,
+        lake: false,
         outer: vec![square(9000.0, 500.0, 100.0)],
         inner: vec![],
     };
@@ -6510,6 +6528,7 @@ async fn the_minimaps_corridor_leaves_open_land_to_the_whole_lands_map() {
     // #236: meadows and fields cut off at the corridor's edge covered the land beyond in blocks.
     let area = |cover| Area {
         cover,
+        lake: false,
         outer: vec![square(300.0, 500.0, 100.0)],
         inner: vec![],
     };
@@ -6533,11 +6552,13 @@ async fn lakes_are_edged_by_a_band_of_gravel_the_forest_keeps_off() {
     // A pond 100 m square east of the route, in a forest.
     let pond = Area {
         cover: LandCover::Water,
+        lake: false,
         outer: vec![square(300.0, 500.0, 50.0)],
         inner: vec![],
     };
     let forest = Area {
         cover: LandCover::Forest,
+        lake: false,
         outer: vec![square(300.0, 500.0, 120.0)],
         inner: vec![],
     };
@@ -6675,6 +6696,7 @@ async fn lakes_lie_level_in_the_land() {
     }
     let lake = Area {
         cover: LandCover::Water,
+        lake: false,
         outer: vec![square(400.0, 500.0, 300.0)],
         inner: vec![],
     };
@@ -6722,6 +6744,7 @@ async fn a_lake_cut_by_map_tiles_covers_all_the_ground_it_reaches() {
     }
     let piece = |east: f64, north: f64, half_east: f64, half_north: f64| Area {
         cover: LandCover::Water,
+        lake: false,
         outer: vec![rectangle(east, north, half_east, half_north)],
         inner: vec![],
     };
@@ -6763,6 +6786,7 @@ async fn rivers_slope_with_their_course_in_their_channel() {
     // which the terrain model measures, falls 130 m along it.
     let river = Area {
         cover: LandCover::Water,
+        lake: false,
         outer: vec![vec![
             at(100.0, 480.0),
             at(1400.0, 480.0),
@@ -7051,6 +7075,7 @@ async fn forest_and_houses(origin: (f64, f64)) -> World {
     };
     let forest = Area {
         cover: LandCover::Forest,
+        lake: false,
         outer: vec![ring(110.0, 500.0, 90.0, 90.0)],
         inner: vec![],
     };
@@ -7901,6 +7926,7 @@ async fn delineators_mark_country_roads_but_not_towns() {
     // A village on the road's second half.
     let village = Area {
         cover: LandCover::Residential,
+        lake: false,
         outer: vec![rectangle(0.0, 750.0, 200.0, 250.0)],
         inner: vec![],
     };
@@ -7983,6 +8009,7 @@ async fn towns_get_lamps_benches_and_shelters_with_room_to_stand() {
     // A village over the road's middle, a house beside the road in it and a side street.
     let village = Area {
         cover: LandCover::Residential,
+        lake: false,
         outer: vec![rectangle(0.0, 500.0, 200.0, 400.0)],
         inner: vec![],
     };
@@ -8070,16 +8097,19 @@ async fn the_countryside_gets_fences_bales_and_crosses_but_not_towns() {
     // Fields east of the road, meadow west, a village at the north end, lanes joining.
     let fields = Area {
         cover: LandCover::Farmland,
+        lake: false,
         outer: vec![rectangle(150.0, 400.0, 145.0, 400.0)],
         inner: vec![],
     };
     let meadow = Area {
         cover: LandCover::Meadow,
+        lake: false,
         outer: vec![rectangle(-150.0, 400.0, 145.0, 400.0)],
         inner: vec![],
     };
     let village = Area {
         cover: LandCover::Residential,
+        lake: false,
         outer: vec![rectangle(0.0, 950.0, 300.0, 150.0)],
         inner: vec![],
     };
@@ -8171,6 +8201,7 @@ fn labels_of(world: &World) -> Vec<(String, [f64; 3])> {
 async fn a_village_is_signed_with_its_name_where_the_road_enters_and_leaves() {
     let village = Area {
         cover: LandCover::Residential,
+        lake: false,
         outer: vec![rectangle(0.0, 500.0, 200.0, 150.0)],
         inner: vec![],
     };
