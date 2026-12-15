@@ -266,6 +266,9 @@ independent of road shaping. Review a steep valley from the road and above, plus
 after changing them. Older kept worlds offer **Regenerate world** for the corrected rivers.
 
 Generator 40 keeps lakebeds submerged around stream lines passing through their interiors.
+Generator 54 keeps lakes, ponds and the sea (`Area::lake`, from the tiles' water class) at their
+own level: only rivers take the profiles of streams inside them, so a brook flowing into a lake no
+longer lifts it (#716).
 Inside mapped water areas, a nearby stream cannot replace the distance to the lake's shore.
 Stored format remains 3. Run `cargo test -p orqwa-world tests::water` for diagonal stream
 lines, spatial-index and terrain-chunk joins, rivers and ground crossings. Review the centre

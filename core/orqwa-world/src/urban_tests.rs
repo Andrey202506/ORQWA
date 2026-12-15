@@ -6,6 +6,7 @@ fn city() -> MapData {
     MapData {
         areas: vec![Area {
             cover: LandCover::Residential,
+            lake: false,
             outer: vec![rectangle(0.0, 500.0, 180.0, 550.0)],
             inner: vec![],
         }],
@@ -55,6 +56,7 @@ async fn urban_eligibility_gaps_leave_no_short_sidewalks_but_keep_long_runs_acro
     .into_iter()
     .map(|outer| Area {
         cover: LandCover::Residential,
+        lake: false,
         outer: vec![outer],
         inner: vec![],
     })
@@ -294,6 +296,7 @@ async fn sidewalks_have_raised_curbs_and_leave_roads_junctions_and_green_spaces_
     ] {
         map.areas.push(Area {
             cover,
+            lake: false,
             outer: vec![square(east, north, 25.0)],
             inner: vec![],
         });
@@ -891,6 +894,7 @@ async fn dense_blocks_get_paving_but_parks_and_suburban_gardens_stay_green() {
     map.buildings.push(house(109, 25.0, 700.0, 6.0));
     map.areas.push(Area {
         cover: LandCover::Meadow,
+        lake: false,
         outer: vec![square(-8.0, 240.0, 8.0)],
         inner: vec![],
     });
@@ -1027,6 +1031,7 @@ async fn city_benches_use_free_sidewalks_without_blocking_entrances_or_junctions
     map.shops.push(at(12.0, 30.0));
     map.areas.push(Area {
         cover: LandCover::Meadow,
+        lake: false,
         outer: vec![square(8.0, 500.0, 5.0)],
         inner: vec![],
     });

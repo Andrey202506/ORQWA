@@ -83,6 +83,9 @@ pub enum LandCover {
 pub struct Area {
     /// What covers the area.
     pub cover: LandCover,
+    /// Whether it is standing water: a lake, pond or reservoir, or the sea. It lies level,
+    /// whatever flows into it (#716); rivers and every other cover are `false`.
+    pub lake: bool,
     /// Outer rings.
     pub outer: Vec<Vec<LatLon>>,
     /// Holes.

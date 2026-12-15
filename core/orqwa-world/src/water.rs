@@ -98,6 +98,8 @@ pub(crate) fn streams(
 /// A lake, pond or river mapped as an area near the route: triangles (metres east/north,
 /// clockwise seen from above) with their bounds for quick chunk tests.
 pub(crate) struct Pool {
+    /// Standing water, level whatever flows into it (see [`orqwa_osm::Area::lake`]).
+    pub(crate) lake: bool,
     triangles: Vec<[(f64, f64); 3]>,
     /// Its shore, counter-clockwise.
     outline: Vec<(f64, f64)>,
@@ -151,6 +153,7 @@ pub(crate) fn pools(areas: &[Area], projection: &LocalProjection, road: &RoadInd
                 max = (max.0.max(e), max.1.max(n));
             }
             pools.push(Pool {
+                lake: area.lake,
                 triangles,
                 shore: shore_line(&outline),
                 outline: outline.clone(),

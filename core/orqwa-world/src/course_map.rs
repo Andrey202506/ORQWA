@@ -401,6 +401,7 @@ mod tests {
         let frame = Frame::around(&track).unwrap();
         let lake = Area {
             cover: LandCover::Water,
+            lake: true,
             outer: vec![square(&projection, (10_000.0, 4_000.0), 1500.0)],
             inner: Vec::new(),
         };

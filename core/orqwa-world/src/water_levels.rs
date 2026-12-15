@@ -48,11 +48,13 @@ impl Levels {
                 Profile::new(stream.points(), projection, road, model).await,
             ));
         }
-        // Areas take precedence over the narrow symbolic stream strips on the same river.
+        // Areas take precedence over the narrow symbolic stream strips on the same river. A lake
+        // keeps its own level: a brook ending in it would lift it to the heights of its course
+        // down the hillside, where that is nearer than its mouth (#716).
         for pool in pools {
             let mut profiles = Vec::new();
             for (stream, profile) in streams.iter().zip(&stream_profiles) {
-                if stream.points().iter().any(|&p| contains(pool.outline(), p)) {
+                if !pool.lake && stream.points().iter().any(|&p| contains(pool.outline(), p)) {
                     profiles.push(Arc::clone(profile));
                 }
             }
