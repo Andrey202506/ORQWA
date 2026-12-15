@@ -37,6 +37,8 @@ use timing::Timeline;
 pub use timing::WorkoutClock;
 
 const CONTROL_CAPACITY: usize = 32;
+/// Friends' controls waiting for the organizer's actor; more wait in their streams.
+const PEER_COMMANDS: usize = 8;
 /// Simultaneous transfers to one rider: the selected activity and the organizer's preview.
 const MAX_TRANSFERS: usize = 2;
 const WRITE_WAIT: Duration = Duration::from_secs(2);
@@ -455,7 +457,6 @@ impl HostLobby {
             states,
             local,
             owner,
-            commands.clone(),
             progress_updates,
             previews,
             clock,
@@ -1621,7 +1622,6 @@ async fn host_actor(
     states: watch::Sender<States>,
     mut local: watch::Receiver<Option<RiderState>>,
     voice: VoiceOwner,
-    command_sender: mpsc::Sender<Command>,
     progress: watch::Receiver<Option<(RideProgress, Instant)>>,
     mut previews: watch::Receiver<Option<activity::Shown>>,
     clock: watch::Sender<Option<WorkoutClock>>,
@@ -1630,15 +1630,18 @@ async fn host_actor(
     authority: (RideId, u64),
     latency: Latency,
 ) {
+    // Friends' controls queue apart from the organizer's own commands, which give up on a full
+    // queue: a friend's backlog waiting there after a stall (#705) must not crowd them out.
+    let (peer_sender, mut peer_commands) = mpsc::channel(PEER_COMMANDS);
     let result = host_loop(
         &mut host,
         me,
-        &mut commands,
+        (&mut commands, &mut peer_commands),
         &controls,
         &states,
         &mut local,
         &voice.0,
-        &command_sender,
+        &peer_sender,
         &progress,
         &mut previews,
         &clock,
@@ -1724,12 +1727,12 @@ fn transport_error(error: LobbyError, connection: &Connection) -> LobbyError {
 async fn host_loop(
     host: &mut Host,
     me: Rider,
-    commands: &mut mpsc::Receiver<Command>,
+    (commands, peer_commands): (&mut mpsc::Receiver<Command>, &mut mpsc::Receiver<Command>),
     controls: &mpsc::Sender<LobbyEvent>,
     states: &watch::Sender<States>,
     local: &mut watch::Receiver<Option<RiderState>>,
     voice: &VoiceHandle,
-    command_sender: &mpsc::Sender<Command>,
+    peer_sender: &mpsc::Sender<Command>,
     progress: &watch::Receiver<Option<(RideProgress, Instant)>>,
     previews: &mut watch::Receiver<Option<activity::Shown>>,
     clock: &watch::Sender<Option<WorkoutClock>>,
@@ -1780,7 +1783,7 @@ async fn host_loop(
     ping_tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
     loop {
         tokio::select! {
-            command = commands.recv() => match command {
+            command = next_command(commands, peer_commands) => match command {
                 Some(Command::Admit(reply, result)) => {
                     let answer = if prepared.as_ref().is_some_and(|prepared| !prepared.active) { Err(LobbyError::Protocol) } else if !activities.enabled && lock(&shared).start.is_some() { Err(LobbyError::Started) } else { host.admit(&reply).map_err(Into::into) };
                     // A reply from a friend still counted as connected comes from a changed network:
@@ -1988,7 +1991,7 @@ async fn host_loop(
                         if let Some(commit) = committed.clone().filter(|_| seat.missed) {prelude.push(Message::Handover(commit));}
                         prelude.extend(held_seats(&away));
                         let welcome = Message::Welcome(id, organizer, authority.0, authority.1, roster.clone());
-                        let peer = serve(&mut tasks, Admitted {connection, send, recv, member, welcome, prelude}, &shared, states, voice, &activities, &mut timeline, command_sender, controls)?;
+                        let peer = serve(&mut tasks, Admitted {connection, send, recv, member, welcome, prelude}, &shared, states, voice, &activities, &mut timeline, peer_sender, controls)?;
                         peers[slot] = Some(peer);
                         continue;
                     }
@@ -2010,7 +2013,7 @@ async fn host_loop(
                     roster[slot] = Some(rider);
                     lock(&shared).entered[slot] = false;
                     let welcome = Message::Welcome(id, organizer, authority.0, authority.1, roster.clone());
-                    let peer = serve(&mut tasks, Admitted {connection, send, recv, member, welcome, prelude: held_seats(&away)}, &shared, states, voice, &activities, &mut timeline, command_sender, controls)?;
+                    let peer = serve(&mut tasks, Admitted {connection, send, recv, member, welcome, prelude: held_seats(&away)}, &shared, states, voice, &activities, &mut timeline, peer_sender, controls)?;
                     peers[slot] = Some(peer);
                 }
                 // A rider who reconnected but did not finish saying hello may try again.
@@ -2080,6 +2083,18 @@ async fn host_loop(
     }
 }
 
+/// The organizer's next command or friend's control; `None` once the organizer's lobby is gone.
+async fn next_command(
+    commands: &mut mpsc::Receiver<Command>,
+    peer_commands: &mut mpsc::Receiver<Command>,
+) -> Option<Command> {
+    tokio::select! {
+        command = commands.recv() => command,
+        // Never closed: the loop holds a sender for the friends it serves.
+        Some(command) = peer_commands.recv() => Some(command),
+    }
+}
+
 // One bounded peer worker owns both stream halves and mailboxes and reads every control a
 // rider may send.
 #[allow(clippy::too_many_arguments, clippy::too_many_lines)]
@@ -2140,11 +2155,13 @@ async fn serve_peer(
     let receiver_voice = voice.clone();
     let receiver_shared = shared.clone();
     readers.spawn(async move {
-        let mut budget = voice::IncomingBudget::controls();
+        let mut budget = crate::traffic::ControlIngress::from_friend(std::time::Instant::now());
         loop {
             let message = wire::read(&mut recv).await?;
-            budget.charge().map_err(|_| LobbyError::ControlFlood)?;
-            match message {
+            budget
+                .accept(std::time::Instant::now())
+                .map_err(|_| LobbyError::ControlFlood)?;
+            let command = match message {
                 Message::VoiceEnabled(enabled) => {
                     if enabled && !lock(&receiver_shared).active {
                         return Err(LobbyError::Protocol);
@@ -2155,21 +2172,22 @@ async fn serve_peer(
                         enabled,
                         "peer group voice listening changed"
                     );
+                    continue;
                 }
-                Message::Handover(message) => commands
-                    .try_send(Command::PeerHandover(member, message))
-                    .map_err(|_| LobbyError::Lost)?,
-                Message::Enter(revision) => commands
-                    .try_send(Command::Enter(member, revision))
-                    .map_err(|_| LobbyError::Lost)?,
-                Message::Ready(revision, ready, licence) => commands
-                    .try_send(Command::PeerReady(member, revision, ready, licence))
-                    .map_err(|_| LobbyError::Lost)?,
-                Message::Preparation(revision, stage, percent) => commands
-                    .try_send(Command::PeerPreparation(member, revision, stage, percent))
-                    .map_err(|_| LobbyError::Lost)?,
+                Message::Handover(message) => Command::PeerHandover(member, message),
+                Message::Enter(revision) => Command::Enter(member, revision),
+                Message::Ready(revision, ready, licence) => {
+                    Command::PeerReady(member, revision, ready, licence)
+                }
+                Message::Preparation(revision, stage, percent) => {
+                    Command::PeerPreparation(member, revision, stage, percent)
+                }
                 _ => return Err(LobbyError::Protocol),
-            }
+            };
+            // After the organizer's computer stalled, the controls its friends sent meanwhile
+            // arrive at once (#705): wait for the actor, and let the stream's flow control hold
+            // back the rest.
+            commands.send(command).await.map_err(|_| LobbyError::Lost)?;
         }
         #[allow(unreachable_code)]
         Ok::<(), LobbyError>(())
@@ -2281,7 +2299,8 @@ async fn client_actor(
     let mut told_rejoined = false;
     let mut requested = None;
     let mut count = 0_u8;
-    let mut app_controls = crate::traffic::ControlIngress::new(std::time::Instant::now());
+    let mut app_controls =
+        crate::traffic::ControlIngress::from_organizer(std::time::Instant::now());
     let mut ticker = interval(STATE_EVERY);
     ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
     // A host may forward eight independent 5 Hz streams. Charge even unknown/stale packets.
@@ -4229,7 +4248,8 @@ mod tests {
             let mut healthy = join(&host, "Healthy").await;
             let (connection, mut send, _recv, id) = raw_join(&host).await;
             if attack == 2 {
-                for _ in 0..12 {
+                // More at once than a stall's backlog (#705).
+                for _ in 0..=crate::traffic::FRIEND_BACKLOG {
                     let _ = wire::write(&mut send, &Message::VoiceEnabled(true)).await;
                 }
             } else {
@@ -4452,6 +4472,128 @@ mod tests {
             .unwrap();
         assert!(endings.is_empty(), "{endings:?}");
         host.close().await;
+        std::fs::remove_dir_all(path).unwrap();
+    }
+
+    /// #705, R341: the mirror case of #698. The organizer's ORQWA stops for a while in the
+    /// lobby while a friend prepares the selected workout, and keeps that friend, though the
+    /// friend's reports from all that time arrive at once. The organizer runs on a runtime of
+    /// its own, which a blocked thread stops as a frozen process stops, while Anna's goes on.
+    #[tokio::test]
+    #[allow(clippy::too_many_lines)] // the organizer and a friend, each through the whole lobby
+    async fn friends_stay_when_the_organizers_computer_stalls_in_the_lobby() {
+        // Long enough for Anna's reports to exceed both a second's controls and the organizer's
+        // queue, short of the idle timeout.
+        const STALL: Duration = Duration::from_secs(15);
+        let path = directory("organizer-stalled");
+        let (invite_sender, invite) = std::sync::mpsc::channel();
+        let (reply_sender, reply) = std::sync::mpsc::channel();
+        let (admitted, admission) = std::sync::mpsc::channel();
+        let (seat_sender, seat) = std::sync::mpsc::channel();
+        let (shown_sender, shown) = std::sync::mpsc::channel();
+        let host_path = path.clone();
+        let organizer = std::thread::spawn(move || {
+            let runtime = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+                .unwrap();
+            runtime.block_on(async move {
+                let (mut host, selection) = workout_lobby(&host_path).await;
+                invite_sender.send(host.invite().clone()).unwrap();
+                let reply = tokio::task::spawn_blocking(move || reply.recv().unwrap())
+                    .await
+                    .unwrap();
+                host.admit(&reply).await.unwrap();
+                admitted.send(()).unwrap();
+                let anna = tokio::task::spawn_blocking(move || seat.recv().unwrap())
+                    .await
+                    .unwrap();
+                host.select(SharedActivity {
+                    selection,
+                    course: None,
+                    workout: Some(host_path.join("source.oqw")),
+                })
+                .await
+                .unwrap();
+                tokio::task::spawn_blocking(move || shown.recv().unwrap())
+                    .await
+                    .unwrap();
+                std::thread::sleep(STALL);
+                // Her readiness after the stall reaches the organizer, who never let her go.
+                let event = timeout(Duration::from_secs(5), async {
+                    loop {
+                        match host.next().await.expect("host event") {
+                            LobbyEvent::Readiness {
+                                id, ready: true, ..
+                            } if id == anna => {
+                                return None;
+                            }
+                            event @ (LobbyEvent::Left { .. } | LobbyEvent::Away { .. }) => {
+                                return Some(format!("{event:?}"));
+                            }
+                            _ => {}
+                        }
+                    }
+                })
+                .await
+                .expect("her readiness after the stall reaches the organizer");
+                host.ready(1, true).await.unwrap();
+                host.start(Duration::from_millis(1000)).await.unwrap();
+                tokio::time::sleep(Duration::from_secs(1)).await;
+                host.close().await;
+                event
+            })
+        });
+        let invite = tokio::task::spawn_blocking(move || invite.recv().unwrap())
+            .await
+            .unwrap();
+        let joiner = Joiner::open("Rider", invite.clone(), invite.route, &options())
+            .await
+            .unwrap();
+        reply_sender.send(joiner.reply().clone()).unwrap();
+        tokio::task::spawn_blocking(move || admission.recv().unwrap())
+            .await
+            .unwrap();
+        let mut anna = JoinerLobby::join(joiner, rider("Anna")).await.unwrap();
+        seat_sender.send(anna.me()).unwrap();
+        client_event(&mut anna, |e| matches!(e, LobbyEvent::Selection(_))).await;
+        shown_sender.send(()).unwrap();
+        // A report a second throughout the stall, more than a preparing ORQWA sends, then ready.
+        let mut endings = Vec::new();
+        let mut reports = 0_u8;
+        let mut every = interval(Duration::from_secs(1));
+        let started = timeout(STALL + Duration::from_secs(10), async {
+            loop {
+                tokio::select! {
+                    _ = every.tick(), if u64::from(reports) <= STALL.as_secs() => {
+                        reports += 1;
+                        if u64::from(reports) <= STALL.as_secs() {
+                            anna.preparation(1, Stage::Preparing, reports * 6).unwrap();
+                        } else {
+                            anna.ready(1, true).unwrap();
+                        }
+                    },
+                    event = anna.next() => match event {
+                        Some(LobbyEvent::Start { .. }) => break,
+                        Some(event @ (LobbyEvent::Failed { .. } | LobbyEvent::HostLeft
+                            | LobbyEvent::Reconnecting { .. })) => endings.push(format!("{event:?}")),
+                        Some(_) => {}
+                        None => {
+                            endings.push("no more events".into());
+                            break;
+                        }
+                    },
+                }
+            }
+        })
+        .await;
+        anna.close().await;
+        let event = tokio::task::spawn_blocking(move || organizer.join().unwrap())
+            .await
+            .unwrap();
+        assert!(event.is_none(), "{event:?}");
+        assert!(endings.is_empty(), "{endings:?}");
+        assert!(started.is_ok(), "the ride starts for her");
         std::fs::remove_dir_all(path).unwrap();
     }
 }
