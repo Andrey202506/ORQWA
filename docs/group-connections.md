@@ -51,6 +51,13 @@ than 16 controls ended the connection as a goodbye: a stalled friend was dropped
 stalled fallback read it as the organizer leaving and took over at once with whoever stalled
 with it, splitting the group (#696).
 
+The organizer's ORQWA may stop the same way (R341, #705). What its friends sent meanwhile then
+arrives together, mostly preparation reports, which each friend in the lobby sends every couple
+of seconds. Each friend's reader waits for the organizer to handle its controls, in a queue of
+its own so that a backlog never fills the queue the organizer's own commands use. The limit of 8
+controls a second leaves room for a backlog of 2 a second for the full 30 s. Before, a backlog of
+more than 8 controls, or a full queue, dropped the friend.
+
 - The organizer **holds the seat for five minutes** (`RECONNECT_WINDOW`) and sends to the
   rider's last address every two seconds. The countdown waits while anyone is away.
 - The friend tries every five seconds for **five minutes and 30 s** (`RECONNECT_TRYING`: the

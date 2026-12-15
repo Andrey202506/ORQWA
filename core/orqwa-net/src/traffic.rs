@@ -54,25 +54,48 @@ impl DatagramIngress {
 // group sends about six a second (five workout clocks, one latency report). A rider's
 // connection may stall until its idle timeout, when everything sent meanwhile arrives at
 // once (#698), so up to eight a second of the stall may wait.
-const CONTROL_EVERY: Duration = Duration::from_micros(1_000_000 / 64);
+const ORGANIZER_EVERY: Duration = Duration::from_micros(1_000_000 / 64);
 #[allow(clippy::cast_possible_truncation)] // the idle timeout is 30 s
-const CONTROL_BACKLOG: u32 = 8 * IDLE_TIMEOUT.as_secs() as u32;
+const ORGANIZER_BACKLOG: u32 = 8 * IDLE_TIMEOUT.as_secs() as u32;
+// A friend's reliable controls to the organizer, at most 8 a second. A preparing friend reports
+// about every two seconds and at each change of stage, a riding one hardly sends any. The
+// organizer's computer may stall until the idle timeout, when everything its friends sent
+// meanwhile arrives at once (#705), so up to two a second of the stall may wait.
+const FRIEND_EVERY: Duration = Duration::from_millis(1000 / 8);
+#[allow(clippy::cast_possible_truncation)] // the idle timeout is 30 s
+pub(crate) const FRIEND_BACKLOG: u32 = 2 * IDLE_TIMEOUT.as_secs() as u32;
 
-/// Rate limit for one connection's controls: the allowance builds up while quiet, up to
-/// [`CONTROL_BACKLOG`], and refills at 64 a second.
+/// Rate limit for one connection's controls: the allowance builds up while quiet, up to a
+/// backlog, and refills at a steady rate.
 pub(crate) struct ControlIngress {
     // When the allowance is full again.
     full: Instant,
+    every: Duration,
+    backlog: u32,
 }
 
 impl ControlIngress {
-    pub(crate) fn new(now: Instant) -> Self {
-        Self { full: now }
+    /// For the organizer's controls to a rider in an app lobby.
+    pub(crate) fn from_organizer(now: Instant) -> Self {
+        Self {
+            full: now,
+            every: ORGANIZER_EVERY,
+            backlog: ORGANIZER_BACKLOG,
+        }
+    }
+
+    /// For a friend's controls to the organizer.
+    pub(crate) fn from_friend(now: Instant) -> Self {
+        Self {
+            full: now,
+            every: FRIEND_EVERY,
+            backlog: FRIEND_BACKLOG,
+        }
     }
 
     pub(crate) fn accept(&mut self, now: Instant) -> Result<(), Flood> {
-        let full = self.full.max(now) + CONTROL_EVERY;
-        if full > now + CONTROL_EVERY * CONTROL_BACKLOG {
+        let full = self.full.max(now) + self.every;
+        if full > now + self.every * self.backlog {
             return Err(Flood);
         }
         self.full = full;
@@ -87,7 +110,7 @@ mod tests {
     #[test]
     fn controls_held_up_by_a_stall_until_the_idle_timeout_arrive_together() {
         let now = Instant::now();
-        let mut guard = ControlIngress::new(now);
+        let mut guard = ControlIngress::from_organizer(now);
         for second in 0..60 {
             for _ in 0..6 {
                 assert_eq!(guard.accept(now + Duration::from_secs(second)), Ok(()));
@@ -103,8 +126,8 @@ mod tests {
     #[test]
     fn a_flood_of_controls_is_rejected() {
         let now = Instant::now();
-        let mut guard = ControlIngress::new(now);
-        for _ in 0..CONTROL_BACKLOG {
+        let mut guard = ControlIngress::from_organizer(now);
+        for _ in 0..ORGANIZER_BACKLOG {
             assert_eq!(guard.accept(now), Ok(()));
         }
         assert_eq!(guard.accept(now), Err(Flood));
@@ -114,6 +137,38 @@ mod tests {
             .take_while(|_| guard.accept(later).is_ok())
             .count();
         assert!((63..=65).contains(&accepted), "{accepted}");
+    }
+
+    #[test]
+    fn a_friends_controls_held_up_by_the_organizers_stall_arrive_together() {
+        let now = Instant::now();
+        let mut guard = ControlIngress::from_friend(now);
+        // #705: a preparing friend reports every second or two, here every second, throughout
+        // a stall of the organizer's as long as the idle timeout, and they arrive at once.
+        let resumed = now + IDLE_TIMEOUT;
+        for _ in 0..IDLE_TIMEOUT.as_secs() {
+            assert_eq!(guard.accept(resumed), Ok(()));
+        }
+        // Then, preparing on, every second again.
+        for second in 1..60 {
+            assert_eq!(guard.accept(resumed + Duration::from_secs(second)), Ok(()));
+        }
+    }
+
+    #[test]
+    fn a_flood_of_a_friends_controls_is_rejected() {
+        let now = Instant::now();
+        let mut guard = ControlIngress::from_friend(now);
+        for _ in 0..FRIEND_BACKLOG {
+            assert_eq!(guard.accept(now), Ok(()));
+        }
+        assert_eq!(guard.accept(now), Err(Flood));
+        // Refilled at 8 a second, a sustained flood is rejected again within a second.
+        let later = now + Duration::from_secs(1);
+        let accepted = (0..1000)
+            .take_while(|_| guard.accept(later).is_ok())
+            .count();
+        assert!((7..=9).contains(&accepted), "{accepted}");
     }
 
     #[test]
