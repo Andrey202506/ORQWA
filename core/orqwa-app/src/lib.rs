@@ -527,6 +527,12 @@ const BRIDGES_EVERY: Duration = Duration::from_secs(5);
 /// ridden.
 pub const WHOLE_WORLD: Meters = Meters(f64::INFINITY);
 
+/// How far along the route past where a ride enters a course its world is ready before the
+/// ride starts, while the rest is built (R340): a rider setting off doesn't catch up with the
+/// build within metres. A minute and more of riding for the build to get ahead, for a fifth
+/// more to build before a course's start on Medium (ADR 0040).
+const START_LEAD: Meters = Meters(1000.0);
+
 /// A world loaded for a ride.
 struct LoadedWorld {
     /// Its parts built whole.
@@ -2863,6 +2869,7 @@ impl App {
                         from,
                         at,
                         radius,
+                        lead: START_LEAD,
                         ready: &mut |world, centres| {
                             chunks.locate(centres);
                             let loaded = LoadedWorld {

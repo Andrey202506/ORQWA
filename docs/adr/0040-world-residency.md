@@ -220,8 +220,22 @@ uploads").
 
 - **Before riding.** The whole-route preparation runs first: the projection, the road index,
   ways, portals, the urban network and walking grades. Then come the chunks within the upload
-  radius of the start, and the structures over them. The ride then starts. The rest is built in
-  the background, ahead of the rider first, then behind.
+  radius of the start, and of the route's first kilometre past it (R340, amended 2026-12-14),
+  and the structures over them. The ride then starts. The rest is built in the background,
+  ahead of the rider first, then behind.
+  - Before the amendment, the ride started with only the start's surroundings finished. The
+    rider set off at the build's front, and the scene missed a chunk at the first replan,
+    240 m on, or sooner, so the ride paused for the world after a few metres. On Medium, the
+    start already waits for the corridor's first 5.8 km; the lead adds about 1.2 km of it, a
+    fifth more to build before a course's start. Then the rider has a minute or more of
+    riding before the build has to be further on, while it hurries.
+  - The order follows what the scene draws: a circle around the rider, not the corridor
+    along the route. Each chunk is built by the road sample from which the circle first
+    reaches it or one of its neighbours (a chunk is finished only once they are built), a
+    sample early, as the rider rides between samples. Ordered by the sample whose corridor
+    first reaches it, as before, a winding or looping route left the parts that come back
+    near the start for last, and the rider caught up with them soon after setting off. The
+    throttle's lead counts from that sample too.
   - Tunnels stand on nothing drawn, so all of them are built with the preparation. Bridges
     elsewhere are added to the structures as they are built, and Godot draws them again.
     Once the world is complete, the structures are joined in `build_all`'s order as before.

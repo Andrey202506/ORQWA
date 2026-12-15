@@ -374,6 +374,7 @@ pub async fn generate<M: ElevationModel>(
         from: Meters(0.0),
         at: (Meters(0.0), Meters(0.0)),
         radius: Meters(f64::INFINITY),
+        lead: Meters(0.0),
         ready: &mut |parts, _| world = parts,
         structures: &mut |_| {},
         pace: None,
@@ -402,6 +403,10 @@ pub struct Ahead<'a> {
     pub at: (Meters, Meters),
     /// How far around that the scene uploads chunks, as asked of [`chunk_plan`].
     pub radius: Meters,
+    /// How far along the route past `from` the chunks the scene uploads around the rider are
+    /// finished too before the world is handed over: the rider sets off with the build ahead
+    /// of them, not at its front.
+    pub lead: Meters,
     /// Handed the world once those chunks are finished: the parts built whole, with the
     /// structures built so far but without the horizon or chunks, and every chunk's centre by
     /// index. The build keeps no copy of them.
@@ -575,12 +580,18 @@ pub async fn try_generate_into<M: ElevationModel, E: Send>(
             Some(piece.tunnel(&road, &shapers, &projection, model).await)
         });
     }
-    let cells: Vec<(i32, i32)> = reached.keys().copied().collect();
+    let (cells, reached): (Vec<(i32, i32)>, Vec<usize>) = reached.into_iter().unzip();
     let centres: Vec<[f32; 3]> = cells.iter().map(|&cell| stages::centre(cell)).collect();
     let mut stages = stages::Stages::new(cells, urban.pavement(), &pieces);
     let to_build = stages.resume(ahead.written);
-    let plan = chunk_plan(&centres, ahead.at.0, ahead.at.1, ahead.radius);
-    let needed = stages.needed(&plan.indices[..plan.nearby]);
+    let samples = road.samples(SAMPLE_SPACING);
+    let lead = ahead.lead;
+    let entry = Entry {
+        from: ahead.from,
+        at: ahead.at,
+        radius: ahead.radius,
+    };
+    let (needed, need) = entry_needs(&stages, &centres, &samples, &reached, entry, lead);
     let first = needed
         .iter()
         .zip(&to_build)
@@ -589,15 +600,16 @@ pub async fn try_generate_into<M: ElevationModel, E: Send>(
     // Again once the whole-route preparation is done, so its memory can be told from the
     // chunks'.
     progress(0, first);
-    // The route's distance only roughly matches the drawn road's samples `reached` counts;
-    // the drift changes only the order chunks are built in, never what is built.
+    // The route's distance only roughly matches the drawn road's samples; the drift changes
+    // only the order chunks are built in, never what is built.
     let mut from = sample(ahead.from);
     let mut order = build_order(
-        reached
-            .into_iter()
-            .zip(needed.iter().zip(&to_build))
-            .filter(|(_, (_, build))| **build)
-            .map(|((cell, reach), (&needed, _))| (cell, reach, needed)),
+        stages
+            .cells()
+            .iter()
+            .enumerate()
+            .filter(|&(index, _)| to_build[index])
+            .map(|(index, &cell)| (cell, need[index], needed[index])),
         from,
     );
     let total = order.len();
@@ -652,13 +664,14 @@ pub async fn try_generate_into<M: ElevationModel, E: Send>(
         if ready.is_none()
             && let Some(entry) = pace.and_then(Pace::take_turn)
         {
-            let plan = chunk_plan(&centres, entry.at.0, entry.at.1, entry.radius);
-            let needed = stages.needed(&plan.indices[..plan.nearby]);
+            let (needed, need) = entry_needs(&stages, &centres, &samples, &reached, entry, lead);
             from = sample(entry.from);
             let rest = order.split_off(built);
             order.extend(build_order(
-                rest.into_iter()
-                    .map(|(cell, reach)| (cell, reach, needed[stages.index(cell)])),
+                rest.into_iter().map(|(cell, _)| {
+                    let index = stages.index(cell);
+                    (cell, need[index], needed[index])
+                }),
                 from,
             ));
         }
@@ -739,21 +752,92 @@ fn sample(distance: Meters) -> usize {
 /// metres along the route.
 const SAMPLE_SPACING: f64 = CHUNK_SIZE / 2.0;
 
-/// How far along the route the nearest of the cells in `order` ahead of road sample `from`
-/// lies, in metres; `None` if none is ahead. A cell counts from the first sample that comes
-/// near it, and samples drift from route metres, so the lead it gives errs short: the build
-/// hurries early rather than late.
+/// How far along the route the scene first needs the nearest of the cells in `order` ahead of
+/// road sample `from`, in metres; `None` if none is ahead. A cell counts from a sample early,
+/// and samples drift from route metres, so the lead it gives errs short: the build hurries
+/// early rather than late.
 #[allow(clippy::cast_precision_loss)] // a sample's index
 fn front(order: &[((i32, i32), usize)], from: usize) -> Option<f64> {
     order
         .iter()
-        .map(|&(_, reach)| reach)
-        .filter(|&reach| reach >= from)
+        .map(|&(_, need)| need)
+        .filter(|&need| need >= from)
         .min()
-        .map(|reach| reach as f64 * SAMPLE_SPACING)
+        .map(|need| need as f64 * SAMPLE_SPACING)
 }
 
-/// The order `cells` are built in, each with the road sample that first reaches it and
+/// What a ride entering at `entry` needs of the world being built, by chunk index: whether a
+/// chunk is needed before the ride starts, and the road sample from which it is needed after,
+/// for [`build_order`]. Needed first are the chunks the scene uploads around `entry.at` and
+/// around the route up to `lead` past `entry.from`, with what they need to be finished (their
+/// neighbours, the bridges over them).
+///
+/// The scene uploads a circle around the rider ([`chunk_plan`]), so a chunk is needed from
+/// the first sample ahead whose circle reaches it, which on a winding or looping route may be
+/// long before the route itself comes near it ([`cells_near_route`]'s `reached`, the
+/// fallback). It is finished only once its neighbours are built, so it is built by the
+/// soonest any of them is needed.
+fn entry_needs(
+    stages: &stages::Stages<'_>,
+    centres: &[[f32; 3]],
+    samples: &[(f64, f64)],
+    reached: &[usize],
+    entry: Entry,
+    lead: Meters,
+) -> (Vec<bool>, Vec<usize>) {
+    let from = sample(entry.from);
+    let own = needed_from(centres, samples, from, entry.radius);
+    let plan = chunk_plan(centres, entry.at.0, entry.at.1, entry.radius);
+    let mut first = plan.indices[..plan.nearby].to_vec();
+    if lead.0 > 0.0 {
+        // To a sample past the lead's end, as the rider rides between samples.
+        let last = sample(Meters(entry.from.0 + lead.0)) + 1;
+        for &(east, north) in samples.iter().take(last + 1).skip(from) {
+            let plan = chunk_plan(centres, Meters(east), Meters(north), entry.radius);
+            first.extend_from_slice(&plan.indices[..plan.nearby]);
+        }
+    }
+    let urgency = |need: usize| (need < from, need.abs_diff(from));
+    let need = (0..centres.len())
+        .map(|index| {
+            stages
+                .neighbours(index, 1)
+                .into_iter()
+                .filter_map(|neighbour| own[neighbour])
+                .min_by_key(|&need| urgency(need))
+                .unwrap_or(reached[index])
+        })
+        .collect();
+    (stages.needed(&first), need)
+}
+
+/// The road sample from which the scene needs each chunk, riding on from sample `from`: the
+/// first ahead whose circle of `radius` reaches the chunk as [`chunk_plan`]'s does, failing
+/// that the last behind; `None` if none does. A sample's spacing early, as the rider rides
+/// between samples.
+fn needed_from(
+    centres: &[[f32; 3]],
+    samples: &[(f64, f64)],
+    from: usize,
+    radius: Meters,
+) -> Vec<Option<usize>> {
+    let reach = radius.0.max(0.0) + CHUNK_SIZE * std::f64::consts::FRAC_1_SQRT_2 + SAMPLE_SPACING;
+    let from = from.min(samples.len());
+    centres
+        .iter()
+        .map(|centre| {
+            let near = |&s: &usize| {
+                let (east, north) = samples[s];
+                (f64::from(centre[0]) - east).hypot(-f64::from(centre[2]) - north) <= reach
+            };
+            (from..samples.len())
+                .find(near)
+                .or_else(|| (0..from).rev().find(near))
+        })
+        .collect()
+}
+
+/// The order `cells` are built in, each with the road sample from which it is needed and
 /// whether it is needed first: those needed first, then those ahead of road sample `from`,
 /// then those behind, each nearest to it first. Along the route, neighbours are built close
 /// together and few wait for theirs.

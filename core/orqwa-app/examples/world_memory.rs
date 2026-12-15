@@ -205,6 +205,7 @@ fn stream(
             orqwa_domain::units::Meters(at.1),
         ),
         radius: pace_radius(ride),
+        lead: orqwa_domain::units::Meters(1000.0),
         ready: &mut |world, _| {
             parts = Some(world);
             let _ = set_off.set(Instant::now());

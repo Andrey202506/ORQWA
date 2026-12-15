@@ -199,7 +199,7 @@ impl<'a> Stages<'a> {
 
     /// The course's chunks among the 3×3 around `index`, in index order, and those in the ring
     /// around them.
-    fn neighbours(&self, index: usize, ring: i32) -> Vec<usize> {
+    pub(crate) fn neighbours(&self, index: usize, ring: i32) -> Vec<usize> {
         let (cx, cn) = self.cells[index];
         let mut found: Vec<usize> = (-ring..=ring)
             .flat_map(|de| (-ring..=ring).map(move |dn| (cx + de, cn + dn)))
