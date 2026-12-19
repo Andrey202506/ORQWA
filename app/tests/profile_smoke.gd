@@ -69,6 +69,18 @@ func _bike_and_surface() -> void:
 		and absf(float(road.get("cda_m2", 0.0)) - 0.32) < 0.0001,
 		"road on tarmac in the hoods stays the model R13 always had: %s" % road
 	)
+	# The figures reach the labels: a leftover `%` means the template was not filled in.
+	form.edit({"bike_type": "fat", "surface": "gravel", "riding_position": "upright"})
+	var hint: Label = form.get("_bike_physics_hint")
+	var use: Button = form.get("_use_suggested_mass")
+	_check(
+		not hint.text.contains("%") and hint.text.contains("0.0130") and hint.text.contains("0.47"),
+		"the road model line fills in its numbers: %s" % hint.text
+	)
+	_check(
+		not use.text.contains("%") and use.text.contains("16"),
+		"the suggested weight button fills in its number: %s" % use.text
+	)
 	app.select_profile(previous_id)
 	app.delete_profile(id)
 	app.free()
