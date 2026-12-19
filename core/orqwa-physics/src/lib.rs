@@ -5,6 +5,7 @@
 
 use std::time::Duration;
 
+use orqwa_domain::profile::{BikeType, RidingPosition, Surface};
 use orqwa_domain::telemetry::SimulationParameters;
 use orqwa_domain::units::{
     GradePercent, Kilograms, KilogramsPerCubicMeter, KilogramsPerMeter, Meters, MetersPerSecond,
@@ -131,6 +132,115 @@ impl RiderSetup {
             wind_speed: MetersPerSecond(0.0),
             crr: self.crr,
             cw: KilogramsPerMeter(0.5 * self.air_density.0 * self.cda.0),
+        }
+    }
+}
+
+/// `Crr` of the surface under a road tyre. Tarmac is the baseline ORQWA has always used (0.004).
+/// The loose surfaces come from measured tyre data: Chung's *Rolling Resistance* field
+/// measurements put a road tyre at 0.004–0.005 on smooth tarmac, 0.008–0.010 on coarse chip and
+/// gravel, and 0.010–0.020 on hardpack to soft dirt; Bini, Palmer & Meredith (2014, *Proc.
+/// IMechE Part P*) give the same order for the tyre pressures we ride at.
+#[must_use]
+pub fn surface_crr(surface: Surface) -> f64 {
+    match surface {
+        Surface::Asphalt => 0.004,
+        Surface::Gravel => 0.0085,
+        Surface::Dirt => 0.013,
+    }
+}
+
+/// How much the bike's tyres multiply the surface's `Crr`: a road tyre is the baseline, fat
+/// tyres run wide and soft. The fat figure is calibrated against a real ride: 135 W on flat
+/// gravel with a 16 kg fat bike at 108 kg system mass came out at 21 km/h, which needs
+/// `Crr` ≈ 0.013 — so 1.53 × the gravel surface (0.0085).
+#[must_use]
+pub fn bike_crr_factor(bike: BikeType) -> f64 {
+    match bike {
+        BikeType::Road => 1.0,
+        BikeType::Gravel => 1.15,
+        BikeType::Mtb => 1.45,
+        BikeType::Fat => 1.53,
+    }
+}
+
+/// Rolling resistance of this bike on this surface: `Crr = Crr(поверхность) × множитель велосипеда`.
+#[must_use]
+pub fn rolling_resistance(bike: BikeType, surface: Surface) -> f64 {
+    surface_crr(surface) * bike_crr_factor(bike)
+}
+
+/// Drag area of the bike with the rider sitting upright-ish on it, before the position factor.
+/// Road quotes the 0.32 m² ORQWA has always used (a road rider on the hoods). The wider bars,
+/// bags and tyres of the other bikes raise it; wind-tunnel reviews (Mangus & Bini 2018;
+/// Blacker, Fanning & Foelcker 2017) put a hybrid/MTB rider upright at 0.45–0.55 m² and a
+/// gravel rider at 0.35–0.45 m².
+#[must_use]
+pub fn bike_cda(bike: BikeType) -> SquareMeters {
+    match bike {
+        BikeType::Road => SquareMeters(0.32),
+        BikeType::Gravel => SquareMeters(0.40),
+        BikeType::Mtb => SquareMeters(0.47),
+        BikeType::Fat => SquareMeters(0.42),
+    }
+}
+
+/// How the rider's posture scales the drag area: on the drops the frontal area is smallest,
+/// upright it is largest. Shares follow the wind-tunnel ordering above (drops ≈ 0.86 of hoods,
+/// tops ≈ 1.12).
+#[must_use]
+pub fn position_cda_factor(position: RidingPosition) -> f64 {
+    match position {
+        RidingPosition::Low => 0.86,
+        RidingPosition::Middle => 1.0,
+        RidingPosition::Upright => 1.12,
+    }
+}
+
+/// Drag area of this bike in this position.
+#[must_use]
+pub fn drag_area(bike: BikeType, position: RidingPosition) -> SquareMeters {
+    SquareMeters(bike_cda(bike).0 * position_cda_factor(position))
+}
+
+/// A sensible bike mass for the type, for the rider to accept or overrule in the profile:
+/// the road figure is the 8 kg ORQWA has always assumed.
+#[must_use]
+pub fn bike_mass(bike: BikeType) -> Kilograms {
+    match bike {
+        BikeType::Road => Kilograms(8.0),
+        BikeType::Gravel => Kilograms(10.5),
+        BikeType::Mtb => Kilograms(13.0),
+        BikeType::Fat => Kilograms(16.0),
+    }
+}
+
+impl RiderSetup {
+    /// A rider of `mass` (rider plus bike) on this bike, surface and position (R13). Efficiency
+    /// and air density stay at the defaults; the rider's own mass and bike mass come from the
+    /// profile, only the defaults of the preset suggest them.
+    #[must_use]
+    pub fn for_bike(
+        bike: BikeType,
+        surface: Surface,
+        position: RidingPosition,
+        mass: Kilograms,
+    ) -> Self {
+        Self {
+            mass,
+            cda: drag_area(bike, position),
+            crr: rolling_resistance(bike, surface),
+            ..Self::default()
+        }
+    }
+
+    /// The same rider on the same bike, moved onto another surface — as a course overrides it
+    /// for its own ride (R13). Mass, drag area, efficiency and air density stay as they were.
+    #[must_use]
+    pub fn on_surface(&self, bike: BikeType, surface: Surface) -> Self {
+        Self {
+            crr: rolling_resistance(bike, surface),
+            ..*self
         }
     }
 }
@@ -307,6 +417,109 @@ impl Motion {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Steady speed on flat ground for `power`, integrated long enough to settle.
+    fn steady_speed(setup: &RiderSetup, power: Watts) -> MetersPerSecond {
+        let mut motion = Motion::moving_at(MetersPerSecond(4.0));
+        for _ in 0..4000 {
+            motion.step(
+                setup,
+                power,
+                GradePercent(0.0),
+                MetersPerSecond(0.0),
+                Duration::from_millis(50),
+            );
+        }
+        motion.speed()
+    }
+
+    /// Seconds to coast from `from` to `to` (m/s) with no power.
+    fn seconds_to_cool(setup: &RiderSetup, from: f64, to: f64) -> f64 {
+        let mut motion = Motion::moving_at(MetersPerSecond(from));
+        let mut elapsed = 0.0;
+        for _ in 0..4000 {
+            motion.step(
+                setup,
+                Watts(0.0),
+                GradePercent(0.0),
+                MetersPerSecond(0.0),
+                Duration::from_millis(50),
+            );
+            elapsed += 0.05;
+            if motion.speed().0 <= to {
+                return elapsed;
+            }
+        }
+        elapsed
+    }
+
+    #[test]
+    fn road_on_asphalt_in_the_hoods_is_the_setup_orqwa_always_used() {
+        assert_eq!(
+            RiderSetup::for_bike(
+                BikeType::Road,
+                Surface::Asphalt,
+                RidingPosition::Middle,
+                Kilograms(83.0)
+            ),
+            RiderSetup::default()
+        );
+        assert_eq!(rolling_resistance(BikeType::Road, Surface::Asphalt), 0.004);
+        assert_eq!(
+            drag_area(BikeType::Road, RidingPosition::Middle),
+            SquareMeters(0.32)
+        );
+    }
+
+    #[test]
+    fn fat_bike_on_gravel_matches_the_measured_ride() {
+        // Calibrated on the 2022-10-04 ride: a 16 kg fat bike on gravel, 108 kg system mass,
+        // 135 W on the flat came out at 21 km/h.
+        let setup = RiderSetup::for_bike(
+            BikeType::Fat,
+            Surface::Gravel,
+            RidingPosition::Upright,
+            Kilograms(108.0),
+        );
+        assert!((setup.crr - 0.013).abs() < 0.0005, "crr {}", setup.crr);
+        assert!((0.45..=0.50).contains(&setup.cda.0), "cda {}", setup.cda.0);
+        let kmh = steady_speed(&setup, Watts(135.0)).0 * 3.6;
+        assert!((20.0..=22.0).contains(&kmh), "steady {kmh} km/h");
+    }
+
+    #[test]
+    fn coasting_on_gravel_slows_inside_the_observed_window() {
+        let setup = RiderSetup::for_bike(
+            BikeType::Fat,
+            Surface::Gravel,
+            RidingPosition::Upright,
+            Kilograms(108.0),
+        );
+        let t = seconds_to_cool(&setup, 20.0 / 3.6, 10.0 / 3.6);
+        assert!((14.0..=20.0).contains(&t), "coast {t} s");
+    }
+
+    #[test]
+    fn coasting_with_the_road_setup_is_left_as_it_was() {
+        let t = seconds_to_cool(&RiderSetup::default(), 20.0 / 3.6, 10.0 / 3.6);
+        assert!(t >= 28.0, "road coast {t} s");
+    }
+
+    #[test]
+    fn a_course_surface_override_moves_rolling_resistance_only() {
+        let setup = RiderSetup::for_bike(
+            BikeType::Fat,
+            Surface::Asphalt,
+            RidingPosition::Upright,
+            Kilograms(108.0),
+        );
+        let gravel = setup.on_surface(BikeType::Fat, Surface::Gravel);
+        assert_eq!(gravel.cda, setup.cda);
+        assert_eq!(gravel.mass, setup.mass);
+        assert_eq!(gravel.drivetrain_efficiency, setup.drivetrain_efficiency);
+        assert!(gravel.crr > setup.crr, "crr {} → {}", setup.crr, gravel.crr);
+        assert!((gravel.crr - 0.013).abs() < 0.0005, "crr {}", gravel.crr);
+    }
 
     #[test]
     fn group_effect_is_bounded_and_neutral_is_identical_to_solo() {

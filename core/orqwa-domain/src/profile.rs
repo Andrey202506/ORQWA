@@ -45,6 +45,109 @@ pub enum Voice {
     Off,
 }
 
+/// What the rider is riding (R13). The preset lives in `orqwa-physics`, which turns it into
+/// rolling resistance, drag area and a suggested bike mass.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum BikeType {
+    /// A road bike: the baseline every preset is measured against.
+    #[default]
+    Road,
+    /// A gravel bike: wider tyres, flatter bars.
+    Gravel,
+    /// A mountain bike: knobby tyres, upright.
+    Mtb,
+    /// A fat bike: big-volume tyres at low pressure, heavy frame.
+    Fat,
+}
+
+impl BikeType {
+    /// Every bike, in the order a picker shows them.
+    pub const ALL: [Self; 4] = [Self::Road, Self::Gravel, Self::Mtb, Self::Fat];
+
+    /// The stable name used in files and across the Godot bridge.
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Road => "road",
+            Self::Gravel => "gravel",
+            Self::Mtb => "mtb",
+            Self::Fat => "fat",
+        }
+    }
+
+    /// The bike called `name`, if any.
+    #[must_use]
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|b| b.name() == name)
+    }
+}
+
+/// The surface under the tyres (R13).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Surface {
+    /// Tarmac: the baseline, `Crr` 0.004 under a road tyre.
+    #[default]
+    Asphalt,
+    /// Loose gravel.
+    Gravel,
+    /// Dirt and soft ground.
+    Dirt,
+}
+
+impl Surface {
+    /// Every surface, in the order a picker shows them.
+    pub const ALL: [Self; 3] = [Self::Asphalt, Self::Gravel, Self::Dirt];
+
+    /// The stable name used in files, courses and across the Godot bridge.
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Asphalt => "asphalt",
+            Self::Gravel => "gravel",
+            Self::Dirt => "dirt",
+        }
+    }
+
+    /// The surface called `name`, if any.
+    #[must_use]
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|s| s.name() == name)
+    }
+}
+
+/// How the rider sits on the bike (R13): the share of the bike's drag area.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum RidingPosition {
+    /// On the drops: the smallest frontal area.
+    Low,
+    /// On the hoods: the baseline the presets are quoted at.
+    #[default]
+    Middle,
+    /// Upright, hands on the tops: the largest frontal area.
+    Upright,
+}
+
+impl RidingPosition {
+    /// Every position, in the order a picker shows them.
+    pub const ALL: [Self; 3] = [Self::Low, Self::Middle, Self::Upright];
+
+    /// The stable name used in files and across the Godot bridge.
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Low => "low",
+            Self::Middle => "middle",
+            Self::Upright => "upright",
+        }
+    }
+
+    /// The position called `name`, if any.
+    #[must_use]
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|p| p.name() == name)
+    }
+}
+
 /// The sex-specific heart-rate calorie equation; independent of the rider's avatar.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CalorieSex {
@@ -144,6 +247,13 @@ pub struct Profile {
     pub map_style: MapStyle,
     /// How the app speaks of the ride's moments.
     pub voice: Voice,
+    /// What the rider rides: sets the rolling-resistance multiplier, the default drag area and
+    /// a sensible bike mass (R13).
+    pub bike_type: BikeType,
+    /// The surface the ride's road rolls on; a course may override it for its own ride (R13).
+    pub surface: Surface,
+    /// How the rider sits on the bike: the share of the bike's drag area (R13).
+    pub riding_position: RidingPosition,
     /// Whether the elevation profile is coloured by gradient (R242); off unless the rider
     /// opts in.
     pub gradient_colours: bool,
@@ -175,6 +285,9 @@ impl Default for Profile {
             avatar: Avatar::Female,
             map_style: MapStyle::Coloured,
             voice: Voice::Casual,
+            bike_type: BikeType::default(),
+            surface: Surface::default(),
+            riding_position: RidingPosition::default(),
             gradient_colours: false,
             rides_per_week: None,
             drivetrain: Drivetrain::default(),
