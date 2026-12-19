@@ -419,7 +419,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.5.3 --repo "${{ github.repository }}" --pattern ORQWA-0.5.3-windows-x86_64.msi --dir previous
+          # Upstream's release: a fork publishes none, so the previous installer it upgrades
+          # over comes from ORQWA/ORQWA.
+          gh release download v0.5.3 --repo ORQWA/ORQWA --pattern ORQWA-0.5.3-windows-x86_64.msi --dir previous
           $old = "$PWD\previous\ORQWA-0.5.3-windows-x86_64.msi"
           $msi = "$PWD\dist\ORQWA-windows-x86_64.msi"
           $menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs"
