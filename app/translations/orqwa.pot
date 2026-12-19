@@ -543,6 +543,10 @@ msgstr ""
 msgid "Asking for the size of %s…"
 msgstr ""
 
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Asphalt"
+msgstr ""
+
 #: app/scenes/history_screen.gd
 msgid "Assisted group ride"
 msgstr ""
@@ -675,8 +679,16 @@ msgstr ""
 msgid "Big button 2"
 msgstr ""
 
+#: app/ui/profile_form.gd
+msgid "Bike type"
+msgstr ""
+
 #: app/scenes/profile_tab.gd app/ui/profile_form.gd
 msgid "Bike weight"
+msgstr ""
+
+#: app/scenes/profile_tab.gd
+msgid "Bike, surface, position"
 msgstr ""
 
 #: app/ui/graphics_settings.gd
@@ -1323,6 +1335,10 @@ msgstr ""
 msgid "Creating your ride…"
 msgstr ""
 
+#: app/ui/profile_form.gd
+msgid "Crr %.4f · CdA %.2f m²"
+msgstr ""
+
 #: app/scenes/profile_tab.gd
 msgid "Custom"
 msgstr ""
@@ -1437,6 +1453,10 @@ msgstr ""
 
 #: app/ui/ride_options.gd
 msgid "Direction"
+msgstr ""
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Dirt"
 msgstr ""
 
 #: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd app/ui/ride_discard_dialog.gd
@@ -1739,6 +1759,10 @@ msgstr ""
 msgid "Far"
 msgstr ""
 
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Fat bike"
+msgstr ""
+
 #: app/scenes/analysis_tab.gd
 msgid "Fatigue"
 msgstr ""
@@ -1793,6 +1817,10 @@ msgstr ""
 
 #: app/scenes/button_dialog.gd app/scenes/ride_settings_dialog.gd
 msgid "Finish & save"
+msgstr ""
+
+#: app/ui/ride_pause_menu.gd
+msgid "Finish ride"
 msgstr ""
 
 #: app/scenes/ride_screen.gd
@@ -1983,6 +2011,14 @@ msgstr ""
 msgid "Grass"
 msgstr ""
 
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Gravel"
+msgstr ""
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Gravel bike"
+msgstr ""
+
 #: app/ui/fitness_chart.gd
 msgid "Grey zone"
 msgstr ""
@@ -2149,6 +2185,10 @@ msgstr ""
 
 #: app/ui/group_add_row.gd app/ui/group_invite_card.gd
 msgid "How to check"
+msgstr ""
+
+#: app/ui/profile_form.gd
+msgid "How you sit: the frontal area you show to the wind"
 msgstr ""
 
 #: app/ui/update_dialog.gd
@@ -2447,6 +2487,10 @@ msgstr ""
 msgid "MSAA 4×"
 msgstr ""
 
+#: app/ui/ride_pause_menu.gd
+msgid "Main menu"
+msgstr ""
+
 #: app/ui/profile_form.gd
 msgid "Male"
 msgstr ""
@@ -2541,6 +2585,10 @@ msgstr ""
 
 #: app/scenes/world.gd
 msgid "Morning"
+msgstr ""
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Mountain bike"
 msgstr ""
 
 #: app/scenes/courses_tab.gd
@@ -2891,6 +2939,14 @@ msgstr ""
 msgid "On its own (HUD only)"
 msgstr ""
 
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "On the drops"
+msgstr ""
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "On the hoods"
+msgstr ""
+
 #: app/ui/group_listen_card.gd app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
 msgid "One at a time"
 msgstr ""
@@ -2988,7 +3044,7 @@ msgid "Pause the ride (P)"
 msgstr ""
 
 #: app/ui/ride_bar.gd
-msgid "Pause the ride: the clock and the trainer wait (P)"
+msgid "Pause the ride and open its menu: resume, finish, save or quit (Esc or P)"
 msgstr ""
 
 #: app/scenes/group_rides_tab.gd
@@ -3168,7 +3224,15 @@ msgid "Quit ORQWA?"
 msgstr ""
 
 #: app/scenes/main.gd
+msgid "Quit and save"
+msgstr ""
+
+#: app/scenes/main.gd app/ui/ride_pause_menu.gd
 msgid "Quit without saving"
+msgstr ""
+
+#: app/ui/ride_pause_menu.gd
+msgid "Quit without saving?"
 msgstr ""
 
 #: app/ui/performance_meter.gd
@@ -3307,8 +3371,12 @@ msgstr ""
 msgid "Reset progress"
 msgstr ""
 
-#: app/scenes/overlay_hud.gd app/scenes/remote_dialog.gd app/ui/ride_bar.gd
+#: app/scenes/overlay_hud.gd app/scenes/remote_dialog.gd app/ui/ride_pause_menu.gd
 msgid "Resume"
+msgstr ""
+
+#: app/ui/ride_bar.gd
+msgid "Resume the ride and close its menu (Esc or P)"
 msgstr ""
 
 #: app/scenes/group_rides_tab.gd
@@ -3349,6 +3417,10 @@ msgstr ""
 
 #: app/scenes/group_rides_tab.gd
 msgid "Ride organizer"
+msgstr ""
+
+#: app/ui/ride_pause_menu.gd
+msgid "Ride paused"
 msgstr ""
 
 #: app/scenes/ride_settings_dialog.gd
@@ -3415,6 +3487,10 @@ msgstr ""
 msgid "Riding"
 msgstr ""
 
+#: app/ui/profile_form.gd
+msgid "Riding position"
+msgstr ""
+
 #: core/orqwa-app/src/failure.rs
 msgid "Riding this course needs %s of free storage for its 3D world; %s is free. Free up some storage, then ride again."
 msgstr ""
@@ -3427,8 +3503,20 @@ msgstr ""
 msgid "Right (left pod)"
 msgstr ""
 
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Road bike"
+msgstr ""
+
+#: app/ui/profile_form.gd
+msgid "Road model"
+msgstr ""
+
 #: app/scenes/courses_tab.gd
 msgid "Rolling"
+msgstr ""
+
+#: app/ui/profile_form.gd
+msgid "Rolling resistance and air drag your choice gives; the fat bike on gravel is calibrated on a real ride"
 msgstr ""
 
 #: core/orqwa-gd/src/lib.rs
@@ -3691,6 +3779,10 @@ msgstr ""
 msgid "Single cog: virtual gears"
 msgstr ""
 
+#: app/ui/profile_form.gd
+msgid "Sitting upright"
+msgstr ""
+
 #: app/scenes/overlay_hud.gd
 msgid "Smaller (−)"
 msgstr ""
@@ -3807,6 +3899,10 @@ msgstr ""
 msgid "Structured workout"
 msgstr ""
 
+#: app/ui/profile_form.gd
+msgid "Suggested bike weight"
+msgstr ""
+
 #: core/orqwa-domain/src/season.rs
 msgid "Summer"
 msgstr ""
@@ -3817,6 +3913,10 @@ msgstr ""
 
 #: app/ui/group_assistance.gd
 msgid "Support"
+msgstr ""
+
+#: app/ui/profile_form.gd
+msgid "Surface"
 msgstr ""
 
 #: app/ui/video_align_dialog.gd
@@ -3991,6 +4091,10 @@ msgstr ""
 msgid "The ride has started. No more friends can be added."
 msgstr ""
 
+#: app/ui/ride_pause_menu.gd
+msgid "The ride is paused: the clock, the video and the trainer wait."
+msgstr ""
+
 #: core/orqwa-app/src/failure.rs
 msgid "The ride is saved, but its segment times could not be saved to %s."
 msgstr ""
@@ -4021,6 +4125,14 @@ msgstr ""
 
 #: app/ui/group_connection_dialog.gd
 msgid "The services that find your internet address. Leave this empty for the public ones shown, or enter up to four of your own as name:port, separated by commas. With two or more, ORQWA can tell whether friends can reach you."
+msgstr ""
+
+#: app/ui/profile_form.gd
+msgid "The surface your rides roll on. A course can set its own for the ride."
+msgstr ""
+
+#: app/ui/profile_form.gd
+msgid "The tyres and bars you ride: they set the rolling resistance and the air drag"
 msgstr ""
 
 #: core/orqwa-app/src/failure.rs
@@ -4081,6 +4193,10 @@ msgstr ""
 
 #: app/scenes/main.gd
 msgid "This ride hasn't been saved."
+msgstr ""
+
+#: app/ui/ride_pause_menu.gd
+msgid "This ride will not be saved. Quit?"
 msgstr ""
 
 #: core/orqwa-app/src/failure.rs
@@ -4272,7 +4388,15 @@ msgid "Uploading to %s…"
 msgstr ""
 
 #: app/scenes/profile_tab.gd
+msgid "Upright"
+msgstr ""
+
+#: app/scenes/profile_tab.gd
 msgid "Use"
+msgstr ""
+
+#: app/ui/profile_form.gd
+msgid "Use %.1f kg"
 msgstr ""
 
 #: app/scenes/analysis_tab.gd app/scenes/history_screen.gd
