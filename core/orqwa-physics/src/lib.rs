@@ -140,7 +140,7 @@ impl RiderSetup {
 /// The loose surfaces come from measured tyre data: Chung's *Rolling Resistance* field
 /// measurements put a road tyre at 0.004–0.005 on smooth tarmac, 0.008–0.010 on coarse chip and
 /// gravel, and 0.010–0.020 on hardpack to soft dirt; Bini, Palmer & Meredith (2014, *Proc.
-/// IMechE Part P*) give the same order for the tyre pressures we ride at.
+/// `IMechE` Part P*) give the same order for the tyre pressures we ride at.
 #[must_use]
 pub fn surface_crr(surface: Surface) -> f64 {
     match surface {
@@ -180,8 +180,9 @@ pub fn bike_cda(bike: BikeType) -> SquareMeters {
     match bike {
         BikeType::Road => SquareMeters(0.32),
         BikeType::Gravel => SquareMeters(0.40),
-        BikeType::Mtb => SquareMeters(0.47),
-        BikeType::Fat => SquareMeters(0.42),
+        // A knobby MTB wheel and a fat wheel cost about the same frontal area; what separates
+        // them is mass and rolling resistance, so the drag area is shared.
+        BikeType::Mtb | BikeType::Fat => SquareMeters(0.42),
     }
 }
 
@@ -472,6 +473,44 @@ mod tests {
     }
 
     #[test]
+    fn presets_are_ordered_from_road_to_offroad() {
+        assert!(
+            rolling_resistance(BikeType::Road, Surface::Asphalt)
+                < rolling_resistance(BikeType::Gravel, Surface::Asphalt)
+        );
+        assert!(
+            rolling_resistance(BikeType::Gravel, Surface::Asphalt)
+                < rolling_resistance(BikeType::Mtb, Surface::Asphalt)
+        );
+        assert!(
+            rolling_resistance(BikeType::Mtb, Surface::Asphalt)
+                <= rolling_resistance(BikeType::Fat, Surface::Asphalt)
+        );
+        assert!(
+            drag_area(BikeType::Road, RidingPosition::Middle)
+                < drag_area(BikeType::Gravel, RidingPosition::Middle)
+        );
+        assert!(
+            drag_area(BikeType::Gravel, RidingPosition::Middle)
+                <= drag_area(BikeType::Mtb, RidingPosition::Middle)
+        );
+        assert!(
+            drag_area(BikeType::Mtb, RidingPosition::Middle)
+                <= drag_area(BikeType::Fat, RidingPosition::Middle)
+        );
+        assert!(
+            drag_area(BikeType::Fat, RidingPosition::Low)
+                < drag_area(BikeType::Fat, RidingPosition::Upright)
+        );
+        assert!(bike_mass(BikeType::Road) < bike_mass(BikeType::Fat));
+        assert_eq!(bike_mass(BikeType::Fat), Kilograms(16.0));
+        // The fat bike ridden upright is the calibration point of the 2022-10-04 ride: 0.47 m²,
+        // inside the 0.45–0.50 m² window it was fitted with.
+        let cda = drag_area(BikeType::Fat, RidingPosition::Upright).0;
+        assert!((0.45..=0.50).contains(&cda), "cda {cda}");
+    }
+
+    #[test]
     fn fat_bike_on_gravel_matches_the_measured_ride() {
         // Calibrated on the 2022-10-04 ride: a 16 kg fat bike on gravel, 108 kg system mass,
         // 135 W on the flat came out at 21 km/h.
@@ -484,6 +523,10 @@ mod tests {
         assert!((setup.crr - 0.013).abs() < 0.0005, "crr {}", setup.crr);
         assert!((0.45..=0.50).contains(&setup.cda.0), "cda {}", setup.cda.0);
         let kmh = steady_speed(&setup, Watts(135.0)).0 * 3.6;
+        println!(
+            "calibration: crr {:.4} cda {:.3} → {kmh:.2} km/h at 135 W",
+            setup.crr, setup.cda.0
+        );
         assert!((20.0..=22.0).contains(&kmh), "steady {kmh} km/h");
     }
 
