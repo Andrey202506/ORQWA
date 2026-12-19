@@ -2,8 +2,8 @@ class_name RideBar
 extends PanelContainer
 ## The ride view's controls in one slim bar at the bottom left (#189): icon buttons with
 ## tooltips for the settings, the group ride (#431) and its microphone (R194), the overlay,
-## full screen and pausing, and the simulation's speeds when the ride is simulated. A chevron
-## folds the bar away to its corner and back; the keys work either way.
+## full screen and the menu of the paused ride, and the simulation's speeds when the ride is
+## simulated. A chevron folds the bar away to its corner and back; the keys work either way.
 
 ## The settings were asked for (S).
 signal settings_requested
@@ -15,7 +15,8 @@ signal microphone_requested
 signal overlay_requested
 ## Full screen or a window was asked for (F11, #376).
 signal fullscreen_requested
-## The ride should pause, or go on (P).
+## The ride should pause and its menu open, or go on with it and close the menu (Esc or P): the
+## pause and the menu are one action.
 signal pause_requested
 ## The way back was asked for after a ride recorded nothing.
 signal back_requested
@@ -83,7 +84,11 @@ func _init() -> void:
 	icon_button(_fullscreen, "fullscreen", tr("Full screen (F11)"))
 	_fullscreen.pressed.connect(fullscreen_requested.emit)
 	_tools.add_child(_fullscreen)
-	icon_button(_pause, "pause", tr("Pause the ride: the clock and the trainer wait (P)"))
+	icon_button(
+		_pause,
+		"pause",
+		tr("Pause the ride and open its menu: resume, finish, save or quit (Esc or P)")
+	)
 	_pause.pressed.connect(pause_requested.emit)
 	_tools.add_child(_pause)
 	icon_button(_back, "back", tr("Back"))
@@ -160,7 +165,9 @@ func show_pause(shown: bool) -> void:
 func show_paused(paused: bool) -> void:
 	_pause.icon = UiIcons.texture("play" if paused else "pause", ICON)
 	_pause.tooltip_text = (
-		tr("Resume") if paused else tr("Pause the ride: the clock and the trainer wait (P)")
+		tr("Resume the ride and close its menu (Esc or P)")
+		if paused
+		else tr("Pause the ride and open its menu: resume, finish, save or quit (Esc or P)")
 	)
 
 

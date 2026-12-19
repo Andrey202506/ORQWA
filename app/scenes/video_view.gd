@@ -74,7 +74,14 @@ func blend_at(now_s: float) -> float:
 
 
 func _process(_delta: float) -> void:
-	if not visible or _orqwa == null:
+	# The ride's own pause stops the video with it: the core advances the ride's clock, the
+	# video's moment follows the rider's distance along the route, so paused, the moment stands
+	# still, the frame handed out last stays on screen, and the blend keeps its value. The
+	# video's sound is a queue of a little over a tenth of a second (the core's ahead of the
+	# picture): with nothing pushed into it, the generator runs out at once and the video goes
+	# quiet with the picture. Nothing is asked of the core while paused, and `begin` starts the
+	# next ride's video afresh, as leaving this view stops its sound.
+	if not visible or _orqwa == null or _orqwa.is_paused():
 		return
 	var frame: Dictionary = _orqwa.video_frame()
 	if not frame.is_empty():

@@ -87,6 +87,10 @@ var _plan_chart: WorkoutChart = WorkoutChart.new()
 ## The overlay (R55): only the HUD and the workout, the rest of the screen hidden meanwhile.
 var _overlay_hud: OverlayHud = OverlayHud.new()
 var _hidden_by_overlay: Array[Control] = []
+## The menu of a paused ride (Esc, P or the bar's button), where the ways on are.
+var _menu: RidePauseMenu = RidePauseMenu.new()
+## "Main menu" was asked for: go to the start page once the ride is over, and only once.
+var _leaving: bool = false
 ## The frame rate and memory (R323), only while this computer shows them.
 var _performance: PerformanceMeter = null
 var _time_scale: float = 1.0
@@ -140,6 +144,8 @@ func begin(options: Dictionary) -> void:
 	_bar.show_back(false)
 	_bar.show_pause(true)
 	_show_paused(false)
+	_menu.dismiss()
+	_leaving = false
 	_bar.folded = _orqwa.ride_bar_folded()
 	_workout = options.get("workout", {})
 	var on_its_own: bool = not _workout.is_empty() and not options.get("on_course", false)
@@ -260,7 +266,14 @@ func _ready() -> void:
 	_overlay_hud.leave_requested.connect(func() -> void: overlay_requested.emit(false))
 	_overlay_hud.zoom_requested.connect(overlay_zoom_requested.emit)
 	_overlay_hud.pause_requested.connect(_toggle_pause)
-	_bar.pause_requested.connect(_toggle_pause)
+	# The bar's button and the keys pause the ride and open its menu together, and the second
+	# press closes the menu and goes on.
+	_bar.pause_requested.connect(_pause_menu)
+	add_child(_menu)
+	_menu.resumed.connect(_on_menu_resumed)
+	_menu.finish_requested.connect(_on_finish_requested)
+	_menu.main_menu_requested.connect(_on_menu_main_menu)
+	_menu.quit_without_saving.connect(_on_abort_requested)
 	add_child(_moment_card)
 	_moment_card.shown.connect(func(_text: String) -> void: _play_chime())
 	add_child(_chime)
@@ -293,7 +306,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key.keycode == KEY_O and not _finished:
 		overlay_requested.emit(true)
 	elif key.keycode in [KEY_P, KEY_SPACE] and not _finished:
-		_toggle_pause()
+		_pause_menu()
+	elif key.keycode == KEY_ESCAPE and not _finished:
+		# Esc in a ride opens the menu of the pause. Full screen goes back to a window first, as
+		# the rest of the app does it (#439), so the rider sees the menu once the screen is theirs
+		# to look at; the bar's button opens it either way.
+		if FullScreen.is_on(get_window()):
+			fullscreen_requested.emit()
+		else:
+			_pause_menu()
 	elif key.keycode == KEY_S and not _finished:
 		_open_settings()
 	elif key.keycode in [KEY_H, KEY_E]:
@@ -408,6 +429,9 @@ func set_overlay(on: bool) -> void:
 		return
 	if on:
 		_moment_card.clear()
+		# The overlay is too small for dialogs; the menu is a window of its own, so it is asked
+		# to step aside. The ride keeps the state it was paused in.
+		_menu.dismiss()
 		_overlay_hud.begin(_orqwa.hud_layout(not _workout.is_empty()), _imperial, _workout)
 		_hidden_by_overlay.clear()
 		for child: Node in get_children():
@@ -553,6 +577,7 @@ func _on_finish_requested() -> void:
 	if _finished or _continuation_dialog.visible:
 		return
 	_settings_dialog.dismiss()
+	_menu.dismiss()
 	_orqwa.set_paused(true)
 	if _orqwa.can_save_continuation():
 		overlay_requested.emit(false)
@@ -563,6 +588,9 @@ func _on_finish_requested() -> void:
 
 
 func _on_abort_requested() -> void:
+	# The ride is dropped, not saved: "Main menu" asked to go home, and going home is what this
+	# does too, so the flag goes with the ride.
+	_leaving = false
 	_orqwa.set_paused(true)
 	_orqwa.abort_ride()
 	stop_presentation()
@@ -865,6 +893,8 @@ func _on_control_requested(control: String) -> void:
 		if not _finished:
 			overlay_requested.emit(not is_overlay())
 	elif control == "pause":
+		# The remote's pause waits with the ride where it is: the pad rides over the overlay,
+		# which has no room for the menu.
 		_toggle_pause()
 	elif control in ["difficulty_up", "difficulty_down"]:
 		_step_difficulty(1 if control == "difficulty_up" else -1)
@@ -923,6 +953,51 @@ func _toggle_pause() -> void:
 	_show_paused(_jumps.take_pause() or _orqwa.set_paused(not _orqwa.is_paused()))
 
 
+## Esc, P, Space or the bar's button: the pause and the menu are one action. The ride is paused
+## by the core, which waits with the clock, the samples, the video and the road and frees the
+## trainer of its resistance, so nothing of the bike is set here; the menu then holds the ways
+## on, and the same key or button closes it and goes on with the ride.
+func _pause_menu() -> void:
+	if _finished or _continuation_dialog.visible:
+		return
+	if _menu.visible:
+		_on_menu_resumed()
+		return
+	overlay_requested.emit(false)
+	_toggle_pause()
+	if not _finished and _orqwa.is_paused():
+		_menu.open()
+
+
+## The menu is closed, by its "Resume", by Esc, P, Enter, Space, or by the bar's button: the
+## ride goes on. A dialog can report closing twice (Enter presses what has the focus, which the
+## dialog also answers itself), so this follows the ride's state, not the menu's: a ride that is
+## no longer paused is left alone.
+func _on_menu_resumed() -> void:
+	_menu.dismiss()
+	if not _finished and _orqwa.is_paused():
+		_toggle_pause()
+
+
+## "Main menu": the ride is finished and saved, as "Finish ride" does, and the start page comes
+## back with the summary over it (R113). A rider leaving for the menu means a ride that is over
+## and belongs in History, so this path saves; losing the ride is the separate, confirmed
+## "Quit without saving", and a ride that recorded nothing goes home all the same.
+func _on_menu_main_menu() -> void:
+	_leaving = true
+	_on_finish_requested()
+
+
+## Takes the rider to the start page once the ride is over, when "Main menu" asked for it: the
+## core emits `ride_saved` as it saves, so this runs from `_on_ride_saved`, and from
+## `_finish_ride` when there was nothing to save.
+func _go_home() -> void:
+	if not _leaving:
+		return
+	_leaving = false
+	closed.emit()
+
+
 func _show_paused(paused: bool) -> void:
 	_pause_banner.visible = paused
 	_bar.show_paused(paused)
@@ -959,6 +1034,7 @@ func _on_ride_finished() -> void:
 func stop_presentation() -> void:
 	_finished = true
 	_pause_banner.hide()
+	_menu.dismiss()
 	_settings_dialog.dismiss()
 	_continuation_dialog.hide()
 	_group_window.hide()
@@ -978,12 +1054,14 @@ func _finish_ride(remember: bool = false) -> void:
 		# Nothing to save (e.g. the trainer never connected): offer the way back.
 		_show_toast(tr("Nothing recorded."))
 		_bar.show_back(true)
+	_go_home()
 
 
 func _on_ride_saved(path: String) -> void:
 	stop_presentation()
 	_saved = true
 	summary_requested.emit(path)
+	_go_home()
 
 
 func _on_failed(message: String) -> void:

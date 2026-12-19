@@ -297,8 +297,11 @@ func _request_window_close() -> void:
 	dialog.title = tr("Quit ORQWA?")
 	dialog.dialog_text = tr("This ride hasn't been saved.")
 	dialog.ok_button_text = tr("Cancel")
+	# Closing the window in the middle of a ride keeps what was recorded: saving is the way out
+	# the rider wants, and losing the ride is a separate, deliberate choice, asked for here.
+	UiTheme.success_button(dialog.add_button(tr("Quit and save"), false, "save"))
 	UiTheme.danger_button(dialog.add_button(tr("Quit without saving"), true, "quit"))
-	dialog.custom_action.connect(func(_action: StringName) -> void: _quit_without_saving())
+	dialog.custom_action.connect(_on_close_action)
 	# Ride settings may already be open as a modal window.
 	RemoteNavigation.topmost_window(get_window()).add_child(dialog)
 	dialog.visibility_changed.connect(
@@ -314,6 +317,29 @@ func _request_window_close() -> void:
 	dialog.get_ok_button().grab_focus()
 
 
+func _on_close_action(action: StringName) -> void:
+	if is_instance_valid(_quit_dialog):
+		_quit_dialog.hide()
+	if action == &"save":
+		_quit_saving()
+	elif action == &"quit":
+		_quit_without_saving()
+
+
+## The window closed over a ride: it is saved as the ride menu's "Finish ride" saves it, and the
+## point of a course not ridden to its end is kept wherever ORQWA would have offered to keep it
+## (R220), so the rider picks the course up where they left it. The ride screen shows its summary
+## as the core saves, which is what quitting lets it do.
+func _quit_saving() -> void:
+	_orqwa.set_paused(true)
+	if _orqwa.can_save_continuation():
+		_orqwa.finish_ride_remembering()
+	else:
+		_orqwa.finish_ride()
+	_quit_from_window()
+
+
+## The confirmed choice to lose the ride: the recording is dropped, nothing is written to History.
 func _quit_without_saving() -> void:
 	_orqwa.set_paused(true)
 	_orqwa.abort_ride()
@@ -344,6 +370,10 @@ func _quit_when_ready() -> void:
 
 ## The quick summary stays over the finished ride, like the ride settings (R113).
 func _show_quick_summary(path: String) -> void:
+	if _quitting:
+		# The window was closed and the ride saved with it: the app is on its way out, so the
+		# summary has no screen to stay over.
+		return
 	if is_instance_valid(_quit_dialog):
 		_quit_dialog.hide()
 	_set_overlay(false)
