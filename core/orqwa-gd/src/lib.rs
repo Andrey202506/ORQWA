@@ -25,8 +25,8 @@ use orqwa_app::{library, view};
 use orqwa_devices::ble::{ControllerModel, DeviceKind};
 use orqwa_devices::fake::{FakeHeart, FakeRider};
 use orqwa_domain::profile::{
-    Avatar, CalorieEffort, CalorieProfile, CalorieSex, Drivetrain, MapStyle, Profile, UnitSystem,
-    Voice,
+    Avatar, BikeType, CalorieEffort, CalorieProfile, CalorieSex, Drivetrain, MapStyle, Profile,
+    RidingPosition, Surface, UnitSystem, Voice,
 };
 use orqwa_domain::shifting::{BUTTONS, ButtonAction, Control, Press, Shift};
 use orqwa_domain::telemetry::CadenceSource;
@@ -3289,6 +3289,30 @@ impl OrqwaApp {
         }
     }
 
+    /// Rolls the current ride on `surface` (R13): `"asphalt"`, `"gravel"`, `"dirt"`, or `""` to
+    /// go back to the surface the rider set in their profile. Returns the surface now in
+    /// effect, named the same way.
+    #[func]
+    fn set_ride_surface(&mut self, surface: GString) -> GString {
+        let chosen = Surface::from_name(&surface.to_string());
+        if let Some(app) = self.app.as_mut() {
+            app.set_ride_surface(chosen);
+            return GString::from(app.ride_surface().name());
+        }
+        GString::from(Surface::default().name())
+    }
+
+    /// The surface the current ride rolls on (R13), as `set_ride_surface` names it.
+    #[func]
+    fn ride_surface(&self) -> GString {
+        GString::from(
+            self.app
+                .as_ref()
+                .map_or(Surface::default(), |app| app.ride_surface())
+                .name(),
+        )
+    }
+
     /// Makes the ride's trainer difficulty `steps` steps of 10 % harder (easier if negative),
     /// within 0–100 %. Returns the new difficulty in percent, or -1 when not riding.
     #[func]
@@ -3465,6 +3489,9 @@ impl OrqwaApp {
                 MapStyle::Coloured
             },
             voice: voice_of(&data),
+            bike_type: bike_of(&data),
+            surface: surface_of(&data),
+            riding_position: position_of(&data),
             gradient_colours: flag(&data, "gradient_colours", defaults.gradient_colours),
             #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // clamped
             rides_per_week: Some(number("rides_per_week", 0.0).round().clamp(0.0, 14.0) as u8)
@@ -5488,10 +5515,12 @@ fn map_color(feature: MapFeature, style: MapStyle) -> Color {
 
 /// A rider as `profile()` describes them: `{id, name, rider_mass_kg, bike_mass_kg, ftp_w,
 /// max_heart_rate_bpm, units, language, avatar, drivetrain, chainring, cog, power_zones_pct,
-/// heart_rate_zones_pct, default_difficulty_pct, map_style, voice, gradient_colours,
-/// rides_per_week}` with `map_style` either `"coloured"` or `"dark"`, `voice` (R124) `"casual"`,
-/// `"plain"` or `"off"`, `gradient_colours` (R242) whether the elevation profile is coloured by
-/// gradient and `rides_per_week` 0 for none.
+/// heart_rate_zones_pct, default_difficulty_pct, map_style, bike_type, surface, riding_position,
+/// voice, gradient_colours, rides_per_week}` with `map_style` either `"coloured"` or `"dark"`,
+/// `bike_type` (R13) `"road"`, `"gravel"`, `"mtb"` or `"fat"`, `surface` (R13) `"asphalt"`,
+/// `"gravel"` or `"dirt"`, `riding_position` (R13) `"low"`, `"middle"` or `"upright"`,
+/// `voice` (R124) `"casual"`, `"plain"` or `"off"`, `gradient_colours` (R242) whether the
+/// elevation profile is coloured by gradient and `rides_per_week` 0 for none.
 /// `calorie_age` is an optional adult age (0 unset), `calorie_sex` is `female`, `male` or empty,
 /// and `calorie_effort` is `easy`, `moderate`, `hard` or empty (no assumed effort).
 /// `calorie_age_year` dates the displayed age so an open form can preserve it across New Year.
@@ -5552,6 +5581,9 @@ fn profile_dict(id: &str, p: &Profile) -> VarDictionary {
             Voice::Plain => "plain",
             Voice::Off => "off",
         },
+        "bike_type" => p.bike_type.name(),
+        "surface" => p.surface.name(),
+        "riding_position" => p.riding_position.name(),
     }
 }
 
@@ -5647,6 +5679,29 @@ fn voice_of(data: &VarDictionary) -> Voice {
         Some("off") => Voice::Off,
         _ => Voice::Casual,
     }
+}
+
+/// The bike a dictionary shaped like `profile()` names (R13), the road one by default.
+fn bike_of(data: &VarDictionary) -> BikeType {
+    BikeType::from_name(&word(data, "bike_type")).unwrap_or_default()
+}
+
+/// The surface a dictionary shaped like `profile()` names (R13), tarmac by default.
+fn surface_of(data: &VarDictionary) -> Surface {
+    Surface::from_name(&word(data, "surface")).unwrap_or_default()
+}
+
+/// The riding position a dictionary shaped like `profile()` names (R13), the hoods by default.
+fn position_of(data: &VarDictionary) -> RidingPosition {
+    RidingPosition::from_name(&word(data, "riding_position")).unwrap_or_default()
+}
+
+/// A dictionary's text `key`, empty when it is missing or not a string.
+fn word(data: &VarDictionary, key: &str) -> String {
+    data.get(key)
+        .and_then(|v| v.try_to::<GString>().ok())
+        .map(|v| v.to_string())
+        .unwrap_or_default()
 }
 
 /// A moment of a ride (R124) as `{kind, …}`: `climb_topped {index, elapsed_s, grade_pct}`,

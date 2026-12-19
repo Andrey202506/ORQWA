@@ -53,7 +53,7 @@ use orqwa_devices::fake::{self, FakeRider};
 use orqwa_devices::{DeviceEvent, DeviceHandle};
 use orqwa_domain::battery::Battery;
 use orqwa_domain::files::UsedFiles;
-use orqwa_domain::profile::{Drivetrain, Profile};
+use orqwa_domain::profile::{Drivetrain, Profile, Surface};
 use orqwa_domain::recording::{RideSummary, Sample};
 use orqwa_domain::shifting::{ButtonMap, Control, Navigation, Shift, ShiftInput};
 use orqwa_domain::telemetry::{CadenceSource, Telemetry, TrainerControl};
@@ -890,6 +890,8 @@ pub struct App {
     /// Cached files the loaded route and its world were built from.
     used: UsedFiles,
     ride: Option<ActiveRide>,
+    /// The surface the current ride rolls on, when a course overrides the rider's own (R13).
+    ride_surface: Option<Surface>,
     /// Inputs that shift the virtual gears (R7): the keyboard, …
     shift_inputs: Vec<Box<dyn ShiftInput>>,
     /// Whether each of them was connected at the last update, to report changes.
@@ -958,6 +960,7 @@ impl App {
             .inspect_err(|error| warn!(%error, "the history reads every ride's file"))
             .ok();
         Ok(Self {
+            ride_surface: None,
             runtime,
             jobs_tx,
             jobs_rx,
@@ -3834,12 +3837,24 @@ impl App {
         }
     }
 
-    /// The active rider on their bike.
+    /// The active rider on their bike: mass from the profile, and the rolling resistance and
+    /// drag area of the rider's bike type, riding position and the surface the current ride
+    /// rolls on (R13). Road on tarmac in the hoods gives exactly the setup ORQWA always used.
     fn rider_setup(&self) -> RiderSetup {
-        RiderSetup {
-            mass: self.profile.profile.system_mass(),
-            ..RiderSetup::default()
-        }
+        let profile = &self.profile.profile;
+        RiderSetup::for_bike(
+            profile.bike_type,
+            self.ride_surface(),
+            profile.riding_position,
+            profile.system_mass(),
+        )
+    }
+
+    /// The surface the current ride rolls on: the course's override while one is riding, the
+    /// rider's own otherwise (R13).
+    #[must_use]
+    pub fn ride_surface(&self) -> Surface {
+        self.ride_surface.unwrap_or(self.profile.profile.surface)
     }
 
     fn ride_config(&self, difficulty: Percent, descent: DescentMode) -> RideConfig {
@@ -3865,6 +3880,8 @@ impl App {
         ghost: Option<Ghost>,
         (player, sound): (Option<video::VideoPlayer>, Option<video::SoundPlayer>),
     ) {
+        // A new ride starts on the rider's own surface; a course sets its override after.
+        self.ride_surface = None;
         *self
             .continuation_undo
             .lock()
@@ -3968,6 +3985,24 @@ impl App {
     pub fn adjust_ride(&mut self, difficulty: Percent, descent: DescentMode) {
         if let Some(active) = &mut self.ride {
             active.ride.adjust(difficulty, descent);
+        }
+    }
+
+    /// Rolls the current ride on `surface` — `None` goes back to the rider's own (R13). A gravel
+    /// course asks for this at its start, so it rides like gravel whatever the rider set at
+    /// home; the new rolling resistance reaches the trainer with the next control.
+    pub fn set_ride_surface(&mut self, surface: Option<Surface>) {
+        self.ride_surface = surface;
+        let (setup, drivetrain, ftp) = (
+            self.rider_setup(),
+            self.profile.profile.drivetrain,
+            self.profile.profile.ftp,
+        );
+        if let Some(active) = &mut self.ride {
+            active
+                .ride
+                .change_rider(setup, virtual_gears(drivetrain), ftp);
+            active.ride.resend_control();
         }
     }
 

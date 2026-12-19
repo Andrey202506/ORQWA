@@ -7,8 +7,8 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use orqwa_domain::profile::{
-    Avatar, CalorieEffort, CalorieProfile, CalorieSex, Drivetrain, MapStyle, Profile, UnitSystem,
-    Voice,
+    Avatar, BikeType, CalorieEffort, CalorieProfile, CalorieSex, Drivetrain, MapStyle, Profile,
+    RidingPosition, Surface, UnitSystem, Voice,
 };
 use orqwa_domain::shifting::{ButtonAction, ButtonMap, ControllerModel, Press};
 use orqwa_domain::telemetry::CadenceSource;
@@ -64,6 +64,12 @@ struct ProfileFile {
     avatar: AvatarFile,
     map_style: MapStyleFile,
     voice: VoiceFile,
+    /// Road for older files, so nobody rides a bike they never chose.
+    bike_type: BikeTypeFile,
+    /// Asphalt for older files.
+    surface: SurfaceFile,
+    /// On the hoods for older files.
+    riding_position: RidingPositionFile,
     /// Off for older files, so nobody sees the colours without choosing them.
     gradient_colours: bool,
     /// 0 for none.
@@ -171,6 +177,51 @@ enum VoiceFile {
     Off,
 }
 
+/// The bike of a profile file, by the names the domain gives them. The file's own enum keeps a
+/// name this app does not know from losing the rider their profile: `#[serde(other)]` reads any
+/// such name as the variant marked below, and `#[default]` is what a file without the key means.
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum BikeTypeFile {
+    /// The bike of files from before the rider could choose one, and of any unknown name.
+    #[default]
+    Road,
+    Gravel,
+    Mtb,
+    Fat,
+    /// A bike from a newer app, or a name typed into the file; rides as the road.
+    #[serde(other)]
+    Unknown,
+}
+
+/// The surface of a profile file, as [`BikeTypeFile`] is the bike.
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum SurfaceFile {
+    /// The surface of files from before it could be chosen, and of any unknown name.
+    #[default]
+    Asphalt,
+    Gravel,
+    Dirt,
+    /// A surface from a newer app, or a name typed into the file; rolls as asphalt.
+    #[serde(other)]
+    Unknown,
+}
+
+/// The riding position of a profile file, as [`BikeTypeFile`] is the bike.
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum RidingPositionFile {
+    /// The position of files from before it could be chosen, and of any unknown name.
+    #[default]
+    Middle,
+    Low,
+    Upright,
+    /// A position from a newer app, or a name typed into the file; sits on the hoods.
+    #[serde(other)]
+    Unknown,
+}
+
 impl Default for ProfileFile {
     fn default() -> Self {
         Self::from(&Profile::default())
@@ -203,6 +254,22 @@ impl From<&Profile> for ProfileFile {
                 Voice::Casual => VoiceFile::Casual,
                 Voice::Plain => VoiceFile::Plain,
                 Voice::Off => VoiceFile::Off,
+            },
+            bike_type: match p.bike_type {
+                BikeType::Road => BikeTypeFile::Road,
+                BikeType::Gravel => BikeTypeFile::Gravel,
+                BikeType::Mtb => BikeTypeFile::Mtb,
+                BikeType::Fat => BikeTypeFile::Fat,
+            },
+            surface: match p.surface {
+                Surface::Asphalt => SurfaceFile::Asphalt,
+                Surface::Gravel => SurfaceFile::Gravel,
+                Surface::Dirt => SurfaceFile::Dirt,
+            },
+            riding_position: match p.riding_position {
+                RidingPosition::Low => RidingPositionFile::Low,
+                RidingPosition::Middle => RidingPositionFile::Middle,
+                RidingPosition::Upright => RidingPositionFile::Upright,
             },
             gradient_colours: p.gradient_colours,
             rides_per_week: p.rides_per_week.unwrap_or(0),
@@ -258,6 +325,24 @@ impl ProfileFile {
                 VoiceFile::Casual => Voice::Casual,
                 VoiceFile::Plain => Voice::Plain,
                 VoiceFile::Off => Voice::Off,
+            },
+            // A bike, surface or position this app does not know rides as the default, as the
+            // rider keeps their own profile where a newer app wrote something.
+            bike_type: match f.bike_type {
+                BikeTypeFile::Road | BikeTypeFile::Unknown => BikeType::Road,
+                BikeTypeFile::Gravel => BikeType::Gravel,
+                BikeTypeFile::Mtb => BikeType::Mtb,
+                BikeTypeFile::Fat => BikeType::Fat,
+            },
+            surface: match f.surface {
+                SurfaceFile::Asphalt | SurfaceFile::Unknown => Surface::Asphalt,
+                SurfaceFile::Gravel => Surface::Gravel,
+                SurfaceFile::Dirt => Surface::Dirt,
+            },
+            riding_position: match f.riding_position {
+                RidingPositionFile::Middle | RidingPositionFile::Unknown => RidingPosition::Middle,
+                RidingPositionFile::Low => RidingPosition::Low,
+                RidingPositionFile::Upright => RidingPosition::Upright,
             },
             gradient_colours: f.gradient_colours,
             rides_per_week: Some(f.rides_per_week).filter(|n| *n > 0),
@@ -1615,7 +1700,111 @@ mod tests {
             },
             "a shifter shifts virtual gears from the first ride (R98)"
         );
+        assert_eq!(
+            profile.bike_type,
+            BikeType::Road,
+            "the bike every rider had before choosing one (R13)"
+        );
+        assert_eq!(profile.surface, Surface::Asphalt, "the road under it");
+        assert_eq!(
+            profile.riding_position,
+            RidingPosition::Middle,
+            "hands on the hoods"
+        );
         std::fs::remove_dir_all(data).unwrap();
+    }
+
+    #[test]
+    fn a_bike_surface_and_position_chosen_round_trip_through_the_file() {
+        let data = temp_dir("bike-surface-position");
+        let rider = Profile {
+            bike_type: BikeType::Fat,
+            surface: Surface::Gravel,
+            riding_position: RidingPosition::Upright,
+            ..Profile::default()
+        };
+
+        save(&data, "rider", &rider).unwrap();
+
+        let text = std::fs::read_to_string(profile_dir(&data, "rider").join(PROFILE_FILE)).unwrap();
+        assert!(text.contains(r#"bike_type = "fat""#), "{text}");
+        assert!(text.contains(r#"surface = "gravel""#), "{text}");
+        assert!(text.contains(r#"riding_position = "upright""#), "{text}");
+        assert_eq!(load(&data, "rider").unwrap(), rider);
+        std::fs::remove_dir_all(data).unwrap();
+    }
+
+    #[test]
+    fn every_bike_and_surface_and_position_is_written_by_the_name_the_domain_gives_it() {
+        for bike in BikeType::ALL {
+            let rider = Profile {
+                bike_type: bike,
+                ..Profile::default()
+            };
+            let text = toml::to_string_pretty(&ProfileFile::from(&rider)).unwrap();
+            let written = format!("bike_type = \"{}\"", bike.name());
+            assert!(text.contains(&written), "{bike:?}: {text}");
+            let file: ProfileFile = toml::from_str(&text).unwrap();
+            assert_eq!(file.into_profile(2026).bike_type, bike, "{bike:?}");
+        }
+        for surface in Surface::ALL {
+            let rider = Profile {
+                surface,
+                ..Profile::default()
+            };
+            let text = toml::to_string_pretty(&ProfileFile::from(&rider)).unwrap();
+            let written = format!("surface = \"{}\"", surface.name());
+            assert!(text.contains(&written), "{surface:?}: {text}");
+            let file: ProfileFile = toml::from_str(&text).unwrap();
+            assert_eq!(file.into_profile(2026).surface, surface, "{surface:?}");
+        }
+        for position in RidingPosition::ALL {
+            let rider = Profile {
+                riding_position: position,
+                ..Profile::default()
+            };
+            let text = toml::to_string_pretty(&ProfileFile::from(&rider)).unwrap();
+            let written = format!("riding_position = \"{}\"", position.name());
+            assert!(text.contains(&written), "{position:?}: {text}");
+            let file: ProfileFile = toml::from_str(&text).unwrap();
+            assert_eq!(
+                file.into_profile(2026).riding_position,
+                position,
+                "{position:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_bike_this_app_does_not_know_keeps_the_rider_their_profile() {
+        // A name from a newer app than this one: the file stays readable, and the rider rides
+        // what they rode before, as an unknown calorie sex leaves the inputs untouched.
+        for (key, value) in [
+            ("bike_type", "cargo"),
+            ("surface", "ice"),
+            ("riding_position", "aero"),
+        ] {
+            let file: ProfileFile =
+                toml::from_str(&format!("name = 'Rider'\n{key} = '{value}'\n")).unwrap();
+            let profile = file.into_profile(2026);
+            assert_eq!(profile.name, "Rider", "{key} = {value:?}");
+            assert_eq!(profile.bike_type, BikeType::Road, "{key} = {value:?}");
+            assert_eq!(profile.surface, Surface::Asphalt, "{key} = {value:?}");
+            assert_eq!(
+                profile.riding_position,
+                RidingPosition::Middle,
+                "{key} = {value:?}"
+            );
+        }
+        // The choices the app does know stay beside the one it does not.
+        let file: ProfileFile = toml::from_str(
+            "name = 'Rider'\nbike_type = 'cargo'\nsurface = 'dirt'\nriding_position = 'low'\n",
+        )
+        .unwrap();
+        let profile = file.into_profile(2026);
+        assert_eq!(profile.bike_type, BikeType::Road);
+        assert_eq!(profile.surface, Surface::Dirt);
+        assert_eq!(profile.riding_position, RidingPosition::Low);
     }
 
     #[test]
