@@ -15,6 +15,13 @@ const DRIVETRAINS: Array[String] = ["cassette", "single_cog"]
 const MAP_STYLES: Array[String] = ["coloured", "dark"]
 ## How the ride's moments are told (R124).
 const VOICES: Array[String] = ["casual", "plain", "off"]
+## What the rider rides (R13): the preset behind rolling resistance, drag area and a suggested
+## bike weight. In the order `OrqwaApp.bike_physics` names them.
+const BIKE_TYPES: Array[String] = ["road", "gravel", "mtb", "fat"]
+## The surface the ride rolls on (R13); a course can override it for its own ride.
+const SURFACES: Array[String] = ["asphalt", "gravel", "dirt"]
+## How the rider sits on the bike (R13): the share of the bike's drag area.
+const RIDING_POSITIONS: Array[String] = ["low", "middle", "upright"]
 const CALORIE_SEXES: Array[String] = ["", "female", "male"]
 const CALORIE_EFFORTS: Array[String] = ["", "easy", "moderate", "hard"]
 ## Interface languages: locale code and name in that language; "" follows the system.
@@ -35,6 +42,16 @@ var _map_style: OptionButton = OptionButton.new()
 ## the ride map's, so the rider settings stay alike.
 var _gradient_colours: OptionButton = OptionButton.new()
 var _voice: OptionButton = OptionButton.new()
+## Bike, surface and position (R13), and what they add up to: the physics is the app's, so the
+## numbers shown here are the numbers the ride will use.
+var _bike_type: OptionButton = OptionButton.new()
+var _surface: OptionButton = OptionButton.new()
+var _riding_position: OptionButton = OptionButton.new()
+var _bike_physics_hint: Label = Label.new()
+## Applies the preset's bike weight to the `Bike weight` field; the rider overrules it freely.
+var _use_suggested_mass: Button = Button.new()
+## The bike weight the chosen type suggests (R13), from `OrqwaApp.bike_physics`.
+var _suggested_mass: float = 0.0
 ## A cassette, or a single cog with virtual gears (R9): its chainring and cog then.
 var _drivetrain: OptionButton = OptionButton.new()
 var _chainring: SpinBox = _spin(20.0, 60.0, 1.0, " T")
@@ -70,6 +87,31 @@ func _init() -> void:
 	_voice.tooltip_text = tr(
 		"How ORQWA tells you of climbs topped, milestones and records during the ride"
 	)
+	# In the order of BIKE_TYPES.
+	_bike_type.add_item(tr("Road bike"))
+	_bike_type.add_item(tr("Gravel bike"))
+	_bike_type.add_item(tr("Mountain bike"))
+	_bike_type.add_item(tr("Fat bike"))
+	_bike_type.tooltip_text = tr(
+		"The tyres and bars you ride: they set the rolling resistance and the air drag"
+	)
+	# In the order of SURFACES.
+	_surface.add_item(tr("Asphalt"))
+	_surface.add_item(tr("Gravel"))
+	_surface.add_item(tr("Dirt"))
+	_surface.tooltip_text = tr(
+		"The surface your rides roll on. A course can set its own for the ride."
+	)
+	# In the order of RIDING_POSITIONS.
+	_riding_position.add_item(tr("On the drops"))
+	_riding_position.add_item(tr("On the hoods"))
+	_riding_position.add_item(tr("Sitting upright"))
+	_riding_position.tooltip_text = tr(
+		"How you sit: the frontal area you show to the wind"
+	)
+	_use_suggested_mass.pressed.connect(_apply_suggested_mass)
+	for picker: OptionButton in [_bike_type, _surface, _riding_position]:
+		picker.item_selected.connect(func(_index: int) -> void: _update_bike_hint())
 	_rides_per_week.tooltip_text = tr(
 		"The ride's summary counts your rides this week against it; 0 if you plan no number"
 	)
@@ -106,6 +148,11 @@ func _init() -> void:
 	for row: Array in [
 		["Weight", _rider_mass],
 		["Bike weight", _bike_mass],
+		["Bike type", _bike_type],
+		["Surface", _surface],
+		["Riding position", _riding_position],
+		["Road model", _bike_physics_hint],
+		["Suggested bike weight", _use_suggested_mass],
 		["FTP", _ftp],
 		["Max heart rate", _max_heart_rate],
 		["Trainer difficulty", _difficulty],
@@ -174,6 +221,12 @@ func edit(profile: Dictionary) -> void:
 	var avatar: String = profile.get("avatar", RiderAvatar.RIDERS[0])
 	_avatar.select(maxi(RiderAvatar.RIDERS.find(avatar), 0))
 	_map_style.select(maxi(MAP_STYLES.find(profile.get("map_style", "coloured")), 0))
+	_bike_type.select(maxi(BIKE_TYPES.find(profile.get("bike_type", BIKE_TYPES[0])), 0))
+	_surface.select(maxi(SURFACES.find(profile.get("surface", SURFACES[0])), 0))
+	_riding_position.select(
+		maxi(RIDING_POSITIONS.find(profile.get("riding_position", RIDING_POSITIONS[1])), 0)
+	)
+	_update_bike_hint()
 	var gradient: bool = profile.get("gradient_colours", false)
 	_gradient_colours.select(1 if gradient else 0)
 	_voice.select(maxi(VOICES.find(profile.get("voice", "casual")), 0))
@@ -196,6 +249,9 @@ func profile() -> Dictionary:
 		"language": LANGUAGES[_language.selected][0],
 		"avatar": RiderAvatar.RIDERS[_avatar.selected],
 		"map_style": MAP_STYLES[_map_style.selected],
+		"bike_type": BIKE_TYPES[_bike_type.selected],
+		"surface": SURFACES[_surface.selected],
+		"riding_position": RIDING_POSITIONS[_riding_position.selected],
 		"gradient_colours": _gradient_colours.selected == 1,
 		"voice": VOICES[_voice.selected],
 		"rides_per_week": roundi(_rides_per_week.value),
@@ -232,6 +288,30 @@ func imperial() -> bool:
 func hide_default_difficulty() -> void:
 	for control: Control in _difficulty_row:
 		control.hide()
+
+
+## Shows what the chosen bike, surface and position add up to (R13). The numbers come from the
+## app's physics, so the rider sees the model the ride will actually use.
+func _update_bike_hint() -> void:
+	var preset: Dictionary = OrqwaApp.bike_physics(
+		BIKE_TYPES[_bike_type.selected], SURFACES[_surface.selected], RIDING_POSITIONS[_riding_position.selected]
+	)
+	_suggested_mass = float(preset.get("mass_kg", 0.0))
+	var crr: float = float(preset.get("crr", 0.0))
+	var cda: float = float(preset.get("cda_m2", 0.0))
+	_use_suggested_mass.text = tr("Use %.1f kg").format([_suggested_mass])
+	_bike_physics_hint.text = tr("Crr %.4f · CdA %.2f m²").format([crr, cda])
+	_bike_physics_hint.tooltip_text = tr(
+		"Rolling resistance and air drag your choice gives; the fat bike on gravel is calibrated "
+		+ "against a real ride"
+	)
+
+
+## Moves the chosen type's suggested bike weight into the `Bike weight` field (R13).
+func _apply_suggested_mass() -> void:
+	if _suggested_mass > 0.0:
+		_bike_mass.set_value_no_signal(_suggested_mass)
+		changed.emit()
 
 
 func _show_teeth() -> void:

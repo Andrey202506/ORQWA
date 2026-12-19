@@ -1808,6 +1808,20 @@ mod tests {
     }
 
     #[test]
+    fn a_map_style_this_app_does_not_know_leaves_the_file_unreadable() {
+        // Reading a style has always worked this way, and it is why the bike, surface and
+        // position above are not plain enums like `MapStyleFile`: one name this app does not
+        // know — from a newer app, or typed into the file — costs the rider their whole profile.
+        let error =
+            toml::from_str::<ProfileFile>("name = 'Rider'\nmap_style = 'blue'\n").unwrap_err();
+        assert!(
+            error.message().contains("unknown variant"),
+            "{}",
+            error.message()
+        );
+    }
+
+    #[test]
     fn a_cassette_chosen_before_stays_with_the_new_default() {
         let data = temp_dir("cassette");
         let rider = Profile {

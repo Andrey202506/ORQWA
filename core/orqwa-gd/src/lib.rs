@@ -34,7 +34,7 @@ use orqwa_domain::units::{
     BeatsPerMinute, Kilograms, Meters, MetersPerSecond, Percent, Rpm, Watts,
 };
 use orqwa_domain::workout::{Cue, Intensity, Plan, Step, Target};
-use orqwa_physics::{DescentMode, lean_angle};
+use orqwa_physics::{DescentMode, bike_mass, drag_area, lean_angle, rolling_resistance};
 use orqwa_routes::{ElevationSource, LocalProjection};
 use orqwa_session::estimate;
 use orqwa_session::workout::{EffortTest, HeartRateHold, RampTest, Workout};
@@ -3387,6 +3387,26 @@ impl OrqwaApp {
     #[func]
     fn calendar_year() -> i64 {
         i64::from(current_calendar_year())
+    }
+
+    /// What a bike, surface and position add up to (R13): `{mass_kg, crr, cda_m2}` — the bike
+    /// weight the preset suggests, and the rolling resistance and drag area the app will ride
+    /// with. The names are those `profile()` uses, and the figures come from the same physics
+    /// the ride runs on, so the settings screen shows what a choice really means.
+    #[func]
+    fn bike_physics(
+        bike_type: GString,
+        surface: GString,
+        riding_position: GString,
+    ) -> VarDictionary {
+        let bike = BikeType::from_name(&bike_type.to_string()).unwrap_or_default();
+        let surface = Surface::from_name(&surface.to_string()).unwrap_or_default();
+        let position = RidingPosition::from_name(&riding_position.to_string()).unwrap_or_default();
+        vdict! {
+            "mass_kg" => bike_mass(bike).0,
+            "crr" => rolling_resistance(bike, surface),
+            "cda_m2" => drag_area(bike, position).0,
+        }
     }
 
     /// How far a rider at `speed_kmh` leans into a bend of `curvature` (1 / radius, positive to
