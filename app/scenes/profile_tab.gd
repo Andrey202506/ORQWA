@@ -290,6 +290,21 @@ func _setting_rows(rider: Dictionary) -> Array[Array]:
 		["Units", "Imperial (mi, lb)" if imperial else "Metric (km, kg)"],
 		["Rider on the bike", "Male rider" if rider.get("avatar") == "male" else "Female rider"],
 		["Ride map", "Dark" if rider.get("map_style") == "dark" else "Colored"],
+		[
+			"Bike, surface, position",
+			(
+				{"gravel": "Gravel bike", "mtb": "Mountain bike", "fat": "Fat bike"}
+				.get(rider.get("bike_type", "road"), "Road bike")
+				+ " · "
+				+ {"gravel": "Gravel", "dirt": "Dirt"}.get(
+					rider.get("surface", "asphalt"), "Asphalt"
+				)
+				+ " · "
+				+ {"low": "On the drops", "upright": "Upright"}.get(
+					rider.get("riding_position", "middle"), "On the hoods"
+				)
+			),
+		],
 		["Elevation colors", "By gradient" if rider.get("gradient_colours", false) else "Plain"],
 		[
 			"Voice",

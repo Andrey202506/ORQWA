@@ -14,10 +14,65 @@ func _run() -> void:
 	_rider_drivetrain()
 	_calorie_profile()
 	_calorie_age_years()
+	_bike_and_surface()
 	_ride_profile()
 	if not _failed:
 		print("PROFILE SMOKE TEST PASSED")
 	quit(1 if _failed else 0)
+
+
+## Bike, surface and position (R342): the form keeps the choice, it survives Rust and storage,
+## and the preset's figures come from the physics the ride runs on.
+func _bike_and_surface() -> void:
+	var form: ProfileForm = ProfileForm.new()
+	root.add_child(form)
+	form.edit({})
+	var fresh: Dictionary = form.profile()
+	_check(
+		str(fresh["bike_type"]) == "road"
+		and str(fresh["surface"]) == "asphalt"
+		and str(fresh["riding_position"]) == "middle",
+		"a new rider rides a road bike on tarmac in the hoods (R342)"
+	)
+	form.edit({"bike_type": "fat", "surface": "gravel", "riding_position": "upright"})
+	var chosen: Dictionary = form.profile()
+	_check(
+		str(chosen["bike_type"]) == "fat"
+		and str(chosen["surface"]) == "gravel"
+		and str(chosen["riding_position"]) == "upright",
+		"the form keeps the choice: %s" % chosen
+	)
+	var app: OrqwaApp = OrqwaApp.new()
+	root.add_child(app)
+	var previous_id: String = app.profile()["id"]
+	chosen["name"] = "Bike and surface check"
+	var id: String = app.save_profile("", chosen)
+	var saved: Dictionary = app.profile()
+	_check(
+		str(saved["bike_type"]) == "fat"
+		and str(saved["surface"]) == "gravel"
+		and str(saved["riding_position"]) == "upright",
+		"through the Rust bridge and storage: %s" % saved
+	)
+	# The fat bike on gravel, ridden upright: the figures of the 2022-10-04 ride (R342).
+	var preset: Dictionary = OrqwaApp.bike_physics("fat", "gravel", "upright")
+	var crr: float = float(preset.get("crr", 0.0))
+	var cda: float = float(preset.get("cda_m2", 0.0))
+	var mass: float = float(preset.get("mass_kg", 0.0))
+	_check(
+		absf(crr - 0.013) < 0.0005 and cda > 0.45 and cda < 0.50 and mass == 16.0,
+		"the preset figures: Crr %.4f, CdA %.2f m², %.1f kg" % [crr, cda, mass]
+	)
+	var road: Dictionary = OrqwaApp.bike_physics("road", "asphalt", "middle")
+	_check(
+		absf(float(road.get("crr", 0.0)) - 0.004) < 0.0001
+		and absf(float(road.get("cda_m2", 0.0)) - 0.32) < 0.0001,
+		"road on tarmac in the hoods stays the model R13 always had: %s" % road
+	)
+	app.select_profile(previous_id)
+	app.delete_profile(id)
+	app.free()
+	form.free()
 
 
 ## The rider's drivetrain (R9, R98): chainring and cog only for a single cog, the default.
