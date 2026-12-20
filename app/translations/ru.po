@@ -690,7 +690,7 @@ msgstr "Вес велосипеда"
 
 #: app/scenes/profile_tab.gd
 msgid "Bike, surface, position"
-msgstr "Велосипед, покрытие, позиция"
+msgstr "Велосипед, покрытие, посадка"
 
 #: app/ui/graphics_settings.gd
 msgid "Bloom"
@@ -1538,11 +1538,11 @@ msgstr "Драфт"
 
 #: app/scenes/group_rides_tab.gd
 msgid "Drafting off"
-msgstr "Drafting выключен"
+msgstr "Драфт выключен"
 
 #: app/scenes/group_rides_tab.gd
 msgid "Drafting on"
-msgstr "Drafting включён"
+msgstr "Драфт включён"
 
 #: app/ui/segment_list.gd
 msgid "Drag across the profile to mark a segment, or click its start and end."
@@ -3532,11 +3532,11 @@ msgstr "Грубая оценка без мощности и пульса. Сч�
 
 #: app/scenes/group_rides_tab.gd
 msgid "Round-trip time from this friend to the organizer. Lower is better."
-msgstr "Время в обход к организатору от этого друга. Меньше — лучше."
+msgstr "Задержка от этого друга до организатора туда и обратно. Меньше — лучше."
 
 #: app/scenes/group_rides_tab.gd
 msgid "Round-trip time from you to the organizer. Lower is better."
-msgstr "Время в обход к организатору от вас. Меньше — лучше."
+msgstr "Задержка от вас до организатора туда и обратно. Меньше — лучше."
 
 #: app/scenes/minimap.gd app/scenes/world_detail.gd
 msgid "Route"
