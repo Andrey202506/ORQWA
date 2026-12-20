@@ -3448,7 +3448,8 @@ impl OrqwaApp {
 
     /// Saves a rider (a new one if `id` is empty) from a dictionary shaped like `profile()`
     /// and makes it active; returns its id, or an empty string on failure (emits `failed`).
-    /// Saved during a ride, the ride follows the rider's weight, drivetrain and FTP (R98).
+    /// Saved during a ride, the ride follows the rider's weight, bike, surface, position,
+    /// drivetrain and FTP (R98, R342).
     #[func]
     #[allow(clippy::needless_pass_by_value)] // #[func] parameters are passed by value from Godot
     fn save_profile(&mut self, id: GString, data: VarDictionary) -> GString {

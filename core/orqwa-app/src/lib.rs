@@ -1112,7 +1112,7 @@ impl App {
     /// Saves a profile (a new one if `id` is `None`) and makes it the active one; returns its id.
     /// A new rider starts with the devices of the rider before (R82), so nothing connected is
     /// let go. The ride under way follows the riding rider's changes at once (R98): their
-    /// weight, drivetrain and FTP.
+    /// weight, bike, surface, riding position, drivetrain and FTP.
     ///
     /// # Errors
     /// [`AppError::Reported`] if it cannot be written; nothing changes then.

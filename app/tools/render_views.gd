@@ -224,13 +224,20 @@ func _run() -> void:
 	quit(0)
 
 
-## The rider's elevation colours and ride map for a shot (R242): elevation=gradient and
-## map=dark, else plain over the coloured map. Saved like a change in the ride's settings.
+## The rider's elevation colours, ride map, bike and surface for a shot (R242, R342):
+## elevation=gradient and map=dark, bike=road|gravel|mtb|fat, surface=asphalt|gravel|dirt,
+## position=low|middle|upright, else plain over the coloured map. Saved like a change in the
+## ride's settings.
 func _show_looks(orqwa: OrqwaApp, ride_screen: Control, options: Dictionary) -> void:
 	var profile: Dictionary = orqwa.profile().duplicate()
 	var wanted: Dictionary = profile.duplicate()
 	wanted["gradient_colours"] = options.get("elevation", "plain") == "gradient"
 	wanted["map_style"] = "dark" if options.get("map", "coloured") == "dark" else "coloured"
+	wanted["bike_type"] = String(options.get("bike", profile.get("bike_type", "road")))
+	wanted["surface"] = String(options.get("surface", profile.get("surface", "asphalt")))
+	wanted["riding_position"] = String(
+		options.get("position", profile.get("riding_position", "middle"))
+	)
 	if wanted != profile:
 		ride_screen.call("_on_profile_changed", wanted)
 
