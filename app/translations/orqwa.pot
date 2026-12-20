@@ -208,7 +208,7 @@ msgid "%s · %s · %.1f%% to go"
 msgstr ""
 
 #: app/ui/bike_line.gd
-msgid "%s · %s · %s · %.0f + %.0f kg"
+msgid "%s · %s · %s · %s"
 msgstr ""
 
 #: app/ui/group_activity_picker.gd

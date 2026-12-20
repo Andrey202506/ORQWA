@@ -56,4 +56,9 @@ func show_profile(profile: Dictionary) -> void:
 	if wheels <= 0.0:
 		var preset: Dictionary = OrqwaApp.bike_physics(bike_key, surface_key, position_key)
 		wheels = preset.get("mass_kg", 0.0)
-	_line.text = tr("%s · %s · %s · %.0f + %.0f kg") % [bike, surface, position, rider, wheels]
+	# Weighed the way the rider's own profile is weighed: pounds for a rider who rides miles.
+	var imperial: bool = profile.get("units", "metric") == "imperial"
+	var factor: float = 2.20462 if imperial else 1.0
+	var unit: String = "lb" if imperial else "kg"
+	var weights: String = "%.0f + %.0f %s" % [rider * factor, wheels * factor, unit]
+	_line.text = tr("%s · %s · %s · %s") % [bike, surface, position, weights]

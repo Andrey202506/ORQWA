@@ -2200,9 +2200,6 @@ msgstr "Если включена «Расширенная защита», от�
 msgid "Imperial (mi, lb)"
 msgstr "Имперские (мили, фунты)"
 
-#: app/ui/bike_line.gd
-msgid "%s · %s · %s · %.0f + %.0f kg"
-msgstr "%s · %s · %s · %.0f + %.0f кг"
 
 #: app/ui/bike_line.gd
 msgid "Change"
@@ -5034,3 +5031,5 @@ msgstr "Поехать"
 msgctxt "ride_tab"
 msgid "Ride"
 msgstr "Заезд"
+msgid "%s · %s · %s · %s"
+msgstr "%s · %s · %s · %s"
