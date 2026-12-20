@@ -299,7 +299,9 @@ func hide_default_difficulty() -> void:
 ## app's physics, so the rider sees the model the ride will actually use.
 func _update_bike_hint() -> void:
 	var preset: Dictionary = OrqwaApp.bike_physics(
-		BIKE_TYPES[_bike_type.selected], SURFACES[_surface.selected], RIDING_POSITIONS[_riding_position.selected]
+		BIKE_TYPES[_bike_type.selected],
+		SURFACES[_surface.selected],
+		RIDING_POSITIONS[_riding_position.selected]
 	)
 	_suggested_mass = preset.get("mass_kg", 0.0)
 	var crr: float = preset.get("crr", 0.0)
@@ -307,7 +309,7 @@ func _update_bike_hint() -> void:
 	_use_suggested_mass.text = tr("Use %.1f kg") % _suggested_mass
 	_bike_physics_hint.text = tr("Crr %.4f · CdA %.2f m²") % [crr, cda]
 	_bike_physics_hint.tooltip_text = tr(
-		"Rolling resistance and air drag your choice gives; the fat bike on gravel is calibrated on a real ride"
+		"Rolling resistance and air drag of your choice; gravel on a fat bike is field-calibrated"
 	)
 
 

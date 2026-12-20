@@ -3521,9 +3521,6 @@ msgstr "Модель дороги"
 msgid "Rolling"
 msgstr "Равнинный с холмами"
 
-#: app/ui/profile_form.gd
-msgid "Rolling resistance and air drag your choice gives; the fat bike on gravel is calibrated on a real ride"
-msgstr "Сопротивление качению и сопротивление воздуха от вашего выбора; фэтбайк на гравии откалиброван по реальной поездке"
 
 #: core/orqwa-gd/src/lib.rs
 msgid "Rough calorie estimate based on your assumed effort and weight."
@@ -5033,3 +5030,5 @@ msgid "Ride"
 msgstr "Заезд"
 msgid "%s · %s · %s · %s"
 msgstr "%s · %s · %s · %s"
+msgid "Rolling resistance and air drag of your choice; gravel on a fat bike is field-calibrated"
+msgstr "Сопротивление качению и воздуху от твоего выбора; гравий на фэтбайке откалиброван по реальному заезду"

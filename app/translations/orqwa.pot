@@ -3524,7 +3524,7 @@ msgid "Rolling"
 msgstr ""
 
 #: app/ui/profile_form.gd
-msgid "Rolling resistance and air drag your choice gives; the fat bike on gravel is calibrated on a real ride"
+msgid "Rolling resistance and air drag of your choice; gravel on a fat bike is field-calibrated"
 msgstr ""
 
 #: core/orqwa-gd/src/lib.rs
