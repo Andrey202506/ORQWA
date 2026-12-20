@@ -25,7 +25,8 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 	var menu: RidePauseMenu = ride.get("_menu")
 	check.call(menu.visible, "pausing opens the ride's menu")
 	check.call(
-		RemoteNavigation.topmost_window(main.get_window()) != main.get_window(), "the menu is on top"
+		RemoteNavigation.topmost_window(main.get_window()) != main.get_window(),
+		"the menu is on top"
 	)
 	viewport.get_texture().get_image().save_png(out.path_join("ride-pause-menu.png"))
 	menu.get_cancel_button().pressed.emit()

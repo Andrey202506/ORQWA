@@ -111,9 +111,7 @@ func _init() -> void:
 	_riding_position.add_item(tr("On the drops"))
 	_riding_position.add_item(tr("On the hoods"))
 	_riding_position.add_item(tr("Sitting upright"))
-	_riding_position.tooltip_text = tr(
-		"How you sit: the frontal area you show to the wind"
-	)
+	_riding_position.tooltip_text = tr("How you sit: the frontal area you show to the wind")
 	_use_suggested_mass.pressed.connect(_apply_suggested_mass)
 	for picker: OptionButton in [_bike_type, _surface, _riding_position]:
 		picker.item_selected.connect(func(_index: int) -> void: _update_bike_hint())

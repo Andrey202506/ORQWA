@@ -29,17 +29,21 @@ func _bike_and_surface() -> void:
 	form.edit({})
 	var fresh: Dictionary = form.profile()
 	_check(
-		str(fresh["bike_type"]) == "road"
-		and str(fresh["surface"]) == "asphalt"
-		and str(fresh["riding_position"]) == "middle",
+		(
+			str(fresh["bike_type"]) == "road"
+			and str(fresh["surface"]) == "asphalt"
+			and str(fresh["riding_position"]) == "middle"
+		),
 		"a new rider rides a road bike on tarmac in the hoods (R342)"
 	)
 	form.edit({"bike_type": "fat", "surface": "gravel", "riding_position": "upright"})
 	var chosen: Dictionary = form.profile()
 	_check(
-		str(chosen["bike_type"]) == "fat"
-		and str(chosen["surface"]) == "gravel"
-		and str(chosen["riding_position"]) == "upright",
+		(
+			str(chosen["bike_type"]) == "fat"
+			and str(chosen["surface"]) == "gravel"
+			and str(chosen["riding_position"]) == "upright"
+		),
 		"the form keeps the choice: %s" % chosen
 	)
 	var app: OrqwaApp = OrqwaApp.new()
@@ -49,9 +53,11 @@ func _bike_and_surface() -> void:
 	var id: String = app.save_profile("", chosen)
 	var saved: Dictionary = app.profile()
 	_check(
-		str(saved["bike_type"]) == "fat"
-		and str(saved["surface"]) == "gravel"
-		and str(saved["riding_position"]) == "upright",
+		(
+			str(saved["bike_type"]) == "fat"
+			and str(saved["surface"]) == "gravel"
+			and str(saved["riding_position"]) == "upright"
+		),
 		"through the Rust bridge and storage: %s" % saved
 	)
 	# The fat bike on gravel, ridden upright: the figures of the 2022-10-04 ride (R342).

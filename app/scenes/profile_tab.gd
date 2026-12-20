@@ -293,8 +293,9 @@ func _setting_rows(rider: Dictionary) -> Array[Array]:
 		[
 			"Bike, surface, position",
 			(
-				{"gravel": "Gravel bike", "mtb": "Mountain bike", "fat": "Fat bike"}
-				.get(rider.get("bike_type", "road"), "Road bike")
+				{"gravel": "Gravel bike", "mtb": "Mountain bike", "fat": "Fat bike"}.get(
+					rider.get("bike_type", "road"), "Road bike"
+				)
 				+ " · "
 				+ {"gravel": "Gravel", "dirt": "Dirt"}.get(
 					rider.get("surface", "asphalt"), "Asphalt"
