@@ -7,6 +7,9 @@ extends Control
 ## A ride has started with `options` (`RideOptions.options()`); a workout's also carry
 ## `workout` (`WorkoutsTab.workout()`) and `on_course`.
 signal ride_started(options: Dictionary)
+## The rider wants to leave the app from the header: the root screen shuts it down, cancelling
+## any world build that is on its way.
+signal quit_requested
 
 enum Tab { COURSES, WORKOUTS, GROUP_RIDES, HISTORY, ANALYSIS, PROFILE, DEVICES }
 
@@ -38,6 +41,8 @@ var _group_page: ScrollContainer = ScrollContainer.new()
 ## This computer's graphics and the About tab (R83), behind [member _settings_button].
 var _settings: SettingsDialog = SettingsDialog.new()
 var _settings_button: Button = Button.new()
+## The cross in the header, left of the cog: quits the app from any tab (R344).
+var _exit_button: Button = Button.new()
 ## The options and ghost of the ride waiting for its world.
 var _pending_ride: Array = []
 ## The workout waiting for its course's world, and whether it has one.
@@ -96,6 +101,18 @@ func _ready() -> void:
 	_tab_bar.size_flags_vertical = Control.SIZE_SHRINK_END
 	_tab_bar.clip_tabs = false
 	(%Header as HBoxContainer).add_child(_tab_bar)
+	# Same icon-button style as the cog, one step left of it: the header ends with settings.
+	_exit_button.icon = UiIcons.texture("cross")
+	_exit_button.tooltip_text = tr("Quit the application")
+	_exit_button.focus_mode = Control.FOCUS_NONE
+	_exit_button.size_flags_vertical = Control.SIZE_SHRINK_END
+	_exit_button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color.TRANSPARENT))
+	_exit_button.add_theme_stylebox_override("hover", UiTheme.icon_button(UiTheme.SURFACE))
+	_exit_button.add_theme_stylebox_override(
+		"pressed", UiTheme.icon_button(Color(UiTheme.ACCENT, 0.18))
+	)
+	_exit_button.pressed.connect(func() -> void: quit_requested.emit())
+	(%Header as HBoxContainer).add_child(_exit_button)
 	_settings_button.icon = UiIcons.texture("cog")
 	_settings_button.tooltip_text = tr("Settings")
 	_settings_button.focus_mode = Control.FOCUS_NONE

@@ -3225,6 +3225,10 @@ msgstr "Прогресс"
 msgid "Quality"
 msgstr "Качество"
 
+#: app/scenes/start_page.gd app/ui/ride_pause_menu.gd
+msgid "Quit the application"
+msgstr "Выход из приложения"
+
 #: app/scenes/main.gd
 msgid "Quit ORQWA?"
 msgstr "Выйти из ORQWA?"

@@ -69,6 +69,8 @@ func _ready() -> void:
 	_sync_3d()
 	move_child(_failures, get_child_count() - 1)
 	_start.ride_started.connect(_on_ride_started)
+	# The header's cross: the app shuts down from any tab (R344).
+	_start.quit_requested.connect(_request_window_close)
 	_overlay = OverlayWindow.new(get_window())
 	# On macOS the window comes up as if transparent (per-pixel transparency is allowed, for
 	# the overlay), and a transparent viewport draws no sky: black behind the world until the
@@ -83,6 +85,8 @@ func _ready() -> void:
 	_opaque.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_opaque)
 	_ride.closed.connect(_back_home)
+	# The paused menu's "Quit the application" goes through the same door as the window's cross.
+	_ride.app_quit_requested.connect(_request_window_close)
 	_orqwa.group_returned.connect(_return_to_group, CONNECT_DEFERRED)
 	# Saving emits from the core: read its history only after that call has returned.
 	_ride.summary_requested.connect(_show_quick_summary, CONNECT_DEFERRED)

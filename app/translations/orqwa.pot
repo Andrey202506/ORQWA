@@ -3235,6 +3235,10 @@ msgstr ""
 msgid "Quit and save"
 msgstr ""
 
+#: app/scenes/start_page.gd app/ui/ride_pause_menu.gd
+msgid "Quit the application"
+msgstr ""
+
 #: app/scenes/main.gd app/ui/ride_pause_menu.gd
 msgid "Quit without saving"
 msgstr ""

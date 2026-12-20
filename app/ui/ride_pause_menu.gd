@@ -18,9 +18,13 @@ signal finish_requested
 signal main_menu_requested
 ## The rider wants to leave the ride with nothing saved, confirmed.
 signal quit_without_saving
+## The rider wants to leave the app: the root screen asks about the ride, as closing the
+## window does — quit and save, quit without saving, or stay.
+signal app_quit_requested
 
 var _finish: Button = Button.new()
 var _home: Button = Button.new()
+var _app_exit: Button = Button.new()
 var _quit: Button = Button.new()
 ## The footer's Cancel is the menu's "Resume": Esc, Enter, Space and a click all go back to
 ## the ride, and the dialog focuses it as it opens.
@@ -70,10 +74,19 @@ func _build_actions() -> void:
 			hide()
 			main_menu_requested.emit()
 	)
+	# Leaving the app is the window close's own path: it asks how to part with the ride
+	# (save first, or lose it), so this button adds no confirmation of its own.
+	_app_exit.text = tr("Quit the application")
+	UiTheme.navigation_button(_app_exit)
+	_app_exit.pressed.connect(
+		func() -> void:
+			hide()
+			app_quit_requested.emit()
+	)
 	_quit.text = tr("Quit without saving")
 	UiTheme.danger_button(_quit)
 	_quit.pressed.connect(_ask_quit)
-	for button: Button in [_finish, _home, _quit]:
+	for button: Button in [_finish, _home, _app_exit, _quit]:
 		button.custom_minimum_size.y = 48.0
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		actions.add_child(button)
