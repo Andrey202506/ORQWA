@@ -207,6 +207,10 @@ msgstr ""
 msgid "%s · %s · %.1f%% to go"
 msgstr ""
 
+#: app/ui/bike_line.gd
+msgid "%s · %s · %s · %.0f + %.0f kg"
+msgstr ""
+
 #: app/ui/group_activity_picker.gd
 msgid "%s · power based on your FTP"
 msgstr ""
@@ -543,7 +547,7 @@ msgstr ""
 msgid "Asking for the size of %s…"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "Asphalt"
 msgstr ""
 
@@ -821,6 +825,10 @@ msgstr ""
 
 #: app/ui/profile_form.gd
 msgid "Chainring"
+msgstr ""
+
+#: app/ui/bike_line.gd
+msgid "Change"
 msgstr ""
 
 #: app/scenes/remote_dialog.gd
@@ -1455,7 +1463,7 @@ msgstr ""
 msgid "Direction"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "Dirt"
 msgstr ""
 
@@ -1759,7 +1767,7 @@ msgstr ""
 msgid "Far"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "Fat bike"
 msgstr ""
 
@@ -2011,11 +2019,11 @@ msgstr ""
 msgid "Grass"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "Gravel"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "Gravel bike"
 msgstr ""
 
@@ -2587,7 +2595,7 @@ msgstr ""
 msgid "Morning"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "Mountain bike"
 msgstr ""
 
@@ -2939,11 +2947,11 @@ msgstr ""
 msgid "On its own (HUD only)"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "On the drops"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "On the hoods"
 msgstr ""
 
@@ -3503,7 +3511,7 @@ msgstr ""
 msgid "Right (left pod)"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "Road bike"
 msgstr ""
 
@@ -3779,7 +3787,7 @@ msgstr ""
 msgid "Single cog: virtual gears"
 msgstr ""
 
-#: app/ui/profile_form.gd
+#: app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "Sitting upright"
 msgstr ""
 

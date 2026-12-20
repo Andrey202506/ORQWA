@@ -142,6 +142,7 @@ func _ready() -> void:
 	_courses.world_imported.connect(_world_detail.ask_for_key)
 	_detail.back_requested.connect(_back_from_course)
 	_detail.ride_requested.connect(_on_ride_requested)
+	_detail.profile_change_requested.connect(_open_profile)
 	_detail.ready_to_ride.connect(_start_ride)
 	_detail.course_changed.connect(_courses.refresh)
 	_workouts.start_requested.connect(_on_workout_requested)
@@ -353,6 +354,13 @@ func _start_workout() -> void:
 		options["on_course"] = _workout_on_course
 		options["overlay"] = _workouts.start_as_overlay()
 		ride_started.emit(options)
+
+
+## The bike, surface and position are the profile's (R342), and the course page's line above
+## Ride points at them: the rider lands on the profile tab, not on some settings page.
+func _open_profile() -> void:
+	_tabs.current_tab = Tab.PROFILE
+	_tab_bar.current_tab = Tab.PROFILE
 
 
 func _start_ride() -> void:

@@ -14,6 +14,8 @@ signal ride_requested(options: Dictionary, ghost: Dictionary)
 signal ready_to_ride
 ## The course was renamed, deleted or given a new map picture: the gallery is out of date.
 signal course_changed
+## The rider asked, from the line above Ride, to change the bike, the surface or the position.
+signal profile_change_requested
 
 ## The course's side of the page takes this many times the ride options' share of its width.
 const COURSE_SHARE: float = 1.5
@@ -38,6 +40,8 @@ var _profile: ElevationProfile = ElevationProfile.new()
 var _records: Label = Label.new()
 var _segments: SegmentList = SegmentList.new()
 var _options: RideOptions = RideOptions.new()
+## The bike, surface and position the ride will use, above the Ride button (R342).
+var _bike_line: BikeLine = BikeLine.new()
 var _ghost: GhostPicker = GhostPicker.new()
 var _ride_button: Button = Button.new()
 var _continuation: VBoxContainer = VBoxContainer.new()
@@ -88,6 +92,7 @@ func bind(orqwa: OrqwaApp) -> void:
 ## Shows `course` (from `OrqwaApp.courses()`), loading its route unless it is loaded already.
 func open(course: Dictionary) -> void:
 	_options.set_season(_orqwa.season())
+	_bike_line.show_profile(_orqwa.profile())
 	_course = course
 	_path = course["path"]
 	_building = false
@@ -332,6 +337,10 @@ func _init() -> void:
 	var right_scroll: ScrollContainer = UiTheme.scrolling(right)
 	right_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel_content.add_child(right_scroll)
+	# The bike the ride runs on, right above the button that starts it (R342): the choice lives
+	# in the profile, and this is where a rider thinks about the ride they are about to start.
+	_bike_line.profile_requested.connect(profile_change_requested.emit)
+	panel_content.add_child(_bike_line)
 	panel_content.add_child(_ride_button)
 	_continuation.add_theme_constant_override("separation", 12)
 	_progress_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

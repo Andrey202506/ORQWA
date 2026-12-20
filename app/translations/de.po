@@ -3779,3 +3779,8 @@ msgid "Upright"
 msgstr "Aufrecht"
 msgid "Use %.1f kg"
 msgstr "%.1f kg verwenden"
+
+msgid "%s · %s · %s · %.0f + %.0f kg"
+msgstr "%s · %s · %s · %.0f + %.0f kg"
+msgid "Change"
+msgstr "Ändern"
