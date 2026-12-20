@@ -3293,6 +3293,7 @@ impl OrqwaApp {
     /// go back to the surface the rider set in their profile. Returns the surface now in
     /// effect, named the same way.
     #[func]
+    #[allow(clippy::needless_pass_by_value)] // #[func] parameters are passed by value from Godot
     fn set_ride_surface(&mut self, surface: GString) -> GString {
         let chosen = Surface::from_name(&surface.to_string());
         if let Some(app) = self.app.as_mut() {
@@ -3308,7 +3309,7 @@ impl OrqwaApp {
         GString::from(
             self.app
                 .as_ref()
-                .map_or(Surface::default(), |app| app.ride_surface())
+                .map_or(Surface::default(), App::ride_surface)
                 .name(),
         )
     }
@@ -3394,6 +3395,7 @@ impl OrqwaApp {
     /// with. The names are those `profile()` uses, and the figures come from the same physics
     /// the ride runs on, so the settings screen shows what a choice really means.
     #[func]
+    #[allow(clippy::needless_pass_by_value)] // #[func] parameters are passed by value from Godot
     fn bike_physics(
         bike_type: GString,
         surface: GString,
@@ -3459,6 +3461,7 @@ impl OrqwaApp {
                 .unwrap_or(default)
         };
         let defaults = Profile::default();
+        let heart_rate_shares = shares(&data, "heart_rate_zones_pct");
         let profile = Profile {
             name: data
                 .get("name")
@@ -3470,10 +3473,7 @@ impl OrqwaApp {
             max_heart_rate: BeatsPerMinute(number("max_heart_rate_bpm", defaults.max_heart_rate.0)),
             calories: calorie_profile(&data),
             power_zones: Profile::sane_power_zones(&shares(&data, "power_zones_pct")),
-            heart_rate_zones: Profile::sane_heart_rate_zones(&shares(
-                &data,
-                "heart_rate_zones_pct",
-            )),
+            heart_rate_zones: Profile::sane_heart_rate_zones(&heart_rate_shares),
             default_difficulty: Percent(
                 number("default_difficulty_pct", defaults.default_difficulty.0).clamp(0.0, 100.0),
             ),

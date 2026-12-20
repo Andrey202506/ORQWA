@@ -22,6 +22,9 @@ signal quit_without_saving
 var _finish: Button = Button.new()
 var _home: Button = Button.new()
 var _quit: Button = Button.new()
+## The footer's Cancel is the menu's "Resume": Esc, Enter, Space and a click all go back to
+## the ride, and the dialog focuses it as it opens.
+var _resume: Button = Button.new()
 ## Asks before the recording is lost, as the ride settings' confirmation does.
 var _confirm_quit: ConfirmationDialog = ConfirmationDialog.new()
 
@@ -31,10 +34,8 @@ func _ready() -> void:
 	title = tr("Ride paused")
 	dialog_text = tr("The ride is paused: the clock, the video and the trainer wait.")
 	get_ok_button().hide()
-	# The footer's Cancel is the menu's "Resume", so Esc, Enter, Space and a click all go back
-	# to the ride, and the dialog focuses it as it opens.
-	cancel_button_text = tr("Resume")
-	UiTheme.navigation_button(get_cancel_button())
+	_resume = add_cancel_button(tr("Resume"))
+	UiTheme.navigation_button(_resume)
 	canceled.connect(_resumed)
 	confirmed.connect(_resumed)
 	min_size = Vector2i(420, 250)
@@ -102,7 +103,7 @@ func dismiss() -> void:
 func open() -> void:
 	dismiss()
 	UiScale.popup(self, Vector2i(420, 250))
-	get_cancel_button().grab_focus()
+	_resume.grab_focus()
 
 
 func _resumed() -> void:
