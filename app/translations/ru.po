@@ -1534,7 +1534,7 @@ msgstr "Скачивание · %d %%"
 
 #: app/scenes/group_rides_tab.gd app/ui/group_assistance.gd
 msgid "Drafting"
-msgstr "Drafting"
+msgstr "Драфт"
 
 #: app/scenes/group_rides_tab.gd
 msgid "Drafting off"
