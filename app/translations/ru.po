@@ -4712,7 +4712,7 @@ msgstr "Новую версию можно скачать на странице 
 
 #: app/ui/continuation_dialog.gd
 msgid "You haven't finished this course. Would you like to save your place?"
-msgstr "Курс не пройден. Сохранить вашу позицию?"
+msgstr "Курс не пройден. Сохранить, на чём вы остановились?"
 
 #: app/ui/moment_lines.gd
 msgid "You held that step right on target, nicely done!"
@@ -4936,7 +4936,7 @@ msgstr "плиток"
 
 #: app/ui/moment_lines.gd
 msgid "{distance} done and you're still going strong!"
-msgstr "{distance} позади, и вы всё ещё сильны!"
+msgstr "Уже {distance} позади — и вы всё ещё едете сильно!"
 
 #: app/ui/moment_lines.gd
 msgid "{distance} ridden."
