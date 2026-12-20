@@ -30,9 +30,9 @@ var _where: OptionButton = OptionButton.new()
 ## The course of each entry of `_where` after the first ("on its own").
 var _course_paths: PackedStringArray = PackedStringArray()
 var _overlay: CheckBox = CheckBox.new()
-	var _start_button: Button = Button.new()
-	## The bike, surface and position the workout will use, above Start (R343).
-	var _bike_line: BikeLine = BikeLine.new()
+var _start_button: Button = Button.new()
+## The bike, surface and position the workout will use, above Start (R343).
+var _bike_line: BikeLine = BikeLine.new()
 var _loading_bar: ProgressBar = ProgressBar.new()
 var _log: PreparationLog = PreparationLog.new()
 var _status: Label = Label.new()
