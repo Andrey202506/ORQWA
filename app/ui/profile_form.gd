@@ -192,7 +192,7 @@ func _init() -> void:
 			_calorie_age.value_changed.connect(_on_calorie_age_changed)
 		elif field is SpinBox:
 			(field as SpinBox).value_changed.connect(func(_value: float) -> void: changed.emit())
-		else:
+		elif field is OptionButton:
 			(field as OptionButton).item_selected.connect(func(_index: int) -> void: changed.emit())
 
 
