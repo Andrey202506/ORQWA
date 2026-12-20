@@ -56,17 +56,18 @@ func _bike_and_surface() -> void:
 	)
 	# The fat bike on gravel, ridden upright: the figures of the 2022-10-04 ride (R342).
 	var preset: Dictionary = OrqwaApp.bike_physics("fat", "gravel", "upright")
-	var crr: float = float(preset.get("crr", 0.0))
-	var cda: float = float(preset.get("cda_m2", 0.0))
-	var mass: float = float(preset.get("mass_kg", 0.0))
+	var crr: float = preset.get("crr", 0.0)
+	var cda: float = preset.get("cda_m2", 0.0)
+	var mass: float = preset.get("mass_kg", 0.0)
 	_check(
 		absf(crr - 0.013) < 0.0005 and cda > 0.45 and cda < 0.50 and mass == 16.0,
 		"the preset figures: Crr %.4f, CdA %.2f m², %.1f kg" % [crr, cda, mass]
 	)
 	var road: Dictionary = OrqwaApp.bike_physics("road", "asphalt", "middle")
+	var road_crr: float = road.get("crr", 0.0)
+	var road_cda: float = road.get("cda_m2", 0.0)
 	_check(
-		absf(float(road.get("crr", 0.0)) - 0.004) < 0.0001
-		and absf(float(road.get("cda_m2", 0.0)) - 0.32) < 0.0001,
+		absf(road_crr - 0.004) < 0.0001 and absf(road_cda - 0.32) < 0.0001,
 		"road on tarmac in the hoods stays the model R13 always had: %s" % road
 	)
 	# The figures reach the labels: a leftover `%` means the template was not filled in.

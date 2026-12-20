@@ -28,8 +28,11 @@ func _init() -> void:
 ## The rider's current choice, as the physics of the ride takes it. A bike with no weight of its
 ## own in the profile rides on the weight the preset suggests.
 func show_profile(profile: Dictionary) -> void:
+	var bike_key: String = profile.get("bike_type", "road")
+	var surface_key: String = profile.get("surface", "asphalt")
+	var position_key: String = profile.get("riding_position", "middle")
 	var bike: String = tr("Road bike")
-	match String(profile.get("bike_type", "road")):
+	match bike_key:
 		"gravel":
 			bike = tr("Gravel bike")
 		"mtb":
@@ -37,24 +40,20 @@ func show_profile(profile: Dictionary) -> void:
 		"fat":
 			bike = tr("Fat bike")
 	var surface: String = tr("Asphalt")
-	match String(profile.get("surface", "asphalt")):
+	match surface_key:
 		"gravel":
 			surface = tr("Gravel")
 		"dirt":
 			surface = tr("Dirt")
 	var position: String = tr("On the hoods")
-	match String(profile.get("riding_position", "middle")):
+	match position_key:
 		"low":
 			position = tr("On the drops")
 		"upright":
 			position = tr("Sitting upright")
-	var rider: float = float(profile.get("rider_mass_kg", 0.0))
-	var wheels: float = float(profile.get("bike_mass_kg", 0.0))
+	var rider: float = profile.get("rider_mass_kg", 0.0)
+	var wheels: float = profile.get("bike_mass_kg", 0.0)
 	if wheels <= 0.0:
-		var preset: Dictionary = OrqwaApp.bike_physics(
-			String(profile.get("bike_type", "road")),
-			String(profile.get("surface", "asphalt")),
-			String(profile.get("riding_position", "middle"))
-		)
-		wheels = float(preset.get("mass_kg", 0.0))
+		var preset: Dictionary = OrqwaApp.bike_physics(bike_key, surface_key, position_key)
+		wheels = preset.get("mass_kg", 0.0)
 	_line.text = tr("%s · %s · %s · %.0f + %.0f kg") % [bike, surface, position, rider, wheels]

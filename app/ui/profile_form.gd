@@ -301,9 +301,9 @@ func _update_bike_hint() -> void:
 	var preset: Dictionary = OrqwaApp.bike_physics(
 		BIKE_TYPES[_bike_type.selected], SURFACES[_surface.selected], RIDING_POSITIONS[_riding_position.selected]
 	)
-	_suggested_mass = float(preset.get("mass_kg", 0.0))
-	var crr: float = float(preset.get("crr", 0.0))
-	var cda: float = float(preset.get("cda_m2", 0.0))
+	_suggested_mass = preset.get("mass_kg", 0.0)
+	var crr: float = preset.get("crr", 0.0)
+	var cda: float = preset.get("cda_m2", 0.0)
 	_use_suggested_mass.text = tr("Use %.1f kg") % _suggested_mass
 	_bike_physics_hint.text = tr("Crr %.4f · CdA %.2f m²") % [crr, cda]
 	_bike_physics_hint.tooltip_text = tr(

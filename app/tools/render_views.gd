@@ -233,11 +233,9 @@ func _show_looks(orqwa: OrqwaApp, ride_screen: Control, options: Dictionary) -> 
 	var wanted: Dictionary = profile.duplicate()
 	wanted["gradient_colours"] = options.get("elevation", "plain") == "gradient"
 	wanted["map_style"] = "dark" if options.get("map", "coloured") == "dark" else "coloured"
-	wanted["bike_type"] = String(options.get("bike", profile.get("bike_type", "road")))
-	wanted["surface"] = String(options.get("surface", profile.get("surface", "asphalt")))
-	wanted["riding_position"] = String(
-		options.get("position", profile.get("riding_position", "middle"))
-	)
+	wanted["bike_type"] = options.get("bike", profile.get("bike_type", "road"))
+	wanted["surface"] = options.get("surface", profile.get("surface", "asphalt"))
+	wanted["riding_position"] = options.get("position", profile.get("riding_position", "middle"))
 	if wanted != profile:
 		ride_screen.call("_on_profile_changed", wanted)
 
