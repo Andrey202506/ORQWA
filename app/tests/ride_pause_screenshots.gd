@@ -21,6 +21,20 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 	ride._bar.pause_requested.emit()
 	await tree.create_timer(0.4).timeout
 	check.call(orqwa.is_paused() and ride._pause_banner.is_visible_in_tree(), "paused banner")
+	# The pause and its menu are one action, so the menu is what the rider sees (R342).
+	var menu: RidePauseMenu = ride.get("_menu")
+	check.call(menu.visible, "pausing opens the ride's menu")
+	check.call(
+		RemoteNavigation.topmost_window(main.get_window()) != main.get_window(), "the menu is on top"
+	)
+	viewport.get_texture().get_image().save_png(out.path_join("ride-pause-menu.png"))
+	menu.get_cancel_button().pressed.emit()
+	await tree.create_timer(0.4).timeout
+	check.call(not orqwa.is_paused(), "the menu's Resume goes on with the ride")
+	# The remote's pause waits without the menu: the banner alone, the controls under it.
+	ride._toggle_pause()
+	await tree.create_timer(0.4).timeout
+	check.call(orqwa.is_paused() and ride._pause_banner.is_visible_in_tree(), "banner alone")
 	check.call(RemoteNavigation.topmost_window(main.get_window()) == main.get_window(), "no menu")
 	viewport.get_texture().get_image().save_png(out.path_join("ride-paused-banner.png"))
 	main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)

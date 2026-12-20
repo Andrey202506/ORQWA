@@ -186,16 +186,49 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 	_check(not orqwa.is_paused(), "canceling quit leaves a running workout running")
 	var bar: RideBar = ride.get("_bar")
 	var settings: RideSettingsDialog = ride.get("_settings_dialog")
+	var menu: RidePauseMenu = ride.get("_menu")
 	var pause_button: Button = bar.get("_pause")
 	var gear: Button = bar.get("_settings")
 	var banner: Control = ride.get_node("%PauseBanner")
 	pause_button.pressed.emit()
 	await process_frame
 	_check(orqwa.is_paused() and banner.is_visible_in_tree(), "pause shows the banner")
-	_check(RemoteNavigation.topmost_window(root) == root, "pausing leaves the controls available")
+	_check(
+		menu.visible and RemoteNavigation.topmost_window(root) == menu,
+		"pausing opens the ride's menu"
+	)
+	_check(
+		menu.find_children("*", "Button", true, false).size() >= 4,
+		"the menu has the ways on: resume, finish, main menu, quit"
+	)
 	_check(banner.find_children("*", "Button").is_empty(), "the pause banner is status only")
+	# The destructive way out asks first, and the ride is still there when the rider says no.
+	var quit_button: Button = null
+	for node: Node in menu.find_children("*", "Button", true, false):
+		var button: Button = node as Button
+		if button != null and button.text == tr("Quit without saving"):
+			quit_button = button
+	_check(quit_button != null, "the menu names its destructive way out")
+	if quit_button != null:
+		quit_button.pressed.emit()
+		await process_frame
+		var ask: ConfirmationDialog = menu.get("_confirm_quit")
+		_check(ask.visible and orqwa.is_paused(), "quitting without saving asks first")
+		ask.get_cancel_button().pressed.emit()
+		await process_frame
+		_check(
+			not ask.visible and menu.visible and orqwa.is_paused(),
+			"saying no keeps the paused ride and its menu"
+		)
 	_cancel_quit(main, root)
 	_check(orqwa.is_paused() and banner.visible, "canceling quit preserves the paused workout")
+	# "Main menu" finishes and saves, so the ride belongs to History; the menu's "Resume" goes on.
+	menu.get_cancel_button().pressed.emit()
+	await process_frame
+	_check(
+		not menu.visible and not orqwa.is_paused() and not banner.is_visible_in_tree(),
+		"the menu's Resume closes it and goes on with the ride"
+	)
 	gear.pressed.emit()
 	await process_frame
 	_check(
@@ -236,12 +269,15 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 
 
 func _cancel_quit(main: Control, owner: Window) -> void:
+	# The confirmation goes over the window that is on top: over the ride when it runs, over the
+	# paused ride's menu when the rider stopped there on their way out.
+	var topmost: Window = RemoteNavigation.topmost_window(owner)
 	main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	var dialog: AcceptDialog = main.get("_quit_dialog")
 	_check(dialog != null and dialog.visible, "window close asks about the unsaved workout")
 	if dialog == null:
 		return
-	_check(dialog.get_parent() == owner, "quit confirmation opens over the current window")
+	_check(dialog.get_parent() == topmost, "quit confirmation opens over the topmost window")
 	_check(dialog.get_ok_button().has_focus(), "quit confirmation focuses Cancel")
 	main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	var same_dialog: AcceptDialog = main.get("_quit_dialog")
