@@ -14,19 +14,19 @@ static func check(tree: SceneTree, verify: Callable) -> void:
 	app.group_started.emit(false, true)
 	for frame: int in range(4):
 		await tree.process_frame
-	ride._group_window.popup_centered(Vector2i(980, 600))
+	ride._cards.window.popup_centered(Vector2i(980, 600))
 	app.group_returned.emit()
 	for frame: int in range(4):
 		await tree.process_frame
 	verify.call(start.visible and not ride.visible, "ending the activity returns to the start page")
 	verify.call(start._tabs.current_tab == StartPage.Tab.GROUP_RIDES, "the group lobby is selected")
-	verify.call(not ride._group_window.visible, "the previous ride's group window closes")
+	verify.call(not ride._cards.window.visible, "the previous ride's group window closes")
 	verify.call(ride._finished, "ride input and presentation stop in the lobby")
 	app.group_started.emit(false, true)
 	for frame: int in range(4):
 		await tree.process_frame
 	verify.call(ride.visible and not ride._finished, "a new group start opens a fresh ride")
-	var group: GroupRidesTab = ride._group_controls
+	var group: GroupRidesTab = ride._cards.controls
 	group._show_status({"phase": "riding", "host": true})
 	verify.call(group._end_activity.visible, "the organizer can end the activity for everyone")
 	group._show_status({"phase": "riding", "host": false})
@@ -232,11 +232,11 @@ static func _capture_ride_window(
 	start.hide()
 	ride.show()
 	ride.set_process(false)
-	ride._group_controls.set_process(false)
-	UiScale.popup(ride._group_window, Vector2i(980, 600))
-	ride._group_controls._show_status(status)
+	ride._cards.controls.set_process(false)
+	UiScale.popup(ride._cards.window, Vector2i(980, 600))
+	ride._cards.controls._show_status(status)
 	await _settle(tree)
-	var scroll: ScrollContainer = ride._group_controls.get_parent()
+	var scroll: ScrollContainer = ride._cards.controls.get_parent()
 	scroll.scroll_vertical = 100000
 	await _settle(tree)
 	await tree.create_timer(0.15).timeout
@@ -249,7 +249,7 @@ static func _capture_ride_window(
 	for index: int in range(1, mini(3, roster.size())):
 		roster[index]["away"] = true
 		roster[index]["away_s"] = 12.0 + 30.0 * index
-	ride._group_controls._show_status(away)
+	ride._cards.controls._show_status(away)
 	await _settle(tree)
 	scroll.scroll_vertical = 0
 	await _settle(tree)
@@ -257,7 +257,7 @@ static func _capture_ride_window(
 	tree.root.get_texture().get_image().save_png(
 		out.path_join("group-away-window-" + locale + ".png")
 	)
-	ride._group_window.hide()
+	ride._cards.window.hide()
 	ride.hide()
 	ride.set_process(true)
 	start.show()

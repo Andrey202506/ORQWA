@@ -97,14 +97,16 @@ static func capture(main: Control, out: String) -> void:
 	world.set_camera(0)
 	# The request to organize the ride, over the ride (#424).
 	var roster: Array = [{"name": "Alex", "organizer": true}, {"name": "Sam", "me": true}]
-	ride._show_group({"phase": "riding", "roster": roster, "handover_offer": true})
+	ride._cards.show_group({"phase": "riding", "roster": roster, "handover_offer": true})
 	for frame: int in range(5):
 		await tree.process_frame
 	root.get_texture().get_image().save_png(out.path_join("group-offer.png"))
 	root.get_texture().get_image().save_jpg(out.path_join("group-offer.jpg"), 0.82)
 	print("saved group-offer")
 	# In voice: the microphone in the bar, off here, and voice volume in the settings (R194).
-	ride._show_group({"phase": "riding", "roster": roster, "voice": true, "microphone": false})
+	ride._cards.show_group(
+		{"phase": "riding", "roster": roster, "voice": true, "microphone": false}
+	)
 	ride._open_settings()
 	var settings: RideSettingsDialog = ride._settings_dialog
 	settings._options.show_voice(true, 60.0)
@@ -117,12 +119,12 @@ static func capture(main: Control, out: String) -> void:
 	# Voice moved to headphones plugged in: asked again over the ride (R194).
 	var moved: Dictionary = {"phase": "riding", "roster": roster, "voice": true}
 	moved.merge({"microphone": true, "output_name": "AirPods Pro", "ask_listening": true})
-	ride._show_group(moved)
+	ride._cards.show_group(moved)
 	for frame: int in range(5):
 		await tree.process_frame
 	root.get_texture().get_image().save_jpg(out.path_join("group-voice-moved-ride.jpg"), 0.82)
 	print("saved group-voice-moved-ride")
-	ride._show_group({"phase": "riding", "roster": roster})
+	ride._cards.show_group({"phase": "riding", "roster": roster})
 	# The group's window during the ride: riders beside voice and the workout (R196).
 	var friend: Dictionary = {"ready": true, "me": false, "present": true}
 	var alex: Dictionary = friend.duplicate()
@@ -146,18 +148,18 @@ static func capture(main: Control, out: String) -> void:
 		"roster":
 		[{"id": 0, "name": "Rider", "ready": true, "me": true, "organizer": true}, alex, mia],
 	}
-	ride._group_controls.set_process(false)
-	UiScale.popup(ride._group_window, Vector2i(980, 600))
+	ride._cards.controls.set_process(false)
+	UiScale.popup(ride._cards.window, Vector2i(980, 600))
 	for frame: int in range(3):
 		await tree.process_frame
-	ride._group_controls._show_status(window)
+	ride._cards.controls._show_status(window)
 	for frame: int in range(5):
 		await tree.process_frame
 	root.get_texture().get_image().save_png(out.path_join("group-window.png"))
 	root.get_texture().get_image().save_jpg(out.path_join("group-window.jpg"), 0.82)
 	print("saved group-window")
-	ride._group_window.hide()
-	ride._show_group({"phase": "riding", "roster": roster})
+	ride._cards.window.hide()
+	ride._cards.show_group({"phase": "riding", "roster": roster})
 	if root.size.y < 800:
 		var scroll: ScrollContainer = ride.get_node("RightColumnScroll")
 		scroll.scroll_vertical = 100000

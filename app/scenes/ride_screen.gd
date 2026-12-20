@@ -22,17 +22,11 @@ const MUSIC_KEYS: Dictionary[Key, Array] = {
 }
 # i18n-end
 const TOAST_SECONDS: float = 4.0
-## How far above the window's bottom the request to organize the ride sits: over the controls.
-const OFFER_BOTTOM: float = 96.0
 ## The frame-time budget of every preset (R43): 60 fps, with some slack; held below it this
 ## long, a lower preset is suggested once per ride.
 const FRAME_BUDGET_S: float = 1.0 / 60.0 * PerformanceMeter.SLACK
 const SLOW_FOR_S: float = 10.0
 const METERS_PER_FOOT: float = 0.3048
-## How often the workout chart is redrawn: samples come once a second.
-const CHART_EVERY_S: float = 1.0
-## The workout chart spans at least this long at first, so its start is not stretched.
-const CHART_MIN_S: float = 600.0
 
 var _orqwa: OrqwaApp
 var _world: RideWorld
@@ -56,34 +50,18 @@ var _saved: bool = false
 var _toast_left: float = 0.0
 ## The moments of the ride (R124).
 var _moment_card: MomentCard = MomentCard.new()
-var _chime: MomentChime = MomentChime.new()
 ## Simulated rides (fake trainer): speed, jumps on map and profile, free camera (#53).
 var _bar: RideBar = RideBar.new()
 var _cameras: RideCameraControls = RideCameraControls.new()
-## The group ride's riders, voice, shared workout and leaving (R180), at least as large as the
-## ride's settings, in two columns (R196).
-var _group_window: AcceptDialog = AcceptDialog.new()
-var _offer: GroupOfferCard = GroupOfferCard.new()
-## Asks how the rider listens once voice moved to another output by itself (R194).
-var _listen: GroupListenCard = GroupListenCard.new()
-## Asked to organize the group ride and not yet answered (#424).
-var _offer_pending: bool = false
-var _offered: bool = false
-var _group_controls: GroupRidesTab = GroupRidesTab.new()
+## The group ride's window, its offer, the listening card and the chime (R180, R194, #424).
+var _cards: RideGroupCards = RideGroupCards.new()
 var _simulating: bool = false
 var _jumps: RideJumps = RideJumps.new()
 ## The workout being ridden (`WorkoutsTab.workout()`), empty on a plain ride.
 var _workout: Dictionary = {}
 var _workout_panel: WorkoutPanel = WorkoutPanel.new()
-## A workout on its own: no world behind the screen, a chart instead of map and profile.
-var _backdrop: ColorRect = ColorRect.new()
-var _chart_panel: PanelContainer = PanelContainer.new()
-var _chart: RideChart = RideChart.new()
-## The live chart's legend by series, each key showing or hiding its line (R322).
-var _legend: Dictionary[String, Button] = {}
-var _chart_left: float = 0.0
-## A structured workout's steps above the chart, the part done dimmed.
-var _plan_chart: WorkoutChart = WorkoutChart.new()
+## The chart of a workout on its own: the backdrop, panel, series, legend keys and plan (R58).
+var _charts: RideCharts = RideCharts.new()
 ## The overlay (R55): only the HUD and the workout, the rest of the screen hidden meanwhile.
 var _overlay_hud: OverlayHud = OverlayHud.new()
 var _hidden_by_overlay: Array[Control] = []
@@ -126,7 +104,7 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_orqwa.group_connection.connect(func(n: Dictionary) -> void: _tell.callv(GroupNotices.card(n)))
 	_orqwa.failed.connect(_on_failed)
 	_orqwa.control_requested.connect(_on_control_requested)
-	_group_controls.bind(orqwa)
+	_cards.bind(orqwa)
 
 
 ## Prepares the screen for a new ride on the loaded route with `options` in effect.
@@ -149,15 +127,11 @@ func begin(options: Dictionary) -> void:
 	_bar.folded = _orqwa.ride_bar_folded()
 	_workout = options.get("workout", {})
 	var on_its_own: bool = not _workout.is_empty() and not options.get("on_course", false)
-	_backdrop.visible = on_its_own
+	_charts.begin(on_its_own)
 	_cameras.begin(not on_its_own and not _orqwa.riding_along_video())
-	_chart_panel.visible = on_its_own
-	_chart.set_series(PackedVector2Array(), PackedVector2Array(), PackedVector2Array())
-	_show_legend(PackedVector2Array(), PackedVector2Array())
-	_chart_left = 0.0
 	# Heart-rate zones span half the maximum to the maximum: the chart shows all of them.
 	var max_heart_rate: float = _orqwa.profile().get("max_heart_rate_bpm", 185.0)
-	_chart.heart_rate_range = Vector2(max_heart_rate * 0.5, max_heart_rate)
+	_charts.chart.heart_rate_range = Vector2(max_heart_rate * 0.5, max_heart_rate)
 	AuthoredWorld.show_credits(get_node("Attribution") as Label, _orqwa, not on_its_own)
 	for panel: Control in [%Minimap.get_parent(), %Profile.get_parent().get_parent()]:
 		panel.visible = not on_its_own
@@ -210,7 +184,7 @@ func _ready() -> void:
 	var opaque: StyleBoxFlat = UiTheme.panel()
 	opaque.bg_color = Color(0.1, 0.11, 0.12)
 	map_panel.add_theme_stylebox_override("panel", opaque)
-	_build_backdrop()
+	_charts.build(self)
 	_workout_panel.hide()
 	($HudColumn as VBoxContainer).add_child(_workout_panel)
 	(%RightColumn as VBoxContainer).add_child(_climb_panel)
@@ -236,8 +210,6 @@ func _ready() -> void:
 	_bar.grow_horizontal = Control.GROW_DIRECTION_END
 	_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_bar.settings_requested.connect(_open_settings)
-	_bar.group_requested.connect(func() -> void: UiScale.popup(_group_window, Vector2i(980, 600)))
-	_bar.microphone_requested.connect(_group_controls.toggle_microphone)
 	_bar.overlay_requested.connect(func() -> void: overlay_requested.emit(true))
 	_bar.fullscreen_requested.connect(fullscreen_requested.emit)
 	_bar.back_requested.connect(closed.emit)
@@ -246,22 +218,7 @@ func _ready() -> void:
 	add_child(_bar)
 	_cameras.attach(self, _bar, _show_toast)
 	($HudColumn as VBoxContainer).add_child(_assistance)
-	_build_group_window()
-	# Above the control bar, where it covers neither the HUD, the moments nor the map.
-	_offer.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_offer.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_offer.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_offer.offset_top = -OFFER_BOTTOM
-	_offer.offset_bottom = -OFFER_BOTTOM
-	_offer.answered.connect(_answer_offer)
-	add_child(_offer)
-	_listen.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_listen.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_listen.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_listen.answered.connect(
-		func(speakers: bool) -> void: _orqwa.group_voice_echo_prevention(speakers)
-	)
-	add_child(_listen)
+	_cards.build(self, _bar, is_overlay)
 	_overlay_hud.hide()
 	_overlay_hud.leave_requested.connect(func() -> void: overlay_requested.emit(false))
 	_overlay_hud.zoom_requested.connect(overlay_zoom_requested.emit)
@@ -275,8 +232,7 @@ func _ready() -> void:
 	_menu.main_menu_requested.connect(_on_menu_main_menu)
 	_menu.quit_without_saving.connect(_on_abort_requested)
 	add_child(_moment_card)
-	_moment_card.shown.connect(func(_text: String) -> void: _play_chime())
-	add_child(_chime)
+	_moment_card.shown.connect(func(_text: String) -> void: _cards.play_chime())
 	add_child(_overlay_hud)
 
 
@@ -336,7 +292,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if _orqwa != null:
-		_show_group(_orqwa.group_status())
+		_cards.show_group(_orqwa.group_status())
 		_sound.update(_orqwa, visible and not _finished)
 	if _toast_left > 0.0:
 		_toast_left -= delta
@@ -364,18 +320,17 @@ func _process(delta: float) -> void:
 	_hud.show_values(metrics, state["watts_per_kg"], state["power_zone"], details)
 	var zones: Dictionary = state["metric_zones"]
 	_hud.show_zones(zones)
-	_chart.heart_rate_target = _workout_panel.show_state(state["workout"], state["heart_rate"])
-	if _chart_panel.visible:
-		_chart_left -= delta
-		if _chart_left <= 0.0:
-			_chart_left = CHART_EVERY_S
-			_plan_chart.progress_s = _workout_elapsed(state)
-			var chart: Dictionary = _orqwa.ride_chart(600)
-			var power: PackedVector2Array = chart["power"]
-			var heart_rate: PackedVector2Array = chart["heart_rate"]
-			var cadence: PackedVector2Array = chart["cadence"]
-			_chart.set_series(PackedVector2Array(), power, heart_rate, cadence)
-			_show_legend(heart_rate, cadence)
+	_charts.chart.heart_rate_target = _workout_panel.show_state(
+		state["workout"], state["heart_rate"]
+	)
+	if _charts.tick(delta):
+		_charts.plan_chart.progress_s = _workout_elapsed(state)
+		var chart: Dictionary = _orqwa.ride_chart(600)
+		var power: PackedVector2Array = chart["power"]
+		var heart_rate: PackedVector2Array = chart["heart_rate"]
+		var cadence: PackedVector2Array = chart["cadence"]
+		_charts.chart.set_series(PackedVector2Array(), power, heart_rate, cadence)
+		_charts.show_legend(heart_rate, cadence)
 	if not state.has("x"):
 		return
 	var grade: float = state["grade"]
@@ -409,7 +364,7 @@ func _show_assistance(state: Dictionary) -> void:
 	_assistance.show_feedback(feedback)
 	# Narrow windows leave little room between the HUD and the requests over the ride.
 	var effects: Rect2 = _assistance.get_global_rect()
-	for card: Control in [_offer, _listen]:
+	for card: Control in _cards.cards():
 		if not card.visible:
 			continue
 		var left: float = (size.x - card.size.x) * 0.5
@@ -513,16 +468,16 @@ func _on_workout_changed(workout: Dictionary) -> void:
 ## A structured workout's steps over the chart, its time axis as long as the workout.
 func _show_plan(ftp: float) -> void:
 	var plan: Dictionary = _workout.get("plan", {})
-	_plan_chart.visible = not plan.is_empty()
-	_chart.min_duration = CHART_MIN_S
-	_chart.power_range = Vector2.ZERO
+	_charts.plan_chart.visible = not plan.is_empty()
+	_charts.chart.min_duration = RideCharts.CHART_MIN_S
+	_charts.chart.power_range = Vector2.ZERO
 	if plan.is_empty():
 		return
 	var steps: Array = plan["steps"]
-	_plan_chart.set_steps(steps, ftp)
+	_charts.plan_chart.set_steps(steps, ftp)
 	var duration: float = plan["duration_s"]
-	_chart.min_duration = duration
-	_chart.power_range = Vector2(0.0, _plan_chart.top_w())
+	_charts.chart.min_duration = duration
+	_charts.chart.power_range = Vector2(0.0, _charts.plan_chart.top_w())
 
 
 ## Time into a structured workout: ahead of the ride's once steps were skipped (#139).
@@ -558,7 +513,7 @@ func _on_profile_changed(profile: Dictionary) -> void:
 		_minimap.set_map(_orqwa.minimap_mesh())
 	_profile.gradient_colours = profile.get("gradient_colours", false)
 	var max_heart_rate: float = profile.get("max_heart_rate_bpm", 185.0)
-	_chart.heart_rate_range = Vector2(max_heart_rate * 0.5, max_heart_rate)
+	_charts.chart.heart_rate_range = Vector2(max_heart_rate * 0.5, max_heart_rate)
 	var ftp: float = profile.get("ftp_w", 200.0)
 	var plans: Array = _orqwa.workouts()
 	_settings_dialog.configure_workout(_orqwa.heart_rate_zones(), ftp, plans)
@@ -595,61 +550,6 @@ func _on_abort_requested() -> void:
 	_orqwa.abort_ride()
 	stop_presentation()
 	closed.emit()
-
-
-func _build_backdrop() -> void:
-	_backdrop.color = Color(0.07, 0.08, 0.1)
-	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_backdrop.hide()
-	add_child(_backdrop)
-	move_child(_backdrop, 0)
-	# Between the HUD and the workout panel, from the top down to the buttons.
-	_chart_panel.anchor_right = 1.0
-	_chart_panel.anchor_bottom = 1.0
-	_chart_panel.offset_left = 308.0
-	_chart_panel.offset_right = -398.0
-	_chart_panel.offset_top = 24.0
-	_chart_panel.offset_bottom = -92.0
-	_chart.min_duration = CHART_MIN_S
-	_chart_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var rows: VBoxContainer = VBoxContainer.new()
-	var legend: HBoxContainer = HBoxContainer.new()
-	legend.add_theme_constant_override("separation", 16)
-	# i18n-begin
-	for entry: Array in [
-		["power", "Power", UiTheme.POWER_COLOR],
-		["heart_rate", "Heart rate", UiTheme.HEART_RATE_COLOR],
-		["cadence", "Cadence", UiTheme.CADENCE_COLOR],
-	]:
-		# i18n-end
-		var series: String = entry[0]
-		var key_name: String = entry[1]
-		var key_color: Color = entry[2]
-		# The choice holds for later rides until ORQWA closes.
-		var key: Button = _chart.legend_key(series, key_name, key_color)
-		_legend[series] = key
-		legend.add_child(key)
-	rows.add_child(legend)
-	# A structured workout's steps lie behind the power and heart rate, on the same scales.
-	var area: Control = Control.new()
-	area.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	for chart: Control in [_plan_chart, _chart]:
-		chart.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		area.add_child(chart)
-	_plan_chart.modulate = Color(1, 1, 1, 0.4)
-	_plan_chart.hide()
-	rows.add_child(area)
-	_chart_panel.add_child(rows)
-	_chart_panel.hide()
-	add_child(_chart_panel)
-	move_child(_chart_panel, 1)
-
-
-## Keys only for what a sensor measures so far; power always comes from the trainer.
-func _show_legend(heart_rate: PackedVector2Array, cadence: PackedVector2Array) -> void:
-	_legend["heart_rate"].visible = not heart_rate.is_empty()
-	_legend["cadence"].visible = not cadence.is_empty()
 
 
 ## On a course the right column holds the map, profile, climb and riders: the workout follows
@@ -725,8 +625,8 @@ func _fit_navigation() -> void:
 	)
 	_hud.fit_height(maxf(size.y - 110.0 - hud_reserved, 160.0))
 	hud_column.size.x = maxf(260.0, hud_column.get_combined_minimum_size().x)
-	_chart_panel.offset_left = hud_column.position.x + hud_column.size.x + 24.0
-	_chart_panel.offset_right = -($RightColumnScroll as Control).size.x - 48.0
+	_charts.panel.offset_left = hud_column.position.x + hud_column.size.x + 24.0
+	_charts.panel.offset_right = -($RightColumnScroll as Control).size.x - 48.0
 	var column: VBoxContainer = %RightColumn
 	var map: Control = _minimap.get_parent()
 	var profile_height: float = 58.0 if size.y >= 720.0 else 36.0
@@ -787,82 +687,15 @@ func _tell(
 ) -> void:
 	if visible and not _finished and not line.is_empty() and is_overlay():
 		_overlay_hud.tell(line if bar.is_empty() else bar)
-		_play_chime()
+		_cards.play_chime()
 	elif visible and not _finished:
 		_moment_card.tell(figure, line, accent, heads_up, live)
-
-
-func _build_group_window() -> void:
-	_group_controls.compact = true
-	_group_window.theme = UiTheme.build()
-	_group_window.title = tr("Group ride")
-	_group_window.ok_button_text = tr("Done")
-	_group_window.min_size = Vector2i(860, 480)
-	var leave: Button = _group_window.add_button(tr("Leave group"), false, "leave")
-	UiTheme.danger_button(leave)
-	_group_window.custom_action.connect(
-		func(_action: StringName) -> void:
-			_group_window.hide()
-			_orqwa.group_leave()
-	)
-	_group_window.add_child(UiTheme.scrolling(_group_controls))
-	add_child(_group_window)
-	# Delayed connection warnings and live status must not move the window under the rider.
-	WindowBounds.attach(_group_window).fit_contents = false
-
-
-## The group's button while in a group (#431), and a request to organize the ride (#424) until
-## answered or withdrawn; the overlay is too small for it.
-func _show_group(status: Dictionary) -> void:
-	var phase: String = status.get("phase", "idle")
-	_bar.show_group(phase != "idle")
-	var voice: bool = status.get("voice", false)
-	var microphone: bool = status.get("microphone", false)
-	_bar.show_microphone(voice, microphone)
-	_show_listen(status)
-	var consent: String = status.get("fallback_consent", "")
-	var standby: bool = status.get("standby_offer", false) and consent.is_empty()
-	var offered: bool = status.get("handover_offer", false) or standby
-	if offered != _offered:
-		_offered = offered
-		_offer_pending = offered
-		if offered:
-			var reach: String = status.get("reachability", "")
-			_offer.show_offer(
-				GroupNotices.organizer(status), _group_controls.reach_warning(reach, false), standby
-			)
-			_play_chime()
-	_offer.visible = _offer_pending and not is_overlay()
-
-
-## Over the ride while the group's panel is closed, above an offer to organize if one shows.
-func _show_listen(status: Dictionary) -> void:
-	var ask: bool = status.get("ask_listening", false) and not _group_window.visible
-	if ask and not _listen.visible and not is_overlay():
-		var output: String = status.get("output_name", "")
-		_listen.ask(output)
-	if not ask or is_overlay():
-		_listen.hide()
-	var bottom: float = OFFER_BOTTOM + (_offer.size.y + 12.0 if _offer.visible else 0.0)
-	_listen.offset_top = -bottom
-	_listen.offset_bottom = -bottom
-
-
-func _answer_offer(accept: bool) -> void:
-	_offer_pending = false
-	_orqwa.group_handover_answer(accept)
-
-
-## The chime of a moment, unless the app's sounds are off (R125).
-func _play_chime() -> void:
-	if _orqwa.sounds():
-		_chime.play()
 
 
 ## Suggests a lower graphics preset when the ride stays below 60 fps (R43). Simulated rides
 ## are left alone: they are for trying courses out.
 func _watch_frame_time(delta: float) -> void:
-	if _budget_noted or _simulating or _orqwa.riding_along_video() or _backdrop.visible:
+	if _budget_noted or _simulating or _orqwa.riding_along_video() or _charts.backdrop.visible:
 		return
 	_frame_time = lerpf(_frame_time if _frame_time > 0.0 else delta, delta, 0.05)
 	_slow_for = _slow_for + delta if _frame_time > FRAME_BUDGET_S else 0.0
@@ -1037,7 +870,7 @@ func stop_presentation() -> void:
 	_menu.dismiss()
 	_settings_dialog.dismiss()
 	_continuation_dialog.hide()
-	_group_window.hide()
+	_cards.window.hide()
 	_assistance.show_feedback({})
 	_moment_card.clear()
 	_bar.show_pause(false)

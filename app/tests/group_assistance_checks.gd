@@ -111,13 +111,13 @@ static func check(tree: SceneTree, verify: Callable) -> void:
 	ride._show_assistance(state)
 	verify.call(indicator.visible, "main view restores current active effects")
 	ride._hud.show_layout(app.hud_layout(false))
-	ride._offer.show_offer("Alex", "")
+	ride._cards.offer.show_offer("Alex", "")
 	await tree.process_frame
 	await tree.process_frame
 	ride._show_assistance(state)
 	await tree.process_frame
 	verify.call(
-		not indicator.get_global_rect().intersects(ride._offer.get_global_rect()),
+		not indicator.get_global_rect().intersects(ride._cards.offer.get_global_rect()),
 		"organizer offers do not cover assistance"
 	)
 	main.free()

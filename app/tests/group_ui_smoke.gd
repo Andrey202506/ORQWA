@@ -37,8 +37,8 @@ func _voice_failures() -> void:
 	var app: OrqwaApp = main.get_node("Orqwa")
 	var ride: RideScreen = main.get_node("RideScreen")
 	var history: FailureDetails = main.get("_failures")
-	var voice: GroupVoiceControls = ride._group_controls._voice_controls
-	ride._group_window.popup_centered(Vector2i(980, 600))
+	var voice: GroupVoiceControls = ride._cards.controls._voice_controls
+	ride._cards.window.popup_centered(Vector2i(980, 600))
 	await process_frame
 	var dialog: GroupVoiceDialog = voice._dialog
 	dialog.ask_join()
@@ -54,7 +54,7 @@ func _voice_failures() -> void:
 		"the shared history retains the original technical cause"
 	)
 	dialog.hide()
-	ride._group_window.hide()
+	ride._cards.window.hide()
 	history._toggle.button_pressed = true
 	_check(history._panel.visible, "standard technical details explain the failed voice join")
 	history._dismiss.pressed.emit()
@@ -937,35 +937,35 @@ func _organizer_offer() -> void:
 	root.add_child(main)
 	await process_frame
 	var ride: RideScreen = main.get_node("RideScreen")
-	var card: GroupOfferCard = ride._offer
+	var card: GroupOfferCard = ride._cards.offer
 	var group: Button = ride._bar._group
 	var roster: Array = [{"name": "Alex", "organizer": true}, {"name": "Sam", "me": true}]
-	ride._show_group({"phase": "idle"})
+	ride._cards.show_group({"phase": "idle"})
 	_check(not group.visible and not card.visible, "nothing of the group outside one")
-	ride._show_group({"phase": "riding", "roster": roster})
+	ride._cards.show_group({"phase": "riding", "roster": roster})
 	_check(group.visible and not card.visible, "in a group its button, and no request")
 	var offer: Dictionary = {
 		"phase": "riding", "roster": roster, "handover_offer": true, "reachability": "strict"
 	}
-	ride._show_group(offer)
+	ride._cards.show_group(offer)
 	_check(card.visible and "Alex" in card._title.text, "the request comes over the ride")
 	ride.show()
 	for frame: int in range(3):
 		await process_frame
-	var bottom: float = ride.size.y - RideScreen.OFFER_BOTTOM
+	var bottom: float = ride.size.y - RideGroupCards.OFFER_BOTTOM
 	_check(
 		card.size.y < 360 and absf(card.get_rect().end.y - bottom) < 1.0,
 		"as tall as its lines, above the controls: %s" % card.get_rect()
 	)
 	_check(card._warning.visible, "with the warning about reaching the rider")
-	ride._show_group({"phase": "riding", "roster": roster})
+	ride._cards.show_group({"phase": "riding", "roster": roster})
 	_check(not card.visible, "a withdrawn request goes")
-	ride._show_group({"phase": "riding", "roster": roster, "standby_offer": true})
+	ride._cards.show_group({"phase": "riding", "roster": roster, "standby_offer": true})
 	_check(
 		card.visible and card._accept.text == "Stand in as organizer",
 		"a request to stand in comes over the ride too"
 	)
-	ride._show_group(
+	ride._cards.show_group(
 		{"phase": "riding", "roster": roster, "standby_offer": true, "fallback_consent": "42"}
 	)
 	_check(not card.visible, "an unanswered lobby dialog has no duplicate ride request")

@@ -121,7 +121,7 @@ func _idle_pointer() -> void:
 ## Embedded windows can keep the main window focused and receive all its mouse input.
 func _dialogs(main: Control) -> void:
 	var ride: RideScreen = main.get_node("RideScreen")
-	var dialog: AcceptDialog = ride._group_window
+	var dialog: AcceptDialog = ride._cards.window
 	ride._bar.group_requested.emit()
 	await _settle()
 	_check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "the group dialog restores the pointer")

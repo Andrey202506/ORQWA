@@ -723,7 +723,7 @@ msgstr ""
 msgid "By gradient: green down, yellow flat, red up"
 msgstr ""
 
-#: app/scenes/devices_tab.gd app/scenes/history_screen.gd app/scenes/ride_screen.gd app/ui/ride_devices.gd app/ui/workout_editor.gd core/orqwa-app/src/hud.rs
+#: app/scenes/devices_tab.gd app/scenes/history_screen.gd app/ui/ride_charts.gd app/ui/ride_devices.gd app/ui/workout_editor.gd core/orqwa-app/src/hud.rs
 msgid "Cadence"
 msgstr ""
 
@@ -1487,7 +1487,7 @@ msgstr ""
 msgid "Distance"
 msgstr ""
 
-#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/ride_screen.gd app/scenes/ride_summary_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd
+#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/ride_summary_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd app/ui/ride_group_cards.gd
 msgid "Done"
 msgstr ""
 
@@ -2055,7 +2055,7 @@ msgstr ""
 msgid "Group ended"
 msgstr ""
 
-#: app/scenes/ride_screen.gd
+#: app/ui/ride_group_cards.gd
 msgid "Group ride"
 msgstr ""
 
@@ -2111,7 +2111,7 @@ msgstr ""
 msgid "Headphones"
 msgstr ""
 
-#: app/scenes/devices_tab.gd app/scenes/history_screen.gd app/scenes/ride_screen.gd app/ui/ride_devices.gd app/ui/workout_options.gd app/ui/workout_panel.gd core/orqwa-app/src/hud.rs
+#: app/scenes/devices_tab.gd app/scenes/history_screen.gd app/ui/ride_charts.gd app/ui/ride_devices.gd app/ui/workout_options.gd app/ui/workout_panel.gd core/orqwa-app/src/hud.rs
 msgid "Heart rate"
 msgstr ""
 
@@ -2387,7 +2387,7 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-#: app/scenes/group_rides_tab.gd app/scenes/ride_screen.gd
+#: app/scenes/group_rides_tab.gd app/ui/ride_group_cards.gd
 msgid "Leave group"
 msgstr ""
 
@@ -3151,7 +3151,7 @@ msgstr ""
 msgid "Position on the route"
 msgstr ""
 
-#: app/scenes/history_screen.gd app/scenes/ride_screen.gd app/ui/workout_editor.gd app/ui/workout_options.gd core/orqwa-app/src/hud.rs
+#: app/scenes/history_screen.gd app/ui/ride_charts.gd app/ui/workout_editor.gd app/ui/workout_options.gd core/orqwa-app/src/hud.rs
 msgid "Power"
 msgstr ""
 

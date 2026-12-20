@@ -10,9 +10,9 @@ static func check(tree: SceneTree, app: OrqwaApp, verify: Callable, tag: String)
 	tree.root.add_child(ride)
 	ride.bind(app, null)
 	ride.set_process(false)
-	var group: GroupRidesTab = ride._group_controls
+	var group: GroupRidesTab = ride._cards.controls
 	group.set_process(false)
-	var panel: AcceptDialog = ride._group_window
+	var panel: AcceptDialog = ride._cards.window
 	var scroll: ScrollContainer = group.get_parent() as ScrollContainer
 	for room: Vector2 in [Vector2(1600, 900), Vector2(1280, 720), UiScale.MIN_WINDOW_SIZE]:
 		tree.root.size = Vector2i(room * tree.root.content_scale_factor)
