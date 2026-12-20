@@ -254,7 +254,7 @@ msgstr "+%d ранее"
 
 #: app/scenes/courses_tab.gd
 msgid "1. Import the GPX route of the ride shown in the video."
-msgstr "1. Импортируйте GPX-маршрут поездки, которая показана в видео."
+msgstr "1. Импортируйте GPX-маршрут заезда, показанный в видео."
 
 #: app/ui/workout_options.gd
 msgid "2 × 8-minute test"
