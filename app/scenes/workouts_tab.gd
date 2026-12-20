@@ -11,6 +11,8 @@ extends HBoxContainer
 signal start_requested(workout: Dictionary, course_path: String)
 ## The course data asked for with `prepare()` is ready; its scene must be prepared next.
 signal ready_to_start
+## The rider asked, from the line above Start, to change the bike, the surface or the position.
+signal profile_change_requested
 
 ## The workout's side of the page takes this many times the start panel's share of its width.
 const WORKOUT_SHARE: float = 1.8
@@ -28,7 +30,9 @@ var _where: OptionButton = OptionButton.new()
 ## The course of each entry of `_where` after the first ("on its own").
 var _course_paths: PackedStringArray = PackedStringArray()
 var _overlay: CheckBox = CheckBox.new()
-var _start_button: Button = Button.new()
+	var _start_button: Button = Button.new()
+	## The bike, surface and position the workout will use, above Start (R343).
+	var _bike_line: BikeLine = BikeLine.new()
 var _loading_bar: ProgressBar = ProgressBar.new()
 var _log: PreparationLog = PreparationLog.new()
 var _status: Label = Label.new()
@@ -45,6 +49,7 @@ var _planned_note: Label = Label.new()
 
 func bind(orqwa: OrqwaApp) -> void:
 	_orqwa = orqwa
+	_bike_line.show_profile(orqwa.profile())
 	_orqwa.route_loaded.connect(_on_route_loaded)
 	_orqwa.loading_progress.connect(_on_loading_progress)
 	_orqwa.world_ready.connect(_on_world_ready)
@@ -57,6 +62,8 @@ func bind(orqwa: OrqwaApp) -> void:
 
 ## Brings the rider's zones and the course list up to date, e.g. after another rider was chosen.
 func refresh() -> void:
+	if _orqwa != null:
+		_bike_line.show_profile(_orqwa.profile())
 	# First: asking lets go of what is no longer the rider's plan for today.
 	_fetch_planned()
 	var ftp: float = _orqwa.profile().get("ftp_w", 200.0)
@@ -249,6 +256,10 @@ func _init() -> void:
 	_start_button.add_theme_font_size_override("font_size", 22)
 	_start_button.add_theme_stylebox_override("normal", UiTheme.accent_button())
 	_start_button.pressed.connect(_on_start_pressed)
+	# The bike the workout runs on, above Start as on the course page (R343): the same choice,
+	# the same place to change it.
+	_bike_line.profile_requested.connect(profile_change_requested.emit)
+	right.add_child(_bike_line)
 	right.add_child(_start_button)
 	panel.add_child(right)
 	add_child(panel)

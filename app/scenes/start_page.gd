@@ -146,6 +146,7 @@ func _ready() -> void:
 	_detail.ready_to_ride.connect(_start_ride)
 	_detail.course_changed.connect(_courses.refresh)
 	_workouts.start_requested.connect(_on_workout_requested)
+	_workouts.profile_change_requested.connect(_open_profile)
 	_workouts.ready_to_start.connect(_start_workout)
 	_group.devices_requested.connect(func() -> void: _tabs.current_tab = Tab.DEVICES)
 	_group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
