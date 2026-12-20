@@ -25,7 +25,12 @@ const RIDING_POSITIONS: Array[String] = ["low", "middle", "upright"]
 const CALORIE_SEXES: Array[String] = ["", "female", "male"]
 const CALORIE_EFFORTS: Array[String] = ["", "easy", "moderate", "hard"]
 ## Interface languages: locale code and name in that language; "" follows the system.
-const LANGUAGES: Array[Array] = [["", "System language"], ["en", "English"], ["de", "Deutsch"]]
+const LANGUAGES: Array[Array] = [
+	["", "System language"],
+	["en", "English"],
+	["de", "Deutsch"],
+	["ru", "Русский"],
+]
 
 var _rider_mass: SpinBox = _spin(30.0, 200.0, 0.5, " kg")
 var _bike_mass: SpinBox = _spin(3.0, 40.0, 0.1, " kg")

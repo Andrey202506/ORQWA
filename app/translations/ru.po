@@ -1,0 +1,5036 @@
+# Russian translation of the ORQWA interface.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+#: app/ui/group_next_step.gd
+msgid "%.1f / %.1f MiB"
+msgstr "%.1f из %.1f МиБ"
+
+#: app/ui/hud_panel.gd
+msgid "%d %% max"
+msgstr "макс. %d %%"
+
+#: app/scenes/devices_tab.gd
+msgid "%d W"
+msgstr "%d Вт"
+
+#: app/scenes/profile_tab.gd
+msgid "%d W  ·  %.1f W/kg"
+msgstr "%d Вт  ·  %.1f Вт/кг"
+
+#: app/scenes/devices_tab.gd app/scenes/profile_tab.gd
+msgid "%d bpm"
+msgstr "%d уд/мин"
+
+#: app/ui/power_curve_chart.gd
+msgid "%d h"
+msgstr "%d ч"
+
+#: app/ui/course_card.gd
+msgid "%d h %02d"
+msgstr "%d ч %02d"
+
+#: app/ui/course_card.gd app/ui/power_curve_chart.gd
+msgid "%d min"
+msgstr "%d мин"
+
+#: app/ui/hud_editor.gd
+msgid "%d of %d figures. The first one is shown large. Values are examples."
+msgstr "Полей: %d из %d, первое — крупно. Значения приведены для примера."
+
+#: app/scenes/devices_tab.gd
+msgid "%d rpm"
+msgstr "%d об/мин"
+
+#: app/ui/power_curve_chart.gd
+msgid "%d s"
+msgstr "%d с"
+
+#: app/ui/workout_editor.gd
+msgid "%d steps  ·  %s"
+msgstr "%d шагов  ·  %s"
+
+#: app/scenes/history_screen.gd
+msgid "%s  ·  %.1f km from km %.1f"
+msgstr "%s  ·  %.1f км от отметки %.1f км"
+
+#: app/scenes/history_screen.gd
+msgid "%s  ·  %.1f mi from mi %.1f"
+msgstr "%s  ·  %.1f мили от %.1f-й мили"
+
+#: app/ui/climb_panel.gd
+msgid "%s  ·  climb %d of %d"
+msgstr "%s  ·  подъём %d из %d"
+
+#: app/ui/graphics_settings.gd
+msgid "%s %%"
+msgstr "%s %%"
+
+#: app/scenes/course_detail.gd
+msgid "%s %.1f km at %.1f %%"
+msgstr "%s %.1f км с уклоном %.1f %%"
+
+#: app/scenes/course_detail.gd
+msgid "%s %.1f mi at %.1f %%"
+msgstr "%s %.1f мили с уклоном %.1f %%"
+
+#: app/ui/workout_editor.gd
+msgid "%s (copy)"
+msgstr "%s (копия)"
+
+#: app/ui/group_joining_card.gd
+msgid "%s adds you"
+msgstr "%s добавляет вас"
+
+#: app/scenes/group_rides_tab.gd
+msgid "%s agreed to stand in as fallback organizer."
+msgstr "%s согласился подстраховать как запасной организатор."
+
+#: app/scenes/ride_screen.gd app/ui/group_riders_panel.gd
+msgid "%s ahead"
+msgstr "%s впереди"
+
+#: app/ui/group_notices.gd
+msgid "%s and %d more"
+msgstr "%s и ещё %d"
+
+#: app/ui/group_notices.gd
+msgid "%s and %s"
+msgstr "%s и %s"
+
+#: app/ui/group_offer_card.gd
+msgid "%s asks you to organize the ride"
+msgstr "%s просит вас организовать заезд"
+
+#: app/ui/group_fallback_consent_dialog.gd app/ui/group_offer_card.gd
+msgid "%s asks you to stand in as organizer"
+msgstr "%s просит вас подстраховать организатора"
+
+#: app/scenes/ride_screen.gd app/ui/group_riders_panel.gd
+msgid "%s behind"
+msgstr "%s позади"
+
+#: app/ui/group_joining_card.gd
+msgid "%s chose Same home Wi-Fi"
+msgstr "%s выбрал «Один домашний Wi-Fi»"
+
+#: app/ui/group_joining_card.gd
+msgid "%s chose Separate homes"
+msgstr "%s выбрал «Разные дома»"
+
+#: app/ui/group_joining_card.gd
+msgid "%s chose Some together, some elsewhere"
+msgstr "%s выбрал «Кто-то вместе, кто-то вне сети»"
+
+#: app/scenes/ride_screen.gd
+msgid "%s connected"
+msgstr "%s подключён"
+
+#: app/ui/group_joining_card.gd
+msgid "%s didn't add you in time, or the connection was blocked"
+msgstr "%s не успел вас добавить, или соединение заблокировали"
+
+#: app/scenes/ride_screen.gd
+msgid "%s disconnected. Reconnecting…"
+msgstr "%s отключился. Переподключение…"
+
+#: core/orqwa-app/src/failure.rs
+msgid "%s does not follow this course."
+msgstr "%s не совпадает с этим курсом."
+
+#: core/orqwa-app/src/failure.rs
+msgid "%s does not follow this route."
+msgstr "%s не совпадает с этим маршрутом."
+
+#: app/ui/graphics_benchmark.gd app/ui/graphics_settings.gd app/ui/performance_meter.gd
+msgid "%s fps"
+msgstr "%s fps"
+
+#: app/scenes/group_rides_tab.gd
+msgid "%s ft"
+msgstr "%s футов"
+
+#: core/orqwa-app/src/failure.rs
+msgid "%s has no GPS track. Import its GPX route, then add the video to the course."
+msgstr "У %s нет GPS-трека. Импортируйте GPX-маршрут, затем добавьте видео к курсу."
+
+#: app/scenes/courses_tab.gd
+msgid "%s has no GPS, so it cannot become a course by itself."
+msgstr "У %s нет GPS, поэтому он не может стать курсом."
+
+#: core/orqwa-app/src/failure.rs
+msgid "%s has no timestamps for a ghost rider."
+msgstr "У %s нет отметок времени для велосипедиста-призрака."
+
+#: app/scenes/group_rides_tab.gd
+msgid "%s has not agreed to stand in."
+msgstr "%s не согласился подстраховать."
+
+#: app/ui/group_activity_picker.gd
+msgid "%s is choosing the ride"
+msgstr "%s выбирает заезд"
+
+#: app/ui/course_settings.gd
+msgid "%s is up to date."
+msgstr "%s актуален."
+
+#: app/scenes/group_rides_tab.gd
+msgid "%s m"
+msgstr "%s м"
+
+#: app/scenes/history_screen.gd core/orqwa-app/src/failure.rs
+msgid "%s no longer accepts the account: connect it again."
+msgstr "%s больше не принимает аккаунт: подключите его заново."
+
+#: app/scenes/ride_screen.gd
+msgid "%s not found"
+msgstr "%s не найден"
+
+#: app/ui/ride_devices.gd
+msgid "%s not found. Wake it, then reconnect."
+msgstr "%s не найден. Разбудите его и подключите заново."
+
+#: core/orqwa-app/src/failure.rs
+msgid "%s opens only with your licence key. Enter it on the world's page."
+msgstr "%s открывается только по лицензионному ключу. Введите его на странице мира."
+
+#: core/orqwa-app/src/failure.rs
+msgid "%s was not found. It holds the course's slopes: put it next to the RLV file."
+msgstr "%s не найден. В нём уклоны курса: положите его рядом с файлом RLV."
+
+#: app/ui/segment_panel.gd
+msgid "%s · %s to go"
+msgstr "%s · осталось %s"
+
+#: app/ui/climb_panel.gd
+msgid "%s · %s · %.1f%% to go"
+msgstr "%s · %s · осталось %.1f%%"
+
+#: app/ui/group_activity_picker.gd
+msgid "%s · power based on your FTP"
+msgstr "%s · мощность по вашему FTP"
+
+#: app/ui/group_away_reply.gd
+msgid "%s's new reply"
+msgstr "Новый ответ от %s"
+
+#: app/ui/region_picker.gd
+msgid "%s: %s to download."
+msgstr "%s: нужно скачать %s."
+
+#: app/ui/region_picker.gd
+msgid "%s: its size is unknown."
+msgstr "%s: размер неизвестен."
+
+#: app/ui/group_riders_panel.gd
+msgid "%sft"
+msgstr "%s футов"
+
+#: app/ui/climb_panel.gd
+msgid "%sft ascent"
+msgstr "подъём %s футов"
+
+#: app/ui/group_riders_panel.gd
+msgid "%sm"
+msgstr "%s м"
+
+#: app/ui/climb_panel.gd
+msgid "%sm ascent"
+msgstr "подъём %s м"
+
+#: app/scenes/course_detail.gd
+msgid "(best %s)"
+msgstr "(лучшее: %s)"
+
+#: app/ui/workout_editor.gd
+msgid "+ Step"
+msgstr "+ Шаг"
+
+#: app/ui/failure_details.gd
+msgid "+%d earlier"
+msgstr "+%d ранее"
+
+#: app/scenes/courses_tab.gd
+msgid "1. Import the GPX route of the ride shown in the video."
+msgstr "1. Импортируйте GPX-маршрут поездки, которая показана в видео."
+
+#: app/ui/workout_options.gd
+msgid "2 × 8-minute test"
+msgstr "Тест 2 × 8 мин"
+
+#: app/scenes/courses_tab.gd
+msgid "2. Open that course."
+msgstr "2. Откройте этот курс."
+
+#: core/orqwa-session/src/workout.rs
+msgid "20 minutes all out: start controlled, give everything in the second half"
+msgstr "20 минут на пределе: начните сдержанно, выложитесь во второй половине"
+
+#: app/ui/workout_options.gd
+msgid "20-minute test"
+msgstr "Тест на 20 минут"
+
+#: app/scenes/courses_tab.gd
+msgid "3. Press the pencil beside its name, then Add video…, and place the route in the video."
+msgstr "3. Нажмите карандаш рядом с названием, затем «Добавить видео…» и поместите маршрут в видео."
+
+#: core/orqwa-session/src/workout.rs
+msgid "8 minutes all out: as hard as you can hold to the end"
+msgstr "8 минут на пределе: как можно сильнее, удержитесь до конца"
+
+#: app/scenes/button_dialog.gd
+msgid "A (right pod)"
+msgstr "A (правый датчик)"
+
+#: app/ui/segment_list.gd
+msgid "A GPX track of the stretch, such as a segment exported elsewhere"
+msgstr "GPX-трек этого отрезка, например сегмент, выгруженный из другого сервиса"
+
+#: app/ui/graphics_settings.gd
+msgid "A balance of visual quality and performance."
+msgstr "Баланс качества картинки и производительности."
+
+#: app/scenes/courses_tab.gd
+msgid "A course named “%s” exists already. Replace it, or keep both?"
+msgstr "Курс с названием «%s» уже есть. Заменить его или оставить оба?"
+
+#: app/scenes/group_rides_tab.gd
+msgid "A friend must join before you can choose a fallback organizer."
+msgstr "Друг должен присоединиться, чтобы выбрать запасного организатора."
+
+#: app/ui/ghost_picker.gd
+msgid "A ghost rider on the road: your best time, a pacer or a recorded activity"
+msgstr "Велосипедист-призрак на дороге: ваш лучший результат, пейсмейкер или записанная активность"
+
+#: app/scenes/devices_tab.gd
+msgid "A phone or tablet on the same Wi-Fi shifts and controls the ride"
+msgstr "Телефон или планшет в том же Wi-Fi: переключение передач и управление заездом"
+
+#: app/ui/ghost_picker.gd
+msgid "A recorded activity…"
+msgstr "Записанная активность…"
+
+#: app/ui/segment_list.gd
+msgid "A segment is at least %s long."
+msgstr "Минимальная длина сегмента — %s."
+
+#: app/ui/sound_settings.gd
+msgid "A short chime as a card tells of a climb topped, a milestone or a record."
+msgstr "Короткий сигнал, когда карточка сообщает о вершине подъёма, рубеже или рекорде."
+
+#: core/orqwa-app/src/failure.rs
+msgid "A world's routes keep the names their author gave them."
+msgstr "Маршруты мира сохраняют имена, которые дал автор."
+
+#: core/orqwa-upload/src/intervals.rs
+msgid "API key"
+msgstr "API-ключ"
+
+#: app/scenes/ride_settings_dialog.gd
+msgid "Abort without saving"
+msgstr "Прервать без сохранения"
+
+#: app/scenes/settings_dialog.gd
+msgid "About"
+msgstr "О программе"
+
+#: app/scenes/group_rides_tab.gd app/ui/group_offer_card.gd
+msgid "Accept organizer duties"
+msgstr "Принять обязанности организатора"
+
+#: app/scenes/profile_tab.gd
+msgid "Accounts"
+msgstr "Аккаунты"
+
+#: core/orqwa-session/src/workout.rs
+msgid "Activation: a minute each at 90, 100, 110 and 120 %, then one all out"
+msgstr "Активация: по минуте на 90, 100, 110 и 120 %, затем один рывок на пределе"
+
+#: app/scenes/profile_tab.gd
+msgid "Active"
+msgstr "Текущий"
+
+#: app/ui/ghost_picker.gd
+msgid "Activity: %s"
+msgstr "Активность: %s"
+
+#: app/ui/group_add_row.gd app/ui/group_away_reply.gd app/ui/workout_editor.gd
+msgid "Add"
+msgstr "Добавить"
+
+#: app/ui/course_settings.gd
+msgid "Add Geofabrik regions for more detailed 3D worlds."
+msgstr "Добавьте регионы Geofabrik для детализированных 3D-миров."
+
+#: app/ui/workout_options.gd
+msgid "Add a ZWO, ERG, MRC or FIT workout file"
+msgstr "Добавьте файл тренировки ZWO, ERG, MRC или FIT"
+
+#: app/ui/region_picker.gd
+msgid "Add a region"
+msgstr "Добавить регион"
+
+#: app/ui/course_settings.gd
+msgid "Add a region…"
+msgstr "Добавить регион…"
+
+#: app/ui/video_align_dialog.gd
+msgid "Add point"
+msgstr "Добавить точку"
+
+#: app/ui/video_align_dialog.gd
+msgid "Add points where the footage stops or changes speed."
+msgstr "Добавьте точки, где видео останавливается или меняет скорость."
+
+#: app/ui/segment_list.gd
+msgid "Add segment"
+msgstr "Добавить сегмент"
+
+#: app/scenes/course_edit_dialog.gd
+msgid "Add video…"
+msgstr "Добавить видео…"
+
+#: app/scenes/workouts_tab.gd
+msgid "Added to your workouts."
+msgstr "Добавлено в ваши тренировки."
+
+#: app/ui/group_away_reply.gd
+msgid "Added. Waiting for %s…"
+msgstr "Добавлено. Ожидаем %s…"
+
+#: app/scenes/analysis_tab.gd
+msgid "Against all time"
+msgstr "За всё время"
+
+#: app/scenes/analysis_tab.gd
+msgid "Against the period before"
+msgstr "К предыдущему периоду"
+
+#: app/ui/profile_form.gd
+msgid "Age"
+msgstr "Возраст"
+
+#: app/scenes/ride_camera.gd
+msgid "Ahead"
+msgstr "Впереди"
+
+#: app/scenes/ride_camera.gd
+msgid "Ahead left"
+msgstr "Впереди слева"
+
+#: app/scenes/ride_camera.gd
+msgid "Ahead right"
+msgstr "Впереди справа"
+
+#: app/ui/video_align_dialog.gd
+msgid "Align"
+msgstr "Совместить"
+
+#: app/ui/video_align_dialog.gd
+msgid "Align video with route"
+msgstr "Совместить видео с маршрутом"
+
+#: app/scenes/course_edit_dialog.gd
+msgid "Align video…"
+msgstr "Совместить видео…"
+
+#: app/ui/graphics_settings.gd
+msgid "All details as the preset"
+msgstr "Все детали — как в пресете"
+
+#: app/ui/workout_panel.gd
+msgid "All out"
+msgstr "Предел"
+
+#: app/scenes/profile_tab.gd
+msgid "All settings"
+msgstr "Все настройки"
+
+#: app/scenes/analysis_tab.gd
+msgid "All time"
+msgstr "Всё время"
+
+#: app/ui/moment_lines.gd
+msgid "All {planned} planned rides this week done."
+msgstr "Все {planned} запланированных на неделю заездов выполнены."
+
+#: app/ui/group_voice_controls.gd
+msgid "Allow ORQWA in macOS System Settings → Privacy & Security → Microphone, then restart ORQWA."
+msgstr "Разрешите ORQWA доступ: «Системные настройки» macOS → «Конфиденциальность и безопасность» → «Микрофон», затем перезапустите ORQWA."
+
+#: app/ui/group_voice_controls.gd
+msgid "Allow microphone access in the macOS prompt, then try the microphone again."
+msgstr "Разрешите доступ к микрофону в запросе macOS, затем снова попробуйте микрофон."
+
+#: app/scenes/course_detail.gd
+msgid "Allow videos"
+msgstr "Разрешить видео"
+
+#: app/scenes/course_detail.gd
+msgid "Along the video"
+msgstr "Вдоль видео"
+
+#: app/ui/graphics_settings.gd
+msgid "Ambient occlusion"
+msgstr "Амбиентная окклюзия"
+
+#: core/orqwa-app/src/failure.rs
+msgid "An error occurred with the trainer."
+msgstr "Ошибка тренажёра."
+
+#: core/orqwa-app/src/failure.rs
+msgid "An unexpected error occurred."
+msgstr "Непредвиденная ошибка."
+
+#: app/ui/ui_theme.gd
+msgid "Anaerobic"
+msgstr "Анаэробная"
+
+#: app/scenes/start_page.gd
+msgid "Analysis"
+msgstr "Анализ"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Android reports low memory (%s available). Close other apps or lower View distance, then reopen the course."
+msgstr "Android сообщает о нехватке памяти (свободно %s). Закройте другие приложения или уменьшите дальность прорисовки, затем снова откройте курс."
+
+#: app/ui/graphics_settings.gd
+msgid "Anti-aliasing"
+msgstr "Сглаживание"
+
+#: app/ui/graphics_settings.gd
+msgid "Applied %s (%d fps). Details are Auto. Applies from the next ride."
+msgstr "Применено %s (%d fps). Детали — «Авто». Действует со следующего заезда."
+
+#: app/ui/graphics_settings.gd
+msgid "Applies from the next ride."
+msgstr "Действует со следующего заезда."
+
+#: app/ui/ui_theme.gd
+msgid "Apr"
+msgstr "апр"
+
+#: app/ui/group_notices.gd
+msgid "Are back in the group."
+msgstr " снова в группе."
+
+#: app/scenes/group_rides_tab.gd
+msgid "As organizer, friends without IPv6 internet might not reach you."
+msgstr "Как организатор вы можете быть недоступны друзьям без IPv6."
+
+#: app/scenes/group_rides_tab.gd
+msgid "As organizer, only friends on your home network could reach you."
+msgstr "Как организатор вы доступны только друзьям из домашней сети."
+
+#: app/scenes/courses_tab.gd
+msgid "Ascending"
+msgstr "Подъём"
+
+#: app/scenes/world_detail.gd
+msgid "Ascent"
+msgstr "Подъём"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Ascent to go"
+msgstr "Осталось подняться"
+
+#: app/ui/course_settings.gd
+msgid "Asking Geofabrik for %s…"
+msgstr "Запрашиваем %s у Geofabrik…"
+
+#: app/ui/region_picker.gd
+msgid "Asking for the size of %s…"
+msgstr "Уточняем размер %s…"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Asphalt"
+msgstr "Асфальт"
+
+#: app/scenes/history_screen.gd
+msgid "Assisted group ride"
+msgstr "Групповой заезд с поддержкой"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "Assisted group ride · speed records excluded"
+msgstr "Групповой заезд с поддержкой · рекорды скорости не считаются"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Assisted rides count for training, but do not set speed records."
+msgstr "Заезды с поддержкой идут в зачёт тренировки, но рекорды скорости не ставятся."
+
+#: app/ui/group_voice_dialog.gd
+msgid "Audio devices"
+msgstr "Аудиоустройства"
+
+#: app/ui/group_voice_controls.gd
+msgid "Audio devices…"
+msgstr "Аудиоустройства…"
+
+#: app/ui/ui_theme.gd
+msgid "Aug"
+msgstr "авг"
+
+#: app/ui/graphics_settings.gd
+msgid "Auto (preset)"
+msgstr "Авто (пресет)"
+
+#: app/scenes/devices_tab.gd
+msgid "Automatic"
+msgstr "Авто"
+
+#: app/scenes/devices_tab.gd
+msgid "Automatic: a cadence sensor, else the power meter, else the trainer"
+msgstr "Авто: датчик каденса, иначе измеритель мощности, иначе тренажёр"
+
+#: core/orqwa-domain/src/season.rs
+msgid "Autumn"
+msgstr "Осень"
+
+#: app/ui/hud_editor.gd
+msgid "Available: drag in to add, drop here to remove"
+msgstr "Доступно: перетащите поле сюда, чтобы добавить; отпустите здесь, чтобы убрать"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Average ascent speed over the ride so far: total climbing divided by riding time, excluding pauses. Unavailable without a course or recorded riding time."
+msgstr "Средняя скорость набора за заезд: весь подъём, делённый на время езды без пауз. Без курса или записанного времени недоступна."
+
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd
+msgid "Avg cadence"
+msgstr "Средн. каденс"
+
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd
+msgid "Avg heart rate"
+msgstr "Средн. пульс"
+
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd core/orqwa-app/src/hud.rs
+msgid "Avg power"
+msgstr "Средн. мощность"
+
+#: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
+msgid "Avg speed"
+msgstr "Средн. скорость"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Away %s"
+msgstr "Отошёл %s"
+
+#: app/scenes/button_dialog.gd
+msgid "B (right pod)"
+msgstr "B (правый датчик)"
+
+#: app/scenes/course_detail.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/world_detail.gd app/ui/group_voice_dialog.gd app/ui/ride_bar.gd
+msgid "Back"
+msgstr "Назад"
+
+#: app/scenes/ride_settings_dialog.gd
+msgid "Back to ride"
+msgstr "Вернуться к заезду"
+
+#: app/scenes/overlay_hud.gd
+msgid "Back to the whole ride screen (O or Esc)"
+msgstr "К полному экрану заезда (O или Esc)"
+
+#: app/scenes/ride_camera.gd
+msgid "Behind"
+msgstr "Позади"
+
+#: app/scenes/ride_camera.gd
+msgid "Behind left"
+msgstr "Позади слева"
+
+#: app/scenes/ride_camera.gd
+msgid "Behind right"
+msgstr "Позади справа"
+
+#: app/ui/course_settings.gd
+msgid "Being prepared…"
+msgstr "Готовим…"
+
+#: app/scenes/ride_screen.gd
+msgid "Below 60 fps: a lower graphics quality (Settings → Graphics) runs smoother."
+msgstr "Ниже 60 fps: меньшее качество графики (Настройки → Графика) едет плавнее."
+
+#: app/ui/graphics_settings.gd
+msgid "Benchmark cancelled. Your settings have been kept."
+msgstr "Тест графики отменён. Ваши настройки сохранены."
+
+#: app/ui/graphics_settings.gd
+msgid "Benchmark graphics"
+msgstr "Тест графики"
+
+#: app/ui/segment_panel.gd
+msgid "Best %s"
+msgstr "Лучшее: %s"
+
+#: app/ui/moment_lines.gd
+msgid "Best {duration} power: {power}."
+msgstr "Лучшая мощность за {duration}: {power}."
+
+#: app/ui/ride_options.gd app/ui/sound_settings.gd
+msgid "Bicycle sound"
+msgstr "Звук велосипеда"
+
+#: app/scenes/button_dialog.gd
+msgid "Big button 1"
+msgstr "Большая кнопка 1"
+
+#: app/scenes/button_dialog.gd
+msgid "Big button 2"
+msgstr "Большая кнопка 2"
+
+#: app/ui/profile_form.gd
+msgid "Bike type"
+msgstr "Тип велосипеда"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Bike weight"
+msgstr "Вес велосипеда"
+
+#: app/scenes/profile_tab.gd
+msgid "Bike, surface, position"
+msgstr "Велосипед, покрытие, позиция"
+
+#: app/ui/graphics_settings.gd
+msgid "Bloom"
+msgstr "Свечение"
+
+#: app/ui/group_assistance.gd
+msgid "Braking"
+msgstr "Торможение"
+
+#: app/scenes/course_detail.gd app/scenes/ride_jumps.gd app/scenes/workouts_tab.gd core/orqwa-app/src/import.rs
+msgid "Building 3D world"
+msgstr "Создание 3D-мира"
+
+#: app/scenes/group_rides_tab.gd app/ui/group_next_step.gd
+msgid "Building the world · %d %%"
+msgstr "Создание мира · %d %%"
+
+#: app/scenes/course_detail.gd
+msgid "By %s"
+msgstr "Автор: %s"
+
+#: app/scenes/profile_tab.gd
+msgid "By gradient"
+msgstr "По уклону"
+
+#: app/ui/profile_form.gd
+msgid "By gradient: green down, yellow flat, red up"
+msgstr "По уклону: зелёный — вниз, жёлтый — ровно, красный — вверх"
+
+#: app/scenes/devices_tab.gd app/scenes/history_screen.gd app/scenes/ride_screen.gd app/ui/ride_devices.gd app/ui/workout_editor.gd core/orqwa-app/src/hud.rs
+msgid "Cadence"
+msgstr "Каденс"
+
+#: app/ui/profile_form.gd core/orqwa-app/src/hud.rs
+msgid "Calories"
+msgstr "Калории"
+
+#: app/ui/ride_options.gd
+msgid "Camera"
+msgstr "Камера"
+
+#: app/ui/ride_options.gd
+msgid "Camera angle"
+msgstr "Ракурс камеры"
+
+#: app/scenes/ride_camera_controls.gd
+msgid "Camera distance: %s"
+msgstr "Отдалённость камеры: %s"
+
+#: app/scenes/button_dialog.gd
+msgid "Camera further away"
+msgstr "Камера дальше"
+
+#: app/ui/camera_bar.gd
+msgid "Camera further away, or look down (Shift + ↓)"
+msgstr "Отдалить камеру или взглянуть вниз (Shift + ↓)"
+
+#: app/scenes/button_dialog.gd
+msgid "Camera nearer"
+msgstr "Камера ближе"
+
+#: app/ui/camera_bar.gd
+msgid "Camera nearer, or look up (Shift + ↑)"
+msgstr "Приблизить камеру или взглянуть вверх (Shift + ↑)"
+
+#: app/scenes/button_dialog.gd
+msgid "Camera round to the left"
+msgstr "Камера влево"
+
+#: app/ui/camera_bar.gd
+msgid "Camera round to the left (Shift + ←); in first person, look right"
+msgstr "Оборот камеры влево (Shift + ←); от первого лица — взгляд вправо"
+
+#: app/scenes/button_dialog.gd
+msgid "Camera round to the right"
+msgstr "Камера вправо"
+
+#: app/ui/camera_bar.gd
+msgid "Camera round to the right (Shift + →); in first person, look left"
+msgstr "Оборот камеры вправо (Shift + →); от первого лица — взгляд влево"
+
+#: app/ui/ride_bar.gd
+msgid "Camera, difficulty, weather, HUD; finish or abort (keyboard: S)"
+msgstr "Камера, сложность, погода, HUD; завершить или прервать (клавиша S)"
+
+#: app/scenes/ride_camera_controls.gd
+msgid "Camera: %s"
+msgstr "Камера: %s"
+
+#: app/scenes/courses_tab.gd app/scenes/main.gd app/scenes/world_detail.gd app/ui/graphics_benchmark.gd app/ui/group_connection_dialog.gd app/ui/group_joining_card.gd app/ui/group_next_step.gd app/ui/group_voice_dialog.gd app/ui/ride_discard_dialog.gd app/ui/segment_list.gd app/ui/workout_editor.gd
+msgid "Cancel"
+msgstr "Отмена"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Cancel organizer change"
+msgstr "Отменить смену организатора"
+
+#: app/scenes/account_dialog.gd
+msgid "Cannot connect."
+msgstr "Не удаётся подключиться."
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Cassette: shift on the bike"
+msgstr "Кассета: переключение на велосипеде"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Casual and cheering"
+msgstr "Простой и подбадривающий"
+
+#: app/ui/ui_theme.gd core/orqwa-routes/src/climbs.rs
+msgid "Cat 1"
+msgstr "Кат. 1"
+
+#: app/ui/ui_theme.gd core/orqwa-routes/src/climbs.rs
+msgid "Cat 2"
+msgstr "Кат. 2"
+
+#: app/ui/ui_theme.gd core/orqwa-routes/src/climbs.rs
+msgid "Cat 3"
+msgstr "Кат. 3"
+
+#: app/ui/ui_theme.gd core/orqwa-routes/src/climbs.rs
+msgid "Cat 4"
+msgstr "Кат. 4"
+
+#: app/ui/ride_options.gd app/ui/sound_settings.gd
+msgid "Chain, freewheel and gear shift volume; 0 mutes them"
+msgstr "Громкость цепи, трещотки и переключения; 0 — выключить"
+
+#: app/ui/profile_form.gd
+msgid "Chainring"
+msgstr "Система"
+
+#: app/scenes/remote_dialog.gd
+msgid "Change it if another program uses this port"
+msgstr "Меняйте, если этот порт занят другой программой"
+
+#: app/scenes/world_detail.gd
+msgid "Change licence key"
+msgstr "Сменить лицензионный ключ"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Change organizer…"
+msgstr "Сменить организатора…"
+
+#: app/translations/extra-msgids.txt
+msgid "Chase"
+msgstr "Преследователь"
+
+#: app/ui/segment_list.gd
+msgid "Check ends"
+msgstr "Проверить границы"
+
+#: app/ui/about_page.gd
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
+#: app/ui/segment_list.gd
+msgid "Check that the segment starts and ends where it did, then save."
+msgstr "Проверьте, что сегмент начинается и кончается там же, затем сохраните."
+
+#: app/scenes/courses_tab.gd
+msgid "Checking %s …"
+msgstr "Проверяем %s …"
+
+#: app/scenes/account_dialog.gd
+msgid "Checking…"
+msgstr "Проверяем…"
+
+#: app/scenes/workouts_tab.gd
+msgid "Choose"
+msgstr "Выбрать"
+
+#: app/ui/region_picker.gd
+msgid "Choose a country, or a part of a large one: it downloads faster."
+msgstr "Выберите страну или её часть: так скачается быстрее."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Choose a fallback now to ask for their consent."
+msgstr "Выберите запасного, чтобы спросить его согласие."
+
+#: app/ui/group_organizer_picker.gd
+msgid "Choose a fallback organizer"
+msgstr "Выбрать запасного организатора"
+
+#: app/ui/group_organizer_picker.gd
+msgid "Choose a friend who is ready. They must accept before anything changes."
+msgstr "Выберите друга, который готов. Прежде чем что-то изменится, нужно его согласие."
+
+#: app/ui/group_organizer_picker.gd
+msgid "Choose a friend who takes over if your connection is lost. They must accept."
+msgstr "Выберите друга, который продолжит за вас при обрыве связи. Нужно его согласие."
+
+#: app/ui/group_organizer_picker.gd
+msgid "Choose a new organizer"
+msgstr "Выбрать нового организатора"
+
+#: app/scenes/course_edit_dialog.gd
+msgid "Choose a video of this course"
+msgstr "Выберите видео этого курса"
+
+#: app/scenes/workouts_tab.gd
+msgid "Choose a workout file"
+msgstr "Выберите файл тренировки"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Choose fallback organizer…"
+msgstr "Выбрать запасного организатора…"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Choose where your group will ride before inviting friends. Friends who join connect the same way."
+msgstr "Сначала выберите, где будет ехать группа, потом зовите друзей. Присоединяющиеся подключатся так же."
+
+#: app/ui/group_activity_picker.gd
+msgid "Chosen by %s"
+msgstr "Выбрал %s"
+
+#: app/scenes/world.gd
+msgid "Clear"
+msgstr "Ясно"
+
+#: app/scenes/courses_tab.gd
+msgid "Clear filters"
+msgstr "Сбросить фильтры"
+
+#: app/ui/ride_bar.gd
+msgid "Click the map or profile to jump · + / − speed · C: free camera, Shift + arrows or mouse to look"
+msgstr "Клик по карте или профилю — переместиться · + / − скорость · C: свободная камера, Shift + стрелки или мышь — осмотреться"
+
+#: app/scenes/minimap.gd
+msgid "Click: close view / whole route"
+msgstr "Клик: закрыть вид / весь маршрут"
+
+#: app/scenes/elevation_profile.gd
+msgid "Click: jump there"
+msgstr "Клик: переместиться туда"
+
+#: app/scenes/minimap.gd
+msgid "Click: jump there · corner: close view / whole route"
+msgstr "Клик: переместиться туда · угол: закрыть вид / весь маршрут"
+
+#: core/orqwa-upload/src/strava.rs
+msgid "Client ID"
+msgstr "Client ID"
+
+#: core/orqwa-upload/src/strava.rs
+msgid "Client Secret"
+msgstr "Client Secret"
+
+#: app/ui/ui_theme.gd core/orqwa-routes/src/climbs.rs
+msgid "Climb"
+msgstr "Подъём"
+
+#: app/scenes/history_screen.gd
+msgid "Climb %d  ·  %.1f km from km %.1f"
+msgstr "Подъём %d  ·  %.1f км от отметки %.1f км"
+
+#: app/scenes/history_screen.gd
+msgid "Climb %d  ·  %.1f mi from mi %.1f"
+msgstr "Подъём %d  ·  %.1f мили от %.1f-й мили"
+
+#: app/ui/moment_lines.gd
+msgid "Climb {n} in {time}, a personal record by {gain}."
+msgstr "Подъём {n} за {time}, личный рекорд с отрывом {gain}."
+
+#: app/ui/moment_lines.gd
+msgid "Climb {n} is done and it averaged {grade}. Well climbed!"
+msgstr "Подъём {n} пройден, средний уклон {grade}. Отличная работа!"
+
+#: app/ui/moment_lines.gd
+msgid "Climb {n} topped, {grade} average."
+msgstr "Вершина подъёма {n}, средний уклон {grade}."
+
+#: core/orqwa-app/src/hud.rs
+msgid "Climbed"
+msgstr "Поднялись"
+
+#: app/scenes/analysis_tab.gd app/scenes/courses_tab.gd app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd app/ui/course_card.gd
+msgid "Climbing"
+msgstr "Подъём"
+
+#: app/scenes/minimap.gd app/ui/code_qr_dialog.gd
+msgid "Close"
+msgstr "Закрыть"
+
+#: app/scenes/world.gd
+msgid "Cloudy"
+msgstr "Облачно"
+
+#: app/scenes/devices_tab.gd
+msgid "Code"
+msgstr "Код"
+
+#: app/scenes/devices_tab.gd
+msgid "Code and address for the phone or tablet"
+msgstr "Код и адрес для телефона или планшета"
+
+#: app/ui/profile_form.gd
+msgid "Cog"
+msgstr "Звезда"
+
+#: app/ui/zones_editor.gd
+msgid "Coggan's power zones and the usual heart-rate zones"
+msgstr "Зоны мощности по Коггану и обычные пульсовые зоны"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Colored"
+msgstr "Цветная"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Communication with the cadence sensor failed."
+msgstr "Связь с датчиком каденса потеряна."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Communication with the heart-rate sensor failed."
+msgstr "Связь с датчиком пульса потеряна."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Communication with the power meter failed."
+msgstr "Связь с измерителем мощности потеряна."
+
+#: app/scenes/account_dialog.gd
+msgid "Connect"
+msgstr "Подключить"
+
+#: app/scenes/account_dialog.gd
+msgid "Connect %s"
+msgstr "Подключить %s"
+
+#: app/scenes/history_screen.gd
+msgid "Connect %s and upload…"
+msgstr "Подключите %s и загрузите…"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Connect %s first."
+msgstr "Сначала подключите %s."
+
+#: app/ui/group_next_step.gd
+msgid "Connect your trainer"
+msgstr "Подключите тренажёр"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Connect your trainer first"
+msgstr "Сначала подключите тренажёр"
+
+#: app/scenes/devices_tab.gd app/ui/ride_devices.gd
+msgid "Connected"
+msgstr "Подключено"
+
+#: app/scenes/profile_tab.gd
+msgid "Connected as %s"
+msgstr "Подключено как %s"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Connecting everyone to %s. Keep riding; your recording continues. Voice reconnects with your microphone as it was."
+msgstr "Подключаем всех к %s. Продолжайте ехать — запись не прерывается. Голосовой чат подключится с вашим микрофоном как раньше."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Connecting to your friends…"
+msgstr "Подключаемся к вашим друзьям…"
+
+#: app/scenes/devices_tab.gd app/ui/group_admissions.gd app/ui/ride_devices.gd
+msgid "Connecting…"
+msgstr "Подключение…"
+
+#: app/ui/group_notices.gd
+msgid "Connection lost"
+msgstr "Связь потеряна"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Connection lost. Reconnecting… Your local ride continues."
+msgstr "Связь потеряна. Переподключение… Локальный заезд продолжается."
+
+#: app/ui/group_joining_card.gd
+msgid "Connection troubleshooting"
+msgstr "Неполадки с соединением"
+
+#: app/scenes/profile_tab.gd
+msgid "Connect…"
+msgstr "Подключить…"
+
+#: app/ui/workout_options.gd app/ui/workout_panel.gd
+msgid "Constant power"
+msgstr "Постоянная мощность"
+
+#: app/ui/workout_options.gd
+msgid "Constant power %d W"
+msgstr "Постоянная мощность %d Вт"
+
+#: app/ui/continuation_dialog.gd
+msgid "Continue another day?"
+msgstr "Продолжить в другой день?"
+
+#: app/scenes/course_detail.gd
+msgid "Continue ride"
+msgstr "Продолжить заезд"
+
+#: app/ui/group_code_row.gd
+msgid "Copied"
+msgstr "Скопировано"
+
+#: app/ui/about_page.gd app/ui/group_code_row.gd
+msgid "Copy"
+msgstr "Копировать"
+
+#: app/ui/about_page.gd
+msgid "Copy the version, e.g. for a bug report"
+msgstr "Копировать номер версии — например для отчёта об ошибке"
+
+#: app/scenes/courses_tab.gd
+msgid "Copying %s …"
+msgstr "Копируем %s …"
+
+#: core/orqwa-app/src/import.rs
+msgid "Correcting elevations"
+msgstr "Уточнение высот"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not check Android's available memory. Reopen ORQWA and try again."
+msgstr "Не удалось проверить свободную память Android. Перезапустите ORQWA и попробуйте снова."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not complete the group ride action."
+msgstr "Не удалось выполнить действие группового заезда."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not connect the account with %s: %s"
+msgstr "Не удалось подключить аккаунт к %s: %s"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Could not connect. Join again, or leave the group."
+msgstr "Не удалось подключиться. Присоединитесь снова или выйдите из группы."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Could not connect. Leave the group and ask for a fresh invitation."
+msgstr "Не удалось подключиться. Выйдите из группы и попросите новое приглашение."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not control the music player."
+msgstr "Не удалось управлять музыкальным плеером."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not delete %s."
+msgstr "Не удалось удалить %s."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not delete the rider profile."
+msgstr "Не удалось удалить профиль гонщика."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not delete the workout."
+msgstr "Не удалось удалить тренировку."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not download the map detail of %s."
+msgstr "Не удалось скачать детализацию карты %s."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not download the update."
+msgstr "Не удалось скачать обновление."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not export to %s."
+msgstr "Не удалось выгрузить в %s."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not import %s."
+msgstr "Не удалось импортировать %s."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not import the workout."
+msgstr "Не удалось импортировать тренировку."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not load the activity."
+msgstr "Не удалось загрузить активность."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not load the ghost rider."
+msgstr "Не удалось загрузить велосипедиста-призрака."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not load the regions to download."
+msgstr "Не удалось загрузить список регионов для скачивания."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not load the workout."
+msgstr "Не удалось загрузить тренировку."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not look for a newer version of ORQWA."
+msgstr "Не удалось поискать новую версию ORQWA."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not open %s."
+msgstr "Не удалось открыть %s."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not play the video."
+msgstr "Не удалось воспроизвести видео."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not prepare the course."
+msgstr "Не удалось подготовить курс."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not prepare the map detail of %s."
+msgstr "Не удалось подготовить детализацию карты %s."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not prepare the shared activity."
+msgstr "Не удалось подготовить совместную активность."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not reach %s. Check your internet connection."
+msgstr "Не удалось связаться с %s. Проверьте подключение к интернету."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not read %s."
+msgstr "Не удалось прочитать %s."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not read the connected accounts."
+msgstr "Не удалось прочитать подключённые аккаунты."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not read the video."
+msgstr "Не удалось прочитать видео."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not read the workouts planned on %s: %s"
+msgstr "Не удалось прочитать тренировки, запланированные на %s: %s"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not rename the activity."
+msgstr "Не удалось переименовать активность."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save %s."
+msgstr "Не удалось сохранить %s."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the HUD layout."
+msgstr "Не удалось сохранить раскладку HUD."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the account connection."
+msgstr "Не удалось сохранить подключение аккаунта."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the course continuation point."
+msgstr "Не удалось сохранить точку продолжения курса."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the course."
+msgstr "Не удалось сохранить курс."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the rider profile."
+msgstr "Не удалось сохранить профиль гонщика."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the segment."
+msgstr "Не удалось сохранить сегмент."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the setting."
+msgstr "Не удалось сохранить настройку."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the video association."
+msgstr "Не удалось сохранить привязку видео."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not save the workout."
+msgstr "Не удалось сохранить тренировку."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not search for devices."
+msgstr "Не удалось искать устройства."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not start the remote on port %s. Another program may use it: choose another port."
+msgstr "Не удалось запустить пульт на порту %s. Возможно, он занят: выберите другой порт."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not start the update's installer."
+msgstr "Не удалось запустить установщик обновления."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not store the course's 3D world. Check free storage and reopen the course."
+msgstr "Не удалось сохранить 3D-мир курса. Проверьте свободное место и снова откройте курс."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not update the course."
+msgstr "Не удалось обновить курс."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Could not upload the activity to %s: %s"
+msgstr "Не удалось загрузить активность в %s: %s"
+
+#: app/ui/group_add_row.gd
+msgid "Couldn't reach %s's computer: their connection never arrived. A router or firewall probably blocked it."
+msgstr "Компьютер %s не отвечает: его соединение так и не пришло. Вероятно, его заблокировал роутер или брандмауэр."
+
+#: app/ui/course_card.gd
+msgid "Countries"
+msgstr "Страны"
+
+#: app/scenes/courses_tab.gd app/ui/course_card.gd
+msgid "Country"
+msgstr "Страна"
+
+#: app/ui/group_activity_picker.gd
+msgid "Course"
+msgstr "Курс"
+
+#: app/scenes/courses_tab.gd
+msgid "Course name in use"
+msgstr "Название курса занято"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Course preparation stopped unexpectedly."
+msgstr "Подготовка курса неожиданно прервалась."
+
+#: app/ui/group_activity_picker.gd
+msgid "Course preview"
+msgstr "Предпросмотр курса"
+
+#: app/scenes/settings_dialog.gd app/scenes/start_page.gd
+msgid "Courses"
+msgstr "Курсы"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Create a ride"
+msgstr "Создать заезд"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Create ride"
+msgstr "Создать заезд"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Creating your ride…"
+msgstr "Создаём ваш заезд…"
+
+#: app/ui/profile_form.gd
+msgid "Crr %.4f · CdA %.2f m²"
+msgstr "Crr %.4f · CdA %.2f м²"
+
+#: app/scenes/profile_tab.gd
+msgid "Custom"
+msgstr "Своё"
+
+#: app/scenes/button_dialog.gd
+msgid "D-Fly channel %d"
+msgstr "Канал D-Fly %d"
+
+#: app/scenes/analysis_tab.gd
+msgid "Daily TSS"
+msgstr "TSS за день"
+
+#: app/scenes/profile_tab.gd
+msgid "Dark"
+msgstr "Тёмная"
+
+#: app/ui/profile_form.gd
+msgid "Dark, like the course cards"
+msgstr "Тёмная, как карточки курсов"
+
+#: app/scenes/courses_tab.gd
+msgid "Date added"
+msgstr "Дата добавления"
+
+#: app/ui/ui_theme.gd
+msgid "Dec"
+msgstr "дек"
+
+#: app/scenes/group_rides_tab.gd app/ui/group_fallback_consent_dialog.gd app/ui/group_offer_card.gd
+msgid "Decline"
+msgstr "Отказаться"
+
+#: app/scenes/profile_tab.gd
+msgid "Default"
+msgstr "По умолчанию"
+
+#: app/ui/group_voice_dialog.gd
+msgid "Default microphone"
+msgstr "Микрофон по умолчанию"
+
+#: app/ui/group_voice_dialog.gd
+msgid "Default speakers"
+msgstr "Динамики по умолчанию"
+
+#: app/scenes/course_detail.gd app/scenes/history_screen.gd app/scenes/profile_tab.gd app/scenes/world_detail.gd app/ui/course_settings.gd app/ui/workout_editor.gd
+msgid "Delete"
+msgstr "Удалить"
+
+#: app/scenes/course_detail.gd
+msgid "Delete course"
+msgstr "Удалить курс"
+
+#: app/scenes/course_detail.gd
+msgid "Delete course?"
+msgstr "Удалить курс?"
+
+#: app/ui/course_settings.gd
+msgid "Delete region"
+msgstr "Удалить регион"
+
+#: app/scenes/history_screen.gd
+msgid "Delete ride"
+msgstr "Удалить заезд"
+
+#: app/scenes/history_screen.gd
+msgid "Delete ride?"
+msgstr "Удалить заезд?"
+
+#: app/scenes/profile_tab.gd
+msgid "Delete rider"
+msgstr "Удалить гонщика"
+
+#: app/scenes/profile_tab.gd
+msgid "Delete rider?"
+msgstr "Удалить гонщика?"
+
+#: app/ui/workout_editor.gd
+msgid "Delete workout?"
+msgstr "Удалить тренировку?"
+
+#: app/scenes/world_detail.gd app/ui/course_settings.gd
+msgid "Delete world"
+msgstr "Удалить мир"
+
+#: app/scenes/world_detail.gd
+msgid "Delete world?"
+msgstr "Удалить мир?"
+
+#: app/scenes/world_detail.gd
+msgid "Deleting it deletes the world %s with all its routes: %s. Your rides on them are kept."
+msgstr "При удалении исчезнет мир %s со всеми его маршрутами: %s. Ваши заезды на них сохранятся."
+
+#: app/scenes/courses_tab.gd
+msgid "Descending"
+msgstr "Спуск"
+
+#: app/ui/ride_options.gd
+msgid "Descents"
+msgstr "Спуски"
+
+#: app/ui/workout_editor.gd
+msgid "Description"
+msgstr "Описание"
+
+#: app/ui/graphics_settings.gd
+msgid "Details"
+msgstr "Детализация"
+
+#: app/scenes/devices_tab.gd app/scenes/ride_settings_dialog.gd app/scenes/start_page.gd
+msgid "Devices"
+msgstr "Устройства"
+
+#: app/ui/ride_options.gd
+msgid "Direction"
+msgstr "Направление"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Dirt"
+msgstr "Грунт"
+
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd app/ui/ride_discard_dialog.gd
+msgid "Discard ride"
+msgstr "Отбросить заезд"
+
+#: app/scenes/ride_summary_dialog.gd app/ui/ride_discard_dialog.gd
+msgid "Discard ride?"
+msgstr "Отбросить заезд?"
+
+#: app/scenes/profile_tab.gd
+msgid "Disconnect"
+msgstr "Отключить"
+
+#: app/ui/failure_details.gd
+msgid "Dismiss"
+msgstr "Закрыть"
+
+#: app/scenes/analysis_tab.gd app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd app/scenes/world_detail.gd core/orqwa-app/src/hud.rs
+msgid "Distance"
+msgstr "Дистанция"
+
+#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/ride_screen.gd app/scenes/ride_summary_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd
+msgid "Done"
+msgstr "Готово"
+
+#: core/orqwa-session/src/workout.rs
+msgid "Done! Cool down easy"
+msgstr "Готово! Лёгкая заминка"
+
+#: app/scenes/button_dialog.gd
+msgid "Double press"
+msgstr "Двойное нажатие"
+
+#: app/scenes/ride_camera.gd
+msgid "Down"
+msgstr "Вниз"
+
+#: app/scenes/button_dialog.gd
+msgid "Down (left pod)"
+msgstr "Вниз (левый датчик)"
+
+#: app/ui/region_picker.gd
+msgid "Download"
+msgstr "Скачать"
+
+#: app/ui/course_settings.gd
+msgid "Download again"
+msgstr "Скачать заново"
+
+#: app/ui/group_next_step.gd
+msgid "Download stopped. Try again when you're ready."
+msgstr "Скачивание остановлено. Попробуйте, когда будете готовы."
+
+#: app/ui/course_settings.gd
+msgid "Downloading %s: %s of %s"
+msgstr "Скачивание %s: %s из %s"
+
+#: app/ui/update_dialog.gd
+msgid "Downloading ORQWA %s…"
+msgstr "Скачиваем ORQWA %s…"
+
+#: core/orqwa-app/src/import.rs
+msgid "Downloading map data"
+msgstr "Скачивание данных карты"
+
+#: core/orqwa-app/src/import.rs
+msgid "Downloading the course map"
+msgstr "Скачивание карты курса"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Downloading · %d %%"
+msgstr "Скачивание · %d %%"
+
+#: app/scenes/group_rides_tab.gd app/ui/group_assistance.gd
+msgid "Drafting"
+msgstr "Drafting"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Drafting off"
+msgstr "Drafting выключен"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Drafting on"
+msgstr "Drafting включён"
+
+#: app/ui/segment_list.gd
+msgid "Drag across the profile to mark a segment, or click its start and end."
+msgstr "Протяните по профилю, чтобы отметить сегмент, или кликните его начало и конец."
+
+#: app/ui/segment_list.gd
+msgid "Drag either end or the middle to adjust it."
+msgstr "Тяните за край или середину, чтобы подстроить."
+
+#: app/scenes/overlay_hud.gd
+msgid "Drag to move the overlay"
+msgstr "Тяните, чтобы переместить оверлей"
+
+#: app/scenes/overlay_hud.gd
+msgid "Drag to resize the overlay"
+msgstr "Тяните, чтобы изменить размер оверлея"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Drivetrain"
+msgstr "Трансмиссия"
+
+#: app/translations/extra-msgids.txt
+msgid "Drone"
+msgstr "Дрон"
+
+#: app/ui/workout_editor.gd
+msgid "Duration"
+msgstr "Длительность"
+
+#: app/scenes/button_dialog.gd
+msgid "Each press shifts, changes the view, controls music or the workout, or does nothing."
+msgstr "Каждое нажатие переключает передачу, меняет вид, управляет музыкой или тренировкой, либо ничего не делает."
+
+#: app/ui/profile_form.gd
+msgid "Easy effort"
+msgstr "Лёгкое усилие"
+
+#: core/orqwa-session/src/workout.rs
+msgid "Easy for 10 minutes"
+msgstr "Легко 10 минут"
+
+#: core/orqwa-session/src/workout.rs
+msgid "Easy for 5 minutes before the test"
+msgstr "Легко 5 минут перед тестом"
+
+#: app/scenes/workouts_tab.gd
+msgid "Edit a copy…"
+msgstr "Изменить копию…"
+
+#: app/scenes/course_edit_dialog.gd
+msgid "Edit course"
+msgstr "Изменить курс"
+
+#: app/scenes/course_detail.gd
+msgid "Edit the course's name and video"
+msgstr "Изменить название и видео курса"
+
+#: app/scenes/profile_tab.gd app/scenes/workouts_tab.gd
+msgid "Edit…"
+msgstr "Изменить…"
+
+#: app/scenes/course_detail.gd app/scenes/history_screen.gd core/orqwa-app/src/hud.rs app/scenes/ride_screen.tscn
+msgid "Elevation"
+msgstr "Высота"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Elevation colors"
+msgstr "Цвета высот"
+
+#: app/ui/video_align_dialog.gd
+msgid "End"
+msgstr "Конец"
+
+#: app/scenes/group_rides_tab.gd
+msgid "End course for everyone"
+msgstr "Завершить курс для всех"
+
+#: app/ui/ui_theme.gd
+msgid "Endurance"
+msgstr "Выносливость"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Enter a name for the course."
+msgstr "Введите название курса."
+
+#: app/ui/licence_key_box.gd
+msgid "Enter the licence key you received with this world to ride it."
+msgstr "Введите лицензионный ключ, полученный с этим миром, чтобы поехать по нему."
+
+#: app/scenes/course_detail.gd
+msgid "Enter the world's licence key on its page first"
+msgstr "Сначала введите лицензионный ключ мира на его странице"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Enter up to four servers, each as name or name:port, separated by commas."
+msgstr "Введите до четырёх серверов: имя или имя:порт, через запятую."
+
+#: app/scenes/world_detail.gd
+msgid "Est. time"
+msgstr "Оц. время"
+
+#: core/orqwa-gd/src/lib.rs
+msgid "Estimated calories based on different sources during this ride."
+msgstr "Калории по разным источникам за этот заезд."
+
+#: core/orqwa-gd/src/lib.rs
+msgid "Estimated calories based on heart rate, age, sex and weight."
+msgstr "Калории по пульсу, возрасту, полу и весу."
+
+#: core/orqwa-gd/src/lib.rs
+msgid "Estimated calories based on power (24% efficiency)."
+msgstr "Калории по мощности (КПД 24 %)."
+
+#: core/orqwa-app/src/hud.rs
+msgid "Estimated calories. Uses power first, then heart rate with your age and sex. Without either, you can choose an assumed effort in Rider settings."
+msgstr "Калории. Сначала мощность, потом пульс с возрастом и полом. Без них задайте предполагаемое усилие в настройках гонщика."
+
+#: app/scenes/courses_tab.gd
+msgid "Estimated time"
+msgstr "Оценочное время"
+
+#: app/ui/course_card.gd
+msgid "Estimated total time"
+msgstr "Оценочное общее время"
+
+#: app/ui/graphics_settings.gd
+msgid "Even Low was below 60 fps. Try a smaller window."
+msgstr "Даже «Низкое» дало меньше 60 fps. Попробуйте окно меньше."
+
+#: app/scenes/world.gd
+msgid "Evening"
+msgstr "Вечер"
+
+#: app/ui/sound_settings.gd
+msgid "Every ride starts with these volumes; its own settings change them for that ride only."
+msgstr "Каждый заезд начинается с этих громкостей; настройки заезда меняют только его."
+
+#: app/ui/moment_lines.gd
+msgid "Every ride you planned this week is done, all {planned} of them!"
+msgstr "Все заезды на неделю сделаны, все {planned}!"
+
+#: app/ui/group_next_step.gd
+msgid "Everyone is ready"
+msgstr "Все готовы"
+
+#: app/ui/group_notices.gd
+msgid "Everyone lost the connection"
+msgstr "Все потеряли связь"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Everyone shares the same Wi-Fi or router. Allows connections on your home network, without an internet address lookup."
+msgstr "Все в одном Wi-Fi или за одним роутером. Соединения в домашней сети, без определения адреса в интернете."
+
+#: app/ui/group_listen_card.gd app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
+msgid "Everyone talks freely"
+msgstr "Все говорят свободно"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Everyone uses their own home internet connection. Recommended for riding with friends online."
+msgstr "У каждого свой домашний интернет. Рекомендуем для заездов с друзьями онлайн."
+
+#: app/ui/ride_bar.gd
+msgid "Exit full screen (Esc or F11)"
+msgstr "Выйти из полного экрана (Esc или F11)"
+
+#: app/scenes/history_screen.gd
+msgid "Export FIT file"
+msgstr "Экспорт FIT-файла"
+
+#: app/scenes/history_screen.gd
+msgid "Export the ride as a FIT file"
+msgstr "Выгрузить заезд в файл FIT"
+
+#: app/scenes/history_screen.gd
+msgid "FIT activities"
+msgstr "Активности FIT"
+
+#: app/scenes/analysis_tab.gd app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "FTP"
+msgstr "FTP"
+
+#: app/scenes/analysis_tab.gd app/ui/workout_options.gd app/ui/workout_panel.gd
+msgid "FTP test"
+msgstr "Тест FTP"
+
+#: app/ui/workout_options.gd
+msgid "FTP test · 2 × 8 minutes"
+msgstr "Тест FTP · 2 × 8 минут"
+
+#: app/ui/workout_options.gd
+msgid "FTP test · 20 minutes"
+msgstr "Тест FTP · 20 минут"
+
+#: app/scenes/history_screen.gd
+msgid "FTP test: your FTP is about %d W (now %d W)."
+msgstr "Тест FTP: ваша FTP около %d Вт (сейчас %d Вт)."
+
+#: app/ui/graphics_settings.gd
+msgid "FXAA"
+msgstr "FXAA"
+
+#: app/scenes/devices_tab.gd app/ui/ride_devices.gd
+msgid "Failed"
+msgstr "Ошибка"
+
+#: app/scenes/devices_tab.gd
+msgid "Fake trainer (200 W, for testing)"
+msgstr "Тренажёр-заглушка (200 Вт, для тестов)"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Fallback organizer"
+msgstr "Запасной организатор"
+
+#: app/scenes/ride_camera.gd app/ui/graphics_settings.gd
+msgid "Far"
+msgstr "Дальний"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Fat bike"
+msgstr "Фэтбайк"
+
+#: app/scenes/analysis_tab.gd
+msgid "Fatigue"
+msgstr "Утомление"
+
+#: app/ui/fitness_chart.gd
+msgid "Fatigue %d"
+msgstr "Утомление %d"
+
+#: app/ui/ui_theme.gd
+msgid "Feb"
+msgstr "фев"
+
+#: app/ui/profile_form.gd
+msgid "Female"
+msgstr "Женщина"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Female rider"
+msgstr "Гонщица"
+
+#: app/scenes/profile_tab.gd
+msgid "Fewer"
+msgstr "Меньше"
+
+#: app/scenes/account_dialog.gd
+msgid "Fill in every field."
+msgstr "Заполните все поля."
+
+#: app/scenes/courses_tab.gd
+msgid "Filters"
+msgstr "Фильтры"
+
+#: app/ui/graphics_settings.gd
+msgid "Find a preset for smooth 60 fps. Takes about 30 seconds and resets details to Auto."
+msgstr "Подберёт пресет для ровных 60 fps. Около 30 секунд, детали вернутся в «Авто»."
+
+#: app/ui/group_connection_dialog.gd
+msgid "Find my internet address automatically"
+msgstr "Найти мой адрес в интернете автоматически"
+
+#: core/orqwa-session/src/workout.rs
+msgid "Find the cadence you will hold in the test"
+msgstr "Подберите каденс, который удержите на тесте"
+
+#: core/orqwa-upload/src/intervals.rs
+msgid "Find your API key on intervals.icu under Settings, Developer Settings."
+msgstr "Ключ API ищите на intervals.icu: Настройки → Настройки разработчика."
+
+#: core/orqwa-app/src/import.rs
+msgid "Finding the countries"
+msgstr "Определение стран"
+
+#: app/scenes/button_dialog.gd app/scenes/ride_settings_dialog.gd
+msgid "Finish & save"
+msgstr "Завершить и сохранить"
+
+#: app/ui/ride_pause_menu.gd
+msgid "Finish ride"
+msgstr "Завершить заезд"
+
+#: app/scenes/ride_screen.gd
+msgid "Finished"
+msgstr "Завершено"
+
+#: app/translations/extra-msgids.txt
+msgid "First Person"
+msgstr "От первого лица"
+
+#: app/ui/moment_lines.gd
+msgid "First ride on {course}."
+msgstr "Первый заезд на {course}."
+
+#: app/ui/segment_panel.gd
+msgid "First time"
+msgstr "Первый раз"
+
+#: app/scenes/analysis_tab.gd
+msgid "Fitness"
+msgstr "Фитнес"
+
+#: app/ui/fitness_chart.gd
+msgid "Fitness %d"
+msgstr "Фитнес %d"
+
+#: app/scenes/analysis_tab.gd
+msgid "Fitness, fatigue and form"
+msgstr "Фитнес, утомление и форма"
+
+#: app/scenes/courses_tab.gd
+msgid "Flat"
+msgstr "Ровно"
+
+#: app/ui/ride_bar.gd
+msgid "Fold the controls away"
+msgstr "Свернуть элементы управления"
+
+#: app/translations/extra-msgids.txt
+msgid "For more detailed 3D worlds, download the regions you ride in, then open a course to save that map detail in its .oqc file. Share the file, and the other rider can use the detail offline without downloading the region."
+msgstr "Для детальных 3D-миров скачайте регионы, по которым едете, затем откройте курс — детализация сохранится в файле .oqc. Передайте файл, и другой гонщик использует её офлайн без скачивания региона."
+
+#: app/ui/graphics_settings.gd
+msgid "For powerful GPUs: the sharpest shadows, the most grass and the farthest view."
+msgstr "Для мощных GPU: самые чёткие тени, больше травы, дальний вид."
+
+#: app/ui/graphics_settings.gd
+msgid "For stronger GPUs: softer shadows, reflections on water, more grass and distance."
+msgstr "Для более сильных GPU: тени мягче, отражения на воде, больше травы и дальности."
+
+#: app/ui/graphics_settings.gd
+msgid "For weaker computers: shorter view, simpler shadows, no grass."
+msgstr "Для слабых компьютеров: дальность меньше, тени проще, травы нет."
+
+#: app/scenes/analysis_tab.gd
+msgid "Form"
+msgstr "Форма"
+
+#: app/ui/fitness_chart.gd
+msgid "Form %+d"
+msgstr "Форма %+d"
+
+#: app/scenes/analysis_tab.gd
+msgid "Form is fitness minus fatigue: fresh above zero, tired below it."
+msgstr "Форма — это фитнес минус утомление: выше нуля — свежий, ниже — уставший."
+
+#: app/ui/ride_options.gd
+msgid "Forward"
+msgstr "Вперёд"
+
+#: app/scenes/devices_tab.gd
+msgid "Found %d device(s)"
+msgstr "Найдено устройств: %d"
+
+#: app/ui/graphics_settings.gd
+msgid "Frame rate limit"
+msgstr "Ограничение частоты кадров"
+
+#: app/scenes/world.gd
+msgid "Free"
+msgstr "Свободно"
+
+#: app/ui/workout_editor.gd app/ui/workout_panel.gd
+msgid "Free ride"
+msgstr "Свободный заезд"
+
+#: app/ui/group_activity_picker.gd
+msgid "Free ride · no workout"
+msgstr "Свободный заезд · без тренировки"
+
+#: app/ui/fitness_chart.gd
+msgid "Fresh"
+msgstr "Свежесть"
+
+#: app/ui/ui_theme.gd
+msgid "Fri"
+msgstr "пт"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Friends at other homes probably cannot reach you: your connection looks like carrier-grade NAT or a similarly strict router. Let a friend at another home create the ride."
+msgstr "Друзья из других домов вас, скорее всего, не достанут: связь похожа на carrier-grade NAT или строгий роутер. Пусть заезд создаст друг из другого дома."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Friends at other homes probably could not reach you as organizer: your connection looks like carrier-grade NAT or a similarly strict router."
+msgstr "Как организатор вы, скорее всего, недоступны друзьям из других домов: связь похожа на carrier-grade NAT или строгий роутер."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Friends with IPv6 internet can reach you; others may not. If someone cannot join, let a friend at another home create the ride."
+msgstr "Друзья с IPv6 вас достанут, остальные — как повезёт. Если кто-то не может войти, пусть заезд создаст друг из другого дома."
+
+#: app/ui/ride_options.gd
+msgid "Friends' voices; 0 mutes them"
+msgstr "Голоса друзей; 0 — выключить"
+
+#: app/ui/segment_list.gd
+msgid "From"
+msgstr "От"
+
+#: app/ui/segment_list.gd
+msgid "From GPX…"
+msgstr "Из GPX…"
+
+#: app/scenes/course_detail.gd
+msgid "From start"
+msgstr "С начала"
+
+#: app/scenes/ride_camera.gd
+msgid "Front"
+msgstr "Спереди"
+
+#: app/scenes/ride_camera.gd
+msgid "Front left"
+msgstr "Спереди слева"
+
+#: app/scenes/ride_camera.gd
+msgid "Front right"
+msgstr "Спереди справа"
+
+#: app/ui/graphics_settings.gd app/ui/ride_bar.gd
+msgid "Full screen (F11)"
+msgstr "Полный экран (F11)"
+
+#: app/scenes/overlay_hud.gd
+msgid "Full view"
+msgstr "Полный вид"
+
+#: app/ui/performance_meter.gd
+msgid "GPU %s"
+msgstr "GPU %s"
+
+#: app/scenes/courses_tab.gd
+msgid "GPX routes"
+msgstr "GPX-маршруты"
+
+#: app/scenes/courses_tab.gd
+msgid "GPX routes, videos with GPS, route videos and course files"
+msgstr "GPX-маршруты, видео с GPS, видео маршрутов и файлы курсов"
+
+#: app/scenes/remote_dialog.gd core/orqwa-app/src/hud.rs
+msgid "Gear"
+msgstr "Передача"
+
+#: app/scenes/ride_screen.gd
+msgid "Gear %d of %d"
+msgstr "Передача %d из %d"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Getting ready"
+msgstr "Готовимся"
+
+#: app/ui/group_next_step.gd
+msgid "Getting your ride ready…"
+msgstr "Готовим ваш заезд…"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Grade"
+msgstr "Уклон"
+
+#: app/scenes/settings_dialog.gd
+msgid "Graphics"
+msgstr "Графика"
+
+#: app/ui/graphics_benchmark.gd
+msgid "Graphics benchmark"
+msgstr "Тест графики"
+
+#: app/ui/graphics_settings.gd
+msgid "Grass"
+msgstr "Трава"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Gravel"
+msgstr "Гравий"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Gravel bike"
+msgstr "Гравел"
+
+#: app/ui/fitness_chart.gd
+msgid "Grey zone"
+msgstr "Серая зона"
+
+#: app/scenes/courses_tab.gd
+msgid "Group"
+msgstr "Группа"
+
+#: app/scenes/start_page.gd
+msgid "Group Rides"
+msgstr "Групповые заезды"
+
+#: app/ui/ride_bar.gd
+msgid "Group Rides: riders, voice chat, shared workout, leaving"
+msgstr "Групповые заезды: гонщики, голосовой чат, общая тренировка, выход"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Group connection ended. Your local ride continues."
+msgstr "Групповое соединение завершено. Локальный заезд продолжается."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Group connection ended. Your ride continues. Join again when you like."
+msgstr "Групповое соединение завершено. Заезд продолжается. Присоединяйтесь, когда захотите."
+
+#: app/ui/group_notices.gd
+msgid "Group ended"
+msgstr "Группа завершена"
+
+#: app/scenes/ride_screen.gd
+msgid "Group ride"
+msgstr "Групповой заезд"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Group workout"
+msgstr "Групповая тренировка"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Group workout complete"
+msgstr "Групповая тренировка завершена"
+
+#: app/ui/ui_theme.gd core/orqwa-routes/src/climbs.rs
+msgid "HC"
+msgstr "HC"
+
+#: app/scenes/profile_dialog.gd app/scenes/ride_settings_dialog.gd
+msgid "HUD"
+msgstr "HUD"
+
+#: app/ui/hud_editor.gd
+msgid "HUD: drop figures where you want them"
+msgstr "HUD: бросайте поля куда нужно"
+
+#: app/ui/moment_lines.gd
+msgid "Half the ride is done already, keep it rolling!"
+msgstr "Половина заезда позади, держите темп!"
+
+#: app/ui/moment_lines.gd
+msgid "Halfway."
+msgstr "Полпути."
+
+#: app/ui/ui_theme.gd
+msgid "Hard"
+msgstr "Тяжело"
+
+#: app/ui/profile_form.gd
+msgid "Hard effort"
+msgstr "Тяжёлое усилие"
+
+#: app/ui/group_notices.gd
+msgid "Has left the group."
+msgstr " покинул группу."
+
+#: app/ui/group_notices.gd
+msgid "Have left the group."
+msgstr " покинули группу."
+
+#: app/scenes/world.gd
+msgid "Hazy"
+msgstr "Мгла"
+
+#: app/ui/group_listen_card.gd app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
+msgid "Headphones"
+msgstr "Наушники"
+
+#: app/scenes/devices_tab.gd app/scenes/history_screen.gd app/scenes/ride_screen.gd app/ui/ride_devices.gd app/ui/workout_options.gd app/ui/workout_panel.gd core/orqwa-app/src/hud.rs
+msgid "Heart rate"
+msgstr "Пульс"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Heart rate % max"
+msgstr "Пульс % макс."
+
+#: app/ui/workout_options.gd
+msgid "Heart rate %d bpm"
+msgstr "Пульс %d уд/мин"
+
+#: app/ui/workout_options.gd core/orqwa-app/src/hud.rs
+msgid "Heart-rate zone"
+msgstr "Пульсовая зона"
+
+#: app/ui/workout_options.gd app/ui/workout_panel.gd
+msgid "Heart-rate zone %d"
+msgstr "Пульсовая зона %d"
+
+#: app/scenes/profile_tab.gd
+msgid "Heart-rate zones"
+msgstr "Пульсовые зоны"
+
+#: app/ui/zones_editor.gd
+msgid "Heart-rate zones, the top of each as a share of the maximum heart rate"
+msgstr "Пульсовые зоны: верх каждой в % от максимального пульса"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Help everyone stay with the group while pedaling."
+msgstr "Помогает всем держаться группы на педалировании."
+
+#: app/ui/group_connection_dialog.gd
+msgid "Helps friends in other homes reach you. Contacts public address lookup services; your ride data and voice are not sent to them. Turn this off only if you know you can connect without it."
+msgstr "Помогает друзьям из других домов вас достать. Обращается к службам определения адреса; данные заезда и голос им не отправляются. Выключайте, только если умеете соединяться без этого."
+
+#: app/ui/graphics_settings.gd
+msgid "High"
+msgstr "Высокое"
+
+#: app/ui/fitness_chart.gd
+msgid "High risk"
+msgstr "Высокий риск"
+
+#: app/ui/workout_options.gd
+msgid "Highest power"
+msgstr "Максимальная мощность"
+
+#: app/scenes/courses_tab.gd
+msgid "Hilly"
+msgstr "Холмистый"
+
+#: app/scenes/start_page.gd
+msgid "History"
+msgstr "История"
+
+#: app/scenes/button_dialog.gd
+msgid "Hold"
+msgstr "Удержание"
+
+#: app/scenes/workouts_tab.gd
+msgid "Hold a power or a heart rate, or ride a structured workout step by step."
+msgstr "Держать мощность или пульс, либо ехать тренировку по шагам."
+
+#: app/scenes/remote_dialog.gd
+msgid "Hold to finish"
+msgstr "Удерживайте, чтобы завершить"
+
+#: app/ui/profile_form.gd
+msgid "How ORQWA tells you of climbs topped, milestones and records during the ride"
+msgstr "Как ORQWA сообщает о вершинах подъёмов, рубежах и рекордах во время заезда"
+
+#: app/ui/group_listen_card.gd app/ui/group_voice_dialog.gd
+msgid "How are you listening?"
+msgstr "Как вы слушаете?"
+
+#: app/scenes/course_detail.gd
+msgid "How do you want to ride?"
+msgstr "Как хотите поехать?"
+
+#: app/ui/group_add_row.gd app/ui/group_invite_card.gd
+msgid "How to check"
+msgstr "Как проверить"
+
+#: app/ui/profile_form.gd
+msgid "How you sit: the frontal area you show to the wind"
+msgstr "Посадка: площадь, которую вы показываете ветру"
+
+#: app/ui/update_dialog.gd
+msgid "If Advanced Protection is on, turn it off in Android's settings."
+msgstr "Если включена «Расширенная защита», отключите её в настройках Android."
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Imperial (mi, lb)"
+msgstr "Имперские (мили, фунты)"
+
+#: app/ui/bike_line.gd
+msgid "%s · %s · %s · %.0f + %.0f kg"
+msgstr "%s · %s · %s · %.0f + %.0f кг"
+
+#: app/ui/bike_line.gd
+msgid "Change"
+msgstr "Изменить"
+
+#: app/scenes/courses_tab.gd
+msgid "Import"
+msgstr "Импорт"
+
+#: app/ui/workout_options.gd
+msgid "Import…"
+msgstr "Импорт…"
+
+#: app/scenes/course_detail.gd
+msgid "In 3D"
+msgstr "В 3D"
+
+#: app/ui/video_align_dialog.gd
+msgid "In between, the video follows your distance evenly."
+msgstr "Между точками видео идёт равномерно по вашей дистанции."
+
+#: app/scenes/courses_tab.gd app/scenes/world_detail.gd app/ui/course_card.gd
+msgid "In progress"
+msgstr "В работе"
+
+#: app/ui/update_dialog.gd
+msgid "Installing ORQWA %s…"
+msgstr "Устанавливаем ORQWA %s…"
+
+#: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
+msgid "Intensity"
+msgstr "Интенсивность"
+
+#: app/ui/workout_editor.gd
+msgid "Intervals"
+msgstr "Интервалы"
+
+#: app/ui/group_invite_card.gd
+msgid "Invitation"
+msgstr "Приглашение"
+
+#: app/ui/group_invite_card.gd
+msgid "Invite friends"
+msgstr "Пригласить друзей"
+
+#: app/ui/group_notices.gd
+msgid "Is back in the group after {away}."
+msgstr " снова в группе после {away}."
+
+#: app/ui/segment_list.gd
+msgid "It is timed again, and its times so far still count."
+msgstr "Он снова на замере, и прежние времена считаются."
+
+#: app/ui/update_dialog.gd
+msgid "It is under Security & privacy; then check for updates again."
+msgstr "Это в разделе «Безопасность и конфиденциальность»; затем снова проверьте обновления."
+
+#: app/scenes/course_detail.gd
+msgid "Its 3D world was kept from an older ORQWA: build it with this one"
+msgstr "3D-мир остался от старой версии ORQWA: постройте его в этой"
+
+#: app/ui/workout_editor.gd
+msgid "Its file is deleted from your workouts."
+msgstr "Файл удалён из ваших тренировок."
+
+#: app/scenes/course_detail.gd
+msgid "Its file is deleted; your rides on it are kept."
+msgstr "Файл удалён; ваши заезды по нему сохранятся."
+
+#: app/ui/ui_theme.gd
+msgid "Jan"
+msgstr "янв"
+
+#: app/ui/group_join_card.gd
+msgid "Join"
+msgstr "Войти"
+
+#: app/ui/group_next_step.gd
+msgid "Join again"
+msgstr "Войти снова"
+
+#: app/ui/group_join_card.gd
+msgid "Join friends"
+msgstr "Присоединить друзей"
+
+#: app/ui/group_next_step.gd
+msgid "Join near the organizer at the current workout step. Your recording starts now."
+msgstr "Въезжайте рядом с организатором на текущем шаге тренировки. Запись начнётся сейчас."
+
+#: app/ui/group_next_step.gd
+msgid "Join ride now"
+msgstr "Въехать в заезд"
+
+#: app/ui/group_voice_dialog.gd
+msgid "Join voice"
+msgstr "Подключить голос"
+
+#: app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
+msgid "Join voice chat"
+msgstr "Участвовать в голосовом чате"
+
+#: app/ui/group_joining_card.gd
+msgid "Joining %s's ride"
+msgstr "Въезжаем в заезд %s"
+
+#: app/scenes/courses_tab.gd
+msgid "Joining and checking %s …"
+msgstr "Присоединяем и проверяем %s …"
+
+#: app/ui/group_next_step.gd
+msgid "Joining your friends…"
+msgstr "Присоединяемся к друзьям…"
+
+#: app/ui/ui_theme.gd
+msgid "Jul"
+msgstr "июл"
+
+#: app/ui/ui_theme.gd
+msgid "Jun"
+msgstr "июн"
+
+#: app/ui/moment_lines.gd
+msgid "Just {left} to go, give it everything!"
+msgstr "Осталось {left}, выложитесь!"
+
+#: app/scenes/courses_tab.gd
+msgid "Keep both"
+msgstr "Оставить оба"
+
+#: app/scenes/remote_dialog.gd
+msgid "Keep its screen on while you ride."
+msgstr "Держите его экран включённым во время заезда."
+
+#: app/ui/course_settings.gd
+msgid "Keep rendered worlds on this computer for instant startup of a 3D ride."
+msgstr "Хранить отрисованные миры на этом компьютере для мгновенного старта 3D-заезда."
+
+#: app/scenes/remote_dialog.gd
+msgid "Keep this screen on while you ride: turn off its auto-lock."
+msgstr "Держите этот экран включённым: отключите его автоблокировку."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Keep together"
+msgstr "Держаться вместе"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Keep together off"
+msgstr "Держаться вместе: выкл"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Keep together on"
+msgstr "Держаться вместе: вкл"
+
+#: app/ui/course_settings.gd
+msgid "Kept worlds"
+msgstr "Сохранённые миры"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Language"
+msgstr "Язык"
+
+#: app/scenes/overlay_hud.gd
+msgid "Larger (+)"
+msgstr "Больше (+)"
+
+#: app/scenes/analysis_tab.gd
+msgid "Last 12 months"
+msgstr "Последние 12 месяцев"
+
+#: app/scenes/analysis_tab.gd
+msgid "Last 6 weeks"
+msgstr "Последние 6 недель"
+
+#: app/scenes/analysis_tab.gd
+msgid "Last 90 days"
+msgstr "Последние 90 дней"
+
+#: app/scenes/courses_tab.gd
+msgid "Last ridden"
+msgstr "Последний заезд"
+
+#: app/scenes/world_detail.gd app/ui/update_dialog.gd
+msgid "Later"
+msgstr "Позже"
+
+#: app/scenes/group_rides_tab.gd app/scenes/ride_screen.gd
+msgid "Leave group"
+msgstr "Покинуть группу"
+
+#: app/ui/group_voice_controls.gd
+msgid "Leave voice"
+msgstr "Покинуть голос"
+
+#: app/scenes/ride_camera.gd
+msgid "Left"
+msgstr "Слева"
+
+#: app/scenes/button_dialog.gd
+msgid "Left (left pod)"
+msgstr "Влево (левый датчик)"
+
+#: app/scenes/courses_tab.gd app/ui/course_card.gd
+msgid "Length"
+msgstr "Длина"
+
+#: app/scenes/ride_camera.gd
+msgid "Level"
+msgstr "Горизонт"
+
+#: app/ui/licence_key_box.gd
+msgid "Licence key"
+msgstr "Лицензионный ключ"
+
+#: app/scenes/course_detail.gd
+msgid "Licence: %s"
+msgstr "Лицензия: %s"
+
+#: app/ui/about_page.gd
+msgid "Licences"
+msgstr "Лицензии"
+
+#: app/scenes/world_detail.gd
+msgid "Licensed"
+msgstr "Лицензирован"
+
+#: app/ui/ui_theme.gd
+msgid "Light"
+msgstr "Легко"
+
+#: app/ui/group_voice_dialog.gd
+msgid "Listening for voice…"
+msgstr "Ждём голос…"
+
+#: app/scenes/courses_tab.gd
+msgid "Loading %s …"
+msgstr "Загружаем %s …"
+
+#: app/scenes/course_detail.gd app/scenes/workouts_tab.gd
+msgid "Loading the course"
+msgstr "Загрузка курса"
+
+#: app/ui/region_picker.gd
+msgid "Loading the regions…"
+msgstr "Загружаем регионы…"
+
+#: app/scenes/account_dialog.gd
+msgid "Log in to %s in your browser and let ORQWA upload your rides. Then come back here."
+msgstr "Войдите в %s в браузере и разрешите ORQWA загружать ваши заезды. Затем вернитесь сюда."
+
+#: app/ui/about_page.gd
+msgid "Look for updates when ORQWA starts"
+msgstr "Искать обновления при запуске ORQWA"
+
+#: app/ui/about_page.gd
+msgid "Looking for updates…"
+msgstr "Ищем обновления…"
+
+#: app/ui/ride_devices.gd
+msgid "Looking for your devices… wake them by pedalling or putting on the strap."
+msgstr "Ищем ваши устройства… разбудите их педалированием или наденьте датчик."
+
+#: app/scenes/workouts_tab.gd
+msgid "Looking up today's plan…"
+msgstr "Ищем план на сегодня…"
+
+#: app/scenes/ride_camera_controls.gd
+msgid "Looking: %s"
+msgstr "Осмотр: %s"
+
+#: app/ui/group_notices.gd
+msgid "Lost the connection. Their place is kept for five minutes."
+msgstr "Связь потеряна. Место держится пять минут."
+
+#: app/ui/group_notices.gd
+msgid "Lost the connection. Their places are kept for five minutes."
+msgstr "Связь потеряна. Места держатся пять минут."
+
+#: app/ui/graphics_settings.gd
+msgid "Low"
+msgstr "Низкое"
+
+#: app/ui/workout_options.gd
+msgid "Lowest power"
+msgstr "Минимальная мощность"
+
+#: app/ui/graphics_settings.gd
+msgid "MSAA 2×"
+msgstr "MSAA 2×"
+
+#: app/ui/graphics_settings.gd
+msgid "MSAA 4×"
+msgstr "MSAA 4×"
+
+#: app/ui/ride_pause_menu.gd
+msgid "Main menu"
+msgstr "Главное меню"
+
+#: app/ui/profile_form.gd
+msgid "Male"
+msgstr "Мужчина"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Male rider"
+msgstr "Гонщик"
+
+#: app/ui/ui_theme.gd
+msgid "Mar"
+msgstr "мар"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Mark ready"
+msgstr "Отметить готовность"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Max heart rate"
+msgstr "Макс. пульс"
+
+#: app/scenes/history_screen.gd
+msgid "Max power"
+msgstr "Макс. мощность"
+
+#: app/ui/ui_theme.gd
+msgid "Maximum"
+msgstr "Максимум"
+
+#: app/ui/ui_theme.gd
+msgid "May"
+msgstr "май"
+
+#: app/ui/graphics_settings.gd
+msgid "Medium"
+msgstr "Среднее"
+
+#: app/ui/workout_editor.gd
+msgid "Message"
+msgstr "Сообщение"
+
+#: app/ui/workout_editor.gd
+msgid "Message at the start of the step"
+msgstr "Сообщение в начале шага"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Metric (km, kg)"
+msgstr "Метрические (км, кг)"
+
+#: app/ui/group_voice_dialog.gd
+msgid "Microphone"
+msgstr "Микрофон"
+
+#: app/ui/group_voice_controls.gd
+msgid "Microphone access allowed. Try the microphone again when ready."
+msgstr "Доступ к микрофону разрешён. Попробуйте микрофон, когда будете готовы."
+
+#: app/ui/group_voice_controls.gd
+msgid "Microphone access is restricted by macOS. Check your device's privacy policy."
+msgstr "macOS ограничивает доступ к микрофону. Проверьте настройки конфиденциальности устройства."
+
+#: app/ui/group_voice_dialog.gd
+msgid "Microphone level"
+msgstr "Уровень микрофона"
+
+#: app/scenes/world.gd
+msgid "Midday"
+msgstr "Полдень"
+
+#: app/scenes/button_dialog.gd
+msgid "Minus (−)"
+msgstr "Минус (−)"
+
+#: app/ui/about_page.gd
+msgid "Models and data"
+msgstr "Модели и данные"
+
+#: app/ui/ui_theme.gd
+msgid "Moderate"
+msgstr "Средне"
+
+#: app/ui/profile_form.gd
+msgid "Moderate effort"
+msgstr "Среднее усилие"
+
+#: app/ui/ui_theme.gd
+msgid "Mon"
+msgstr "пн"
+
+#: app/ui/group_connection_dialog.gd
+msgid "More connection options"
+msgstr "Другие параметры соединения"
+
+#: app/scenes/world.gd
+msgid "Morning"
+msgstr "Утро"
+
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
+msgid "Mountain bike"
+msgstr "МТБ"
+
+#: app/scenes/courses_tab.gd
+msgid "Mountainous"
+msgstr "Гористый"
+
+#: app/ui/workout_editor.gd
+msgid "Move down"
+msgstr "Вниз"
+
+#: app/ui/workout_editor.gd
+msgid "Move up"
+msgstr "Вверх"
+
+#: app/scenes/button_dialog.gd app/scenes/ride_screen.gd
+msgid "Music: next track"
+msgstr "Музыка: следующий трек"
+
+#: app/scenes/button_dialog.gd app/scenes/ride_screen.gd
+msgid "Music: play / pause"
+msgstr "Музыка: играть / пауза"
+
+#: app/scenes/button_dialog.gd app/scenes/ride_screen.gd
+msgid "Music: previous track"
+msgstr "Музыка: предыдущий трек"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Mute %s for you"
+msgstr "Заглушить %s для себя"
+
+#: app/ui/group_voice_controls.gd
+msgid "Mute all"
+msgstr "Заглушить всех"
+
+#: app/ui/group_voice_controls.gd
+msgid "Mute all sound"
+msgstr "Выключить весь звук"
+
+#: app/scenes/course_edit_dialog.gd app/scenes/courses_tab.gd app/scenes/profile_dialog.gd app/ui/workout_editor.gd
+msgid "Name"
+msgstr "Название"
+
+#: app/scenes/courses_tab.gd
+msgid "Name the course"
+msgstr "Название курса"
+
+#: app/scenes/ride_camera.gd app/ui/graphics_settings.gd
+msgid "Near"
+msgstr "Близкий"
+
+#: core/orqwa-upload/src/strava.rs
+msgid "Needs a Strava subscription. Create an API application on Strava with Authorization Callback Domain localhost, then copy its Client ID and Client Secret here."
+msgstr "Нужна подписка Strava. Создайте API-приложение Strava с Authorization Callback Domain localhost и скопируйте сюда Client ID и Client Secret."
+
+#: app/ui/ui_theme.gd
+msgid "Neuromuscular"
+msgstr "Нервно-мышечная"
+
+#: app/scenes/remote_dialog.gd
+msgid "New address"
+msgstr "Новый адрес"
+
+#: app/ui/group_joining_card.gd
+msgid "New reply"
+msgstr "Новый ответ"
+
+#: app/scenes/profile_dialog.gd
+msgid "New rider"
+msgstr "Новый гонщик"
+
+#: app/scenes/profile_tab.gd
+msgid "New rider…"
+msgstr "Новый гонщик…"
+
+#: app/scenes/workouts_tab.gd
+msgid "New workout…"
+msgstr "Новая тренировка…"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Next 500 m"
+msgstr "Следующие 500 м"
+
+#: app/scenes/button_dialog.gd
+msgid "Next camera"
+msgstr "Следующая камера"
+
+#: app/ui/camera_bar.gd
+msgid "Next camera (C)"
+msgstr "Следующая камера (C)"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Next step for everyone"
+msgstr "Следующий шаг для всех"
+
+#: app/ui/workout_panel.gd
+msgid "Next: %d W for %s"
+msgstr "Дальше: %d Вт на %s"
+
+#: app/ui/workout_panel.gd
+msgid "Next: all out for %s"
+msgstr "Дальше: предел на %s"
+
+#: app/ui/workout_panel.gd
+msgid "Next: free ride for %s"
+msgstr "Дальше: свободная езда на %s"
+
+#: app/ui/continuation_dialog.gd
+msgid "No"
+msgstr "Нет"
+
+#: core/orqwa-gd/src/lib.rs
+msgid "No calorie estimate. Connect power, or add your age and sex for heart rate, or choose an assumed effort in Rider settings."
+msgstr "Калории не считать. Подключите мощность, добавьте возраст и пол для пульса или задайте усилие в настройках гонщика."
+
+#: core/orqwa-app/src/failure.rs
+msgid "No continuation point is available. Open the course again."
+msgstr "Точки продолжения нет. Снова откройте курс."
+
+#: app/scenes/courses_tab.gd
+msgid "No country"
+msgstr "Без страны"
+
+#: app/ui/group_activity_picker.gd
+msgid "No course · workout only"
+msgstr "Без курса · только тренировка"
+
+#: app/scenes/courses_tab.gd
+msgid "No courses match"
+msgstr "Курсы не подходят"
+
+#: app/scenes/courses_tab.gd
+msgid "No courses yet. Import a GPX route or a video to prepare your first course."
+msgstr "Курсов пока нет. Импортируйте GPX-маршрут или видео, чтобы создать первый."
+
+#: app/ui/ride_devices.gd
+msgid "No devices connected yet: connect them under Devices on the start page."
+msgstr "Устройств пока нет: подключите их на стартовой странице в «Устройства»."
+
+#: app/ui/profile_form.gd
+msgid "No estimate"
+msgstr "Без оценки"
+
+#: app/ui/group_add_row.gd
+msgid "No more friends can be added to this ride."
+msgstr "В этот заезд больше друзей не добавить."
+
+#: core/orqwa-app/src/failure.rs
+msgid "No music player responded."
+msgstr "Музыкальный плеер не ответил."
+
+#: app/scenes/analysis_tab.gd
+msgid "No rides with power yet: your best efforts show here once you ride with power."
+msgstr "Заездов с мощностью пока нет: лучшие усилия появятся, когда поедете с измерителем мощности."
+
+#: app/scenes/history_screen.gd
+msgid "No rides yet. Finished rides appear here."
+msgstr "Заездов пока нет. Завершённые появятся здесь."
+
+#: core/orqwa-app/src/failure.rs
+msgid "No route is loaded."
+msgstr "Маршрут не загружен."
+
+#: app/scenes/group_rides_tab.gd
+msgid "No signal"
+msgstr "Нет сигнала"
+
+#: app/scenes/start_page.gd
+msgid "No trainer connected. Choose one under Devices."
+msgstr "Тренажёр не подключён. Выберите его в «Устройства»."
+
+#: core/orqwa-app/src/failure.rs
+msgid "No trainer is connected."
+msgstr "Тренажёр не подключён."
+
+#: core/orqwa-app/src/failure.rs
+msgid "No video course is loaded."
+msgstr "Видеокурс не загружен."
+
+#: app/ui/ghost_picker.gd
+msgid "Nobody"
+msgstr "Никто"
+
+#: app/scenes/courses_tab.gd app/scenes/devices_tab.gd
+msgid "None"
+msgstr "Нет"
+
+#: app/scenes/devices_tab.gd
+msgid "None (keyboard: ↑ / ↓)"
+msgstr "Нет (клавиатура: ↑ / ↓)"
+
+#: app/scenes/devices_tab.gd
+msgid "None (the trainer measures)"
+msgstr "Нет (меряет тренажёр)"
+
+#: app/ui/course_settings.gd
+msgid "None yet."
+msgstr "Пока нет."
+
+#: app/scenes/course_edit_dialog.gd
+msgid "None: ridden in the 3D world"
+msgstr "Нет: езда в 3D-мире"
+
+#: app/scenes/ride_camera.gd
+msgid "Normal"
+msgstr "Обычный"
+
+#: app/scenes/history_screen.gd
+msgid "Normalized"
+msgstr "Нормализованная"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Normalized power"
+msgstr "Нормализованная мощность"
+
+#: app/scenes/course_detail.gd
+msgid "Not allowed. In Android's settings for ORQWA, set Photos and videos to Allow all."
+msgstr "Запрещено. В настройках ORQWA в Android выберите «Фото и видео» → «Разрешить всё»."
+
+#: app/scenes/profile_tab.gd
+msgid "Not connected"
+msgstr "Не подключено"
+
+#: app/scenes/devices_tab.gd app/ui/ride_devices.gd
+msgid "Not found"
+msgstr "Не найдено"
+
+#: app/scenes/devices_tab.gd
+msgid "Not found: %s. Wake the devices, then scan again."
+msgstr "Не найдено: %s. Разбудите устройства и ищите снова."
+
+#: app/ui/course_settings.gd app/ui/group_pill.gd
+msgid "Not ready"
+msgstr "Не готов"
+
+#: app/ui/profile_form.gd
+msgid "Not set"
+msgstr "Не задано"
+
+#: app/ui/segment_list.gd
+msgid "Not timed until checked."
+msgstr "Не считается, пока не проверено."
+
+#: app/scenes/button_dialog.gd
+msgid "Nothing"
+msgstr "Ничего"
+
+#: app/scenes/courses_tab.gd
+msgid "Nothing in your library matches this search and these filters."
+msgstr "В библиотеке ничего не подходит под поиск и фильтры."
+
+#: app/scenes/workouts_tab.gd
+msgid "Nothing planned for today."
+msgstr "На сегодня ничего не запланировано."
+
+#: app/scenes/ride_screen.gd
+msgid "Nothing recorded."
+msgstr "Ничего не записано."
+
+#: app/ui/ui_theme.gd
+msgid "Nov"
+msgstr "ноя"
+
+#: app/scenes/remote_dialog.gd
+msgid "OK"
+msgstr "ОК"
+
+#: app/ui/about_page.gd
+msgid "ORQWA %s is available."
+msgstr "Доступна ORQWA %s."
+
+#: app/ui/picked_file.gd
+msgid "ORQWA cannot open %s: it opens %s files."
+msgstr "ORQWA не откроет %s: он открывает файлы %s."
+
+#: app/scenes/account_dialog.gd
+msgid "ORQWA could not connect. Go back to ORQWA to try again."
+msgstr "ORQWA не смог подключиться. Вернитесь в ORQWA и попробуйте снова."
+
+#: app/ui/group_connection_dialog.gd
+msgid "ORQWA could not create the ride. See Technical details for more information."
+msgstr "ORQWA не смог создать заезд. Подробности — в «Технические детали»."
+
+#: app/ui/group_join_card.gd
+msgid "ORQWA could not join with this invitation. See Technical details for more information."
+msgstr "ORQWA не смог войти по этому приглашению. Подробности — в «Технические детали»."
+
+#: core/orqwa-app/src/failure.rs
+msgid "ORQWA could not start."
+msgstr "ORQWA не смог запуститься."
+
+#: app/scenes/group_rides_tab.gd
+msgid "ORQWA could not tell whether friends at other homes can reach you. If nobody can join, let a friend at another home create the ride."
+msgstr "ORQWA не смог определить, достанут ли вас друзья из других домов. Если никто не входит, пусть заезд создаст друг из другого дома."
+
+#: app/scenes/group_rides_tab.gd
+msgid "ORQWA could not tell whether friends at other homes could reach you as organizer."
+msgstr "ORQWA не смог определить, достанут ли вас друзья из других домов как организатора."
+
+#: app/scenes/courses_tab.gd
+msgid "ORQWA courses"
+msgstr "Курсы ORQWA"
+
+#: app/scenes/account_dialog.gd
+msgid "ORQWA is connected. You can close this page."
+msgstr "ORQWA подключён. Страницу можно закрыть."
+
+#: app/ui/about_page.gd
+msgid "ORQWA is free software under the GNU General Public License, version 3:"
+msgstr "ORQWA — свободная программа по лицензии GNU GPL версии 3:"
+
+#: app/ui/about_page.gd
+msgid "ORQWA is up to date."
+msgstr "ORQWA актуален."
+
+#: app/translations/extra-msgids.txt
+msgid "ORQWA keeps each rendered world on this computer after it is built, so rides on that course start right away. A saved world uses about 10 MB per kilometre. If an update changes how the world looks, regenerate it from the course page."
+msgstr "ORQWA хранит построенные миры на этом компьютере, поэтому заезды по курсу стартуют сразу. Мир занимает около 10 МБ на километр. Если обновление меняет вид, перестройте мир на странице курса."
+
+#: app/scenes/remote_dialog.gd
+msgid "ORQWA remote"
+msgstr "Пульт ORQWA"
+
+#: app/scenes/courses_tab.gd
+msgid "ORQWA worlds"
+msgstr "Миры ORQWA"
+
+#: app/ui/ui_theme.gd
+msgid "Oct"
+msgstr "окт"
+
+#: app/scenes/profile_tab.gd app/ui/graphics_settings.gd app/ui/group_voice_dialog.gd app/ui/profile_form.gd
+msgid "Off"
+msgstr "Выкл"
+
+#: app/ui/graphics_settings.gd app/ui/group_voice_dialog.gd
+msgid "On"
+msgstr "Вкл"
+
+#: app/scenes/workouts_tab.gd
+msgid "On a course, the trainer holds the workout's power while you ride through its 3D world"
+msgstr "На курсе тренажёр держит мощность тренировки, пока вы едете по 3D-миру"
+
+#: app/ui/profile_form.gd
+msgid "On a single cog such as the Zwift Cog, ORQWA shifts 24 virtual gears: ↑ and ↓ while riding"
+msgstr "На одной звезде, например Zwift Cog, ORQWA переключает 24 виртуальные передачи: ↑ и ↓ во время езды"
+
+#: app/scenes/workouts_tab.gd
+msgid "On its own (HUD only)"
+msgstr "Отдельно (только HUD)"
+
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
+msgid "On the drops"
+msgstr "Низкая"
+
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
+msgid "On the hoods"
+msgstr "Средняя"
+
+#: app/ui/group_listen_card.gd app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
+msgid "One at a time"
+msgstr "По одному"
+
+#: core/orqwa-session/src/workout.rs
+msgid "One minute all out!"
+msgstr "Минута на пределе!"
+
+#: core/orqwa-gd/src/lib.rs
+msgid "Only recorded seconds with enough information are included."
+msgstr "Учтены только записанные секунды с достаточными данными."
+
+#: app/scenes/workouts_tab.gd
+msgid "Only the HUD, on top of other windows, e.g. over a video"
+msgstr "Только HUD, поверх остальных окон, например поверх видео"
+
+#: app/ui/ride_bar.gd
+msgid "Only the HUD, on top of other windows, e.g. over a video (O)"
+msgstr "Только HUD, поверх других окон, например поверх видео (O)"
+
+#: app/ui/moment_lines.gd
+msgid "Only {left} left, so bring it home strong!"
+msgstr "Осталось {left}, финал — сильным!"
+
+#: app/scenes/courses_tab.gd
+msgid "Open a GPX route, video, ORQWA course or world"
+msgstr "Открыть GPX-маршрут, видео, курс или мир ORQWA"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Open a course first."
+msgstr "Сначала откройте курс."
+
+#: app/scenes/account_dialog.gd
+msgid "Open the login again"
+msgstr "Открыть вход заново"
+
+#: app/ui/update_dialog.gd
+msgid "Open the release page"
+msgstr "Открыть страницу релиза"
+
+#: app/ui/fitness_chart.gd
+msgid "Optimal"
+msgstr "Оптимум"
+
+#: app/ui/profile_form.gd
+msgid "Optional age for heart-rate calories (18–100). Increases each New Year. 0 means not set."
+msgstr "Возраст для калорий по пульсу, по желанию (18–100). Растёт каждый Новый год. 0 — не задано."
+
+#: app/ui/profile_form.gd
+msgid "Optional sex for heart-rate calories. Separate from your avatar, and not needed with power."
+msgstr "Пол для калорий по пульсу, по желанию. Не связан с аватаром, при мощности не нужен."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Organizer"
+msgstr "Организатор"
+
+#: app/scenes/button_dialog.gd
+msgid "Overlay on / off"
+msgstr "Оверлей вкл / выкл"
+
+#: app/ui/ghost_picker.gd
+msgid "Pacer at W/kg…"
+msgstr "Пейсмейкер по Вт/кг…"
+
+#: app/ui/ghost_picker.gd
+msgid "Pacer at a power…"
+msgstr "Пейсмейкер по мощности…"
+
+#: app/ui/ghost_picker.gd
+msgid "Pacer at your FTP"
+msgstr "Пейсмейкер по вашей FTP"
+
+#: app/ui/video_align_dialog.gd
+msgid "Pair moments of the video with places on the route."
+msgstr "Свяжите моменты видео с точками маршрута."
+
+#: app/ui/group_join_card.gd
+msgid "Paste the invitation you received"
+msgstr "Вставьте полученное приглашение"
+
+#: app/ui/group_add_row.gd
+msgid "Paste the reply a friend sent back"
+msgstr "Вставьте ответ друга"
+
+#: app/scenes/overlay_hud.gd app/scenes/remote_dialog.gd
+msgid "Pause"
+msgstr "Пауза"
+
+#: app/scenes/button_dialog.gd
+msgid "Pause / resume"
+msgstr "Пауза / продолжить"
+
+#: app/scenes/overlay_hud.gd
+msgid "Pause the ride (P)"
+msgstr "Пауза заезда (P)"
+
+#: app/ui/ride_bar.gd
+msgid "Pause the ride and open its menu: resume, finish, save or quit (Esc or P)"
+msgstr "Пауза заезда и его меню: продолжить, завершить, сохранить или выйти (Esc или P)"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Pause workout for everyone"
+msgstr "Пауза тренировки для всех"
+
+#: app/scenes/group_rides_tab.gd app/scenes/remote_dialog.gd app/scenes/ride_screen.tscn
+msgid "Paused"
+msgstr "На паузе"
+
+#: app/scenes/analysis_tab.gd
+msgid "Per kilogram"
+msgstr "На килограмм"
+
+#: app/scenes/remote_dialog.gd
+msgid "Phones and tablets with the old address can no longer control the ride"
+msgstr "Телефоны и планшеты со старым адресом больше не управляют заездом"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Pick all %s pieces of %s together. Missing: %s."
+msgstr "Выберите все %s части %s вместе. Не хватает: %s."
+
+#: app/ui/picked_copies.gd
+msgid "Pick one file, or all pieces of one world together."
+msgstr "Выберите один файл или все части одного мира вместе."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Pick only the pieces of one world, all at once."
+msgstr "Выбирайте части только одного мира и сразу все."
+
+#: core/orqwa-app/src/failure.rs
+msgid "Piece %s of %s does not fit the others: it is incomplete or from another download. Download it again."
+msgstr "Часть %s из %s не подходит к остальным: неполная или из другой загрузки. Скачайте её заново."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Ping %d ms"
+msgstr "Пинг %d мс"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Ping —"
+msgstr "Пинг —"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Plain"
+msgstr "Обычные"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Plain facts"
+msgstr "Просто факты"
+
+#: app/ui/workout_options.gd
+msgid "Plan"
+msgstr "План"
+
+#: app/scenes/workouts_tab.gd
+msgid "Planned for today"
+msgstr "На сегодня"
+
+#: app/ui/sound_settings.gd
+msgid "Play a chime with the ride's moments"
+msgstr "Сигнал вместе с карточками заезда"
+
+#: app/ui/group_voice_dialog.gd
+msgid "Play test sound"
+msgstr "Пробный звук"
+
+#: app/ui/sound_settings.gd
+msgid "Play the chime"
+msgstr "Включить сигнал"
+
+#: app/ui/ride_options.gd
+msgid "Play the video's sound"
+msgstr "Звук видео"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Please mark ready"
+msgstr "Отметьте готовность"
+
+#: app/scenes/button_dialog.gd
+msgid "Plus (+)"
+msgstr "Плюс (+)"
+
+#: app/ui/video_align_dialog.gd
+msgid "Point"
+msgstr "Точка"
+
+#: app/ui/video_align_dialog.gd core/orqwa-app/src/failure.rs
+msgid "Points must follow each other on the route and in the video."
+msgstr "Точки должны идти подряд на маршруте и в видео."
+
+#: app/scenes/remote_dialog.gd
+msgid "Port"
+msgstr "Порт"
+
+#: app/ui/video_align_dialog.gd
+msgid "Position on the route"
+msgstr "Позиция на маршруте"
+
+#: app/scenes/history_screen.gd app/scenes/ride_screen.gd app/ui/workout_editor.gd app/ui/workout_options.gd core/orqwa-app/src/hud.rs
+msgid "Power"
+msgstr "Мощность"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Power % FTP"
+msgstr "Мощность % FTP"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Power 10 s"
+msgstr "Мощность 10 с"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Power 3 s"
+msgstr "Мощность 3 с"
+
+#: app/scenes/analysis_tab.gd app/scenes/history_screen.gd
+msgid "Power curve"
+msgstr "Кривая мощности"
+
+#: app/scenes/devices_tab.gd app/ui/ride_devices.gd
+msgid "Power meter"
+msgstr "Измеритель мощности"
+
+#: app/scenes/devices_tab.gd
+msgid "Power pedals or crank: its power and cadence count instead of the trainer's"
+msgstr "Педали или шатуны с измерением мощности: их мощность и каденс считаются вместо тренажёрных"
+
+#: app/scenes/analysis_tab.gd
+msgid "Power profile"
+msgstr "Профиль мощности"
+
+#: app/scenes/workouts_tab.gd
+msgid "Power rises each minute until you give way. FTP: 75 % of your best minute."
+msgstr "Мощность растёт каждую минуту, пока не сдадитесь. FTP: 75 % лучшей минуты."
+
+#: core/orqwa-app/src/hud.rs
+msgid "Power zone"
+msgstr "Зона мощности"
+
+#: app/scenes/profile_tab.gd
+msgid "Power zones"
+msgstr "Зоны мощности"
+
+#: app/ui/zones_editor.gd
+msgid "Power zones, the top of each as a share of FTP"
+msgstr "Зоны мощности: верх каждой в % от FTP"
+
+#: app/ui/course_settings.gd
+msgid "Preparing %s…"
+msgstr "Готовим %s…"
+
+#: app/scenes/course_detail.gd app/scenes/ride_jumps.gd app/scenes/workouts_tab.gd
+msgid "Preparing the 3D scene"
+msgstr "Подготовка 3D-сцены"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Preparing this course needs about %s more memory; %s is available after reserving %s for Android. Close other apps or lower View distance, then reopen the course."
+msgstr "Для подготовки курса нужно ещё около %s памяти; доступно %s после резерва %s под Android. Закройте другие приложения или уменьшите дальность прорисовки, затем снова откройте курс."
+
+#: app/scenes/button_dialog.gd
+msgid "Press"
+msgstr "Нажатие"
+
+#: app/scenes/profile_dialog.gd app/scenes/ride_settings_dialog.gd app/scenes/start_page.gd
+msgid "Profile"
+msgstr "Профиль"
+
+#: app/scenes/analysis_tab.gd app/scenes/courses_tab.gd
+msgid "Progress"
+msgstr "Прогресс"
+
+#: app/ui/graphics_settings.gd
+msgid "Quality"
+msgstr "Качество"
+
+#: app/scenes/main.gd
+msgid "Quit ORQWA?"
+msgstr "Выйти из ORQWA?"
+
+#: app/scenes/main.gd
+msgid "Quit and save"
+msgstr "Выйти и сохранить"
+
+#: app/scenes/main.gd app/ui/ride_pause_menu.gd
+msgid "Quit without saving"
+msgstr "Выйти без сохранения"
+
+#: app/ui/ride_pause_menu.gd
+msgid "Quit without saving?"
+msgstr "Выйти без сохранения?"
+
+#: app/ui/performance_meter.gd
+msgid "RAM %s"
+msgstr "RAM %s"
+
+#: app/scenes/course_detail.gd
+msgid "Race against"
+msgstr "Гонка против"
+
+#: app/ui/ghost_picker.gd
+msgid "Race against a recorded activity"
+msgstr "Гонка с записанной активностью"
+
+#: app/scenes/world.gd
+msgid "Rain"
+msgstr "Дождь"
+
+#: app/ui/workout_editor.gd
+msgid "Ramp"
+msgstr "Рампа"
+
+#: app/ui/workout_options.gd
+msgid "Ramp test"
+msgstr "Тест-рампа"
+
+#: app/ui/workout_editor.gd
+msgid "Ramp to"
+msgstr "Рампа до"
+
+#: app/ui/course_settings.gd
+msgid "Reading %s…"
+msgstr "Читаем %s…"
+
+#: core/orqwa-app/src/import.rs
+msgid "Reading route"
+msgstr "Чтение маршрута"
+
+#: core/orqwa-app/src/import.rs
+msgid "Reading the saved world"
+msgstr "Чтение сохранённого мира"
+
+#: app/scenes/group_rides_tab.gd app/ui/group_pill.gd
+msgid "Ready"
+msgstr "Готов"
+
+#: app/ui/preparation_log.gd
+msgid "Ready in %s"
+msgstr "Готов через %s"
+
+#: app/ui/group_voice_dialog.gd
+msgid "Recommended"
+msgstr "Рекомендуется"
+
+#: app/ui/ride_devices.gd
+msgid "Reconnect devices"
+msgstr "Переподключить устройства"
+
+#: app/ui/group_next_step.gd
+msgid "Reconnect now"
+msgstr "Переподключить сейчас"
+
+#: app/ui/group_notices.gd
+msgid "Reconnected"
+msgstr "Переподключено"
+
+#: app/scenes/remote_dialog.gd
+msgid "Reconnecting to ORQWA…"
+msgstr "Переподключение к ORQWA…"
+
+#: app/scenes/devices_tab.gd
+msgid "Reconnecting your devices…"
+msgstr "Переподключаем ваши устройства…"
+
+#: app/scenes/devices_tab.gd
+msgid "Reconnecting…"
+msgstr "Переподключение…"
+
+#: app/ui/ui_theme.gd
+msgid "Recovery"
+msgstr "Восстановление"
+
+#: app/ui/graphics_settings.gd
+msgid "Reflections on water"
+msgstr "Отражения на воде"
+
+#: app/scenes/course_detail.gd
+msgid "Regenerate world"
+msgstr "Перестроить мир"
+
+#: app/ui/course_settings.gd
+msgid "Regions"
+msgstr "Регионы"
+
+#: app/scenes/remote_dialog.gd core/orqwa-remote/src/lib.rs
+msgid "Remote"
+msgstr "Пульт"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Remove %s from the group"
+msgstr "Убрать %s из группы"
+
+#: app/ui/video_align_dialog.gd
+msgid "Remove point"
+msgstr "Убрать точку"
+
+#: app/ui/segment_list.gd
+msgid "Remove the segment; its times stay with the rides"
+msgstr "Убрать сегмент; его времена останутся в заездах"
+
+#: app/ui/workout_editor.gd
+msgid "Remove the step"
+msgstr "Убрать шаг"
+
+#: app/scenes/course_edit_dialog.gd
+msgid "Remove video"
+msgstr "Убрать видео"
+
+#: app/ui/segment_list.gd
+msgid "Rename or move the segment"
+msgstr "Переименовать или переместить сегмент"
+
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd
+msgid "Rename the ride"
+msgstr "Переименовать заезд"
+
+#: app/ui/graphics_settings.gd
+msgid "Render scale"
+msgstr "Масштаб рендера"
+
+#: app/scenes/courses_tab.gd
+msgid "Replace"
+msgstr "Заменить"
+
+#: app/scenes/course_detail.gd
+msgid "Reset progress"
+msgstr "Сбросить прогресс"
+
+#: app/scenes/overlay_hud.gd app/scenes/remote_dialog.gd app/ui/ride_pause_menu.gd
+msgid "Resume"
+msgstr "Продолжить"
+
+#: app/ui/ride_bar.gd
+msgid "Resume the ride and close its menu (Esc or P)"
+msgstr "Продолжить заезд и закрыть меню (Esc или P)"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Resume workout for everyone"
+msgstr "Продолжить тренировку для всех"
+
+#: app/ui/ride_options.gd
+msgid "Reverse"
+msgstr "Обратное"
+
+#: app/scenes/profile_dialog.gd app/scenes/profile_tab.gd app/scenes/ride_settings_dialog.gd
+msgid "Ride HUD"
+msgstr "HUD заезда"
+
+#: app/scenes/profile_tab.gd
+msgid "Ride as this rider"
+msgstr "Ехать как этот гонщик"
+
+#: app/ui/ride_options.gd
+msgid "Ride descents like flat roads"
+msgstr "Спуски как по ровной дороге"
+
+#: app/ui/ride_options.gd
+msgid "Ride from its finish to its start"
+msgstr "Ехать от финиша к старту"
+
+#: app/ui/ride_options.gd
+msgid "Ride from its start to its finish"
+msgstr "Ехать от старта к финишу"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Ride map"
+msgstr "Карта заезда"
+
+#: app/scenes/course_detail.gd
+msgid "Ride options"
+msgstr "Параметры заезда"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Ride organizer"
+msgstr "Организатор заезда"
+
+#: app/ui/ride_pause_menu.gd
+msgid "Ride paused"
+msgstr "Заезд на паузе"
+
+#: app/scenes/ride_settings_dialog.gd
+msgid "Ride settings"
+msgstr "Настройки заезда"
+
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd
+msgid "Ride summary"
+msgstr "Итоги заезда"
+
+#: app/scenes/course_edit_dialog.gd
+msgid "Ride this course along a video of it"
+msgstr "Ехать по курсу вдоль его видео"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Ride with friends"
+msgstr "Ехать с друзьями"
+
+#: app/ui/moment_lines.gd
+msgid "Ride {rides} of {planned} planned this week."
+msgstr "Заезд {rides} из {planned} запланированных на неделю."
+
+#: app/ui/moment_lines.gd
+msgid "Ride {rides} this week puts you beyond your plan of {planned}. Brilliant!"
+msgstr "Заезд {rides} на неделе — сверх плана в {planned}. Блестяще!"
+
+#: app/ui/moment_lines.gd
+msgid "Ride {rides} this week, {planned} planned."
+msgstr "Заезд {rides} на неделе, план — {planned}."
+
+#: app/ui/moment_lines.gd
+msgid "Ride {rides} this week."
+msgstr "Заезд {rides} на неделе."
+
+#: app/scenes/profile_dialog.gd
+msgid "Rider"
+msgstr "Гонщик"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Rider on the bike"
+msgstr "Гонщик на велосипеде"
+
+#: app/scenes/profile_dialog.gd
+msgid "Rider settings"
+msgstr "Настройки гонщика"
+
+#: app/scenes/profile_tab.gd
+msgid "Riders"
+msgstr "Гонщики"
+
+#: app/scenes/analysis_tab.gd
+msgid "Rides"
+msgstr "Заезды"
+
+#: app/ui/profile_form.gd
+msgid "Rides planned per week"
+msgstr "Заездов в неделю"
+
+#: app/scenes/profile_tab.gd
+msgid "Rides you keep with Done on their summary go up by themselves"
+msgstr "Заезды, сохранённые через «Готово» в итогах, считаются сами"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Riding"
+msgstr "Еду"
+
+#: app/ui/profile_form.gd
+msgid "Riding position"
+msgstr "Посадка"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Riding this course needs %s of free storage for its 3D world; %s is free. Free up some storage, then ride again."
+msgstr "Для этого курса нужно %s свободного места под 3D-мир; свободно %s. Освободите место и поезжайте снова."
+
+#: app/scenes/ride_camera.gd
+msgid "Right"
+msgstr "Справа"
+
+#: app/scenes/button_dialog.gd
+msgid "Right (left pod)"
+msgstr "Вправо (левый датчик)"
+
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
+msgid "Road bike"
+msgstr "Шоссе"
+
+#: app/ui/profile_form.gd
+msgid "Road model"
+msgstr "Модель дороги"
+
+#: app/scenes/courses_tab.gd
+msgid "Rolling"
+msgstr "Равнинный с холмами"
+
+#: app/ui/profile_form.gd
+msgid "Rolling resistance and air drag your choice gives; the fat bike on gravel is calibrated on a real ride"
+msgstr "Сопротивление качению и сопротивление воздуха от вашего выбора; фэтбайк на гравии откалиброван по реальной поездке"
+
+#: core/orqwa-gd/src/lib.rs
+msgid "Rough calorie estimate based on your assumed effort and weight."
+msgstr "Грубая оценка калорий по предполагаемому усилию и весу."
+
+#: app/ui/profile_form.gd
+msgid "Rough estimate without power or usable heart rate. Counts time even without pedalling."
+msgstr "Грубая оценка без мощности и пульса. Считает время даже без педалирования."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Round-trip time from this friend to the organizer. Lower is better."
+msgstr "Время в обход к организатору от этого друга. Меньше — лучше."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Round-trip time from you to the organizer. Lower is better."
+msgstr "Время в обход к организатору от вас. Меньше — лучше."
+
+#: app/scenes/minimap.gd app/scenes/world_detail.gd
+msgid "Route"
+msgstr "Маршрут"
+
+#: app/scenes/world_detail.gd app/ui/course_card.gd
+msgid "Routes"
+msgstr "Маршруты"
+
+#: app/scenes/courses_tab.gd
+msgid "Routes, videos, courses and worlds"
+msgstr "Маршруты, видео, курсы и миры"
+
+#: app/scenes/button_dialog.gd
+msgid "Row 1, left"
+msgstr "Ряд 1, слева"
+
+#: app/scenes/button_dialog.gd
+msgid "Row 1, right"
+msgstr "Ряд 1, справа"
+
+#: app/scenes/button_dialog.gd
+msgid "Row 2, left"
+msgstr "Ряд 2, слева"
+
+#: app/scenes/button_dialog.gd
+msgid "Row 2, right"
+msgstr "Ряд 2, справа"
+
+#: app/scenes/button_dialog.gd
+msgid "Row 3, left"
+msgstr "Ряд 3, слева"
+
+#: app/scenes/button_dialog.gd
+msgid "Row 3, right"
+msgstr "Ряд 3, справа"
+
+#: app/scenes/button_dialog.gd
+msgid "Row 4, left"
+msgstr "Ряд 4, слева"
+
+#: app/scenes/button_dialog.gd
+msgid "Row 4, right"
+msgstr "Ряд 4, справа"
+
+#: app/ui/group_voice_controls.gd
+msgid "Run the downloaded ORQWA app to request microphone access on macOS."
+msgstr "Запустите скачанное приложение ORQWA, чтобы запросить доступ к микрофону в macOS."
+
+#: app/ui/about_page.gd
+msgid "Rust libraries"
+msgstr "Библиотеки Rust"
+
+#: app/ui/group_connection_dialog.gd
+msgid "STUN servers"
+msgstr "STUN-серверы"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Same home Wi-Fi"
+msgstr "Один домашний Wi-Fi"
+
+#: app/ui/ui_theme.gd
+msgid "Sat"
+msgstr "сб"
+
+#: app/scenes/course_edit_dialog.gd app/scenes/profile_dialog.gd app/ui/segment_list.gd app/ui/workout_editor.gd
+msgid "Save"
+msgstr "Сохранить"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Save effort when riding behind friends."
+msgstr "Экономит силы за спиной друзей."
+
+#: app/scenes/history_screen.gd
+msgid "Saved as %s"
+msgstr "Сохранено как %s"
+
+#: app/scenes/course_detail.gd
+msgid "Saved at %s · %s remaining"
+msgstr "Сохранено на %s · осталось %s"
+
+#: app/scenes/workouts_tab.gd
+msgid "Saved to your workouts."
+msgstr "Сохранено в ваших тренировках."
+
+#: app/scenes/devices_tab.gd
+msgid "Scan for all devices"
+msgstr "Искать все устройства"
+
+#: app/scenes/remote_dialog.gd
+msgid "Scan the code with a phone or tablet on the same Wi-Fi, or open the address in its browser."
+msgstr "Отсканируйте код телефоном или планшетом в том же Wi-Fi, или откройте адрес в его браузере."
+
+#: app/ui/group_joining_card.gd
+msgid "Scan with your phone, then send the text to %s."
+msgstr "Отсканируйте телефоном и отправьте текст %s."
+
+#: app/ui/group_invite_card.gd
+msgid "Scan with your phone, then send the text to your friends."
+msgstr "Отсканируйте телефоном и отправьте текст друзьям."
+
+#: app/scenes/devices_tab.gd
+msgid "Scanning…"
+msgstr "Поиск…"
+
+#: app/ui/graphics_settings.gd
+msgid "Screen"
+msgstr "Экран"
+
+#: app/scenes/devices_tab.gd app/ui/region_picker.gd
+msgid "Search"
+msgstr "Поиск"
+
+#: app/scenes/courses_tab.gd
+msgid "Search courses"
+msgstr "Поиск курсов"
+
+#: app/scenes/devices_tab.gd
+msgid "Searching…"
+msgstr "Поиск…"
+
+#: app/ui/ride_options.gd
+msgid "Season"
+msgstr "Сезон"
+
+#: app/ui/segment_panel.gd
+msgid "Segment  ·  %s"
+msgstr "Сегмент  ·  %s"
+
+#: app/ui/segment_list.gd
+msgid "Segment name"
+msgstr "Название сегмента"
+
+#: app/scenes/ride_summary_dialog.gd app/ui/segment_list.gd
+msgid "Segments"
+msgstr "Сегменты"
+
+#: app/ui/group_invite_card.gd
+msgid "Send this invitation by chat, email or text message."
+msgstr "Отправьте это приглашение в чате, по почте или сообщением."
+
+#: app/ui/group_joining_card.gd
+msgid "Send this reply to %s by chat, email or text message"
+msgstr "Отправьте этот ответ %s в чате, по почте или сообщением"
+
+#: app/ui/ui_theme.gd
+msgid "Sep"
+msgstr "сен"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Separate homes"
+msgstr "Разные дома"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Set a start and an end point for the video on the route."
+msgstr "Задайте видео начальную и конечную точку на маршруте."
+
+#: app/scenes/settings_dialog.gd app/scenes/start_page.gd
+msgid "Settings"
+msgstr "Настройки"
+
+#: app/ui/profile_form.gd
+msgid "Sex"
+msgstr "Пол"
+
+#: app/ui/graphics_settings.gd
+msgid "Shadows"
+msgstr "Тени"
+
+#: app/ui/ride_options.gd
+msgid "Share of the road gradient you feel on the trainer"
+msgstr "Доля уклона дороги, которую вы чувствуете на тренажёре"
+
+#: app/ui/group_activity_picker.gd
+msgid "Share with the group"
+msgstr "Поделиться с группой"
+
+#: app/ui/group_activity_picker.gd
+msgid "Shared with the group"
+msgstr "Разделено с группой"
+
+#: app/scenes/button_dialog.gd
+msgid "Shift down"
+msgstr "Переключение вниз"
+
+#: app/scenes/button_dialog.gd
+msgid "Shift down two gears"
+msgstr "Переключение на 2 передачи вниз"
+
+#: app/scenes/devices_tab.gd
+msgid "Shift from a phone or tablet"
+msgstr "Переключение с телефона или планшета"
+
+#: app/scenes/button_dialog.gd
+msgid "Shift up"
+msgstr "Переключение вверх"
+
+#: app/scenes/button_dialog.gd
+msgid "Shift up two gears"
+msgstr "Переключение на 2 передачи вверх"
+
+#: app/scenes/devices_tab.gd app/ui/ride_devices.gd
+msgid "Shifter"
+msgstr "Шифтер"
+
+#: app/ui/hud_editor.gd
+msgid "Show"
+msgstr "Показывать"
+
+#: app/ui/group_code_row.gd
+msgid "Show QR code"
+msgstr "Показать QR-код"
+
+#: app/ui/graphics_settings.gd
+msgid "Show frame rate and memory in rides"
+msgstr "Показывать частоту кадров и память в заездах"
+
+#: app/scenes/ride_chart.gd
+msgid "Show or hide in the chart"
+msgstr "Показать или скрыть на графике"
+
+#: app/ui/ride_bar.gd
+msgid "Show the controls"
+msgstr "Показать элементы управления"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "Simulated ride · no records"
+msgstr "Симулированный заезд · без рекордов"
+
+#: app/ui/ride_bar.gd
+msgid "Simulation"
+msgstr "Симуляция"
+
+#: app/ui/ride_bar.gd
+msgid "Simulation speed"
+msgstr "Скорость симуляции"
+
+#: app/scenes/ride_screen.gd
+msgid "Simulation: %d×"
+msgstr "Симуляция: %d×"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Single cog: virtual gears"
+msgstr "Одна звезда: виртуальные передачи"
+
+#: app/ui/bike_line.gd app/ui/profile_form.gd
+msgid "Sitting upright"
+msgstr "Прямая"
+
+#: app/scenes/overlay_hud.gd
+msgid "Smaller (−)"
+msgstr "Меньше (−)"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Some friends share a Wi-Fi network; others join from another home. Allows both home-network and internet connections."
+msgstr "Кто-то в одном Wi-Fi, кто-то из другого дома. Разрешены и домашняя сеть, и интернет."
+
+#: app/ui/group_connection_dialog.gd
+msgid "Some together, some elsewhere"
+msgstr "Кто-то вместе, кто-то вне сети"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Someone in this group already rides with your licence key. Every rider needs a key of their own."
+msgstr "В этой группе уже едут с вашим лицензионным ключом. Каждому гонщику нужен свой ключ."
+
+#: app/scenes/courses_tab.gd
+msgid "Sort"
+msgstr "Сортировка"
+
+#: app/scenes/settings_dialog.gd app/ui/ride_options.gd
+msgid "Sound"
+msgstr "Звук"
+
+#: app/ui/group_listen_card.gd app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
+msgid "Speakers"
+msgstr "Динамики"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Speed"
+msgstr "Скорость"
+
+#: core/orqwa-domain/src/season.rs
+msgid "Spring"
+msgstr "Весна"
+
+#: app/scenes/group_rides_tab.gd app/ui/group_fallback_consent_dialog.gd app/ui/group_offer_card.gd
+msgid "Stand in as organizer"
+msgstr "Подстраховать организатора"
+
+#: app/ui/group_fallback_consent_dialog.gd
+msgid "Stand in as organizer if the organizer's connection is lost during a ride? Your agreement lasts while you stay in this group. Accepting allows ORQWA to share connection addresses with everyone in this group when preparing the fallback, using your connection settings."
+msgstr "Подстраховать организатора при обрыве связи во время заезда? Согласие действует, пока вы в группе. Соглашаясь, вы разрешаете ORQWA передавать адреса соединения всем в группе при подготовке замены, с вашими настройками соединения."
+
+#: app/scenes/group_rides_tab.gd app/ui/group_offer_card.gd
+msgid "Stand in as organizer if the organizer's connection is lost? After about a minute without them you would take over, so the group rides on. Accepting shares connection addresses with everyone in this group now, using your connection settings."
+msgstr "Подстраховать организатора при обрыве связи? Примерно через минуту без него вы продолжите за всех, и группа поедет дальше. Согласие сейчас передаст адреса соединения всем в группе, с вашими настройками."
+
+#: app/ui/zones_editor.gd
+msgid "Standard zones"
+msgstr "Стандартные зоны"
+
+#: app/scenes/workouts_tab.gd app/ui/video_align_dialog.gd
+msgid "Start"
+msgstr "Старт"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Start a group ride"
+msgstr "Начать групповой заезд"
+
+#: app/scenes/remote_dialog.gd
+msgid "Start a ride in ORQWA"
+msgstr "Начните заезд в ORQWA"
+
+#: app/scenes/workouts_tab.gd
+msgid "Start as overlay"
+msgstr "Начать как оверлей"
+
+#: app/ui/group_next_step.gd
+msgid "Start group ride"
+msgstr "Начать групповой заезд"
+
+#: app/ui/group_next_step.gd
+msgid "Starting in %s seconds…"
+msgstr "Старт через %s с…"
+
+#: app/ui/segment_panel.gd
+msgid "Starts in %s"
+msgstr "Начнётся через %s"
+
+#: app/ui/workout_editor.gd
+msgid "Steady"
+msgstr "Ровно"
+
+#: app/ui/course_card.gd
+msgid "Steepest"
+msgstr "Макс. уклон"
+
+#: app/ui/workout_editor.gd
+msgid "Step"
+msgstr "Шаг"
+
+#: app/ui/workout_panel.gd
+msgid "Step %d  ·  %s to the next"
+msgstr "Шаг %d  ·  %s до следующего"
+
+#: app/ui/workout_panel.gd
+msgid "Step %d of %d  ·  %s left"
+msgstr "Шаг %d из %d  ·  осталось %s"
+
+#: app/ui/moment_lines.gd
+msgid "Step completed on target."
+msgstr "Шаг пройден точно по плану."
+
+#: app/ui/course_settings.gd
+msgid "Stop"
+msgstr "Стоп"
+
+#: core/orqwa-app/src/failure.rs core/orqwa-upload/src/strava.rs
+msgid "Strava has switched off your API application: the account that owns it needs a Strava subscription. Subscribe, reactivate the application in Strava's API settings, then upload again."
+msgstr "Strava отключила ваше API-приложение: аккаунту-владельцу нужна подписка Strava. Подпишитесь, включите приложение в API-настройках Strava и загружайте снова."
+
+#: app/ui/workout_options.gd app/ui/workout_panel.gd
+msgid "Structured workout"
+msgstr "Структурированная тренировка"
+
+#: app/ui/profile_form.gd
+msgid "Suggested bike weight"
+msgstr "Рекомендуемый вес велосипеда"
+
+#: core/orqwa-domain/src/season.rs
+msgid "Summer"
+msgstr "Лето"
+
+#: app/ui/ui_theme.gd
+msgid "Sun"
+msgstr "вс"
+
+#: app/ui/group_assistance.gd
+msgid "Support"
+msgstr "Поддержка"
+
+#: app/ui/profile_form.gd
+msgid "Surface"
+msgstr "Покрытие"
+
+#: app/ui/video_align_dialog.gd
+msgid "Sync points"
+msgstr "Точки синхронизации"
+
+#: app/scenes/profile_tab.gd app/translations/extra-msgids.txt
+msgid "System language"
+msgstr "Язык системы"
+
+#: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
+msgid "TSS"
+msgstr "TSS"
+
+#: app/ui/fitness_chart.gd
+msgid "TSS %d"
+msgstr "TSS %d"
+
+#: app/ui/failure_details.gd
+msgid "Technical details"
+msgstr "Технические детали"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Tell the group you're ready"
+msgstr "Сообщите группе о готовности"
+
+#: app/ui/ui_theme.gd
+msgid "Tempo"
+msgstr "Темпо"
+
+#: app/scenes/courses_tab.gd
+msgid "Terrain"
+msgstr "Рельеф"
+
+#: app/ui/workout_options.gd
+msgid "Test"
+msgstr "Тест"
+
+#: app/ui/graphics_settings.gd
+msgid "Tested at %d × %d pixels."
+msgstr "Тест при %d × %d пикселей."
+
+#: app/ui/graphics_benchmark.gd
+msgid "Testing %s… Keep this window in front."
+msgstr "Тестируем %s… Держите это окно на переднем плане."
+
+#: app/ui/group_add_row.gd
+msgid "That reply answers another invitation. Ask your friend to use this one."
+msgstr "Этот ответ на другое приглашение. Попросите друга использовать это."
+
+#: app/ui/group_add_row.gd
+msgid "That reply cannot be added. Ask your friend for a new one."
+msgstr "Этот ответ не добавить. Попросите у друга новый."
+
+#: app/ui/group_add_row.gd
+msgid "That reply was added already."
+msgstr "Этот ответ уже добавлен."
+
+#: app/ui/moment_lines.gd
+msgid "That step was spot on the whole way through!"
+msgstr "Шаг выдержан точно от начала до конца!"
+
+#: app/ui/moment_lines.gd
+msgid "That was your best {duration} ever, at {power}!"
+msgstr "Это ваш лучший {duration} за всё время, на {power}!"
+
+#: app/ui/moment_lines.gd
+msgid "That was your first time on {course}. Next time you'll know what's coming!"
+msgstr "Вы впервые на {course}. В следующий раз вы будете знать, чего ждать!"
+
+#: app/ui/group_join_card.gd
+msgid "That's a reply. Paste the invitation the organizer sent you."
+msgstr "Это ответ. Вставьте приглашение от организатора."
+
+#: app/ui/moment_lines.gd
+msgid "That's all {planned} rides you planned this week. Well done!"
+msgstr "Это все {planned} заезды, запланированные на неделю. Отлично!"
+
+#: app/ui/group_add_row.gd
+msgid "That's not a reply. Paste the whole reply your friend sent."
+msgstr "Это не ответ. Вставьте ответ друга целиком."
+
+#: app/ui/group_join_card.gd
+msgid "That's not an invitation. Paste the whole invitation the organizer sent you."
+msgstr "Это не приглашение. Вставьте приглашение от организатора целиком."
+
+#: app/ui/moment_lines.gd
+msgid "That's ride {rides} of the {planned} you planned this week, nice work!"
+msgstr "Это заезд {rides} из {planned} на неделю, отличная работа!"
+
+#: app/ui/group_add_row.gd
+msgid "That's your invitation. Paste the reply your friend sent back."
+msgstr "Это ваше приглашение. Вставьте ответ друга."
+
+#: app/ui/moment_lines.gd
+msgid "That's {distance} on the clock already, great going!"
+msgstr "Уже {distance} на счётчике, отлично!"
+
+#: app/ui/moment_lines.gd
+msgid "That's {name} behind you, in {time}!"
+msgstr "Это {name} позади вас, через {time}!"
+
+#: app/ui/moment_lines.gd
+msgid "That's {rides} rides this week, even more than the {planned} you planned!"
+msgstr "{rides} заездов на неделе — больше плана в {planned}!"
+
+#: app/ui/moment_lines.gd
+msgid "That's {rides} rides this week, keep it up!"
+msgstr "{rides} заездов на неделе, так держать!"
+
+#: app/scenes/analysis_tab.gd
+msgid "The best power you held for each length of effort, from a sprint to hours."
+msgstr "Лучшая мощность на каждой длительности: от спринта до часов."
+
+#: app/ui/workout_editor.gd
+msgid "The cadence to keep; 0 for none"
+msgstr "Каденс, который держать; 0 — не задавать"
+
+#: core/orqwa-app/src/failure.rs
+msgid "The course is not ready yet."
+msgstr "Курс ещё не готов."
+
+#: app/ui/segment_list.gd
+msgid "The course is prepared differently now."
+msgstr "Курс теперь подготовлен иначе."
+
+#: app/scenes/devices_tab.gd
+msgid "The devices used last connect by themselves. Search beside a row to find one of that kind."
+msgstr "Прошлые устройства подключаются сами. Поиск рядом со строкой найдёт такое же."
+
+#: app/scenes/profile_tab.gd core/orqwa-app/src/failure.rs
+msgid "The only rider cannot be deleted"
+msgstr "Единственного гонщика удалить нельзя"
+
+#: app/scenes/group_rides_tab.gd
+msgid "The organizer controls workout timing for everyone."
+msgstr "Организатор управляет временем тренировки для всех."
+
+#: app/scenes/group_rides_tab.gd
+msgid "The organizer ended the group. Your local ride continues."
+msgstr "Организатор завершил группу. Локальный заезд продолжается."
+
+#: app/ui/group_notices.gd
+msgid "The organizer ended the group. Your ride continues alone."
+msgstr "Организатор завершил группу. Ваш заезд продолжается один."
+
+#: app/scenes/group_rides_tab.gd
+msgid "The organizer removed you from the group. Your local ride continues."
+msgstr "Организатор убрал вас из группы. Локальный заезд продолжается."
+
+#: app/ui/group_notices.gd
+msgid "The organizer removed you. Your ride continues alone."
+msgstr "Организатор убрал вас. Заезд продолжается один."
+
+#: app/scenes/analysis_tab.gd
+msgid "The period before"
+msgstr "Предыдущий период"
+
+#: app/ui/course_settings.gd
+msgid "The regions downloaded are deleted: %s."
+msgstr "Скачанные регионы удалены: %s."
+
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd
+msgid "The ride and its FIT file are deleted."
+msgstr "Заезд и его файл FIT будут удалены."
+
+#: app/ui/ride_discard_dialog.gd
+msgid "The ride ends and nothing is saved."
+msgstr "Заезд закончится, ничего не сохранится."
+
+#: app/ui/group_add_row.gd
+msgid "The ride has started. No more friends can be added."
+msgstr "Заезд начался. Друзей больше не добавить."
+
+#: app/ui/ride_pause_menu.gd
+msgid "The ride is paused: the clock, the video and the trainer wait."
+msgstr "Заезд на паузе: таймер, видео и тренажёр ждут."
+
+#: core/orqwa-app/src/failure.rs
+msgid "The ride is saved, but its segment times could not be saved to %s."
+msgstr "Заезд сохранён, но его времена сегментов не удалось сохранить в %s."
+
+#: app/ui/profile_form.gd
+msgid "The ride's summary counts your rides this week against it; 0 if you plan no number"
+msgstr "Итоги заезда сверяют с этим ваши заезды недели; 0 — если число не планируете"
+
+#: core/orqwa-app/src/failure.rs
+msgid "The rider profile was not found."
+msgstr "Профиль гонщика не найден."
+
+#: core/orqwa-app/src/failure.rs
+msgid "The route must end within the video."
+msgstr "Маршрут должен заканчиваться внутри видео."
+
+#: core/orqwa-session/src/workout.rs
+msgid "The second 8 minutes all out"
+msgstr "Вторые 8 минут на пределе"
+
+#: core/orqwa-app/src/failure.rs
+msgid "The selected device is not available."
+msgstr "Выбранное устройство недоступно."
+
+#: core/orqwa-app/src/failure.rs
+msgid "The selected platform is not supported."
+msgstr "Выбранная платформа не поддерживается."
+
+#: app/ui/group_connection_dialog.gd
+msgid "The services that find your internet address. Leave this empty for the public ones shown, or enter up to four of your own as name:port, separated by commas. With two or more, ORQWA can tell whether friends can reach you."
+msgstr "Службы, определяющие ваш адрес в интернете. Оставьте пустыми показанные публичные или впишите до четырёх своих в формате имя:порт через запятую. С двумя и более ORQWA поймёт, достанут ли вас друзья."
+
+#: app/ui/profile_form.gd
+msgid "The surface your rides roll on. A course can set its own for the ride."
+msgstr "Покрытие ваших заездов. Курс может задать своё."
+
+#: app/ui/profile_form.gd
+msgid "The tyres and bars you ride: they set the rolling resistance and the air drag"
+msgstr "Шины и руль: задают сопротивление качению и сопротивление воздуха"
+
+#: core/orqwa-app/src/failure.rs
+msgid "The video and the route do not match."
+msgstr "Видео и маршрут не совпадают."
+
+#: app/ui/group_away_reply.gd
+msgid "They are reconnected automatically. If their network changed, paste the new reply %s sends you."
+msgstr "Они подключатся сами. Если их сеть изменилась, вставьте новый ответ от %s."
+
+#: app/scenes/remote_dialog.gd
+msgid "This address no longer works: scan the new code in ORQWA."
+msgstr "Адрес больше не работает: отсканируйте новый код в ORQWA."
+
+#: app/scenes/remote_dialog.gd
+msgid "This computer has no network: connect it to the same Wi-Fi as the phone or tablet."
+msgstr "У компьютера нет сети: подключите его к тому же Wi-Fi, что телефон или планшет."
+
+#: core/orqwa-app/src/failure.rs
+msgid "This course already has a video."
+msgstr "У этого курса уже есть видео."
+
+#: app/scenes/course_detail.gd
+msgid "This course has a video. Ride along it, or in the 3D world?"
+msgstr "У курса есть видео. Ехать вдоль него или в 3D-мире?"
+
+#: core/orqwa-app/src/failure.rs
+msgid "This course has no video."
+msgstr "У этого курса нет видео."
+
+#: core/orqwa-app/src/failure.rs
+msgid "This course needs its video because it has no geographic route."
+msgstr "Курсу нужно видео: географического маршрута у него нет."
+
+#: app/ui/update_dialog.gd
+msgid "This device lets no app install apps, so ORQWA cannot update itself."
+msgstr "Устройство не разрешает приложениям устанавливать приложения, ORQWA не может обновиться."
+
+#: app/ui/group_join_card.gd
+msgid "This invitation is from a newer ORQWA version. Update ORQWA to join."
+msgstr "Приглашение из новой версии ORQWA. Обновите ORQWA, чтобы войти."
+
+#: app/ui/group_join_card.gd
+msgid "This invitation is from an older ORQWA version. Ask the organizer to update ORQWA and send a new invitation."
+msgstr "Приглашение из старой версии ORQWA. Попросите организатора обновить ORQWA и прислать новое приглашение."
+
+#: core/orqwa-app/src/failure.rs
+msgid "This is not a licence key. A key has 25 letters and digits, in groups of five."
+msgstr "Это не лицензионный ключ. Ключ — 25 букв и цифр группами по пять."
+
+#: core/orqwa-app/src/failure.rs
+msgid "This licence key has been withdrawn."
+msgstr "Этот лицензионный ключ отозван."
+
+#: core/orqwa-app/src/failure.rs
+msgid "This licence key is not one of this world's."
+msgstr "Этот лицензионный ключ не от этого мира."
+
+#: app/scenes/main.gd
+msgid "This ride hasn't been saved."
+msgstr "Этот заезд не сохранён."
+
+#: app/ui/ride_pause_menu.gd
+msgid "This ride will not be saved. Quit?"
+msgstr "Заезд не сохранится. Выйти?"
+
+#: core/orqwa-app/src/failure.rs
+msgid "This video follows its GPS data and does not need manual synchronization."
+msgstr "Видео идёт по своим GPS-данным и не требует ручной синхронизации."
+
+#: app/ui/ui_theme.gd
+msgid "Threshold"
+msgstr "Пороговая"
+
+#: app/ui/ui_theme.gd
+msgid "Thu"
+msgstr "чт"
+
+#: app/scenes/analysis_tab.gd app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd core/orqwa-app/src/hud.rs
+msgid "Time"
+msgstr "Время"
+
+#: app/scenes/course_detail.gd
+msgid "Time at %d %% FTP"
+msgstr "Время на %d %% FTP"
+
+#: app/ui/course_card.gd
+msgid "Time estimate"
+msgstr "Оценка времени"
+
+#: app/scenes/analysis_tab.gd app/scenes/history_screen.gd
+msgid "Time in heart-rate zones"
+msgstr "Время в пульсовых зонах"
+
+#: app/scenes/analysis_tab.gd app/scenes/history_screen.gd
+msgid "Time in power zones"
+msgstr "Время в зонах мощности"
+
+#: app/ui/ride_options.gd
+msgid "Time of day"
+msgstr "Время суток"
+
+#: core/orqwa-app/src/hud.rs
+msgid "Time to go"
+msgstr "Осталось по времени"
+
+#: app/scenes/history_screen.gd
+msgid "Times"
+msgstr "Времена"
+
+#: app/ui/segment_list.gd
+msgid "To"
+msgstr "До"
+
+#: core/orqwa-app/src/hud.rs
+msgid "To go"
+msgstr "Осталось"
+
+#: core/orqwa-app/src/failure.rs
+msgid "To ride %s with the group, import its world first: every rider rides their own copy."
+msgstr "Чтобы ехать %s с группой, сначала импортируйте его мир: у каждого своя копия."
+
+#: app/ui/course_settings.gd
+msgid "Total"
+msgstr "Всего"
+
+#: app/ui/course_card.gd
+msgid "Total ascent"
+msgstr "Общий подъём"
+
+#: app/ui/course_card.gd
+msgid "Total distance"
+msgstr "Общая дистанция"
+
+#: app/scenes/devices_tab.gd app/ui/ride_devices.gd
+msgid "Trainer"
+msgstr "Тренажёр"
+
+#: app/ui/profile_form.gd app/ui/ride_options.gd
+msgid "Trainer difficulty"
+msgstr "Сложность тренажёра"
+
+#: app/scenes/button_dialog.gd
+msgid "Trainer difficulty +10 %"
+msgstr "Сложность тренажёра +10 %"
+
+#: app/scenes/button_dialog.gd
+msgid "Trainer difficulty −10 %"
+msgstr "Сложность тренажёра −10 %"
+
+#: app/scenes/ride_screen.gd
+msgid "Trainer difficulty: %d %%"
+msgstr "Сложность тренажёра: %d %%"
+
+#: app/scenes/analysis_tab.gd
+msgid "Training stress"
+msgstr "Тренировочный стресс"
+
+#: app/ui/fitness_chart.gd
+msgid "Transition"
+msgstr "Переход"
+
+#: app/ui/graphics_settings.gd
+msgid "Tree density"
+msgstr "Плотность деревьев"
+
+#: app/ui/group_next_step.gd
+msgid "Try again"
+msgstr "Попробовать снова"
+
+#: app/ui/group_next_step.gd
+msgid "Trying for another %s. You keep your place in the group."
+msgstr "Пробуем ещё %s. Место в группе сохранится."
+
+#: app/ui/ui_theme.gd
+msgid "Tue"
+msgstr "вт"
+
+#: app/ui/course_settings.gd
+msgid "Turn map detail off?"
+msgstr "Выключить детализацию карты?"
+
+#: app/scenes/group_rides_tab.gd app/ui/ride_bar.gd
+msgid "Turn your microphone off"
+msgstr "Выключить свой микрофон"
+
+#: app/scenes/group_rides_tab.gd app/ui/ride_bar.gd
+msgid "Turn your microphone on"
+msgstr "Включить свой микрофон"
+
+#: app/scenes/workouts_tab.gd
+msgid "Twice 8 minutes all out, 10 easy between. FTP: 90 % of their average."
+msgstr "Дважды по 8 минут на пределе, между 10 легко. FTP: 90 % среднего."
+
+#: app/scenes/courses_tab.gd
+msgid "Type"
+msgstr "Тип"
+
+#: app/ui/graphics_settings.gd
+msgid "Ultra"
+msgstr "Ультра"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Units"
+msgstr "Единицы"
+
+#: app/ui/graphics_settings.gd
+msgid "Unlimited"
+msgstr "Без ограничений"
+
+#: app/ui/licence_key_box.gd
+msgid "Unlock"
+msgstr "Открыть"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Unmute %s"
+msgstr "Снять заглушение %s"
+
+#: app/scenes/ride_camera.gd
+msgid "Up"
+msgstr "Вверх"
+
+#: app/scenes/button_dialog.gd
+msgid "Up (left pod)"
+msgstr "Вверх (левый датчик)"
+
+#: app/ui/update_dialog.gd
+msgid "Update available"
+msgstr "Доступно обновление"
+
+#: app/ui/update_dialog.gd
+msgid "Update now"
+msgstr "Обновить сейчас"
+
+#: app/scenes/history_screen.gd
+msgid "Upload"
+msgstr "Загрузить"
+
+#: app/scenes/profile_tab.gd
+msgid "Upload automatically"
+msgstr "Загружать автоматически"
+
+#: app/scenes/history_screen.gd
+msgid "Upload to %s"
+msgstr "Загрузить в %s"
+
+#: app/scenes/history_screen.gd
+msgid "Uploaded to %s."
+msgstr "Загружено в %s."
+
+#: app/scenes/history_screen.gd
+msgid "Uploading to %s…"
+msgstr "Загружаем в %s…"
+
+#: app/scenes/profile_tab.gd
+msgid "Upright"
+msgstr "Прямая"
+
+#: app/scenes/profile_tab.gd
+msgid "Use"
+msgstr "Использовать"
+
+#: app/ui/profile_form.gd
+msgid "Use %.1f kg"
+msgstr "Использовать %.1f кг"
+
+#: app/scenes/analysis_tab.gd app/scenes/history_screen.gd
+msgid "Use %d W"
+msgstr "Использовать %d Вт"
+
+#: app/ui/graphics_settings.gd
+msgid "V-Sync"
+msgstr "V-Sync"
+
+#: core/orqwa-app/src/hud.rs
+msgid "VAM"
+msgstr "VAM"
+
+#: app/ui/ui_theme.gd
+msgid "VO2max"
+msgstr "VO2max"
+
+#: app/ui/about_page.gd
+msgid "Version %s"
+msgstr "Версия %s"
+
+#: app/ui/update_dialog.gd
+msgid "Version %s is available (you have %s)."
+msgstr "Доступна версия %s (у вас %s)."
+
+#: app/ui/about_page.gd
+msgid "Version %s, branch %s, commit %s"
+msgstr "Версия %s, ветка %s, коммит %s"
+
+#: app/ui/about_page.gd
+msgid "Version %s, commit %s"
+msgstr "Версия %s, коммит %s"
+
+#: app/ui/ui_theme.gd
+msgid "Very light"
+msgstr "Очень легко"
+
+#: app/scenes/course_edit_dialog.gd app/scenes/courses_tab.gd app/ui/course_card.gd
+msgid "Video"
+msgstr "Видео"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Video %s was not found. Put it next to the course file."
+msgstr "Видео %s не найдено. Положите его рядом с файлом курса."
+
+#: app/scenes/course_detail.gd
+msgid "Video added: this course is ridden along it now."
+msgstr "Видео добавлено: курс теперь проезжается вдоль него."
+
+#: app/scenes/course_detail.gd
+msgid "Video aligned with the route."
+msgstr "Видео совмещено с маршрутом."
+
+#: app/scenes/course_detail.gd
+msgid "Video removed: this course is ridden in 3D."
+msgstr "Видео убрано: курс теперь проезжается в 3D."
+
+#: app/scenes/courses_tab.gd
+msgid "Video without GPS"
+msgstr "Видео без GPS"
+
+#: app/scenes/course_edit_dialog.gd
+msgid "Videos"
+msgstr "Видео"
+
+#: app/scenes/courses_tab.gd
+msgid "Videos with GPS, route videos (Incyclist .xml, Tacx .rlv)"
+msgstr "Видео с GPS, видео маршрутов (Incyclist .xml, Tacx .rlv)"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "View details"
+msgstr "Смотреть подробности"
+
+#: app/ui/graphics_settings.gd
+msgid "View distance"
+msgstr "Дальность прорисовки"
+
+#: app/scenes/history_screen.gd
+msgid "View on %s"
+msgstr "Смотреть на %s"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Voice"
+msgstr "Голос"
+
+#: app/scenes/group_rides_tab.gd app/ui/ride_options.gd
+msgid "Voice chat"
+msgstr "Голосовой чат"
+
+#: app/ui/group_voice_dialog.gd
+msgid "Voice detected"
+msgstr "Голос слышен"
+
+#: core/orqwa-app/src/failure.rs
+msgid "Voice is unavailable. Check your audio devices and microphone permission."
+msgstr "Голосовой чат недоступен. Проверьте аудиоустройства и доступ к микрофону."
+
+#: app/ui/group_listen_card.gd
+msgid "Voice now plays on %s"
+msgstr "Голос звучит через %s"
+
+#: app/ui/group_voice_controls.gd
+msgid "Voice now plays on %s. How are you listening?"
+msgstr "Голос звучит через %s. Как вы слушаете?"
+
+#: app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
+msgid "Voice volume"
+msgstr "Громкость голоса"
+
+#: app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
+msgid "Volume"
+msgstr "Громкость"
+
+#: core/orqwa-app/src/hud.rs
+msgid "W/kg"
+msgstr "Вт/кг"
+
+#: app/ui/group_next_step.gd
+msgid "Waiting for %s"
+msgstr "Ждём %s"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Waiting for %s to accept organizer duties."
+msgstr "Ждём, пока %s примет обязанности организатора."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Waiting for %s to agree to stand in."
+msgstr "Ждём согласия %s подстраховать."
+
+#: app/ui/group_joining_card.gd
+msgid "Waiting for %s…"
+msgstr "Ждём %s…"
+
+#: app/scenes/devices_tab.gd
+msgid "Waiting for a phone or tablet…"
+msgstr "Ждём телефон или планшет…"
+
+#: app/scenes/ride_screen.gd
+msgid "Waiting for the trainer…"
+msgstr "Ждём тренажёр…"
+
+#: app/scenes/devices_tab.gd
+msgid "Wake the devices first."
+msgstr "Сначала разбудите устройства."
+
+#: app/ui/workout_panel.gd
+msgid "Warm-up  ·  %s left"
+msgstr "Разминка  ·  осталось %s"
+
+#: app/scenes/workouts_tab.gd
+msgid "Warm-up and activation, then 20 minutes all out. FTP: 95 % of their average."
+msgstr "Разминка и активация, затем 20 минут на пределе. FTP: 95 % среднего."
+
+#: core/orqwa-session/src/workout.rs
+msgid "Warm-up: easy at first, then a little harder"
+msgstr "Разминка: сначала легко, потом чуть тяжелее"
+
+#: app/ui/ride_options.gd
+msgid "Weather"
+msgstr "Погода"
+
+#: app/ui/ui_theme.gd
+msgid "Wed"
+msgstr "ср"
+
+#: app/scenes/analysis_tab.gd
+msgid "Weekly"
+msgstr "За неделю"
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
+msgid "Weight"
+msgstr "Вес"
+
+#: app/ui/group_activity_picker.gd
+msgid "What are we riding?"
+msgstr "Что едем?"
+
+#: app/scenes/devices_tab.gd
+msgid "What the buttons do"
+msgstr "Что делают кнопки"
+
+#: app/scenes/button_dialog.gd
+msgid "What the buttons of %s do"
+msgstr "Что делают кнопки %s"
+
+#: app/scenes/button_dialog.gd
+msgid "What the remote's buttons do"
+msgstr "Что делают кнопки пульта"
+
+#: app/ui/update_dialog.gd
+msgid "What's new"
+msgstr "Что нового"
+
+#: app/scenes/workouts_tab.gd
+msgid "Where"
+msgstr "Где"
+
+#: app/ui/group_connection_dialog.gd
+msgid "Where will everyone ride?"
+msgstr "Где все поедут?"
+
+#: app/scenes/history_screen.gd
+msgid "Whole route"
+msgstr "Весь маршрут"
+
+#: app/ui/ride_options.gd app/ui/sound_settings.gd
+msgid "Wind and rain volume; 0 mutes them"
+msgstr "Громкость ветра и дождя; 0 — выключить"
+
+#: app/ui/ride_options.gd app/ui/sound_settings.gd
+msgid "Wind sound"
+msgstr "Звук ветра"
+
+#: core/orqwa-domain/src/season.rs
+msgid "Winter"
+msgstr "Зима"
+
+#: app/ui/group_next_step.gd
+msgid "Withdraw the shared course or workout for everyone"
+msgstr "Отозвать общий курс или тренировку для всех"
+
+#: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
+msgid "Work"
+msgstr "Работа"
+
+#: app/scenes/ride_settings_dialog.gd app/scenes/workouts_tab.gd app/ui/group_activity_picker.gd app/ui/workout_editor.gd app/ui/workout_options.gd
+msgid "Workout"
+msgstr "Тренировка"
+
+#: app/scenes/profile_dialog.gd app/scenes/profile_tab.gd app/scenes/ride_settings_dialog.gd
+msgid "Workout HUD"
+msgstr "HUD тренировки"
+
+#: app/ui/workout_editor.gd
+msgid "Workout editor"
+msgstr "Редактор тренировки"
+
+#: app/scenes/button_dialog.gd
+msgid "Workout intensity +5 %"
+msgstr "Интенсивность тренировки +5 %"
+
+#: app/scenes/button_dialog.gd
+msgid "Workout intensity −5 %"
+msgstr "Интенсивность тренировки −5 %"
+
+#: app/scenes/ride_screen.gd
+msgid "Workout intensity: %d %%"
+msgstr "Интенсивность тренировки: %d %%"
+
+#: app/ui/workout_panel.gd
+msgid "Workout paused"
+msgstr "Тренировка на паузе"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Workout paused for the group. You can pedal freely."
+msgstr "Тренировка группы на паузе. Педалируйте свободно."
+
+#: app/ui/group_activity_picker.gd
+msgid "Workout preview"
+msgstr "Предпросмотр тренировки"
+
+#: app/scenes/ride_screen.gd
+msgid "Workout: next step"
+msgstr "Тренировка: следующий шаг"
+
+#: app/scenes/button_dialog.gd
+msgid "Workout: skip step"
+msgstr "Тренировка: пропустить шаг"
+
+#: app/scenes/start_page.gd app/scenes/workouts_tab.gd
+msgid "Workouts"
+msgstr "Тренировки"
+
+#: app/scenes/courses_tab.gd app/scenes/world_detail.gd app/ui/course_card.gd
+msgid "World"
+msgstr "Мир"
+
+#: app/scenes/course_detail.gd app/scenes/world_detail.gd app/ui/licence_key_box.gd
+msgid "World locked"
+msgstr "Мир закрыт"
+
+#: app/scenes/course_detail.gd
+msgid "World: %s"
+msgstr "Мир: %s"
+
+#: app/scenes/group_rides_tab.gd app/ui/group_offer_card.gd
+msgid "Would you like to organize this ride? You will control the workout and welcome new riders. Accepting shares connection addresses with everyone in this group, using your connection settings."
+msgstr "Хотите организовать этот заезд? Вы будете управлять тренировкой и встречать новых гонщиков. Согласие передаст адреса соединения всем в группе, с вашими настройками."
+
+#: app/scenes/button_dialog.gd
+msgid "Y (right pod)"
+msgstr "Y (правый датчик)"
+
+#: app/ui/continuation_dialog.gd
+msgid "Yes"
+msgstr "Да"
+
+#: app/scenes/group_rides_tab.gd
+msgid "You"
+msgstr "Вы"
+
+#: app/ui/group_notices.gd
+msgid "You are back with the group."
+msgstr "Вы снова с группой."
+
+#: app/ui/update_dialog.gd
+msgid "You can download the new version from the release page."
+msgstr "Новую версию можно скачать на странице релиза."
+
+#: app/ui/continuation_dialog.gd
+msgid "You haven't finished this course. Would you like to save your place?"
+msgstr "Курс не пройден. Сохранить вашу позицию?"
+
+#: app/ui/moment_lines.gd
+msgid "You held that step right on target, nicely done!"
+msgstr "Шаг выдержан точно по плану, отлично!"
+
+#: app/ui/moment_lines.gd
+msgid "You're halfway there and going really well!"
+msgstr "Полпути позади, и вы едете отлично!"
+
+#: app/ui/moment_lines.gd
+msgid "You're over the top of climb {n}, which averaged {grade}. Get your breath back!"
+msgstr "Вершина подъёма {n} пройдена, средний уклон {grade}. Восстановите дыхание!"
+
+#: app/scenes/group_rides_tab.gd
+msgid "You're ready"
+msgstr "Вы готовы"
+
+#: app/ui/group_next_step.gd
+msgid "You're ready. %s starts the ride."
+msgstr "Вы готовы. %s начинает заезд."
+
+#: app/scenes/group_rides_tab.gd
+msgid "You're ready. Press to take it back."
+msgstr "Вы готовы. Нажмите, чтобы отозвать готовность."
+
+#: app/ui/moment_lines.gd
+msgid "You've never been up climb {n} faster than that, {gain} quicker than before!"
+msgstr "Вы никогда не поднимались {n} быстрее: {gain} лучше прежнего!"
+
+#: app/ui/moment_lines.gd
+msgid "You've never ridden {course} before. Have fun exploring it!"
+msgstr "Вы впервые на {course}. Приятного изучения!"
+
+#: app/ui/moment_lines.gd
+msgid "You've never ridden {name} faster, {gain} quicker than your best!"
+msgstr "Вы никогда не ехали {name} быстрее: {gain} лучше вашего рекорда!"
+
+#: app/scenes/analysis_tab.gd app/scenes/history_screen.gd
+msgid "Your FTP is now %d W: zones and workouts follow it."
+msgstr "Ваша FTP теперь %d Вт: зоны и тренировки подстраиваются под неё."
+
+#: app/scenes/analysis_tab.gd
+msgid "Your best 1, 5 and 20 minutes and your FTP week by week (month by month for long periods)."
+msgstr "Ваши лучшие 1, 5 и 20 минут и FTP по неделям (по месяцам за длинные периоды)."
+
+#: app/scenes/analysis_tab.gd
+msgid "Your best 20 minutes of the last 90 days show an FTP of about %d W. Now %d W."
+msgstr "Ваши лучшие 20 минут за 90 дней дают FTP около %d Вт. Сейчас %d Вт."
+
+#: app/scenes/analysis_tab.gd
+msgid "Your best of the period as a share of your best of all time."
+msgstr "Лучшее за период как доля вашего результата за всё время."
+
+#: app/ui/ghost_picker.gd
+msgid "Your best on this route"
+msgstr "Ваш лучший результат на маршруте"
+
+#: app/scenes/course_detail.gd
+msgid "Your best time on this route: %s"
+msgstr "Ваше лучшее время на этом маршруте: %s"
+
+#: app/scenes/courses_tab.gd
+msgid "Your courses"
+msgstr "Ваши курсы"
+
+#: app/ui/moment_lines.gd
+msgid "Your first ride on {course} is done, and now you know the way!"
+msgstr "Первый заезд на {course} завершён, теперь вы знаете дорогу!"
+
+#: app/ui/moment_lines.gd
+msgid "Your first ride on {course}, so enjoy the new roads!"
+msgstr "Первый заезд на {course}, наслаждайтесь новыми дорогами!"
+
+#: app/ui/moment_lines.gd
+msgid "Your first ride on {course}."
+msgstr "Первый заезд на {course}."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Your friends are already riding. Get ready and join when you like."
+msgstr "Друзья уже едут. Готовьтесь и присоединяйтесь, когда захотите."
+
+#: app/ui/group_next_step.gd
+msgid "Your friends ride something else now. Join them once your ride ends."
+msgstr "Друзья сейчас едут другое. Присоединяйтесь, когда ваш заезд закончится."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Your group"
+msgstr "Ваша группа"
+
+#: app/scenes/group_rides_tab.gd
+msgid "Your intensity stays personal. Pause in the ride controls stops only your own ride."
+msgstr "Интенсивность остаётся личной. Пауза в управлении останавливает только ваш заезд."
+
+#: app/scenes/analysis_tab.gd
+msgid "Your last 90 days show an FTP of about %d W: critical power, W′ %.1f kJ. Now %d W."
+msgstr "Ваши 90 дней дают FTP около %d Вт: критическая мощность, W′ %.1f кДж. Сейчас %d Вт."
+
+#: app/ui/group_next_step.gd
+msgid "Your network changed. Press Join again and send the new reply to %s."
+msgstr "Сеть изменилась. Нажмите «Войти снова» и отправьте новый ответ %s."
+
+#: app/ui/group_notices.gd
+msgid "Your own network has probably dropped. Their places are kept for five minutes."
+msgstr "Вероятно, ваша сеть отпала. Их места держатся пять минут."
+
+#: app/ui/group_joining_card.gd
+msgid "Your reply"
+msgstr "Ваш ответ"
+
+#: app/ui/group_notices.gd
+msgid "Your ride continues alone. Join again in Group Rides."
+msgstr "Заезд продолжается один. Войдите снова в «Групповых заездах»."
+
+#: app/ui/group_notices.gd
+msgid "Your ride continues. You are reconnected automatically for up to five minutes."
+msgstr "Заезд продолжается. Автопереподключение работает до пяти минут."
+
+#: app/scenes/group_rides_tab.gd
+msgid "Your ride is still being prepared"
+msgstr "Ваш заезд ещё готовится"
+
+#: app/scenes/history_screen.gd
+msgid "Your rides"
+msgstr "Ваши заезды"
+
+#: app/ui/update_dialog.gd
+msgid "Your rides and settings are kept."
+msgstr "Ваши заезды и настройки сохранятся."
+
+#: app/scenes/analysis_tab.gd
+msgid "Your training load from the rides' TSS: fitness over six weeks, fatigue over one."
+msgstr "Нагрузка по TSS заездов: фитнес за шесть недель, утомление за одну."
+
+#: app/scenes/button_dialog.gd
+msgid "Z (right pod)"
+msgstr "Z (правый датчик)"
+
+#: app/ui/workout_options.gd
+msgid "Zone"
+msgstr "Зона"
+
+#: app/ui/workout_options.gd
+msgid "Zone %d  ·  %d–%d bpm"
+msgstr "Зона %d  ·  %d–%d уд/мин"
+
+#: app/scenes/profile_dialog.gd
+msgid "Zones"
+msgstr "Зоны"
+
+#: app/scenes/devices_tab.gd
+msgid "Zwift Click, or Di2 with buttons on D-Fly channels (E-TUBE); choose what each press does"
+msgstr "Zwift Click или Di2 с кнопками на каналах D-Fly (E-TUBE); выберите, что делает каждое нажатие"
+
+#: app/ui/zones_editor.gd
+msgid "and above"
+msgstr "и выше"
+
+#: app/scenes/devices_tab.gd
+msgid "battery %d %%"
+msgstr "заряд %d %%"
+
+#: app/scenes/devices_tab.gd
+msgid "battery %s"
+msgstr "заряд %s"
+
+#: app/ui/segment_list.gd
+msgid "best %s"
+msgstr "лучшее %s"
+
+#: app/translations/extra-msgids.txt
+msgid "chunks"
+msgstr "chunks"
+
+#: app/translations/extra-msgids.txt
+msgid "connecting timed out"
+msgstr "подключение по таймауту"
+
+#: app/translations/extra-msgids.txt
+msgid "device driver has stopped"
+msgstr "драйвер устройства остановлен"
+
+#: app/translations/extra-msgids.txt
+msgid "device not found"
+msgstr "устройство не найдено"
+
+#: app/translations/extra-msgids.txt
+msgid "files"
+msgstr "files"
+
+#: app/ui/workout_panel.gd
+msgid "for %d bpm  ·  now %s"
+msgstr "на %d уд/мин  ·  сейчас %s"
+
+#: app/ui/segment_list.gd
+msgid "from %s"
+msgstr "от %s"
+
+#: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
+msgid "kJ"
+msgstr "кДж"
+
+#: app/scenes/devices_tab.gd
+msgid "left %d %%"
+msgstr "левый %d %%"
+
+#: app/translations/extra-msgids.txt
+msgid "no Bluetooth adapter found"
+msgstr "адаптер Bluetooth не найден"
+
+#: app/translations/extra-msgids.txt
+msgid "points"
+msgstr "points"
+
+#: app/scenes/devices_tab.gd
+msgid "right %d %%"
+msgstr "правый %d %%"
+
+#: app/translations/extra-msgids.txt
+msgid "tiles"
+msgstr "tiles"
+
+#: app/ui/moment_lines.gd
+msgid "{distance} done and you're still going strong!"
+msgstr "{distance} позади, и вы всё ещё сильны!"
+
+#: app/ui/moment_lines.gd
+msgid "{distance} ridden."
+msgstr "{distance} проехано."
+
+#: app/ui/moment_lines.gd
+msgid "{left} to go."
+msgstr "Осталось {left}."
+
+#: app/ui/moment_lines.gd
+msgid "{name} in {time}, a personal record by {gain}."
+msgstr "{name} за {time}, личный рекорд с отрывом {gain}."
+
+#: app/ui/moment_lines.gd
+msgid "{name} in {time}."
+msgstr "{name} за {time}."
+
+#: app/ui/moment_lines.gd
+msgid "{name} is coming up in {distance}. Time to wind it up!"
+msgstr "{name} через {distance}. Пора разогнаться!"
+
+#: app/ui/moment_lines.gd
+msgid "{name} is done in {time}. Nicely ridden!"
+msgstr "{name} пройден за {time}. Отличная работа!"
+
+#: app/ui/moment_lines.gd
+msgid "{name} starts in {distance}, get ready!"
+msgstr "{name} начнётся через {distance}, готовьтесь!"
+
+#: app/ui/moment_lines.gd
+msgid "{name} starts in {distance}."
+msgstr "{name} начинается через {distance}."
+
+#: app/ui/moment_lines.gd
+msgid "{power} for {duration} is a new best for you!"
+msgstr "{power} на {duration} — ваш новый рекорд!"
+
+#: app/ui/moment_lines.gd
+msgid "{rides} of your {planned} rides this week are done, keep going!"
+msgstr "{rides} из {planned} заездов на неделе сделаны, так держать!"
+
+#: app/ui/moment_lines.gd
+msgid "{rides} rides this week already, you're on a roll!"
+msgstr "Уже {rides} заездов на неделе, вы в ударе!"
+
+#: app/ui/moment_lines.gd
+msgid "{time} on climb {n} is your best time up there yet!"
+msgstr "{time} на подъёме {n} — ваше лучшее время на нём!"
+
+#: app/ui/moment_lines.gd
+msgid "{time} on {name} is your fastest yet!"
+msgstr "{time} на {name} — ваш лучший результат!"
+
+#: app/scenes/ride_screen.tscn
+msgid "© OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors (ODbL) · Terrain: Mapterhorn (CC BY 4.0), AWS Terrain Tiles"
+msgstr "© OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors (ODbL) · Terrain: Mapterhorn (CC BY 4.0), AWS Terrain Tiles"
+
+#: app/scenes/profile_tab.gd
+msgid "“%s” and all their rides are deleted."
+msgstr "«%s» и все её заезды будут удалены."
+
+#: app/ui/update_dialog.gd
+msgid "“%s” downloads and installs the new version, then restarts the app."
+msgstr "«%s» скачает и установит новую версию, затем перезапустит приложение."
+
+#: app/ui/update_dialog.gd
+msgid "“%s” downloads and installs the new version. Open the app again when it's done."
+msgstr "«%s» скачает и установит новую версию. Снова откройте приложение после установки."
+
+#: app/ui/power_record_badges.gd
+msgid "★ Best %s: %d W"
+msgstr "★ Лучшее %s: %d Вт"
+
+#: app/scenes/history_screen.gd
+msgid "★ Personal record"
+msgstr "★ Личный рекорд"
+
+#: app/scenes/group_riders_panel.gd
+msgctxt "In-ride group panel"
+msgid "Riders"
+msgstr "Гонщики"
+
+#: app/scenes/course_detail.gd
+msgctxt "ride_action"
+msgid "Ride"
+msgstr "Поехать"
+
+#: app/scenes/ride_settings_dialog.gd
+msgctxt "ride_tab"
+msgid "Ride"
+msgstr "Заезд"
