@@ -3114,7 +3114,7 @@ msgstr "Пробный звук"
 
 #: app/ui/sound_settings.gd
 msgid "Play the chime"
-msgstr "Включить сигнал"
+msgstr "Прослушать сигнал"
 
 #: app/ui/ride_options.gd
 msgid "Play the video's sound"
