@@ -528,12 +528,15 @@ Built in rideable steps:
   workouts sheet left out — and the way out of the app (R344); the compact overlay leaves no
   controls on screen
 - [x] The start page opens on a home, in the settings window's face (R347): the week told in the
-  ride's own words with its distance, time and climbing under it; the rider's FTP, weight and
-  height; three "for you" cards — today's plan, the ride closed last, the group's state — each
-  leading to the page it speaks of; the courses kept, marked where one is in progress, a click
-  putting the name in the courses' own search. The header's entry into the settings is a round
-  avatar in the blue of a choice, carrying the rider's letter, last in the row, its tooltip
-  "Settings" (R83, R345)
+  ride's own words with its distance, time and climbing under it, and the twelve weeks behind as
+  the bars the analysis page draws (R64); the rider's FTP, weight and height; three "for you"
+  cards — today's plan, the ride closed last, the group's state — each leading to the page it
+  speaks of; the rides under the last one as lines that open History; the courses kept, marked
+  where one is in progress, a click putting the name in the courses' own search. The header's
+  entry into the settings is a round avatar in the blue of a choice, carrying the rider's letter,
+  last in the row, its tooltip "Settings" (R83, R345). The screen that closes a ride is named
+  **Save**, the red one **Discard ride**, and the **trophy** panel offers the ride's FTP and
+  maximum heart rate (R345, R346)
 - [x] About names the branch with the commit (R130): a pull request's own branch and last
   commit, not the merge CI builds
 - [x] Each shifter model has its own button assignments (R84): a Di2's channels no longer
