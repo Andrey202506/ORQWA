@@ -28,6 +28,20 @@ class SmokeRunnerTests(unittest.TestCase):
             with self.subTest(error=error), self.assertRaisesRegex(RuntimeError, "failed"):
                 self.run_script(f'print("PASSED\\n{error} original diagnostic")')
 
+    def test_upstream_at_exit_leaks_pass_the_check(self):
+        # Godot 4.7's own headless leaks, as ci.yml's Linux smoke already filters (3b8bf27).
+        self.run_script(
+            'print("PASSED\\nERROR: 2 resources still in use at exit (run with --verbose for '
+            'details).\\nERROR: 3 RID allocations of type X were leaked at exit.")'
+        )
+
+    def test_real_errors_next_to_at_exit_leaks_still_fail(self):
+        with self.assertRaisesRegex(RuntimeError, "failed"):
+            self.run_script(
+                'print("PASSED\\nERROR: 3 RID allocations of type X were leaked at exit'
+                '\\nSCRIPT ERROR original diagnostic")'
+            )
+
     def test_nonzero_exit_preserves_output(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output), self.assertRaisesRegex(RuntimeError, "exit 7"):

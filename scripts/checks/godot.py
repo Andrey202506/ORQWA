@@ -11,6 +11,12 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 ERROR = re.compile(r"SCRIPT ERROR|SHADER ERROR|^ERROR:", re.MULTILINE)
+## Upstream Godot 4.7 reports its own headless leftovers at process exit (TextServerAdvanced
+## shaped text and fonts, RendererDummy textures): "… leaked at exit", "… still in use at
+## exit". They are not this app's doing, and the Linux smoke in ci.yml filters the same lines
+## (3b8bf27). Here they are dropped from the error scan only: SCRIPT/SHADER errors and every
+## other "^ERROR:" line stay fatal, and the full text is printed on any real failure.
+AT_EXIT = re.compile(r"^ERROR:.*at exit.*\n?", re.MULTILINE)
 HEADLESS = """
 ride ui group_ui seasons touch summary workouts devices window dialog settings benchmark camera
 tree_lod building_detail hud course course_loading rider profile analysis upload error moment
@@ -39,7 +45,7 @@ def run_check(name, command, marker=None, seconds=180):
             raise RuntimeError(f"{name} timed out after {seconds}s") from None
     text = output.decode(errors="replace")
     completed = marker is None or re.search(marker, text, re.MULTILINE)
-    if process.returncode or ERROR.search(text) or not completed:
+    if process.returncode or ERROR.search(AT_EXIT.sub("", text)) or not completed:
         print(text, flush=True)
         raise RuntimeError(f"{name} failed (exit {process.returncode}, expected {marker!r})")
     print(f"Passed {name} ({time.monotonic() - started:.1f}s)", flush=True)
