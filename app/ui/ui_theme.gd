@@ -375,6 +375,19 @@ static func narrowable(option: OptionButton) -> void:
 	option.clip_text = true
 
 
+## The Cancel button of a dialog Godot builds itself, as `ConfirmationDialog` does: AcceptDialog
+## adds it beside OK and offers no way to read it back, and this project's GDScript is typed, so
+## calling a method the class has not would break the script. The button is taken where it
+## stands: the dialog's own row, right of `get_ok_button()` (R344).
+static func cancel_button(dialog: AcceptDialog) -> Button:
+	var ok: Button = dialog.get_ok_button()
+	var cancel: Button = null
+	for button: Node in dialog.find_children("*", "Button", true, false):
+		if button != ok:
+			cancel = button as Button
+	return cancel if cancel != null else ok
+
+
 ## `content` scrolling up and down, never sideways, for a page or dialog taller than a small
 ## window (R94).
 static func scrolling(content: Control) -> ScrollContainer:

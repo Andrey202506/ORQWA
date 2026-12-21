@@ -29,7 +29,9 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 		"the menu is on top"
 	)
 	viewport.get_texture().get_image().save_png(out.path_join("ride-pause-menu.png"))
-	menu.get_cancel_button().pressed.emit()
+	# The menu's way back is its own "Resume", the footer's Cancel (R344).
+	var resume: Button = menu.get("_resume")
+	resume.pressed.emit()
 	await tree.create_timer(0.4).timeout
 	check.call(not orqwa.is_paused(), "the menu's Resume goes on with the ride")
 	# The remote's pause waits without the menu: the banner alone, the controls under it.

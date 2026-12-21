@@ -66,7 +66,7 @@ func edit(plan: Dictionary, ftp_w: float) -> void:
 		_add_row({"duration_s": 600.0, "from_pct": 50.0, "to_pct": 75.0})
 		_add_row({"duration_s": 1200.0, "from_pct": 75.0, "to_pct": 75.0})
 		_add_row({"duration_s": 300.0, "from_pct": 60.0, "to_pct": 40.0})
-	get_cancel_button().text = tr("Cancel")
+	UiTheme.cancel_button(self).text = tr("Cancel")
 	_delete_button.visible = not _replace.is_empty()
 	_update_preview()
 	UiScale.popup(self, Vector2i(1100, 680))

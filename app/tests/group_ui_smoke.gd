@@ -262,7 +262,7 @@ func _group_connections() -> void:
 		"create asks before starting networking"
 	)
 	_check(connection._mode == "internet", "online rides have a clear default")
-	connection.get_cancel_button().pressed.emit()
+	UiTheme.cancel_button(connection).pressed.emit()
 	await process_frame
 	_check(
 		not connection.visible and str(host.group_status()["phase"]) == "idle",

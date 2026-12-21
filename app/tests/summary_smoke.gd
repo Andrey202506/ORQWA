@@ -213,7 +213,10 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 	_cancel_quit(main, root)
 	_check(orqwa.is_paused() and banner.visible, "canceling quit preserves the paused workout")
 	# "Main menu" finishes and saves, so the ride belongs to History; the menu's "Resume" goes on.
-	menu.get_cancel_button().pressed.emit()
+	# The footer's Cancel button is the menu's own "Resume": read it as the member it is, so the
+	# script parses with the project's typed-strict warnings.
+	var resume: Button = menu.get("_resume")
+	resume.pressed.emit()
 	await process_frame
 	_check(
 		not menu.visible and not orqwa.is_paused() and not banner.is_visible_in_tree(),

@@ -10,7 +10,7 @@ func _init() -> void:
 	title = tr("Continue another day?")
 	# Standard dialog actions are sized by Godot itself; this row keeps related choices equal.
 	get_ok_button().hide()
-	get_cancel_button().hide()
+	UiTheme.cancel_button(self).hide()
 	var body: VBoxContainer = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 24)
 	var explanation: Label = Label.new()
