@@ -70,11 +70,19 @@ func _init() -> void:
 	_row.add_child(_turn)
 	for button: Button in [_easier, _harder, _turn]:
 		button.focus_mode = Control.FOCUS_NONE
+		button.custom_minimum_size = Vector2(34, 34)
 		button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color(0, 0, 0, 0.45)))
 		button.add_theme_stylebox_override("hover", UiTheme.icon_button(Color(1, 1, 1, 0.16)))
 		button.add_theme_stylebox_override(
 			"pressed", UiTheme.icon_button(Color(UiTheme.ACCENT, 0.85))
 		)
+	# The two steps of the effort read as signs, not as menu words: bold, a size up, in a square
+	# the mock's round steps have (R346).
+	for step: Button in [_easier, _harder]:
+		step.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.BOLD))
+		step.add_theme_font_size_override("font_size", 18)
+	_level.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
+	_level.add_theme_font_size_override("font_size", 14)
 	_menu.add_theme_stylebox_override("normal", _corner_box())
 	_menu.add_theme_stylebox_override("hover", _corner_box())
 	_menu.add_theme_stylebox_override("pressed", _corner_box())
