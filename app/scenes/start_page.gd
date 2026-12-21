@@ -78,6 +78,10 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 
 ## Back from a ride: records, history, courses and the rider's profile (R98) may have changed.
 func refresh() -> void:
+	# The workouts page needs its tab back, which the settings window borrows while it is open
+	# (R345): take it home when the window is not on screen, and leave it where the rider looks.
+	if not _settings.visible:
+		_settings.release()
 	_refresh_courses()
 	_workouts.refresh()
 	_detail.refresh_records()

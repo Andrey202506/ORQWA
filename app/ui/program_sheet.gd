@@ -88,9 +88,14 @@ func refresh() -> void:
 	_video_sound.set_pressed_no_signal(_orqwa.video_sound_default())
 	_chime.set_pressed_no_signal(_orqwa.sounds())
 	var volumes: Dictionary = _orqwa.default_ride_volumes()
-	_wind.set_value_no_signal(float(volumes.get("wind", 50.0)))
-	_bike.set_value_no_signal(float(volumes.get("bike", 50.0)))
-	_voices.set_value_no_signal(float(volumes.get("voices", 80.0)))
+	# Read as typed values: the app's dictionary carries Variants, and this project builds with
+	# warnings as errors, where `float(…)` on a Variant is an unsafe cast that breaks the parse.
+	var wind: float = volumes.get("wind", 50.0)
+	var bike: float = volumes.get("bike", 50.0)
+	var voices: float = volumes.get("voices", 80.0)
+	_wind.set_value_no_signal(wind)
+	_bike.set_value_no_signal(bike)
+	_voices.set_value_no_signal(voices)
 	_show_volumes()
 	_fullscreen_on = FullScreen.is_on(_app_window())
 	_fullscreen.set_pressed_no_signal(_fullscreen_on)
@@ -138,7 +143,8 @@ func _screen_section() -> Control:
 	var block: VBoxContainer = _block(tr("Video and graphics"))
 	for preset: Array in QUALITIES:
 		var key: String = preset[0]
-		_quality.add_item(tr(String(preset[1])))
+		var label: String = preset[1]
+		_quality.add_item(tr(label))
 		_quality.set_item_metadata(_quality.item_count - 1, key)
 	_quality.item_selected.connect(_apply_quality)
 	_quality_note.add_theme_font_size_override("font_size", 11)
@@ -225,20 +231,24 @@ func _select_quality(key: String) -> void:
 func _fill_resolutions() -> void:
 	var current: Vector2i = Vector2i(_app_window().size)
 	var chosen: Dictionary = _orqwa.window_size()
-	var stored: Vector2i = Vector2i(int(chosen.get("width", 0)), int(chosen.get("height", 0)))
+	var stored_width: int = chosen.get("width", 0)
+	var stored_height: int = chosen.get("height", 0)
+	var stored: Vector2i = Vector2i(stored_width, stored_height)
 	_resolution.clear()
 	for preset: Array in RESOLUTIONS:
-		var width: int = preset[0]
-		var height: int = preset[1]
-		_resolution.add_item("%d × %d" % [width, height])
-		_resolution.set_item_metadata(_resolution.item_count - 1, [width, height])
+		var preset_width: int = preset[0]
+		var preset_height: int = preset[1]
+		_resolution.add_item("%d × %d" % [preset_width, preset_height])
+		_resolution.set_item_metadata(_resolution.item_count - 1, [preset_width, preset_height])
 	var wanted: Vector2i = stored if stored.x > 0 else current
 	if not _has_size(wanted):
 		_resolution.add_item("%d × %d" % [wanted.x, wanted.y])
 		_resolution.set_item_metadata(_resolution.item_count - 1, [wanted.x, wanted.y])
 	for index: int in range(_resolution.item_count):
 		var size: Array = _resolution.get_item_metadata(index)
-		if int(size[0]) == wanted.x and int(size[1]) == wanted.y:
+		var listed_width: int = size[0]
+		var listed_height: int = size[1]
+		if listed_width == wanted.x and listed_height == wanted.y:
 			_resolution.select(index)
 			return
 	_resolution.select(0)
@@ -247,7 +257,9 @@ func _fill_resolutions() -> void:
 func _has_size(size: Vector2i) -> bool:
 	for index: int in range(_resolution.item_count):
 		var preset: Array = _resolution.get_item_metadata(index)
-		if int(preset[0]) == size.x and int(preset[1]) == size.y:
+		var preset_width: int = preset[0]
+		var preset_height: int = preset[1]
+		if preset_width == size.x and preset_height == size.y:
 			return true
 	return false
 
@@ -286,7 +298,7 @@ func _apply_resolution(index: int) -> void:
 	# The window's own size is in interface units, not in its pixels (R94).
 	var scale: float = maxf(window.content_scale_factor, 1.0)
 	window.mode = Window.MODE_WINDOWED
-	window.size = Vector2i(roundi(float(width) / scale), roundi(float(height) / scale))
+	window.size = Vector2i(roundi(width / scale), roundi(height / scale))
 	var usable: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
 	if usable.has_area():
 		window.position = usable.position + (usable.size - window.size) / 2

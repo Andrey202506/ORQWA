@@ -68,8 +68,13 @@ func _draw() -> void:
 		var to_w: float = from_w
 		var color: Color = FREE_COLOR
 		if step["from_w"] != null:
-			from_w = float(step["from_w"]) * scale
-			to_w = float(step["to_w"]) * scale
+			# A Variant read as a typed value: the project builds with warnings as errors, where
+			# `float(…)` on a Variant is an unsafe cast that fails the parse. `scale` is the
+			# effort the rider drags on the plan's chart (R345).
+			var asked_from: float = step["from_w"]
+			var asked_to: float = step["to_w"]
+			from_w = asked_from * scale
+			to_w = asked_to * scale
 			color = _zone_color((from_w + to_w) / 2.0)
 		elif step.get("all_out", false):
 			from_w = top

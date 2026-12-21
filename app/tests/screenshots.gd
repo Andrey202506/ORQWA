@@ -690,7 +690,8 @@ func _run() -> void:
 		if page[0] == "_profile":
 			_unfold_rider(start)
 		await create_timer(0.5).timeout
-		root.get_texture().get_image().save_png(out_dir.path_join(String(page[1]) + ".png"))
+		var page_file: String = page[1]
+		root.get_texture().get_image().save_png(out_dir.path_join(page_file + ".png"))
 		if page[0] == "_profile":
 			# Connecting an account (R29), from the card's Accounts: intervals.icu, Strava.
 			for platform: Array in [[0, "account-dialog"], [1, "account-dialog-strava"]]:
@@ -725,10 +726,9 @@ func _settings_screens(start: StartPage, out_dir: String) -> void:
 		await create_timer(0.5).timeout
 		var sheet: String = "settings-%s" % window_tabs.get_tab_title(index).to_lower()
 		root.get_texture().get_image().save_png(out_dir.path_join(sheet + ".png"))
-		print("saved ", sheet)
+	window.release()
 	window.hide()
-	# What the window keeps out of sight (R345), on the page the cog opened before: the graphics
-	# with their details, the kept worlds and regions, and About with the licences.
+	# What the window keeps out of sight (R345), on the page the cog opened before.
 	var legacy: SettingsDialog = SettingsDialog.new()
 	_main.add_child(legacy)
 	legacy.bind(orqwa)

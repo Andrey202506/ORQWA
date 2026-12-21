@@ -48,8 +48,8 @@ func _ready() -> void:
 	# AcceptDialog has no `popup_hide` to watch: that signal is a Popup's, as a dropdown's. The
 	# dialog goes away through its two ways out, and it hides itself in both, so the workouts tab
 	# returns to the page from each of them (R345).
-	confirmed.connect(_release)
-	canceled.connect(_release)
+	confirmed.connect(release)
+	canceled.connect(release)
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -101,17 +101,11 @@ func _save() -> void:
 		riders_changed.emit()
 
 
-## Closing hands the Workouts tab back to the start page.
-func _release() -> void:
+## Closing hands the Workouts tab back to the start page. The dialog's two ways out are watched
+## in `_ready`; a page that hides the window in code calls this first, as a script cannot
+## override the engine's own `hide()` (R345).
+func release() -> void:
 	_workouts.detach()
-
-
-## Hiding the window hands the workouts back too, whoever asked: the dialog's own ways out go
-## through `confirmed` and `canceled` above, and a page that hides it in code comes this way.
-## AcceptDialog has no `popup_hide` to watch: that signal belongs to a Popup, as a dropdown's.
-func hide() -> void:
-	super.hide()
-	_release()
 
 
 ## Opens the window on its Workouts sheet, the way the header's button does.

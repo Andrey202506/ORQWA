@@ -242,7 +242,8 @@ func _on_devices_found(devices: Array) -> void:
 		var label: String = device["name"]
 		if device["rssi"] != null:
 			label += "  (%d dBm)" % device["rssi"]
-		var role: String = _role_of(String(device["kind"]))
+		var kind: String = device["kind"]
+		var role: String = _role_of(kind)
 		if role.is_empty():
 			continue
 		var option: OptionButton = _options[role]
@@ -290,7 +291,8 @@ func _pick(role: String, remembered: Array[int], searched: String) -> void:
 
 func _first_scanned(option: OptionButton) -> int:
 	for index: int in range(option.item_count):
-		if int(option.get_item_metadata(index)) >= 0:
+		var metadata: int = option.get_item_metadata(index)
+		if metadata >= 0:
 			return index
 	return -1
 
@@ -352,7 +354,11 @@ func _choose_device(role: String) -> void:
 ## The slot's choice: a scan index, a fixed source, [constant REMEMBERED], or none.
 func _chosen(role: String) -> int:
 	var selected: Variant = _options[role].get_selected_metadata()
-	return NONE if selected == null else int(selected)
+	if selected == null:
+		return NONE
+	# A Variant read as a typed value: casting it is unsafe for the project's typed-strict build.
+	var chosen: int = selected
+	return chosen
 
 
 ## Connects the scanned device the slot holds and says how it is doing (R76).

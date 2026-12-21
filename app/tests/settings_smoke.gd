@@ -103,6 +103,7 @@ func _sheets(window: SettingsWindow, start: StartPage) -> void:
 		workouts.get_parent() == window.get("_workouts"),
 		"the workouts are hosted in the sheet: %s" % workouts.get_parent()
 	)
+	window.release()
 	window.hide()
 	await process_frame
 	_check(

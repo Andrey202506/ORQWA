@@ -1971,7 +1971,7 @@ msgstr ""
 msgid "Frame rate limit"
 msgstr ""
 
-#: app/scenes/world.gd app/ui/workouts_sheet.gd
+#: app/scenes/world.gd app/ui/workout_effort_chart.gd app/ui/workouts_sheet.gd
 msgid "Free"
 msgstr ""
 

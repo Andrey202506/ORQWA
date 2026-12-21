@@ -67,7 +67,7 @@ func refresh() -> void:
 		var volumes: Dictionary = _orqwa.default_ride_volumes()
 		var wind: float = volumes["wind"]
 		var bike: float = volumes["bike"]
-		var voices: float = float(volumes.get("voices", 80.0))
+		var voices: float = volumes.get("voices", 80.0)
 		_wind.set_value_no_signal(wind)
 		_bike.set_value_no_signal(bike)
 		_voices.set_value_no_signal(voices)

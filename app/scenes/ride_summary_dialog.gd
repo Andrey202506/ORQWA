@@ -151,9 +151,13 @@ func _fill_offer() -> void:
 	var ftp: Variant = _estimates.get("ftp_w")
 	var max_hr: Variant = _estimates.get("max_heart_rate_bpm")
 	if ftp != null:
-		parts.append(tr("A ride's FTP: %d W") % roundi(float(ftp)))
+		# The bridge's estimates come as Variants: read them as typed values, as casting a Variant
+		# is unsafe for this project's typed-strict build (R345).
+		var ftp_watts: float = ftp
+		parts.append(tr("A ride's FTP: %d W") % roundi(ftp_watts))
 	if max_hr != null:
-		parts.append(tr("A ride's maximum heart rate: %d bpm") % roundi(float(max_hr)))
+		var peak_bpm: float = max_hr
+		parts.append(tr("A ride's maximum heart rate: %d bpm") % roundi(peak_bpm))
 	_offer.visible = not parts.is_empty()
 	if parts.is_empty():
 		return
@@ -166,9 +170,11 @@ func _apply_estimates() -> void:
 	var ftp: Variant = _estimates.get("ftp_w")
 	var max_hr: Variant = _estimates.get("max_heart_rate_bpm")
 	if ftp != null:
-		_orqwa.use_ftp(float(ftp))
+		var ftp_watts: float = ftp
+		_orqwa.use_ftp(ftp_watts)
 	if max_hr != null:
-		_orqwa.use_max_heart_rate(float(max_hr))
+		var peak_bpm: float = max_hr
+		_orqwa.use_max_heart_rate(peak_bpm)
 	_estimates = {}
 	_offer.hide()
 

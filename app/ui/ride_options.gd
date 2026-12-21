@@ -192,7 +192,7 @@ func set_default_volumes() -> void:
 	var volumes: Dictionary = _orqwa.default_ride_volumes()
 	var wind: float = volumes["wind"]
 	var bike: float = volumes["bike"]
-	var voices: float = float(volumes.get("voices", 60.0))
+	var voices: float = volumes.get("voices", 60.0)
 	_wind_volume.set_value_no_signal(wind)
 	_bike_volume.set_value_no_signal(bike)
 	# A group ride sets its own gain from its status, so this is only the starting point.

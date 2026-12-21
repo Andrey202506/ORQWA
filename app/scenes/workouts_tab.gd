@@ -124,7 +124,10 @@ func _scaled(plan: Dictionary) -> Dictionary:
 	for step: Dictionary in plan.get("steps", []):
 		for key: String in ["from_pct", "to_pct", "from_w", "to_w"]:
 			if step.get(key) != null:
-				step[key] = float(step[key]) * _effort
+				# The step's figures are Variants: read one as a typed value, as casting a Variant
+				# is unsafe for this project's typed-strict build (R345).
+				var value: float = step[key]
+				step[key] = value * _effort
 	return plan
 
 

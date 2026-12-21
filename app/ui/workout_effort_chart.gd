@@ -135,11 +135,18 @@ func _show_tip(at: Vector2) -> void:
 		return
 	var step: Dictionary = _steps[index]
 	var watts: Variant = step["from_w"]
-	var asked: String = (
-		tr("All out") if step.get("all_out", false) else tr("%d W") % roundi(float(watts) * _effort)
-	)
+	# The step's figures arrive as Variants from the core: read them as typed values, as a cast of
+	# a Variant is unsafe for this project's typed-strict build.
+	var all_out: bool = step.get("all_out", false)
+	var asked: String = tr("All out")
+	if not all_out:
+		if watts == null:
+			asked = tr("Free")
+		else:
+			var target: float = watts
+			asked = tr("%d W") % roundi(target * _effort)
 	var seconds: float = step["duration_s"]
-	var name: String = String(step.get("message", ""))
+	var name: String = step.get("message", "")
 	if name.is_empty():
 		name = tr("Step %d") % (index + 1)
 	_tip.text = "%s · %s · %s" % [asked, UiTheme.duration(seconds), name]
@@ -153,12 +160,14 @@ func _show_tip(at: Vector2) -> void:
 func _step_at(x: float) -> int:
 	var total: float = 0.0
 	for step: Dictionary in _steps:
-		total += float(step["duration_s"])
+		var step_seconds: float = step["duration_s"]
+		total += step_seconds
 	if total <= 0.0:
 		return -1
 	var start: float = 0.0
 	for index: int in range(_steps.size()):
-		var width: float = float(_steps[index]["duration_s"]) / total * size.x
+		var step_seconds: float = _steps[index]["duration_s"]
+		var width: float = step_seconds / total * size.x
 		if x >= start and x < start + width:
 			return index
 		start += width

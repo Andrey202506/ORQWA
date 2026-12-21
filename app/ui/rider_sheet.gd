@@ -71,9 +71,12 @@ func refresh() -> void:
 	_set(_mass, profile.get("rider_mass_kg", 75.0))
 	_set(_ftp, profile.get("ftp_w", 200.0))
 	_set(_max_heart_rate, profile.get("max_heart_rate_bpm", 185.0))
-	_age.max_value = maxf(100.0, float(profile.get("calorie_age", 0.0)))
-	_set(_age, profile.get("calorie_age", 0.0))
-	_age_year = int(profile.get("calorie_age_year", 0))
+	# The app's dictionary carries Variants: read them as typed values, as `float(…)` on a
+	# Variant is an unsafe cast the project's typed-strict build turns into a parse error.
+	var age: float = profile.get("calorie_age", 0.0)
+	_age.max_value = maxf(100.0, age)
+	_set(_age, age)
+	_age_year = profile.get("calorie_age_year", 0)
 	_set(_bike_mass, profile.get("bike_mass_kg", 8.0))
 	_set(_chainring, profile.get("chainring", 50.0))
 	_set(_cog, profile.get("cog", 14.0))
@@ -99,14 +102,14 @@ func save() -> bool:
 		profile[key] = fields[key]
 	# The age is kept as a birth year by the core: the year it was written in says which New
 	# Years have already been counted, so an age typed now ages from now on.
-	profile["calorie_age_year"] = (
-		_age_year
-		if int(fields["calorie_age"]) == int(_shown.get("calorie_age", 0))
-		else OrqwaApp.calendar_year()
-	)
-	var name: String = String(profile.get("name", "")).strip_edges()
+	var age_now: int = fields["calorie_age"]
+	var age_shown: int = _shown.get("calorie_age", 0)
+	profile["calorie_age_year"] = (_age_year if age_now == age_shown else OrqwaApp.calendar_year())
+	var written: String = profile.get("name", "")
+	var name: String = written.strip_edges()
 	profile["name"] = name if not name.is_empty() else tr("Rider")
-	if _orqwa.save_profile(profile.get("id", ""), profile).is_empty():
+	var id: String = profile.get("id", "")
+	if _orqwa.save_profile(id, profile).is_empty():
 		return false
 	_shown = _fields()
 	return true
@@ -230,7 +233,10 @@ func _show_teeth() -> void:
 
 
 func _set(spin: SpinBox, value: Variant) -> void:
-	spin.set_value_no_signal(float(value))
+	# The profile's dictionary carries Variants: read the number as a typed value, as `float(…)`
+	# on a Variant is an unsafe cast the project's typed-strict build turns into a parse error.
+	var number: float = value
+	spin.set_value_no_signal(number)
 
 
 func _block(caption: String) -> VBoxContainer:

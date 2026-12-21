@@ -101,13 +101,15 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	resolution.select(2)
 	resolution.item_selected.emit(2)
 	var wanted: Dictionary = orqwa.window_size()
+	var width: int = wanted.get("width", 0)
+	var height: int = wanted.get("height", 0)
 	_check(
-		int(wanted.get("width", 0)) == 1920 and int(wanted.get("height", 0)) == 1080,
-		"the screen size is kept for this computer: %s" % [wanted]
+		width == 1920 and height == 1080, "the screen size is kept for this computer: %s" % [wanted]
 	)
 	orqwa.set_window_size(0.0, 0.0)
 	var cleared: Dictionary = orqwa.window_size()
-	_check(int(cleared.get("width", 0)) == 0, "and can be given back to the system: %s" % [cleared])
+	var cleared_width: int = cleared.get("width", 0)
+	_check(cleared_width == 0, "and can be given back to the system: %s" % [cleared])
 	var fullscreen: CheckBox = sheet.get("_fullscreen")
 	orqwa.set_fullscreen(false)
 	fullscreen.button_pressed = true
@@ -153,8 +155,10 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	var chainring: SpinBox = sheet.get("_chainring")
 	var cog: SpinBox = sheet.get("_cog")
 	var teeth: Array = sheet.get("_teeth")
-	_check(name_edit.text == String(before.get("name", "")), "the rider's name stands in the field")
-	_check(height.value == float(before.get("height_cm", 0.0)), "the height shows in cm")
+	var written: String = before.get("name", "")
+	_check(name_edit.text == written, "the rider's name stands in the field")
+	var height_cm: float = before.get("height_cm", 0.0)
+	_check(height.value == height_cm, "the height shows in cm")
 	var captions: PackedStringArray = shifting.labels()
 	_check(
 		captions == PackedStringArray(["Mechanical (cassette)", "Virtual (Zwift)"]),
@@ -164,7 +168,8 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	name_edit.text = "Test rider"
 	height.value = 183.0
 	ftp.value = 211.0
-	var cassette: bool = String(before.get("drivetrain", "")) == "cassette"
+	var drivetrain: String = before.get("drivetrain", "")
+	var cassette: bool = drivetrain == "cassette"
 	shifting.select(1)
 	shifting.chosen.emit(1)
 	_check(
@@ -177,18 +182,24 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	_check(sheet.save(), "OK writes what the sheet shows")
 	var saved: Dictionary = orqwa.profile()
 	_check(saved.get("name", "") == "Test rider", "the name is kept")
-	_check(int(saved.get("height_cm", 0)) == 183, "the height is kept (the new field)")
-	_check(absf(float(saved.get("ftp_w", 0.0)) - 211.0) < 0.01, "FTP is kept")
+	var kept_height: int = saved.get("height_cm", 0)
+	_check(kept_height == 183, "the height is kept (the new field)")
+	var kept_ftp: float = saved.get("ftp_w", 0.0)
+	_check(absf(kept_ftp - 211.0) < 0.01, "FTP is kept")
+	var kept_surface: String = saved.get("surface", "")
+	var kept_avatar: String = saved.get("avatar", "")
+	var kept_voice: String = saved.get("voice", "")
+	var own_surface: String = before.get("surface", "")
+	var own_avatar: String = before.get("avatar", "")
+	var own_voice: String = before.get("voice", "")
 	_check(
-		(
-			String(saved.get("surface", "")) == String(before.get("surface", ""))
-			and String(saved.get("avatar", "")) == String(before.get("avatar", ""))
-			and String(saved.get("voice", "")) == String(before.get("voice", ""))
-		),
+		kept_surface == own_surface and kept_avatar == own_avatar and kept_voice == own_voice,
 		"the fields kept out of the window go back unchanged"
 	)
+	var kept_difficulty: int = saved.get("default_difficulty_pct", 0)
+	var own_difficulty: int = before.get("default_difficulty_pct", 0)
 	_check(
-		int(saved.get("default_difficulty_pct", 0)) == int(before.get("default_difficulty_pct", 0)),
+		kept_difficulty == own_difficulty,
 		"the trainer difficulty is not the rider sheet's to change"
 	)
 	_check(not sheet.save(), "and after a save the sheet has nothing to write")
@@ -291,9 +302,13 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 		var step: Dictionary = scaled["steps"][index]
 		if step["from_w"] != null:
 			var base: Variant = plain_watts[index]
-			if base != null and absf(float(step["from_w"]) - float(base) * 1.2) > 0.51:
+			var shown_watts: float = step["from_w"]
+			var plain: float = base
+			if base != null and absf(shown_watts - plain * 1.2) > 0.51:
 				raised = false
 	_check(raised, "the effort moves every step's watts by the same share")
+	# The script cannot hide the window's own way of giving the tab back: the page asks first.
+	window.release()
 	window.hide()
 	await process_frame
 	_check(
@@ -319,6 +334,7 @@ func _small(window: SettingsWindow) -> void:
 				need.x <= float(SMALL.x) and need.y <= float(SMALL.y),
 				"%s sheet %d fits %s: needs %s" % [locale, sheet, SMALL, need]
 			)
+		window.release()
 		window.hide()
 		await process_frame
 	root.size = Vector2i(1600, 900)
@@ -331,10 +347,13 @@ func _restore(orqwa: OrqwaApp, before: Dictionary) -> void:
 	var profile: Dictionary = orqwa.profile()
 	for key: String in before:
 		profile[key] = before[key]
-	orqwa.save_profile(String(before.get("id", "")), profile)
-	ProfileTab.apply_language(String(before.get("language", "")))
+	var id: String = before.get("id", "")
+	var language: String = before.get("language", "")
+	orqwa.save_profile(id, profile)
+	ProfileTab.apply_language(language)
 	var volumes: Dictionary = orqwa.default_ride_volumes()
-	orqwa.set_default_ride_volumes(50.0, 50.0, float(volumes.get("voices", 80.0)))
+	var voices: float = volumes.get("voices", 80.0)
+	orqwa.set_default_ride_volumes(50.0, 50.0, voices)
 
 
 ## Whether `option` lists `device_name` among its choices.

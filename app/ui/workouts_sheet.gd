@@ -84,12 +84,16 @@ func refresh() -> void:
 		return
 	_fold.text = tr("Steps (%d)") % steps.size()
 	var seconds: float = 0.0
-	for step: Dictionary in steps:
-		seconds += float(step["duration_s"])
+	for entry: Dictionary in steps:
+		# The plan's steps come from the core as a dictionary of Variants: read each figure as a
+		# typed value, as casting a Variant is unsafe for this project's typed-strict build.
+		var step_seconds: float = entry["duration_s"]
+		seconds += step_seconds
+	var plan_name: String = plan.get("name", "")
 	_summary.text = (
 		"%s · %s · %s"
 		% [
-			String(plan.get("name", "")),
+			plan_name,
 			UiTheme.duration(seconds),
 			tr("%d steps") % steps.size(),
 		]
@@ -99,7 +103,8 @@ func refresh() -> void:
 		return
 	var shown: int = mini(steps.size(), SHOWN_STEPS)
 	for index: int in range(shown):
-		_steps.add_child(_step_row(index + 1, steps[index]))
+		var step: Dictionary = steps[index]
+		_steps.add_child(_step_row(index + 1, step))
 	if steps.size() > shown:
 		var more: Label = Label.new()
 		more.text = tr("+ %d more steps") % (steps.size() - shown)
@@ -154,7 +159,7 @@ func _step_row(number: int, step: Dictionary) -> Control:
 	var name: Label = Label.new()
 	# The step's own cue is the author's words, as the plan's description is.
 	name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	var message: String = String(step.get("message", ""))
+	var message: String = step.get("message", "")
 	name.text = message if not message.is_empty() else tr("Steady")
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -162,18 +167,24 @@ func _step_row(number: int, step: Dictionary) -> Control:
 	var ask: Label = Label.new()
 	ask.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	ask.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
-	if bool(step.get("all_out", false)):
+	var all_out: bool = step.get("all_out", false)
+	if all_out:
 		ask.text = tr("All out")
 	else:
 		var watts: Variant = step["from_w"]
-		ask.text = ("%d W" % roundi(float(watts)) if watts != null else tr("Free"))
+		if watts == null:
+			ask.text = tr("Free")
+		else:
+			var target: float = watts
+			ask.text = "%d W" % roundi(target)
 	row.add_child(ask)
 	var length: Label = Label.new()
 	length.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	length.add_theme_color_override("font_color", ZwiftStyle.MUTED)
 	length.custom_minimum_size.x = 64
 	length.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	length.text = UiTheme.duration(float(step["duration_s"]))
+	var step_seconds: float = step["duration_s"]
+	length.text = UiTheme.duration(step_seconds)
 	row.add_child(length)
 	return row
 
