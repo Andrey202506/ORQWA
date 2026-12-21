@@ -30,7 +30,7 @@ var _tabs: TabContainer = TabContainer.new()
 ## The tabs' captions, in the header beside the logo so the two share one row.
 var _tab_bar: TabBar = TabBar.new()
 ## The home: the week's figures, the rider's, the plan, the courses (R347).
-var _home_page: ScrollContainer = ScrollContainer.new()
+var _home_page: Control = Control.new()
 var _home: HomeTab = HomeTab.new()
 var _courses_page: Control = Control.new()
 var _courses: CoursesTab = CoursesTab.new()
@@ -213,9 +213,11 @@ func _ready() -> void:
 	add_child(_settings)
 	# The home opens the pages (R347): a scrollable page of its own, in the window's face.
 	_home_page.name = "Home"
-	UiTheme.scrolling(_home_page)
-	_home_page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_home_page.add_child(_home)
+	# The page is a plain page like the others; its own content scrolls, the way the app's pages
+	# are made - `scrolling` builds the container and puts the content inside it.
+	var home_scroll: ScrollContainer = UiTheme.scrolling(_home)
+	home_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_home_page.add_child(home_scroll)
 	_home.page_chosen.connect(_show_page)
 	_home.course_chosen.connect(_seek_course)
 	# i18n-begin
