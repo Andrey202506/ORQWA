@@ -40,6 +40,9 @@ func _ready() -> void:
 	# The word the rider asked for on this screen: pressing it keeps the ride recorded, the red
 	# button beside it throws the recording away (R346, §1 of the menu plan).
 	ok_button_text = tr("Save")
+	# And the market's shape of it: the saving button is the orange primary of the screen, the
+	# throwing-away stays the red one (R346).
+	ZwiftStyle.paint_primary(get_ok_button())
 	min_size = Vector2i(560, 300)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 24)
