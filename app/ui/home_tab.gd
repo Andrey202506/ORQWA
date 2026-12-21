@@ -35,7 +35,6 @@ func _init() -> void:
 	add_theme_constant_override("separation", 16)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(ZwiftStyle.section(tr("This week")))
-	var promo: PanelContainer = ZwiftStyle.card()
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 6)
 	_goal.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
@@ -43,24 +42,19 @@ func _init() -> void:
 	rows.add_child(_goal)
 	_figures.add_theme_color_override("font_color", ZwiftStyle.MUTED)
 	rows.add_child(_figures)
-	promo.add_child(rows)
-	add_child(promo)
+	add_child(ZwiftStyle.card(rows))
 	# The weeks behind this one, in the same panel the analysis page draws its weeks with (R64).
-	var progress: PanelContainer = ZwiftStyle.card()
 	var weeks: VBoxContainer = VBoxContainer.new()
 	weeks.add_theme_constant_override("separation", 6)
 	weeks.add_child(ZwiftStyle.section(tr("Weeks")))
 	_bars.custom_minimum_size = Vector2(0, 120)
 	_bars.tooltip_text = tr("Hours ridden in each week")
 	weeks.add_child(_bars)
-	progress.add_child(weeks)
-	add_child(progress)
+	add_child(ZwiftStyle.card(weeks))
 	add_child(ZwiftStyle.section(tr("You")))
-	var me: PanelContainer = ZwiftStyle.card()
 	_me.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_me.add_theme_font_size_override("font_size", 15)
-	me.add_child(_me)
-	add_child(me)
+	add_child(ZwiftStyle.card(_me))
 	add_child(ZwiftStyle.section(tr("For you")))
 	# The three ways of riding stand side by side on a wide window, and one under another when it
 	# is narrow: the grid of cards the mock shows (R347).
