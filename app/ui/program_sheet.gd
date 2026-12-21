@@ -63,14 +63,14 @@ func _init() -> void:
 	add_theme_constant_override("separation", 14)
 	var columns: ReflowGrid = ReflowGrid.new()
 	columns.max_columns = 2
-	# A cell wide enough to read, and narrow enough for two of them in the smallest window the
-	# layouts are made for (R94): the grid counts its columns from this floor.
-	columns.min_cell_size = Vector2i(360, 180)
 	columns.add_theme_constant_override("h_separation", 40)
 	columns.add_theme_constant_override("v_separation", 20)
-	columns.add_child(_interface_section())
-	columns.add_child(_screen_section())
-	columns.add_child(_sound_section())
+	# Each section names the cell it needs: wide enough to read, narrow enough for two of them in
+	# the smallest window the layouts are made for (R94). The grid counts its columns from those.
+	var sections: Array[Control] = [_interface_section(), _screen_section(), _sound_section()]
+	for cell: Control in sections:
+		cell.custom_minimum_size = Vector2(360, 180)
+		columns.add_child(cell)
 	add_child(UiTheme.scrolling(columns))
 	add_child(_chime_sound)
 

@@ -114,7 +114,7 @@ func _show_page(page: StringName) -> void:
 
 ## A course chosen on the home: its name in the page's own search box, so the rider lands on it
 ## with the list around it (R347).
-func _open_course(name: String) -> void:
+func _seek_course(name: String) -> void:
 	_tabs.current_tab = Tab.COURSES
 	_courses.search(name)
 
@@ -217,7 +217,7 @@ func _ready() -> void:
 	_home_page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_home_page.add_child(_home)
 	_home.page_chosen.connect(_show_page)
-	_home.course_chosen.connect(_open_course)
+	_home.course_chosen.connect(_seek_course)
 	# i18n-begin
 	for page: Array in [
 		[_home_page, "Home"],

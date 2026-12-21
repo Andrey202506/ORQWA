@@ -48,14 +48,14 @@ func _init() -> void:
 	add_theme_constant_override("separation", 14)
 	var columns: ReflowGrid = ReflowGrid.new()
 	columns.max_columns = 2
-	# The same floor as the program sheet: two cells in the smallest window the layouts are
-	# made for, and room for the rows each section holds (R94).
-	columns.min_cell_size = Vector2i(360, 180)
 	columns.add_theme_constant_override("h_separation", 40)
 	columns.add_theme_constant_override("v_separation", 20)
-	columns.add_child(_rider_section())
-	columns.add_child(_bike_section())
-	columns.add_child(_road_section())
+	# The same floor as the program sheet: two cells in the smallest window the layouts are made
+	# for, and room for the rows each section holds (R94).
+	var sections: Array[Control] = [_rider_section(), _bike_section(), _road_section()]
+	for cell: Control in sections:
+		cell.custom_minimum_size = Vector2(360, 180)
+		columns.add_child(cell)
 	add_child(UiTheme.scrolling(columns))
 
 

@@ -89,14 +89,18 @@ func _init() -> void:
 	add_theme_constant_override("separation", 14)
 	var slots: ReflowGrid = ReflowGrid.new()
 	slots.max_columns = 3
-	# A card wide enough for a device's name and its state, and narrow enough for three of them
-	# in the smallest window the layouts are made for (R94).
-	slots.min_cell_size = Vector2i(280, 120)
 	slots.add_theme_constant_override("h_separation", 18)
 	slots.add_theme_constant_override("v_separation", 14)
+	# A card names the cell it needs: room for a device's name and its state, narrow enough for
+	# three of them in the smallest window the layouts are made for (R94). The grid counts its
+	# columns from those.
 	for role: String in ROLES:
-		slots.add_child(_slot(role))
-	slots.add_child(_scan_slot())
+		var card: Control = _slot(role)
+		card.custom_minimum_size = Vector2(280, 120)
+		slots.add_child(card)
+	var scan: Control = _scan_slot()
+	scan.custom_minimum_size = Vector2(280, 120)
+	slots.add_child(scan)
 	add_child(UiTheme.scrolling(slots))
 	_reset()
 
