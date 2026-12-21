@@ -36,6 +36,7 @@ func _run() -> void:
 	_check(figures.text.contains(" · "), "its load in figures: %s" % figures.text)
 	var me: Label = home.get("_me")
 	_check(me.text.contains("FTP"), "the rider's own figures: %s" % me.text)
+	_check(me.text.contains("kg"), "in the units the rider rides in: %s" % me.text)
 	var plan: Button = home.get("_plan")
 	_check(not plan.text.is_empty(), "the plan for today: %s" % plan.text)
 	var last: Button = home.get("_last")

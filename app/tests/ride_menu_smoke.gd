@@ -114,9 +114,11 @@ func _run() -> void:
 	ride.set_overlay(true)
 	await process_frame
 	_check(not hotspot.visible, "the overlay keeps the corner away")
+	_check(hotspot.frozen, "and freezes it: no motion wakes it there")
 	ride.set_overlay(false)
 	await process_frame
 	_check(not hotspot.awake, "and the corner wakes by the pointer, not by the overlay")
+	_check(not hotspot.frozen, "and lets it wake again when the ride is whole")
 	_check(not orqwa.is_paused(), "the overlay left the ride going")
 	orqwa.finish_ride()
 	main.free()

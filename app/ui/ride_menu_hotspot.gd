@@ -23,6 +23,10 @@ var awake: bool = false:
 		if value:
 			_quiet = 0.0
 
+## The ride has ended, or the compact overlay took the screen: the corner keeps away, pointer
+## or not (R346).
+var frozen: bool = false
+
 var _row: HBoxContainer = HBoxContainer.new()
 var _menu: Button = Button.new()
 var _easier: Button = Button.new()
@@ -84,6 +88,8 @@ func show_level(percent: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	# The pointer's motion wakes the layer; resting a while puts it away again.
+	if frozen:
+		return
 	if event is InputEventMouseMotion:
 		awake = true
 

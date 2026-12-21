@@ -121,7 +121,8 @@ func _me_line(profile: Dictionary) -> String:
 	var height: int = profile.get("height_cm", 0)
 	var parts: PackedStringArray = PackedStringArray()
 	parts.append(tr("FTP %d W") % ftp)
-	parts.append("%0.1f kg" % mass)
+	# The mass in the units the rider rides in, as the profile page has always shown it (R13).
+	parts.append("%.1f lb" % (mass * 2.20462) if _imperial else "%.1f kg" % mass)
 	if height > 0:
 		parts.append("%d cm" % height)
 	return " · ".join(parts)

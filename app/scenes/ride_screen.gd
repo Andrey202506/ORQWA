@@ -129,6 +129,10 @@ func begin(options: Dictionary) -> void:
 	_bar.show_settings(true)
 	_bar.show_back(false)
 	_bar.show_pause(true)
+	# A new ride gives the corner back: its effort, and the way into the menu (R346).
+	_hotspot.frozen = false
+	var at_first: float = options.get("difficulty", 100.0)
+	_hotspot.show_level(at_first)
 	_show_paused(false)
 	_menu.dismiss()
 	_leaving = false
@@ -424,6 +428,7 @@ func set_overlay(on: bool) -> void:
 		_hidden_by_overlay.clear()
 		# The corner's row keeps to its own rule: asleep until the pointer moves (R346).
 		_hotspot.awake = false
+	_hotspot.frozen = on
 	_show_assistance(_orqwa.ride_state())
 
 
@@ -922,6 +927,9 @@ func stop_presentation() -> void:
 
 func _finish_ride(remember: bool = false) -> void:
 	stop_presentation()
+	# The ride is over: the corner's effort and camera have nothing left to ask (R346).
+	_hotspot.frozen = true
+	_hotspot.awake = false
 	if remember:
 		_orqwa.finish_ride_remembering()
 	else:
