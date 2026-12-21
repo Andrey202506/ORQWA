@@ -67,18 +67,18 @@ func _run() -> void:
 	)
 	# The effort's two steps: the trainer is asked for less, then back to where it stood.
 	var options: Dictionary = ride.get("_options")
-	var at_first: float = options["difficulty"]
+	var at_first: float = options.get("difficulty", 100.0)
 	hotspot.difficulty_stepped.emit(-1)
 	await process_frame
 	options = ride.get("_options")
-	var easier: float = options["difficulty"]
+	var easier: float = options.get("difficulty", 100.0)
 	_check(easier < at_first, "the minus asks for less: %s of %s" % [easier, at_first])
 	var shown: Label = hotspot.get("_level")
 	_check(shown.text == "%d %%" % roundi(easier), "and the row shows it: %s" % shown.text)
 	hotspot.difficulty_stepped.emit(1)
 	await process_frame
 	options = ride.get("_options")
-	var back: float = options["difficulty"]
+	var back: float = options.get("difficulty", 100.0)
 	_check(back == at_first, "the plus asks it back: %s of %s" % [back, at_first])
 	# The view turns to its next camera, as the keyboard's C does.
 	var world: RideWorld = ride.get("_world")
