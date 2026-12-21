@@ -4051,7 +4051,7 @@ msgid "A ride"
 msgstr "Eine Fahrt"
 
 msgid "All courses"
-msgstr "Alle routen"
+msgstr "Alle Routen"
 
 msgid "FTP %d W"
 msgstr "FTP %d W"
@@ -4072,7 +4072,7 @@ msgid "Home"
 msgstr "Start"
 
 msgid "My courses"
-msgstr "Meine routen"
+msgstr "Meine Routen"
 
 msgid "No plan for today: choose a workout"
 msgstr "Heute kein Plan: wähle ein Workout"

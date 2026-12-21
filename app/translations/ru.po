@@ -5304,13 +5304,13 @@ msgid "FTP %d W"
 msgstr "FTP %d Вт"
 
 msgid "For you"
-msgstr "Для тебя"
+msgstr "Для вас"
 
 msgid "Group ride: looking for friends"
 msgstr "Групповой заезд: ищем друзей"
 
 msgid "Group ride: you are in it"
-msgstr "Групповой заезд: ты уже в нём"
+msgstr "Групповой заезд: вы уже в нём"
 
 msgid "Group rides: friends, one workout, voice"
 msgstr "Групповые заезды: друзья, одна тренировка, голос"
@@ -5322,7 +5322,7 @@ msgid "My courses"
 msgstr "Мои курсы"
 
 msgid "No plan for today: choose a workout"
-msgstr "На сегодня плана нет: выбери тренировку"
+msgstr "На сегодня плана нет: выберите тренировку"
 
 msgid "No ride recorded yet"
 msgstr "Заездов ещё не записано"
