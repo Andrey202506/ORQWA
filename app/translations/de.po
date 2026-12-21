@@ -4088,3 +4088,6 @@ msgstr "Diese Woche"
 
 msgid "climbing"
 msgstr "Höhenmeter"
+
+msgid "Recent rides"
+msgstr "Letzte Fahrten"

@@ -13,6 +13,8 @@ signal course_chosen(name: String)
 
 ## The courses the home lists before the page of courses takes over.
 const SHOWN_COURSES: int = 5
+## The rides after the one the "for you" card names, before History takes over.
+const SHOWN_RIDES: int = 4
 
 var _goal: Label = Label.new()
 var _figures: Label = Label.new()
@@ -20,6 +22,7 @@ var _me: Label = Label.new()
 var _plan: Button = Button.new()
 var _last: Button = Button.new()
 var _group: Button = Button.new()
+var _rides: VBoxContainer = VBoxContainer.new()
 var _courses: VBoxContainer = VBoxContainer.new()
 var _courses_caption: Label = Label.new()
 var _orqwa: OrqwaApp = null
@@ -60,6 +63,10 @@ func _init() -> void:
 		button.custom_minimum_size.y = 48
 		ways.add_child(button)
 	add_child(ways)
+	# The rides the rider closed lately, the list History opens (R347).
+	_rides.add_theme_constant_override("separation", 6)
+	add_child(ZwiftStyle.section(tr("Recent rides")))
+	add_child(_rides)
 	_courses_caption.text = tr("My courses")
 	_courses.add_theme_constant_override("separation", 6)
 	add_child(ZwiftStyle.section(_courses_caption.text))
@@ -102,6 +109,7 @@ func refresh() -> void:
 	_plan.text = _plan_line()
 	_last.text = _last_line()
 	_group.text = _group_line()
+	_fill_rides()
 	_fill_courses()
 
 
@@ -163,6 +171,38 @@ func _group_line() -> String:
 	if phase == "searching" or phase == "connecting":
 		return tr("Group ride: looking for friends")
 	return tr("Group rides: friends, one workout, voice")
+
+
+## The rides closed lately, under the one the card above names; the list opens History (R347).
+func _fill_rides() -> void:
+	for child: Node in _rides.get_children():
+		_rides.remove_child(child)
+		child.queue_free()
+	var rides: Array = _orqwa.history()
+	if rides.is_empty():
+		_rides.add_child(ZwiftStyle.hint_label(tr("No ride recorded yet")))
+		return
+	for index: int in range(1, mini(rides.size(), SHOWN_RIDES)):
+		var ride: Dictionary = rides[index]
+		var name: String = ride.get("name", "")
+		var distance: float = ride.get("distance_m", 0.0)
+		var at: int = ride.get("start_unix_s", 0)
+		var title: String = name if not name.is_empty() else tr("A ride")
+		var button: Button = Button.new()
+		button.text = (
+			"%s · %s · %s"
+			% [
+				title,
+				MomentLines.distance(distance, _imperial),
+				UiTheme.date(at),
+			]
+		)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.focus_mode = Control.FOCUS_NONE
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 42
+		button.pressed.connect(func() -> void: page_chosen.emit(&"history"))
+		_rides.add_child(button)
 
 
 ## The courses the rider keeps, in the order the page of courses shows them.

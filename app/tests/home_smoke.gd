@@ -45,6 +45,11 @@ func _run() -> void:
 	var last: Button = home.get("_last")
 	# A smoke job shares its data dir: an earlier smoke may have left a ride of its own.
 	_check(not last.text.is_empty(), "the last ride is told: %s" % last.text)
+	var rides: VBoxContainer = home.get("_rides")
+	_check(
+		rides.get_child_count() >= 1,
+		"the list of rides says something: %d" % rides.get_child_count()
+	)
 	var group: Button = home.get("_group")
 	_check(not group.text.is_empty(), "the group's state: %s" % group.text)
 	plan.pressed.emit()

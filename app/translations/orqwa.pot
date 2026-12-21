@@ -3467,6 +3467,10 @@ msgstr ""
 msgid "Ready in %s"
 msgstr ""
 
+#: app/ui/home_tab.gd
+msgid "Recent rides"
+msgstr ""
+
 #: app/ui/group_voice_dialog.gd
 msgid "Recommended"
 msgstr ""

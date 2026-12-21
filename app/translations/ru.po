@@ -5335,3 +5335,6 @@ msgstr "Эта неделя"
 
 msgid "climbing"
 msgstr "подъёмов"
+
+msgid "Recent rides"
+msgstr "Последние заезды"
