@@ -58,26 +58,43 @@ func _init() -> void:
 	me.add_child(_me)
 	add_child(me)
 	add_child(ZwiftStyle.section(tr("For you")))
-	var ways: VBoxContainer = VBoxContainer.new()
-	ways.add_theme_constant_override("separation", 10)
+	# The three ways of riding stand side by side on a wide window, and one under another when it
+	# is narrow: the grid of cards the mock shows (R347).
+	var ways: ReflowGrid = ReflowGrid.new()
+	ways.max_columns = 3
+	ways.add_theme_constant_override("h_separation", 12)
+	ways.add_theme_constant_override("v_separation", 12)
 	_plan.pressed.connect(func() -> void: page_chosen.emit(&"workouts"))
 	_last.pressed.connect(func() -> void: page_chosen.emit(&"history"))
 	_group.pressed.connect(func() -> void: page_chosen.emit(&"group"))
 	for button: Button in [_plan, _last, _group]:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.focus_mode = Control.FOCUS_NONE
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.custom_minimum_size.y = 48
+		button.custom_minimum_size = Vector2(260, 56)
 		ways.add_child(button)
 	add_child(ways)
-	# The rides the rider closed lately, the list History opens (R347).
+	# The rides closed lately and the courses kept, side by side, each list under its own
+	# section's rule (R347).
+	var lists: ReflowGrid = ReflowGrid.new()
+	lists.max_columns = 2
+	lists.add_theme_constant_override("h_separation", 24)
+	lists.add_theme_constant_override("v_separation", 12)
 	_rides.add_theme_constant_override("separation", 6)
-	add_child(ZwiftStyle.section(tr("Recent rides")))
-	add_child(_rides)
+	var recent: VBoxContainer = VBoxContainer.new()
+	recent.add_theme_constant_override("separation", 6)
+	recent.add_child(ZwiftStyle.section(tr("Recent rides")))
+	recent.add_child(_rides)
+	recent.custom_minimum_size = Vector2(320, 0)
 	_courses_caption.text = tr("My courses")
 	_courses.add_theme_constant_override("separation", 6)
-	add_child(ZwiftStyle.section(_courses_caption.text))
-	add_child(_courses)
+	var kept: VBoxContainer = VBoxContainer.new()
+	kept.add_theme_constant_override("separation", 6)
+	kept.add_child(ZwiftStyle.section(_courses_caption.text))
+	kept.add_child(_courses)
+	kept.custom_minimum_size = Vector2(320, 0)
+	lists.add_child(recent)
+	lists.add_child(kept)
+	add_child(lists)
 
 
 ## The app whose figures the home shows; `workouts` gives the plan the rider is on.
