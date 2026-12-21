@@ -1555,7 +1555,7 @@ msgstr ""
 msgid "Distance"
 msgstr ""
 
-#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/ride_summary_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd app/ui/program_sheet.gd app/ui/ride_group_cards.gd
+#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd app/ui/program_sheet.gd app/ui/ride_group_cards.gd
 msgid "Done"
 msgstr ""
 
@@ -3799,7 +3799,7 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
-#: app/scenes/course_edit_dialog.gd app/scenes/profile_dialog.gd app/ui/ride_pause_menu.gd app/ui/segment_list.gd app/ui/workout_editor.gd
+#: app/scenes/course_edit_dialog.gd app/scenes/profile_dialog.gd app/scenes/ride_summary_dialog.gd app/ui/ride_pause_menu.gd app/ui/segment_list.gd app/ui/workout_editor.gd
 msgid "Save"
 msgstr ""
 

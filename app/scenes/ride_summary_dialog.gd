@@ -37,7 +37,9 @@ func bind(orqwa: OrqwaApp) -> void:
 func _ready() -> void:
 	theme = UiTheme.build()
 	title = tr("Ride summary")
-	ok_button_text = tr("Done")
+	# The word the rider asked for on this screen: pressing it keeps the ride recorded, the red
+	# button beside it throws the recording away (R346, §1 of the menu plan).
+	ok_button_text = tr("Save")
 	min_size = Vector2i(560, 300)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 24)
