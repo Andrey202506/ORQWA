@@ -34,9 +34,13 @@ static func capture(main: Control, out: String) -> void:
 	profile_tab._unfolded[rider_id] = true
 	profile_tab.refresh()
 	var start_tabs: TabContainer = start.get("_tabs")
-	start_tabs.current_tab = StartPage.Tab.PROFILE
+	# The riders' page is not a tab any more (R345): shown for the picture, then hidden again.
+	start_tabs.hide()
+	profile_tab.show()
 	await tree.create_timer(0.4).timeout
 	_save(main, out, "profile-en")
+	profile_tab.hide()
+	start_tabs.show()
 	var screen: RideScreen = main.get_node("RideScreen")
 	var settings: RideSettingsDialog = screen.get("_settings_dialog")
 	settings.edit(start.ride_options(), ride, false)

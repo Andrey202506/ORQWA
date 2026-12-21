@@ -202,26 +202,41 @@ func _courses_tab() -> void:
 	courses.hide()
 	detail.show()
 	await process_frame
-	for tab: int in [StartPage.Tab.WORKOUTS, StartPage.Tab.PROFILE, StartPage.Tab.DEVICES]:
+	for tab: int in [
+		StartPage.Tab.WORKOUTS,
+		StartPage.Tab.GROUP_RIDES,
+		StartPage.Tab.HISTORY,
+		StartPage.Tab.ANALYSIS,
+	]:
 		_click_tab(tab_bar, tab)
 		_click_tab(tab_bar, StartPage.Tab.COURSES)
 		_check(
 			detail.is_visible_in_tree() and not courses.visible,
 			"returning from tab %d keeps the selected course" % tab
 		)
-	# Devices can also be opened in code when Ride needs a trainer.
-	tabs.current_tab = StartPage.Tab.DEVICES
+	# The Connection sheet opens in code when Ride needs a trainer (R41, R345).
+	var settings: SettingsWindow = start.get("_settings")
+	settings.open(SettingsWindow.Sheet.CONNECTION)
+	await process_frame
+	_check(settings.visible, "a missing trainer opens the Connection sheet")
+	settings.hide()
+	await process_frame
 	_click_tab(tab_bar, StartPage.Tab.COURSES)
 	_check(detail.is_visible_in_tree(), "returning from a trainer prompt keeps the course")
 	_click_tab(tab_bar, StartPage.Tab.COURSES)
 	_check(courses.visible and not detail.visible, "the Courses tab brings the gallery back")
-	_click_tab(tab_bar, StartPage.Tab.PROFILE)
+	# The course page's line above Ride lands on the window's Rider sheet (R343, R345).
+	start.call("_open_profile")
+	await process_frame
+	_check(settings.visible, "the bike's line opens the Rider sheet")
+	settings.hide()
+	await process_frame
 	_click_tab(tab_bar, StartPage.Tab.COURSES)
 	_check(courses.is_visible_in_tree() and not detail.visible, "an explicit gallery return stays")
 	courses.hide()
 	detail.show()
 	_check(start.go_back(), "Back returns from a selected course")
-	_click_tab(tab_bar, StartPage.Tab.DEVICES)
+	_click_tab(tab_bar, StartPage.Tab.GROUP_RIDES)
 	_click_tab(tab_bar, StartPage.Tab.COURSES)
 	_check(courses.is_visible_in_tree() and not detail.visible, "Back keeps the gallery selected")
 	# An import that hangs is given up on (#219): the library is usable again.

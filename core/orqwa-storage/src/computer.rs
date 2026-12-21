@@ -1,8 +1,9 @@
 //! Settings of this computer (R78, #257): how detailed the 3D world is drawn (R43), the
 //! graphics options set apart from that preset (R90), whether the app fills the screen (#218),
-//! the phone remote (#228), whether courses' worlds are kept (R101), the servers group rides
-//! ask for its internet address (R192) and whether rides show the frame rate and memory (R323)
-//! depend on the machine in front of the rider, so they live
+//! the size of its window, whether rides play the sound of their video (R26), the phone remote
+//! (#228), whether courses' worlds are kept (R101), the servers group rides ask for its internet
+//! address (R192) and whether rides show the frame rate and memory (R323) depend on the machine
+//! in front of the rider, so they live
 //! in `computer.toml` next to the cache, never in the data directory, which a rider may share
 //! between computers (R30): there the last one to save would win.
 
@@ -30,6 +31,11 @@ struct ComputerFile {
     /// Graphics options set apart from the preset (R90), by name; the others follow it.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     graphics: BTreeMap<String, String>,
+    /// Whether rides play the sound of their video (R26); on unless turned off.
+    video_sound: Option<bool>,
+    /// The window's size in pixels; both of the pair, or neither. Nothing for the engine's own.
+    window_width: Option<u16>,
+    window_height: Option<u16>,
     /// The phone remote (#228).
     remote: PhoneRemote,
     /// Whether ORQWA looks for a newer version at start-up (R99); on unless turned off.
@@ -205,6 +211,60 @@ pub fn set_fullscreen(file: &Path, fullscreen: bool) -> Result<(), ProfileError>
     let mut computer = read(file);
     computer.fullscreen = Some(fullscreen);
     save(file, &computer)
+}
+
+/// Whether rides on this computer play the sound of their video (R26): on until turned off. A
+/// ride's own options say otherwise for that ride.
+#[must_use]
+pub fn video_sound(file: &Path) -> bool {
+    read(file).video_sound.unwrap_or(true)
+}
+
+/// Remembers whether rides on this computer play the sound of their video.
+///
+/// # Errors
+/// On file system errors.
+pub fn set_video_sound(file: &Path, on: bool) -> Result<(), ProfileError> {
+    let mut computer = read(file);
+    computer.video_sound = Some(on);
+    save(file, &computer)
+}
+
+/// The smallest and largest side of a window this app asks the engine for, in pixels: below it
+/// the window's own controls no longer fit, above it no screen has room for it.
+const MIN_WINDOW: u16 = 640;
+const MAX_WINDOW: u16 = 16_384;
+
+/// The window's size remembered for this computer, `(None, None)` for the engine's own: a side
+/// out of the range, or only one of the pair, reads as nothing chosen.
+#[must_use]
+pub fn window_size(file: &Path) -> (Option<u16>, Option<u16>) {
+    let computer = read(file);
+    let side = |side: Option<u16>| side.filter(|side| (MIN_WINDOW..=MAX_WINDOW).contains(side));
+    let (width, height) = (side(computer.window_width), side(computer.window_height));
+    // Both or neither: half a size would ask for a window with one side unknown.
+    if width.is_some() && height.is_some() {
+        (width, height)
+    } else {
+        (None, None)
+    }
+}
+
+/// Remembers the window's size for the next start (`None`: the engine chooses it again); false,
+/// changing nothing, for a side out of the range a window can be in.
+///
+/// # Errors
+/// On file system errors.
+pub fn set_window_size(file: &Path, size: Option<(u16, u16)>) -> Result<bool, ProfileError> {
+    let fits = |side: u16| (MIN_WINDOW..=MAX_WINDOW).contains(&side);
+    if size.is_some_and(|(width, height)| !fits(width) || !fits(height)) {
+        return Ok(false);
+    }
+    let mut computer = read(file);
+    computer.window_width = size.map(|(width, _)| width);
+    computer.window_height = size.map(|(_, height)| height);
+    save(file, &computer)?;
+    Ok(true)
 }
 
 /// Whether this computer looks for a newer ORQWA at start-up (R99): yes until turned off.
@@ -586,5 +646,87 @@ mod tests {
         assert!(!fullscreen(&file), "chosen before");
         take_over(&file, Some(GraphicsQuality::Ultra), None).unwrap();
         assert_eq!(graphics_quality(&file), GraphicsQuality::Low);
+    }
+
+    #[test]
+    fn the_video_sound_is_on_until_turned_off() {
+        let file = temp_file("video-sound");
+        assert!(video_sound(&file), "on for a new computer (R26)");
+
+        set_video_sound(&file, false).unwrap();
+        set_fullscreen(&file, true).unwrap();
+
+        assert!(!video_sound(&file), "kept beside other settings");
+        let text = std::fs::read_to_string(&file).unwrap();
+        assert!(text.contains("video_sound = false"), "{text}");
+        set_video_sound(&file, true).unwrap();
+        assert!(video_sound(&file));
+    }
+
+    #[test]
+    fn the_window_size_is_kept_together_and_refused_outside_the_range() {
+        let file = temp_file("window-size");
+        assert_eq!(
+            window_size(&file),
+            (None, None),
+            "the engine's own for a new computer"
+        );
+
+        assert!(set_window_size(&file, Some((1920, 1080))).unwrap());
+        set_video_sound(&file, false).unwrap();
+
+        assert_eq!(
+            window_size(&file),
+            (Some(1920), Some(1080)),
+            "kept beside other settings"
+        );
+        let text = std::fs::read_to_string(&file).unwrap();
+        assert!(text.contains("window_width = 1920"), "{text}");
+        assert!(text.contains("window_height = 1080"), "{text}");
+
+        for size in [(639, 900), (1920, 639), (800, 16_385), (0, 0)] {
+            assert!(
+                !set_window_size(&file, Some(size)).unwrap(),
+                "{size:?} is no window"
+            );
+        }
+        assert_eq!(
+            window_size(&file),
+            (Some(1920), Some(1080)),
+            "a refused size changes nothing"
+        );
+
+        assert!(set_window_size(&file, None).unwrap(), "0, 0 clears it");
+        assert_eq!(window_size(&file), (None, None));
+        assert!(!video_sound(&file), "the other settings stay");
+    }
+
+    #[test]
+    fn a_window_size_out_of_its_range_or_half_a_pair_is_no_size() {
+        let file = temp_file("window-size-file");
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(&file, "window_width = 400\nwindow_height = 300\n").unwrap();
+        assert_eq!(window_size(&file), (None, None), "both out of range");
+
+        std::fs::write(&file, "window_width = 1280\n").unwrap();
+        assert_eq!(window_size(&file), (None, None), "only the width");
+
+        std::fs::write(&file, "window_width = 1280\nwindow_height = 20000\n").unwrap();
+        assert_eq!(window_size(&file), (None, None), "one side past a screen");
+
+        std::fs::write(&file, "window_width = 1280\nwindow_height = 720\n").unwrap();
+        assert_eq!(window_size(&file), (Some(1280), Some(720)));
+    }
+
+    #[test]
+    fn files_missing_the_newer_computer_fields_still_read() {
+        let file = temp_file("older-file");
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(&file, "graphics_quality = 'high'\nfullscreen = true\n").unwrap();
+
+        assert!(video_sound(&file), "the sound as it has always been");
+        assert_eq!(window_size(&file), (None, None), "the engine's own size");
+        assert_eq!(graphics_quality(&file), GraphicsQuality::High);
+        assert!(fullscreen(&file));
     }
 }

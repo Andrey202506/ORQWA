@@ -61,7 +61,8 @@ use orqwa_domain::units::{Meters, MetersPerSecond, Percent, Watts};
 use orqwa_physics::{DescentMode, RiderSetup, VirtualGears};
 use orqwa_routes::{Climb, ElevationProfile, ElevationSource, LocalProjection, Route};
 use orqwa_session::analysis::{
-    analyse, effort, summarize, time_at, time_in_heart_rate_zones, time_in_power_zones,
+    analyse, effort, ride_ftp, ride_max_heart_rate, summarize, time_at, time_in_heart_rate_zones,
+    time_in_power_zones,
 };
 use orqwa_session::estimate;
 use orqwa_session::ghost::Ghost;
@@ -3032,6 +3033,50 @@ impl App {
             .map_err(|e| AppError::Reported(Failure::new(Kind::SaveSetting, e)))
     }
 
+    /// Whether rides on this computer play the sound of their video (R26): yes until turned off.
+    /// A ride's own options say otherwise for that ride.
+    #[must_use]
+    pub fn video_sound_default(&self) -> bool {
+        computer::video_sound(&self.computer)
+    }
+
+    /// Remembers whether rides on this computer play the sound of their video.
+    ///
+    /// # Errors
+    /// [`AppError::Reported`] if it cannot be saved.
+    pub fn set_video_sound_default(&mut self, on: bool) -> Result<(), AppError> {
+        computer::set_video_sound(&self.computer, on)
+            .map_err(|e| AppError::Reported(Failure::new(Kind::SaveSetting, e)))
+    }
+
+    /// The window's size this computer remembers (pixels), `(None, None)` for the engine's own.
+    #[must_use]
+    pub fn window_size(&self) -> (Option<u32>, Option<u32>) {
+        let (width, height) = computer::window_size(&self.computer);
+        (width.map(u32::from), height.map(u32::from))
+    }
+
+    /// Remembers the window's size for the next start (pixels); `0, 0` lets the engine choose
+    /// again. False, keeping the size it had, for one out of the range the engine takes.
+    ///
+    /// # Errors
+    /// [`AppError::Reported`] if it cannot be saved.
+    pub fn set_window_size(&mut self, width: u32, height: u32) -> Result<bool, AppError> {
+        let size = if width == 0 && height == 0 {
+            None
+        } else {
+            let whole = |pixels: u32| u16::try_from(pixels).ok();
+            match (whole(width), whole(height)) {
+                (Some(width), Some(height)) => Some((width, height)),
+                // Past what a number of pixels can be: the size range in storage is not reached,
+                // so the choice is refused here and the window keeps what it had.
+                _ => return Ok(false),
+            }
+        };
+        computer::set_window_size(&self.computer, size)
+            .map_err(|e| AppError::Reported(Failure::new(Kind::SaveSetting, e)))
+    }
+
     /// Whether rides on this computer show the frame rate and memory in use (R323).
     #[must_use]
     pub fn shows_performance(&self) -> bool {
@@ -3824,6 +3869,19 @@ impl App {
         self.save_profile(Some(&id), profile).map(|_| ())
     }
 
+    /// Makes `bpm` the active rider's maximum heart rate, e.g. from a ride's peak (R345): the
+    /// heart-rate zones follow it. Kept within 100–230 bpm, the range a maximum can be in.
+    ///
+    /// # Errors
+    /// [`AppError::Reported`] if the profile cannot be saved.
+    pub fn set_max_heart_rate(&mut self, bpm: f32) -> Result<(), AppError> {
+        let mut profile = self.profile.profile.clone();
+        profile.max_heart_rate =
+            orqwa_domain::units::BeatsPerMinute(f64::from(bpm.clamp(100.0, 230.0)));
+        let id = self.profile.id.clone();
+        self.save_profile(Some(&id), profile).map(|_| ())
+    }
+
     /// Changes the workout of the current workout, e.g. its target power or heart rate.
     pub fn change_workout(&mut self, workout: Workout) {
         if matches!(
@@ -3882,6 +3940,11 @@ impl App {
     ) {
         // A new ride starts on the rider's own surface; a course sets its override after.
         self.ride_surface = None;
+        // Its video's sound starts as this computer has it set; the ride's own options say
+        // otherwise for this ride (R26).
+        if let Some(sound) = &sound {
+            sound.set_on(computer::video_sound(&self.computer));
+        }
         *self
             .continuation_undo
             .lock()
@@ -4598,6 +4661,26 @@ impl App {
             heart_rate_zones: time_in_heart_rate_zones(&samples, profile),
             samples,
         })
+    }
+
+    /// What the recorded ride at `path` says about the active rider (R345):
+    /// `(ftp_w, max_heart_rate_bpm)` as the ride's own figures, each `None` when the ride says
+    /// nothing to learn from, when the rider has it already, or when the file cannot be read.
+    /// Offered, never applied by itself, as [`App::ftp_estimate`] is.
+    #[must_use]
+    pub fn ride_estimates(&self, path: &str) -> (Option<f32>, Option<f32>) {
+        // Every recorded second, not a thinned chart: a 20-minute best needs them all.
+        let Ok((_, samples)) = read_fit(Path::new(path)) else {
+            return (None, None);
+        };
+        let profile = &self.profile.profile;
+        // A figure within a few watts or beats of the rider's own is the same rider, not a
+        // finding: it would only move the zones by noise.
+        let ftp = ride_ftp(&samples)
+            .filter(|estimate| (f64::from(*estimate) - profile.ftp.0).abs() >= 3.0);
+        let heart = ride_max_heart_rate(&samples)
+            .filter(|peak| f64::from(*peak) - profile.max_heart_rate.0 >= 3.0);
+        (ftp, heart)
     }
 
     /// Names a ride (R50); an empty name goes back to the route and date. Only the metadata

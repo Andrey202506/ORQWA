@@ -19,3 +19,6 @@ no Bluetooth adapter found
 # Course settings info tooltips.
 ORQWA keeps each rendered world on this computer after it is built, so rides on that course start right away. A saved world uses about 10 MB per kilometre. If an update changes how the world looks, regenerate it from the course page.
 For more detailed 3D worlds, download the regions you ride in, then open a course to save that map detail in its .oqc file. Share the file, and the other rider can use the detail offline without downloading the region.
+# The Rider sheet's tooltip of the shifting, its two halves shown together (R9, R13, R345).
+Mechanical: the gears you shift with your own derailleurs.
+Virtual: a single cog, 24 gears the app shifts with ↑ and ↓.

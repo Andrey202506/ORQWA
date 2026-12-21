@@ -1,0 +1,360 @@
+extends SceneTree
+## Headless checks of the settings window of four sheets (R345): the language applies as it is
+## chosen, the units and the screen follow the app, the rider's sheet writes its own fields over
+## the profile and leaves the rest alone, the shifting's teeth appear only for virtual gears, the
+## connection sheet pairs what a scan lists and reports how each device is doing, the workouts
+## sheet hosts the start page's tab and gives it back, and the effort line of a plan's chart
+## moves the watts of every step.
+## Run: godot --headless --path app -s res://tests/settings_window_smoke.gd
+
+const MAIN_SCENE: String = "res://scenes/main.tscn"
+## The smallest window the layouts are made for (R94), in interface units.
+const SMALL: Vector2i = Vector2i(1024, 640)
+
+var _failed: bool = false
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	TranslationServer.set_locale("en")
+	root.size = Vector2i(1600, 900)
+	var main: Control = (load(MAIN_SCENE) as PackedScene).instantiate()
+	root.add_child(main)
+	await process_frame
+	var start: StartPage = main.get_node("StartPage")
+	var orqwa: OrqwaApp = main.get_node("Orqwa")
+	var before: Dictionary = orqwa.profile()
+	var window: SettingsWindow = start.get("_settings")
+	_header(start, window)
+	_program(window, orqwa)
+	_rider(window, orqwa, before)
+	_connection(window)
+	await _workouts(window, start)
+	await _small(window)
+	_restore(orqwa, before)
+	window.hide()
+	main.free()
+	if not _failed:
+		print("SETTINGS WINDOW SMOKE TEST PASSED")
+	quit(1 if _failed else 0)
+
+
+## The header keeps the cog last (R83) and adds the way to the devices (R345).
+func _header(start: StartPage, window: SettingsWindow) -> void:
+	var header: HBoxContainer = start.get_node("%Header")
+	var cog: Button = start.get("_settings_button")
+	var connection: Button = start.get("_connection_button")
+	_check(cog.get_index() == header.get_child_count() - 1, "the cog ends the header's row")
+	_check(
+		connection.get_index() == cog.get_index() - 2,
+		(
+			"the connection button sits before the way out: %d of %d"
+			% [connection.get_index(), cog.get_index()]
+		)
+	)
+	_check(connection.text == "Connection", "it is named for what it opens: %s" % connection.text)
+	connection.pressed.emit()
+	await process_frame
+	var tabs: TabContainer = window.get("_tabs")
+	_check(tabs.current_tab == SettingsWindow.Sheet.CONNECTION, "it opens the devices' sheet")
+	window.hide()
+	await process_frame
+
+
+## The program sheet: the language changes the interface at once, the units and the screen follow
+## the app, and the sound keeps what the rider sets.
+func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
+	window.open()
+	var sheet: ProgramSheet = window.get("_program")
+	var language: OptionButton = sheet.get("_language")
+	_check(language.get_item_text(0) == "System language", "the system's own language first")
+	_check(sheet.get("_units").selected() == 0, "metric by default")
+	language.select(2)
+	language.item_selected.emit(2)
+	await process_frame
+	_check(TranslationServer.get_locale() == "de", "German applies without a restart")
+	_check(orqwa.profile().get("language", "") == "de", "and is kept for the rider")
+	language.select(1)
+	language.item_selected.emit(1)
+	await process_frame
+	_check(TranslationServer.get_locale() == "en", "and back to English")
+	var segments: Segments = sheet.get("_units")
+	segments.select(1)
+	segments.chosen.emit(1)
+	_check(orqwa.profile().get("units", "") == "imperial", "the units follow the segments")
+	segments.select(0)
+	segments.chosen.emit(0)
+	var quality: OptionButton = sheet.get("_quality")
+	_check(quality.item_count == 4, "four presets: %d" % quality.item_count)
+	quality.select(2)
+	quality.item_selected.emit(2)
+	_check(orqwa.graphics_quality() == "high", "the preset is kept for this computer")
+	_check(
+		not _shows(sheet, "Benchmark graphics") and not _shows(sheet, "Details"),
+		"the benchmark and the details stay out of the window (R345)"
+	)
+	var resolution: OptionButton = sheet.get("_resolution")
+	_check(resolution.item_count > 0, "the window sizes to offer: %d" % resolution.item_count)
+	resolution.select(2)
+	resolution.item_selected.emit(2)
+	var wanted: Dictionary = orqwa.window_size()
+	_check(
+		int(wanted.get("width", 0)) == 1920 and int(wanted.get("height", 0)) == 1080,
+		"the screen size is kept for this computer: %s" % [wanted]
+	)
+	orqwa.set_window_size(0.0, 0.0)
+	var cleared: Dictionary = orqwa.window_size()
+	_check(int(cleared.get("width", 0)) == 0, "and can be given back to the system: %s" % [cleared])
+	var fullscreen: CheckBox = sheet.get("_fullscreen")
+	orqwa.set_fullscreen(false)
+	fullscreen.button_pressed = true
+	_check(orqwa.fullscreen(), "the box fills the screen, also next time")
+	fullscreen.button_pressed = false
+	_check(not orqwa.fullscreen(), "and puts the window back")
+	var video: CheckBox = sheet.get("_video_sound")
+	_check(
+		video.button_pressed == orqwa.video_sound_default(), "the video's sound shows its setting"
+	)
+	video.button_pressed = not video.button_pressed
+	_check(orqwa.video_sound_default() == video.button_pressed, "and keeps the change")
+	orqwa.set_video_sound_default(true)
+	var chime: CheckBox = sheet.get("_chime")
+	chime.button_pressed = false
+	_check(not orqwa.sounds(), "the chime follows the box")
+	chime.button_pressed = true
+	_check(orqwa.sounds(), "and can come back")
+	var wind: HSlider = sheet.get("_wind")
+	var bike: HSlider = sheet.get("_bike")
+	var voices: HSlider = sheet.get("_voices")
+	wind.value = 40.0
+	bike.value = 30.0
+	voices.value = 20.0
+	var volumes: Dictionary = orqwa.default_ride_volumes()
+	_check(
+		volumes["wind"] == 40.0 and volumes["bike"] == 30.0 and volumes["voices"] == 20.0,
+		"the three volumes are kept for every ride: %s" % [volumes]
+	)
+	_check(_shows(sheet, "Play the chime"), "the chime can be heard before it rides")
+	sheet.refresh()
+	_check(wind.value == 40.0, "the sliders show what the app kept")
+
+
+## The rider's sheet: its fields, and the profile it writes.
+func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void:
+	window.open(SettingsWindow.Sheet.RIDER)
+	var sheet: RiderSheet = window.get("_rider")
+	var name_edit: LineEdit = sheet.get("_name")
+	var height: SpinBox = sheet.get("_height")
+	var ftp: SpinBox = sheet.get("_ftp")
+	var shifting: Segments = sheet.get("_drivetrain")
+	var chainring: SpinBox = sheet.get("_chainring")
+	var cog: SpinBox = sheet.get("_cog")
+	var teeth: Array = sheet.get("_teeth")
+	_check(name_edit.text == String(before.get("name", "")), "the rider's name stands in the field")
+	_check(height.value == float(before.get("height_cm", 0.0)), "the height shows in cm")
+	var captions: PackedStringArray = shifting.labels()
+	_check(
+		captions == PackedStringArray(["Mechanical (cassette)", "Virtual (Zwift)"]),
+		"the shifting says which way is which: %s" % [captions]
+	)
+	_check(not sheet.save(), "nothing changed, so OK writes nothing")
+	name_edit.text = "Test rider"
+	height.value = 183.0
+	ftp.value = 211.0
+	var cassette: bool = String(before.get("drivetrain", "")) == "cassette"
+	shifting.select(1)
+	shifting.chosen.emit(1)
+	_check(
+		teeth.has(chainring.get_parent()) and chainring.get_parent().visible,
+		"virtual gears ask for the teeth of the drivetrain (R9)"
+	)
+	shifting.select(0 if cassette else 1)
+	shifting.chosen.emit(0 if cassette else 1)
+	_check(not cog.get_parent().visible, "a cassette has no teeth for the rider to set")
+	_check(sheet.save(), "OK writes what the sheet shows")
+	var saved: Dictionary = orqwa.profile()
+	_check(saved.get("name", "") == "Test rider", "the name is kept")
+	_check(int(saved.get("height_cm", 0)) == 183, "the height is kept (the new field)")
+	_check(absf(float(saved.get("ftp_w", 0.0)) - 211.0) < 0.01, "FTP is kept")
+	_check(
+		(
+			String(saved.get("surface", "")) == String(before.get("surface", ""))
+			and String(saved.get("avatar", "")) == String(before.get("avatar", ""))
+			and String(saved.get("voice", "")) == String(before.get("voice", ""))
+		),
+		"the fields kept out of the window go back unchanged"
+	)
+	_check(
+		int(saved.get("default_difficulty_pct", 0)) == int(before.get("default_difficulty_pct", 0)),
+		"the trainer difficulty is not the rider sheet's to change"
+	)
+	_check(not sheet.save(), "and after a save the sheet has nothing to write")
+
+
+## The connection sheet: five slots, and what a scan lists lands in the slot it belongs to.
+func _connection(window: SettingsWindow) -> void:
+	window.open(SettingsWindow.Sheet.CONNECTION)
+	var sheet: ConnectionSheet = window.get("_connection")
+	var options: Dictionary = sheet.get("_options")
+	_check(options.size() == 5, "five device slots: %d" % options.size())
+	for role: String in ConnectionSheet.ROLES:
+		_check(options.has(role), "the slot %s" % role)
+	_check(
+		not _shows(sheet, "Fake trainer (200 W, for testing)"),
+		"the fake trainer stays out of the window (R345)"
+	)
+	_check(not _shows(sheet, "Shift from a phone or tablet"), "the phone remote stays out of it")
+	_check(sheet.state_of(ConnectionSheet.TRAINER) == "", "nothing chosen, so no state")
+	var trainer: OptionButton = options[ConnectionSheet.TRAINER]
+	_check(trainer.get_item_text(0) == "No trainer", "the slot starts with no trainer")
+	# What a scan finds (R107) arrives by the core's signal, as it does when a rider pairs.
+	(
+		sheet
+		. call(
+			"_on_devices_found",
+			[
+				{
+					"index": 3,
+					"name": "KICKR CORE",
+					"kind": "trainer",
+					"rssi": -60,
+					"remembered": true
+				},
+				{
+					"index": 4,
+					"name": "TICKR X",
+					"kind": "heart_rate",
+					"rssi": -70,
+					"remembered": false
+				},
+			]
+		)
+	)
+	await process_frame
+	_check(
+		sheet.get("_scan_note").text == "Found 2 device(s)",
+		"the scan tells what it found: %s" % sheet.get("_scan_note").text
+	)
+	_check(_listed(trainer, "KICKR CORE"), "the trainer's slot lists what the scan found")
+	_check(trainer.selected > 0, "a device used last is the slot's choice (R41)")
+	var heart: OptionButton = options[ConnectionSheet.HEART_RATE]
+	_check(_listed(heart, "TICKR X"), "and the strap in its own slot")
+	_check(
+		sheet.state_of(ConnectionSheet.TRAINER) in ["connecting", "connected", "failed"],
+		"the slot says how the device is doing: %s" % sheet.state_of(ConnectionSheet.TRAINER)
+	)
+	# A trainer the app cannot reach (headless has no Bluetooth) is a ride that cannot start (R41).
+	_check(not sheet.connect_selected(), "a trainer that cannot be connected refuses the ride")
+	var slot: OptionButton = options[ConnectionSheet.TRAINER]
+	slot.select(0)
+	slot.item_selected.emit(0)
+	_check(
+		sheet.state_of(ConnectionSheet.TRAINER) == "",
+		"and no trainer in the slot says nothing: %s" % sheet.state_of(ConnectionSheet.TRAINER)
+	)
+
+
+## The workouts sheet hosts the start page's tab and lists the plan's steps, folded by default.
+func _workouts(window: SettingsWindow, start: StartPage) -> void:
+	var workouts: WorkoutsTab = start.get("_workouts")
+	_check(workouts.get_parent() != window.get("_workouts"), "the tab is the page's own by default")
+	window.open(SettingsWindow.Sheet.WORKOUTS)
+	await process_frame
+	_check(
+		workouts.get_parent() == window.get("_workouts"),
+		"the sheet hosts the workouts of the start page"
+	)
+	var sheet: WorkoutsSheet = window.get("_workouts")
+	var fold: Button = sheet.get("_fold")
+	var steps: VBoxContainer = sheet.get("_steps")
+	_check(fold.text.begins_with("Steps ("), "the steps are counted in the fold: %s" % fold.text)
+	_check(not steps.visible, "the steps are folded away until the rider asks (R345)")
+	fold.pressed.emit()
+	_check(steps.get_child_count() > 0, "the steps of the plan stand under the fold")
+	var first: Control = steps.get_child(0)
+	_check(first.get_child_count() == 4, "a step row names it, its watts and its length")
+	# The effort line: every step's watts follow it (R345).
+	var chart: WorkoutEffortChart = workouts.get("_plan_chart")
+	_check(chart.effort() == 1.0, "the plan asks what the plan says at first")
+	var plain: Dictionary = workouts.workout()["plan"]
+	var plain_watts: Array = []
+	for step: Dictionary in plain.get("steps", []):
+		plain_watts.append(step["from_w"])
+	chart.set_effort(1.2)
+	chart.effort_changed.emit(1.2)
+	var scaled: Dictionary = workouts.workout()["plan"]
+	var raised: bool = true
+	for index: int in range(scaled.get("steps", []).size()):
+		var step: Dictionary = scaled["steps"][index]
+		if step["from_w"] != null:
+			var base: Variant = plain_watts[index]
+			if base != null and absf(float(step["from_w"]) - float(base) * 1.2) > 0.51:
+				raised = false
+	_check(raised, "the effort moves every step's watts by the same share")
+	window.hide()
+	await process_frame
+	_check(
+		workouts.get_parent() == start.get("_tabs"),
+		"the sheet gives the tab back to the page: %s" % workouts.get_parent()
+	)
+	_check(workouts.get_index() == StartPage.Tab.WORKOUTS, "and at the place it stood")
+
+
+## Each sheet fits the smallest window the layouts are made for, in both languages (R94).
+func _small(window: SettingsWindow) -> void:
+	for locale: String in ["en", "de"]:
+		TranslationServer.set_locale(locale)
+		await process_frame
+		root.size = SMALL
+		for sheet: int in range(SettingsWindow.Sheet.WORKOUTS + 1):
+			window.open(sheet)
+			await process_frame
+			var tabs: TabContainer = window.get("_tabs")
+			var page: Control = tabs.get_tab_control(sheet)
+			var need: Vector2 = page.get_combined_minimum_size()
+			_check(
+				need.x <= float(SMALL.x) and need.y <= float(SMALL.y),
+				"%s sheet %d fits %s: needs %s" % [locale, sheet, SMALL, need]
+			)
+		window.hide()
+		await process_frame
+	root.size = Vector2i(1600, 900)
+	TranslationServer.set_locale("en")
+	await process_frame
+
+
+func _restore(orqwa: OrqwaApp, before: Dictionary) -> void:
+	TranslationServer.set_locale("en")
+	var profile: Dictionary = orqwa.profile()
+	for key: String in before:
+		profile[key] = before[key]
+	orqwa.save_profile(String(before.get("id", "")), profile)
+	ProfileTab.apply_language(String(before.get("language", "")))
+	var volumes: Dictionary = orqwa.default_ride_volumes()
+	orqwa.set_default_ride_volumes(50.0, 50.0, float(volumes.get("voices", 80.0)))
+
+
+## Whether `option` lists `device_name` among its choices.
+func _listed(option: OptionButton, device_name: String) -> bool:
+	for index: int in range(option.item_count):
+		if option.get_item_text(index) == device_name:
+			return true
+	return false
+
+
+## Whether a visible label, button or box under `node` shows `text`.
+func _shows(node: Node, text: String) -> bool:
+	for control: Node in node.find_children("*", "", true, false):
+		if control is Label or control is Button or control is CheckBox:
+			if control.get("text") == text and (control as Control).is_visible_in_tree():
+				return true
+	return false
+
+
+func _check(condition: bool, what: String) -> void:
+	if not condition:
+		push_error("SETTINGS WINDOW SMOKE TEST FAILED: " + what)
+		_failed = true

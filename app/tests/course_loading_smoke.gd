@@ -86,7 +86,7 @@ func _switch_tabs(what: String) -> void:
 	# Polling is paused so the loading case cannot finish before the clicks reach Courses.
 	_orqwa.set_process(false)
 	await process_frame
-	for tab: int in [StartPage.Tab.DEVICES, StartPage.Tab.COURSES]:
+	for tab: int in [StartPage.Tab.WORKOUTS, StartPage.Tab.COURSES]:
 		var press: InputEventMouseButton = InputEventMouseButton.new()
 		press.button_index = MOUSE_BUTTON_LEFT
 		press.position = (

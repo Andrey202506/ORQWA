@@ -1560,6 +1560,26 @@ impl OrqwaApp {
         }
     }
 
+    /// What one recorded ride shows of the rider (R345): `{ftp_w, max_heart_rate_bpm}` — the FTP
+    /// from its best 20 minutes and its peak heart rate, each `null` when the ride cannot say,
+    /// when the rider has the figure already, or when the file cannot be read. Offered, never
+    /// applied by itself; apply it with `use_ftp` and `use_max_heart_rate`.
+    #[func]
+    #[allow(clippy::needless_pass_by_value)] // #[func] parameters are passed by value from Godot
+    fn ride_estimates(&self, path: GString) -> VarDictionary {
+        let Some(app) = self.app.as_ref() else {
+            return VarDictionary::new();
+        };
+        let (ftp, heart) = app.ride_estimates(&path.to_string());
+        let optional = |value: Option<f32>| {
+            value.map_or_else(Variant::nil, |value| f64::from(value).to_variant())
+        };
+        vdict! {
+            "ftp_w" => &optional(ftp),
+            "max_heart_rate_bpm" => &optional(heart),
+        }
+    }
+
     /// Charts of one ride as `(elapsed_s, value)` points — `power`, `heart_rate`, `cadence`,
     /// `speed_kmh`, `elevation_m` — and seconds per zone of the active rider in `power_zones`
     /// (7) and `heart_rate_zones` (5). Empty (and emits `failed`) if the file cannot be read.
@@ -2057,19 +2077,25 @@ impl OrqwaApp {
         self.command(|app| app.set_sounds(on));
     }
 
-    /// The wind and bicycle volumes every ride starts with (#619), `{wind, bike}` in percent.
+    /// The wind, bicycle and friends' voice volumes every ride starts with (#619), `{wind, bike,
+    /// voices}` in percent.
     #[func]
     fn default_ride_volumes(&self) -> VarDictionary {
         let volumes = self.app.as_ref().map(App::ride_volumes).unwrap_or_default();
-        vdict! { "wind" => volumes.wind.0, "bike" => volumes.bike.0 }
+        vdict! {
+            "wind" => volumes.wind.0,
+            "bike" => volumes.bike.0,
+            "voices" => volumes.voices.0,
+        }
     }
 
     /// Remembers the volumes every ride starts with, in percent.
     #[func]
-    fn set_default_ride_volumes(&mut self, wind: f64, bike: f64) {
+    fn set_default_ride_volumes(&mut self, wind: f64, bike: f64, voices: f64) {
         let volumes = RideVolumes {
             wind: Percent(wind),
             bike: Percent(bike),
+            voices: Percent(voices),
         };
         self.command(|app| app.set_ride_volumes(volumes));
     }
@@ -2084,6 +2110,47 @@ impl OrqwaApp {
     #[func]
     fn set_fullscreen(&mut self, fullscreen: bool) {
         self.command(|app| app.set_fullscreen(fullscreen));
+    }
+
+    /// Whether rides on this computer play the sound of their video (R26): the default every
+    /// video ride starts with, until a ride's own options say otherwise.
+    #[func]
+    fn video_sound_default(&self) -> bool {
+        self.app.as_ref().is_none_or(App::video_sound_default)
+    }
+
+    /// Turns playing the sound of a video's ride on or off for this computer, as the default of
+    /// the rides that come (R26).
+    #[func]
+    fn set_video_sound_default(&mut self, on: bool) {
+        self.command(|app| app.set_video_sound_default(on));
+    }
+
+    /// The window's size this computer remembers (R345), `{width, height}` in pixels; 0 and 0
+    /// for the size the engine chose itself.
+    #[func]
+    fn window_size(&self) -> VarDictionary {
+        let (width, height) = self.app.as_ref().map_or((None, None), App::window_size);
+        vdict! {
+            "width" => i64::from(width.unwrap_or(0)),
+            "height" => i64::from(height.unwrap_or(0)),
+        }
+    }
+
+    /// Remembers the window's size in pixels for the next start (R345); 0, 0 lets the engine
+    /// choose it again. False, keeping the size it had, for one no window can be.
+    #[func]
+    fn set_window_size(&mut self, width: f64, height: f64) -> bool {
+        // The engine sizes a window in whole pixels; out of a u32 there is no window to ask for.
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // clamped
+        let pixels = |side: f64| side.round().clamp(0.0, f64::from(u32::MAX)) as u32;
+        let (width, height) = (pixels(width), pixels(height));
+        let mut chosen = false;
+        let saved = self.command(|app| {
+            chosen = app.set_window_size(width, height)?;
+            Ok(())
+        });
+        saved && chosen
     }
 
     /// Whether this computer looks for a newer ORQWA at start-up (R99).
@@ -3030,6 +3097,15 @@ impl OrqwaApp {
         self.command(|app| app.set_ftp(Watts(watts)))
     }
 
+    /// Makes `bpm` the active rider's maximum heart rate, e.g. from a ride's peak (R345); false
+    /// (and `failed`) if it cannot be saved.
+    #[func]
+    fn use_max_heart_rate(&mut self, bpm: f64) -> bool {
+        #[allow(clippy::cast_possible_truncation, clippy::cast_precision_loss)] // beats per minute
+        let bpm = bpm as f32;
+        self.command(|app| app.set_max_heart_rate(bpm))
+    }
+
     /// Saves a workout from the editor: `{name, description, steps: [{duration_s, from_pct,
     /// to_pct, free, cadence, message}]}` (cadence 0 for none, message "" for none), over
     /// `replace` if that is the library's ZWO file being edited. Returns its id, or "" (and
@@ -3468,6 +3544,10 @@ impl OrqwaApp {
                 .and_then(|v| v.try_to::<GString>().ok())
                 .map_or(defaults.name, |n| n.to_string()),
             rider_mass: Kilograms(number("rider_mass_kg", defaults.rider_mass.0)),
+            // 0, or no key at all: the rider has not said how tall they are.
+            #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // clamped
+            height_cm: Some(number("height_cm", 0.0).round().clamp(0.0, 400.0) as u16)
+                .filter(|cm| *cm > 0),
             bike_mass: Kilograms(number("bike_mass_kg", defaults.bike_mass.0)),
             ftp: Watts(number("ftp_w", defaults.ftp.0)),
             max_heart_rate: BeatsPerMinute(number("max_heart_rate_bpm", defaults.max_heart_rate.0)),
@@ -5535,13 +5615,15 @@ fn map_color(feature: MapFeature, style: MapStyle) -> Color {
 }
 
 /// A rider as `profile()` describes them: `{id, name, rider_mass_kg, bike_mass_kg, ftp_w,
-/// max_heart_rate_bpm, units, language, avatar, drivetrain, chainring, cog, power_zones_pct,
-/// heart_rate_zones_pct, default_difficulty_pct, map_style, bike_type, surface, riding_position,
-/// voice, gradient_colours, rides_per_week}` with `map_style` either `"coloured"` or `"dark"`,
+/// max_heart_rate_bpm, height_cm, units, language, avatar, drivetrain, chainring, cog,
+/// power_zones_pct, heart_rate_zones_pct, default_difficulty_pct, map_style, bike_type,
+/// surface, riding_position, voice, gradient_colours, rides_per_week}` with `map_style` either
+/// `"coloured"` or `"dark"`,
 /// `bike_type` (R13) `"road"`, `"gravel"`, `"mtb"` or `"fat"`, `surface` (R13) `"asphalt"`,
 /// `"gravel"` or `"dirt"`, `riding_position` (R13) `"low"`, `"middle"` or `"upright"`,
 /// `voice` (R124) `"casual"`, `"plain"` or `"off"`, `gradient_colours` (R242) whether the
 /// elevation profile is coloured by gradient and `rides_per_week` 0 for none.
+/// `height_cm` is the rider's height in cm, 0 for nothing said.
 /// `calorie_age` is an optional adult age (0 unset), `calorie_sex` is `female`, `male` or empty,
 /// and `calorie_effort` is `easy`, `moderate`, `hard` or empty (no assumed effort).
 /// `calorie_age_year` dates the displayed age so an open form can preserve it across New Year.
@@ -5551,6 +5633,7 @@ fn profile_dict(id: &str, p: &Profile) -> VarDictionary {
         "id" => id,
         "name" => p.name.as_str(),
         "rider_mass_kg" => p.rider_mass.0,
+        "height_cm" => i64::from(p.height_cm.unwrap_or(0)),
         "bike_mass_kg" => p.bike_mass.0,
         "ftp_w" => p.ftp.0,
         "max_heart_rate_bpm" => p.max_heart_rate.0,

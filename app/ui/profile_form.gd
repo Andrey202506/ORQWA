@@ -205,7 +205,7 @@ func edit(profile: Dictionary) -> void:
 		[_bike_mass, "bike_mass_kg", 8.0],
 		[_ftp, "ftp_w", 200.0],
 		[_max_heart_rate, "max_heart_rate_bpm", 185.0],
-		[_difficulty, "default_difficulty_pct", 50.0],
+		[_difficulty, "default_difficulty_pct", 100.0],
 		[_rides_per_week, "rides_per_week", 0.0],
 		[_chainring, "chainring", 50.0],
 		[_cog, "cog", 14.0],

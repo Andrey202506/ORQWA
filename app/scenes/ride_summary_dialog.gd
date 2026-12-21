@@ -2,7 +2,9 @@ class_name RideSummaryDialog
 extends AcceptDialog
 ## A quick summary over the finished ride (R113), with a line on its place in the rider's week
 ## (R124) and its times on the rider's segments (R304), which a card at the finish may not have
-## had time to tell; charts and uploads stay in its details.
+## had time to tell; charts and uploads stay in its details. A ride that found a better FTP or a
+## higher maximum heart rate than the rider's profile knows says so here and keeps it only when
+## the rider agrees (R345).
 
 signal closed
 signal details_requested(path: String)
@@ -20,6 +22,12 @@ var _assisted: Label = Label.new()
 var _segments: VBoxContainer = VBoxContainer.new()
 var _recap: RideRecap = RideRecap.new()
 var _confirm_discard: ConfirmationDialog = ConfirmationDialog.new()
+## A figure the ride found, offered to the rider: the panel, its words and the button that keeps
+## it (R345).
+var _offer: PanelContainer = PanelContainer.new()
+var _offer_text: Label = Label.new()
+var _offer_apply: Button = Button.new()
+var _estimates: Dictionary = {}
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -34,6 +42,7 @@ func _ready() -> void:
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 24)
 	rows.add_child(_title)
+	rows.add_child(_offer)
 	_assisted.text = tr("Assisted group ride · speed records excluded")
 	_assisted.add_theme_color_override("font_color", UiTheme.MUTED)
 	_assisted.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -62,6 +71,7 @@ func _ready() -> void:
 	UiTheme.danger_button(_confirm_discard.get_ok_button())
 	_confirm_discard.confirmed.connect(_discard)
 	add_child(_confirm_discard)
+	_build_offer()
 
 
 ## Opens the saved ride in the rider's units, omitting sensor figures it did not record.
@@ -95,12 +105,72 @@ func _show_ride(ride: Dictionary) -> void:
 	_assisted.visible = assisted or simulated
 	var segments: Array = ride.get("segments", [])
 	_fill_segments(segments)
+	_fill_offer()
 	var height: int = 420 if _power_records.visible else 340
 	height += (40 if _recap.visible else 0) + (40 if _assisted.visible else 0)
+	if _offer.visible:
+		height += 60
 	if not segments.is_empty():
 		height += 40 + 28 * segments.size()
 	UiScale.popup(self, Vector2i(640, height))
 	get_ok_button().grab_focus()
+
+
+## The panel offering a figure the ride found (R345): a trophy, the words, and the button that
+## keeps them. Refused, the rider's own figures stand.
+func _build_offer() -> void:
+	var box: StyleBoxFlat = UiTheme.panel(0.97)
+	box.border_color = Color(UiTheme.GHOST_COLOR, 0.8)
+	box.set_border_width_all(2)
+	_offer.add_theme_stylebox_override("panel", box)
+	_offer.hide()
+	var line: HBoxContainer = HBoxContainer.new()
+	line.add_theme_constant_override("separation", 12)
+	var mark: TextureRect = TextureRect.new()
+	mark.texture = UiIcons.texture("trophy", 22, UiTheme.GHOST_COLOR)
+	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(mark)
+	_offer_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_offer_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_offer_text.add_theme_font_size_override("font_size", 15)
+	line.add_child(_offer_text)
+	_offer_apply.text = tr("Apply")
+	_offer_apply.focus_mode = Control.FOCUS_NONE
+	_offer_apply.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	UiTheme.success_button(_offer_apply)
+	_offer_apply.pressed.connect(_apply_estimates)
+	line.add_child(_offer_apply)
+	_offer.add_child(line)
+
+
+## What the ride found out about the rider: an FTP and a maximum heart rate worth keeping, offered
+## only where they are better than the profile's own figures (R345).
+func _fill_offer() -> void:
+	_estimates = _orqwa.ride_estimates(_path)
+	var parts: PackedStringArray = PackedStringArray()
+	var ftp: Variant = _estimates.get("ftp_w")
+	var max_hr: Variant = _estimates.get("max_heart_rate_bpm")
+	if ftp != null:
+		parts.append(tr("A ride's FTP: %d W") % roundi(float(ftp)))
+	if max_hr != null:
+		parts.append(tr("A ride's maximum heart rate: %d bpm") % roundi(float(max_hr)))
+	_offer.visible = not parts.is_empty()
+	if parts.is_empty():
+		return
+	_offer_text.text = " · ".join(parts) + " · " + tr("Apply to your profile?")
+
+
+## Keeps the figures the ride found: the zones, the workouts and the watts the trainer is asked
+## for follow them from then on (R345).
+func _apply_estimates() -> void:
+	var ftp: Variant = _estimates.get("ftp_w")
+	var max_hr: Variant = _estimates.get("max_heart_rate_bpm")
+	if ftp != null:
+		_orqwa.use_ftp(float(ftp))
+	if max_hr != null:
+		_orqwa.use_max_heart_rate(float(max_hr))
+	_estimates = {}
+	_offer.hide()
 
 
 ## The ride's time and average power on each segment it rode, a ★ where it is the rider's best.

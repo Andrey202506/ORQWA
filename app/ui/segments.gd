@@ -1,0 +1,105 @@
+class_name Segments
+extends PanelContainer
+## A choice drawn as a row of segments, the chosen one filled in blue (R345): the shape riders
+## know from the market's leading app, for the few settings with two or three answers — units,
+## full screen, the shifting. Each segment is a button, so the keyboard and the remote reach it
+## as they reach any other control (#228).
+
+## The chosen segment, its index in the options `setup` was given.
+signal chosen(index: int)
+
+var _row: HBoxContainer = HBoxContainer.new()
+var _buttons: Array[Button] = []
+var _selected: int = 0
+
+
+## Builds one segment per name in `options`; `tooltip` says what the whole choice is for.
+func setup(options: PackedStringArray, tooltip: String = "") -> void:
+	tooltip_text = tooltip
+	for index: int in range(options.size()):
+		var button: Button = Button.new()
+		button.text = options[index]
+		button.toggle_mode = true
+		button.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
+		button.add_theme_font_size_override("font_size", 12)
+		button.add_theme_stylebox_override("normal", _segment(false))
+		button.add_theme_stylebox_override("hover", _segment(true))
+		button.add_theme_stylebox_override("pressed", _segment(true))
+		button.add_theme_stylebox_override("toggled", _chosen_box())
+		button.add_theme_stylebox_override("toggled_hover", _chosen_box())
+		button.add_theme_stylebox_override("focus", ZwiftStyle.focus_ring(7, 2))
+		for state: String in ["font_color", "font_hover_color", "font_focus_color"]:
+			button.add_theme_color_override(state, ZwiftStyle.TEXT)
+		for state: String in ["font_pressed_color", "font_toggled_color"]:
+			button.add_theme_color_override(state, Color(1, 1, 1))
+		button.pressed.connect(_on_pressed.bind(index))
+		_row.add_child(button)
+		_buttons.append(button)
+	# The first is the app's default for every choice built here.
+	_paint()
+
+
+func _init() -> void:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = ZwiftStyle.FIELD
+	box.set_corner_radius_all(ZwiftStyle.RADIUS)
+	box.border_color = ZwiftStyle.EDGE
+	box.set_border_width_all(1)
+	box.content_margin_left = 3
+	box.content_margin_right = 3
+	box.content_margin_top = 3
+	box.content_margin_bottom = 3
+	box.anti_aliasing = true
+	add_theme_stylebox_override("panel", box)
+	_row.add_theme_constant_override("separation", 0)
+	add_child(_row)
+
+
+## Shows segment `index` chosen without announcing a choice.
+func select(index: int) -> void:
+	_selected = clampi(index, 0, maxi(_buttons.size() - 1, 0))
+	_paint()
+
+
+## The chosen segment's index.
+func selected() -> int:
+	return _selected
+
+
+## The segments' captions, in the order `setup` laid them out.
+func labels() -> PackedStringArray:
+	var captions: PackedStringArray = PackedStringArray()
+	for button: Button in _buttons:
+		captions.append(button.text)
+	return captions
+
+
+func _on_pressed(index: int) -> void:
+	_selected = index
+	_paint()
+	chosen.emit(index)
+
+
+func _paint() -> void:
+	for index: int in range(_buttons.size()):
+		_buttons[index].set_pressed_no_signal(index == _selected)
+
+
+static func _segment(hovered: bool) -> StyleBoxFlat:
+	return _segment_box(Color(ZwiftStyle.TEXT, 0.07) if hovered else Color(0, 0, 0, 0))
+
+
+static func _chosen_box() -> StyleBoxFlat:
+	return _segment_box(ZwiftStyle.BLUE)
+
+
+static func _segment_box(color: Color) -> StyleBoxFlat:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = color
+	box.set_corner_radius_all(7)
+	box.content_margin_left = 12
+	box.content_margin_right = 12
+	box.content_margin_top = 6
+	box.content_margin_bottom = 6
+	box.anti_aliasing = true
+	return box

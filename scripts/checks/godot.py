@@ -18,7 +18,8 @@ ERROR = re.compile(r"SCRIPT ERROR|SHADER ERROR|^ERROR:", re.MULTILINE)
 ## other "^ERROR:" line stay fatal, and the full text is printed on any real failure.
 AT_EXIT = re.compile(r"^ERROR:.*at exit.*\n?", re.MULTILINE)
 HEADLESS = """
-ride ui group_ui seasons touch summary workouts devices window dialog settings benchmark camera
+ride ui group_ui seasons touch summary workouts devices window dialog settings settings_window
+benchmark camera
 tree_lod building_detail hud course course_loading rider profile analysis upload error moment
 ride_clock picked_file world_file world_pieces authored_detail authored_texture performance
 licence_key

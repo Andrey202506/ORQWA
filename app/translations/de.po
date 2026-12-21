@@ -133,8 +133,6 @@ msgstr "Modelle und Daten"
 msgid "No devices connected yet: connect them under Devices on the start page."
 msgstr "Noch keine Geräte verbunden. Verbinde sie auf der Startseite unter Geräte."
 
-msgid "No trainer connected. Choose one under Devices."
-msgstr "Kein Trainer verbunden — wähle einen unter Geräte."
 
 msgid "Not found: %s. Wake the devices, then scan again."
 msgstr "Nicht gefunden: %s. Wecke die Geräte auf und suche erneut."
@@ -1636,8 +1634,6 @@ msgstr "Sept."
 msgid "Set a start and an end point for the video on the route."
 msgstr "Lege für das Video einen Start- und einen Endpunkt auf der Route fest."
 
-msgid "Share of the road gradient you feel on the trainer"
-msgstr "Wie stark du die Strassensteigung auf dem Trainer spürst"
 
 msgid "Shift down"
 msgstr "Runterschalten"
@@ -3787,3 +3783,247 @@ msgid "%s · %s · %s · %s"
 msgstr "%s · %s · %s · %s"
 msgid "Rolling resistance and air drag of your choice; gravel on a fat bike is field-calibrated"
 msgstr "Roll- und Luftwiderstand deiner Wahl; Schotter auf einem Fatbike nach einer echten Ausfahrt kalibriert"
+
+#: app/ui/workouts_sheet.gd
+msgid "%d steps"
+msgstr "%d Schritte"
+
+#: app/ui/workouts_sheet.gd
+msgid "+ %d more steps"
+msgstr "+ %d weitere Schritte"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "A ride's FTP: %d W"
+msgstr "FTP aus der Fahrt: %d W"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "A ride's maximum heart rate: %d bpm"
+msgstr "Maximalpuls aus der Fahrt: %d bpm"
+
+#: app/ui/program_sheet.gd
+msgid "A short chime as a card tells of a climb topped, a record, a mile"
+msgstr "Ein kurzer Klang, wenn eine Karte von einer geschafften Steigung, einem Rekord oder einer Meile erzählt."
+
+#: app/ui/program_sheet.gd
+msgid "Applies at once"
+msgstr "Gilt sofort"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "Apply"
+msgstr "Übernehmen"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "Apply to your profile?"
+msgstr "In deinem Profil übernehmen?"
+
+#: app/ui/rider_sheet.gd
+msgid "Beats a minute; a ride may offer to update it"
+msgstr "Schläge pro Minute; eine Fahrt kann eine bessere Zahl vorschlagen"
+
+#: app/ui/program_sheet.gd
+msgid "Bicycle"
+msgstr "Fahrrad"
+
+#: app/ui/rider_sheet.gd
+msgid "Centimetres; 0 is not set"
+msgstr "Zentimeter; 0 heisst nicht angegeben"
+
+#: app/ui/program_sheet.gd
+msgid "Chime with the ride's moments"
+msgstr "Klang bei den Momenten der Fahrt"
+
+#: app/scenes/start_page.gd app/ui/settings_window.gd
+msgid "Connection"
+msgstr "Verbindung"
+
+#: app/ui/connection_sheet.gd
+msgid "Control"
+msgstr "Schalthebel"
+
+#: app/ui/connection_sheet.gd
+msgid "Every device"
+msgstr "Alle Geräte"
+
+#: app/ui/program_sheet.gd
+msgid "Every video ride starts with this"
+msgstr "Jede Video-Fahrt beginnt damit"
+
+#: app/ui/program_sheet.gd app/ui/sound_settings.gd
+msgid "Friends' voices"
+msgstr "Stimmen der Freunde"
+
+#: app/ui/program_sheet.gd
+msgid "From the next ride"
+msgstr "Ab der nächsten Fahrt"
+
+#: app/ui/program_sheet.gd
+msgid "Full screen"
+msgstr "Vollbild"
+
+#: app/ui/rider_sheet.gd
+msgid "Height"
+msgstr "Körpergröße"
+
+#: app/ui/program_sheet.gd
+msgid "How distances, weights and speeds are shown"
+msgstr "Wie Entfernungen, Gewichte und Geschwindigkeiten gezeigt werden"
+
+#: app/ui/rider_sheet.gd
+msgid "How the gears you ride are shifted"
+msgstr "Wie die Gänge geschaltet werden"
+
+#: app/ui/rider_sheet.gd
+msgid "In years; 0 means not set"
+msgstr "In Jahren; 0 heisst nicht angegeben"
+
+#: app/ui/program_sheet.gd
+msgid "Interface"
+msgstr "Oberfläche"
+
+#: app/ui/rider_sheet.gd
+msgid "Maximum heart rate"
+msgstr "Maximalpuls"
+
+#: app/ui/rider_sheet.gd
+msgid "Mechanical (cassette)"
+msgstr "Mechanisch (Kassette)"
+
+#: app/translations/extra-msgids.txt
+msgid "Mechanical: the gears you shift with your own derailleurs."
+msgstr "Mechanisch: die Gänge, die du wie auf der Straße am Fahrrad schaltest."
+
+#: app/ui/connection_sheet.gd
+msgid "No trainer"
+msgstr "Kein Trainer"
+
+#: app/scenes/start_page.gd
+msgid "No trainer connected. Pair one in the Connection settings."
+msgstr "Kein Trainer verbunden — verbinde ihn unter Verbindung."
+
+#: app/ui/rider_sheet.gd
+msgid "Optional, for calories from heart rate. Separate from the rider on the bike."
+msgstr "Optional, für Kalorien aus der Herzfrequenz. Unabhängig vom Fahrer auf dem Fahrrad."
+
+#: app/ui/program_sheet.gd
+msgid "Ride screen"
+msgstr "Fahrbildschirm"
+
+#: app/ui/rider_sheet.gd
+msgid "Rider's name"
+msgstr "Fahrername"
+
+#: app/ui/rider_sheet.gd
+msgid "Rolling resistance follows it"
+msgstr "Der Rollwiderstand folgt ihm"
+
+#: app/ui/program_sheet.gd
+msgid "Screen size"
+msgstr "Fenstergröße"
+
+#: app/ui/ride_options.gd
+msgid "Share of the road gradient you feel on the trainer; 100 % feels the climb whole"
+msgstr "Wie stark du die Steigung auf dem Trainer spürst; 100 % spürt den Anstieg ganz"
+
+#: app/ui/rider_sheet.gd
+msgid "Shifting"
+msgstr "Schalten"
+
+#: app/ui/workout_effort_chart.gd
+msgid "Step %d"
+msgstr "Schritt %d"
+
+#: app/ui/workouts_sheet.gd
+msgid "Steps (%d)"
+msgstr "Schritte (%d)"
+
+#: app/ui/program_sheet.gd
+msgid "The HUD's numbers"
+msgstr "Zahlen des HUD"
+
+#: app/ui/rider_sheet.gd
+msgid "The bike"
+msgstr "Das Fahrrad"
+
+#: app/ui/rider_sheet.gd
+msgid "The fastest your heart goes; a ride offers a higher figure when it sees one"
+msgstr "Dein höchster Puls; eine Fahrt bietet eine höhere Zahl an, wenn sie eine sieht"
+
+#: app/ui/program_sheet.gd
+msgid "The figures on the ride's screen, and where they stand"
+msgstr "Die Zahlen auf dem Fahrtschirm und wo sie stehen"
+
+#: app/ui/program_sheet.gd
+msgid "The language of the app's own words; it changes as you choose it"
+msgstr "Die Sprache der App; sie wechselt sofort beim Auswählen"
+
+#: app/ui/program_sheet.gd
+msgid "The numbers to show"
+msgstr "Zahlen anzeigen"
+
+#: app/ui/program_sheet.gd
+msgid "The numbers to show…"
+msgstr "Zahlen anzeigen …"
+
+#: app/ui/rider_sheet.gd
+msgid "The power you can hold for an hour; a ride offers a better figure when it finds one"
+msgstr "Die Leistung, die du eine Stunde halten kannst; eine Fahrt bietet einen besseren Wert an, wenn sie einen findet"
+
+#: app/ui/rider_sheet.gd
+msgid "The rider"
+msgstr "Der Fahrer"
+
+#: app/ui/rider_sheet.gd
+msgid "The road"
+msgstr "Die Straße"
+
+#: app/ui/program_sheet.gd
+msgid "The sound of a video course, when it has one"
+msgstr "Der Ton einer Video-Strecke, wenn sie einen hat"
+
+#: app/scenes/start_page.gd
+msgid "The trainer, the heart-rate strap, the sensors: pair them here"
+msgstr "Trainer, Pulsgurt und Sensoren: hier verbinden"
+
+#: app/ui/program_sheet.gd
+msgid "The window's size; full screen fills the display"
+msgstr "Die Größe des Fensters; Vollbild füllt den Bildschirm"
+
+#: app/ui/connection_sheet.gd
+msgid "Trainer · resistance"
+msgstr "Trainer · Widerstand"
+
+#: app/ui/program_sheet.gd
+msgid "Video and graphics"
+msgstr "Video und Grafik"
+
+#: app/ui/rider_sheet.gd
+msgid "Virtual (Zwift)"
+msgstr "Virtuell (Zwift)"
+
+#: app/translations/extra-msgids.txt
+msgid "Virtual: a single cog, 24 gears the app shifts with ↑ and ↓."
+msgstr "Virtuell: ein Ritzel, 24 Gänge schaltet die App mit ↑ und ↓."
+
+#: app/ui/program_sheet.gd
+msgid "Voices in a group ride"
+msgstr "Stimmen in einer Gruppenfahrt"
+
+#: app/ui/sound_settings.gd
+msgid "Voices in a group ride; 0 mutes them"
+msgstr "Stimmen in einer Gruppenfahrt; 0 schaltet sie stumm"
+
+#: app/ui/rider_sheet.gd
+msgid "Watts; a ride may offer to update it"
+msgstr "Watt; eine Fahrt kann einen besseren Wert vorschlagen"
+
+#: app/ui/program_sheet.gd
+msgid "Wind and rain"
+msgstr "Wind und Regen"
+
+#: app/ui/rider_sheet.gd
+msgid "Your age in years; it grows by one each New Year. 0 means not set."
+msgstr "Dein Alter in Jahren; es steigt zu jedem Jahreswechsel. 0 heisst nicht angegeben."
+
+#: app/ui/rider_sheet.gd
+msgid "Your height; 0 means not set"
+msgstr "Deine Körpergröße; 0 heisst nicht angegeben"

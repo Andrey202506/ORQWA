@@ -47,21 +47,29 @@ func top_w() -> float:
 	return top
 
 
+## The share of the plan's watts to draw: 1.0 where the plan is shown as it is, an effort where
+## the rider sets one (R345, `WorkoutEffortChart`). The top of the chart never moves with it, so
+## a rider dragging the effort line has a fixed scale to drag against.
+func watts_scale() -> float:
+	return 1.0
+
+
 func _draw() -> void:
 	if _steps.is_empty():
 		return
 	var top: float = top_w()
+	var scale: float = watts_scale()
 	var start: float = 0.0
 	for step: Dictionary in _steps:
 		var duration: float = step["duration_s"]
 		var left: float = start / _duration * size.x
 		var right: float = (start + duration) / _duration * size.x
-		var from_w: float = _ftp_w * FREE_SHARE
+		var from_w: float = _ftp_w * FREE_SHARE * scale
 		var to_w: float = from_w
 		var color: Color = FREE_COLOR
 		if step["from_w"] != null:
-			from_w = step["from_w"]
-			to_w = step["to_w"]
+			from_w = float(step["from_w"]) * scale
+			to_w = float(step["to_w"]) * scale
 			color = _zone_color((from_w + to_w) / 2.0)
 		elif step.get("all_out", false):
 			from_w = top

@@ -279,7 +279,7 @@ func _setting_rows(rider: Dictionary) -> Array[Array]:
 		_orqwa.hud_layout_of(id, true) if _orqwa != null else OrqwaApp.hud_default_layout()
 	)
 	var custom_workout_hud: bool = workout_hud != OrqwaApp.hud_default_layout()
-	var difficulty: float = rider.get("default_difficulty_pct", 50.0)
+	var difficulty: float = rider.get("default_difficulty_pct", 100.0)
 	var rides_per_week: int = rider.get("rides_per_week", 0)
 	# i18n-begin
 	var rows: Array[Array] = [

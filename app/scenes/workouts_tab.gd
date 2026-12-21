@@ -13,6 +13,9 @@ signal start_requested(workout: Dictionary, course_path: String)
 signal ready_to_start
 ## The rider asked, from the line above Start, to change the bike, the surface or the position.
 signal profile_change_requested
+## The plan shown changed: its steps, its length, or the effort the rider set on its chart
+## (R345). The settings window's Workouts sheet lists the steps, so it asks for this.
+signal plan_changed
 
 ## The workout's side of the page takes this many times the start panel's share of its width.
 const WORKOUT_SHARE: float = 1.8
@@ -21,7 +24,9 @@ var _orqwa: OrqwaApp
 var _options: WorkoutOptions = WorkoutOptions.new()
 ## The structured workout chosen: what it is about and its steps.
 var _about: Label = Label.new()
-var _plan_chart: WorkoutChart = WorkoutChart.new()
+var _plan_chart: WorkoutEffortChart = WorkoutEffortChart.new()
+## The effort the rider dragged the plan's FTP line to: 1.0 asks what the plan says (R345).
+var _effort: float = 1.0
 var _import_dialog: FileDialog = FileDialog.new()
 var _editor: WorkoutEditor = WorkoutEditor.new()
 var _plan_buttons: HBoxContainer = HBoxContainer.new()
@@ -102,8 +107,25 @@ func start_as_overlay() -> bool:
 func workout() -> Dictionary:
 	var chosen: Dictionary = _options.workout()
 	chosen["name"] = _options.title()
-	chosen["plan"] = _options.plan() if chosen["kind"] != "ftp_test" else _ftp_test_plan()
+	chosen["plan"] = _scaled(_plan())
 	return chosen
+
+
+## The plan as it stands, before the effort the rider set (the chart draws this).
+func _plan() -> Dictionary:
+	return _options.plan() if _options.workout()["kind"] != "ftp_test" else _ftp_test_plan()
+
+
+## The plan's steps at the effort the rider set on its chart (R345): the shares of FTP are what
+## the core rides, so they carry the effort, and the watts shown beside them follow.
+func _scaled(plan: Dictionary) -> Dictionary:
+	if absf(_effort - 1.0) < 0.005:
+		return plan
+	for step: Dictionary in plan.get("steps", []):
+		for key: String in ["from_pct", "to_pct", "from_w", "to_w"]:
+			if step.get(key) != null:
+				step[key] = float(step[key]) * _effort
+	return plan
 
 
 ## Gets the chosen course's route and world ready; `ready_to_start` follows, at once without
@@ -179,6 +201,7 @@ func _init() -> void:
 	options_rows.add_child(_about)
 	_plan_chart.custom_minimum_size = Vector2(0, 140)
 	options_rows.add_child(_plan_chart)
+	_plan_chart.effort_changed.connect(_on_effort)
 	_plan_buttons.add_theme_constant_override("separation", 8)
 	_edit_button.pressed.connect(func() -> void: _editor.edit(_options.plan(), _ftp()))
 	_plan_buttons.add_child(_edit_button)
@@ -294,7 +317,9 @@ func _ftp_test_plan() -> Dictionary:
 ## The chosen structured workout's (or FTP test's) description and steps; nothing for the
 ## other kinds.
 func _show_plan() -> void:
-	var plan: Dictionary = workout()["plan"]
+	var plan: Dictionary = _plan()
+	_effort = 1.0
+	_plan_chart.set_effort(1.0)
 	_about.visible = not plan.is_empty()
 	_plan_chart.visible = not plan.is_empty()
 	var kind: String = _options.workout()["kind"]
@@ -308,6 +333,13 @@ func _show_plan() -> void:
 	_about.text = description
 	var steps: Array = plan["steps"]
 	_plan_chart.set_steps(steps, _ftp())
+	plan_changed.emit()
+
+
+## The rider moved the plan's effort: every step asks more or less of the same FTP.
+func _on_effort(effort: float) -> void:
+	_effort = effort
+	plan_changed.emit()
 
 
 func _ftp() -> float:

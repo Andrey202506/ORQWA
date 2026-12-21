@@ -229,6 +229,9 @@ pub struct Profile {
     pub name: String,
     /// Body mass.
     pub rider_mass: Kilograms,
+    /// Height in cm, `None` when the rider has not said. Kept for the bike fit the app can
+    /// suggest from it; it changes nothing of how the ride is simulated.
+    pub height_cm: Option<u16>,
     /// Bike mass, added to the rider for climbing and rolling resistance.
     pub bike_mass: Kilograms,
     /// Functional threshold power: the base of the power zones.
@@ -276,6 +279,7 @@ impl Default for Profile {
         Self {
             name: "Rider".to_owned(),
             rider_mass: Kilograms(75.0),
+            height_cm: None,
             bike_mass: Kilograms(8.0),
             ftp: Watts(200.0),
             max_heart_rate: BeatsPerMinute(185.0),
@@ -293,7 +297,9 @@ impl Default for Profile {
             drivetrain: Drivetrain::default(),
             power_zones: POWER_ZONES,
             heart_rate_zones: HEART_RATE_ZONES,
-            default_difficulty: Percent(50.0),
+            // A whole climb, not half of it: riders ride what they see, so a climb that looks
+            // steep should push like a steep one.
+            default_difficulty: Percent(100.0),
         }
     }
 }
@@ -599,5 +605,17 @@ mod tests {
 
         assert!((rider.watts_per_kg(Watts(280.0)) - 4.0).abs() < 1e-9);
         assert!((rider.system_mass().0 - 78.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_new_rider_has_said_nothing_about_height_and_feels_the_whole_gradient() {
+        let rider = Profile::default();
+
+        assert_eq!(rider.height_cm, None, "nothing asked, nothing known");
+        assert_eq!(
+            rider.default_difficulty,
+            Percent(100.0),
+            "a climb that looks steep pushes like a steep one"
+        );
     }
 }

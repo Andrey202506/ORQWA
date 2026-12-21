@@ -436,7 +436,7 @@ func _run() -> void:
 	if not locale.is_empty():
 		TranslationServer.set_locale(locale)
 	if OS.get_environment("SCREENSHOT_GRAPHICS_ONLY") == "1":
-		var settings: SettingsDialog = start.get("_settings")
+		var settings: SettingsWindow = start.get("_settings")
 		settings.open()
 		await create_timer(0.5).timeout
 		root.get_texture().get_image().save_png(out_dir.path_join("settings-graphics.png"))
@@ -663,28 +663,35 @@ func _run() -> void:
 	courses.clear_filters()
 	for tab: Array in [
 		[StartPage.Tab.ANALYSIS, "start-analysis"],
-		[StartPage.Tab.PROFILE, "start-profile"],
-		[StartPage.Tab.DEVICES, "start-devices"],
 	]:
 		var index: int = tab[0]
 		var file: String = tab[1]
 		start_tabs.current_tab = index
-		if index == StartPage.Tab.ANALYSIS:
-			_compare_periods(start)
-		if index == StartPage.Tab.PROFILE:
-			_unfold_rider(start)
+		_compare_periods(start)
 		await create_timer(0.5).timeout
 		root.get_texture().get_image().save_png(out_dir.path_join(file + ".png"))
-		if index == StartPage.Tab.ANALYSIS:
-			for section: Array in [
-				["_fitness", "fitness"], ["_weekly", "weekly"], ["_trend", "progress"]
-			]:
-				var chart: String = section[0]
-				var shot: String = section[1]
-				await _analysis_below(start, chart)
-				var path: String = out_dir.path_join("start-analysis-%s.png" % shot)
-				root.get_texture().get_image().save_png(path)
-		if index == StartPage.Tab.PROFILE:
+		for section: Array in [
+			["_fitness", "fitness"], ["_weekly", "weekly"], ["_trend", "progress"]
+		]:
+			var chart: String = section[0]
+			var shot: String = section[1]
+			await _analysis_below(start, chart)
+			var path: String = out_dir.path_join("start-analysis-%s.png" % shot)
+			root.get_texture().get_image().save_png(path)
+	# The riders' page and the devices' page, kept out of the tabs (R345): shown for the picture.
+	start_tabs.hide()
+	for page: Array in [
+		["_profile", "start-profile"],
+		["_devices", "start-devices"],
+	]:
+		var shown: Control = start.get(page[0])
+		shown.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		shown.show()
+		if page[0] == "_profile":
+			_unfold_rider(start)
+		await create_timer(0.5).timeout
+		root.get_texture().get_image().save_png(out_dir.path_join(String(page[1]) + ".png"))
+		if page[0] == "_profile":
 			# Connecting an account (R29), from the card's Accounts: intervals.icu, Strava.
 			for platform: Array in [[0, "account-dialog"], [1, "account-dialog-strava"]]:
 				var which: int = platform[0]
@@ -694,24 +701,8 @@ func _run() -> void:
 				root.get_texture().get_image().save_png(out_dir.path_join(shot + ".png"))
 				if dialog_shown != null:
 					dialog_shown.hide()
-		if index == StartPage.Tab.DEVICES:
-			# The phone remote's code to scan (#228); off again afterwards, as it was.
-			var devices_tab: DevicesTab = start.find_children("*", "DevicesTab", true, false)[0]
-			var remote: CheckButton = devices_tab.get("_remote")
-			remote.button_pressed = true
-			await create_timer(0.5).timeout
-			root.get_texture().get_image().save_png(out_dir.path_join("start-devices-remote.png"))
-			var remote_dialog: RemoteDialog = devices_tab.get("_remote_dialog")
-			remote_dialog.hide()
-			# What the phone's buttons do, behind the pen beside its row.
-			var buttons_dialog: ButtonDialog = devices_tab.get("_button_dialog")
-			buttons_dialog.open(ButtonDialog.PHONE_REMOTE, OrqwaApp.phone_remote_name())
-			await create_timer(0.5).timeout
-			var buttons_shot: String = out_dir.path_join("start-devices-remote-buttons.png")
-			root.get_texture().get_image().save_png(buttons_shot)
-			buttons_dialog.hide()
-			remote.button_pressed = false
-			await _found_devices(devices_tab, out_dir)
+		shown.hide()
+	start_tabs.show()
 	await _settings_screens(start, out_dir)
 	print("saved history")
 	await _workout_screens(orqwa, start)
@@ -724,26 +715,37 @@ func _settings_screens(start: StartPage, out_dir: String) -> void:
 	await _keep_a_world(orqwa)
 	var detail: bool = orqwa.map_detail()
 	await _detail_on(orqwa)
-	var settings: SettingsDialog = start.get("_settings")
-	var settings_button: Button = start.get("_settings_button")
-	settings_button.pressed.emit()
-	var settings_tabs: TabContainer = settings.get("_tabs")
+	# The window of four sheets (R345), one picture each, by title so a new sheet needs no edit.
+	var window: SettingsWindow = start.get("_settings")
+	var window_tabs: TabContainer = window.get("_tabs")
+	var cog: Button = start.get("_settings_button")
+	cog.pressed.emit()
+	for index: int in range(window_tabs.get_tab_count()):
+		window_tabs.current_tab = index
+		await create_timer(0.5).timeout
+		var sheet: String = "settings-%s" % window_tabs.get_tab_title(index).to_lower()
+		root.get_texture().get_image().save_png(out_dir.path_join(sheet + ".png"))
+		print("saved ", sheet)
+	window.hide()
+	# What the window keeps out of sight (R345), on the page the cog opened before: the graphics
+	# with their details, the kept worlds and regions, and About with the licences.
+	var legacy: SettingsDialog = SettingsDialog.new()
+	_main.add_child(legacy)
+	legacy.bind(orqwa)
+	legacy.open()
+	var settings_tabs: TabContainer = legacy.get("_tabs")
 	# By page, not position: a new tab (Sound) once moved About from where the index pointed.
-	for page: Array in [
-		[&"_graphics", "settings-graphics"],
-		[&"_courses", "settings-courses"],
-		[&"_about", "settings-about"],
-	]:
-		var property: StringName = page[0]
-		var tab: Node = settings.get(property)
+	for property: StringName in [&"_graphics", &"_courses", &"_about"]:
+		var tab: Node = legacy.get(property)
 		while tab.get_parent() != settings_tabs:
 			tab = tab.get_parent()
-		var file: String = page[1]
 		settings_tabs.current_tab = tab.get_index()
 		await create_timer(0.5).timeout
+		var file: String = "settings-%s" % String(property).trim_left("_")
 		root.get_texture().get_image().save_png(out_dir.path_join(file + ".png"))
 		print("saved ", file)
-	settings.hide()
+	legacy.hide()
+	legacy.free()
 	# As this computer had it: turned off, the worlds kept for the picture go.
 	orqwa.set_keeps_worlds(kept)
 	orqwa.set_map_detail(detail)

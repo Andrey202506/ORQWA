@@ -2,7 +2,8 @@ class_name SoundSettings
 extends VBoxContainer
 ## The app's own sounds (R125), on the settings' Sound tab: the chime that comes with each
 ## moment of a ride (R124), and the wind and bicycle volumes every ride starts with (#619).
-## A ride's options change those for that ride only; its video sound stays there.
+## A ride's options change those for that ride only. The friends' voices join the defaults
+## (R345), as the settings window's sheet shows them.
 
 var _sounds: CheckBox = CheckBox.new()
 var _note: Label = Label.new()
@@ -11,8 +12,10 @@ var _chime: MomentChime = MomentChime.new()
 var _volumes_note: Label = Label.new()
 var _wind: HSlider = HSlider.new()
 var _bike: HSlider = HSlider.new()
+var _voices: HSlider = HSlider.new()
 var _wind_label: Label = Label.new()
 var _bike_label: Label = Label.new()
+var _voices_label: Label = Label.new()
 var _orqwa: OrqwaApp
 
 
@@ -46,8 +49,10 @@ func _init() -> void:
 	add_child(grid)
 	_volume_row(grid, tr("Wind sound"), _wind, _wind_label)
 	_volume_row(grid, tr("Bicycle sound"), _bike, _bike_label)
+	_volume_row(grid, tr("Friends' voices"), _voices, _voices_label)
 	_wind.tooltip_text = tr("Wind and rain volume; 0 mutes them")
 	_bike.tooltip_text = tr("Chain, freewheel and gear shift volume; 0 mutes them")
+	_voices.tooltip_text = tr("Voices in a group ride; 0 mutes them")
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -62,8 +67,10 @@ func refresh() -> void:
 		var volumes: Dictionary = _orqwa.default_ride_volumes()
 		var wind: float = volumes["wind"]
 		var bike: float = volumes["bike"]
+		var voices: float = float(volumes.get("voices", 80.0))
 		_wind.set_value_no_signal(wind)
 		_bike.set_value_no_signal(bike)
+		_voices.set_value_no_signal(voices)
 	_update_labels()
 
 
@@ -80,12 +87,13 @@ func _on_toggled(on: bool) -> void:
 func _on_volume_changed(_value: float) -> void:
 	_update_labels()
 	if _orqwa != null:
-		_orqwa.set_default_ride_volumes(_wind.value, _bike.value)
+		_orqwa.set_default_ride_volumes(_wind.value, _bike.value, _voices.value)
 
 
 func _update_labels() -> void:
 	_wind_label.text = "%d %%" % roundi(_wind.value)
 	_bike_label.text = "%d %%" % roundi(_bike.value)
+	_voices_label.text = "%d %%" % roundi(_voices.value)
 
 
 func _volume_row(grid: GridContainer, caption: String, slider: HSlider, value: Label) -> void:

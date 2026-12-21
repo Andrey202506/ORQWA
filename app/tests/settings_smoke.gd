@@ -1,7 +1,10 @@
 extends SceneTree
-## Headless checks of the settings (R83): the cog at the top right of the start page opens
-## them, with this computer's graphics, no longer among the devices, its courses' kept worlds
-## (R101), and About: the version, the commit and the licences of everything in the app.
+## Headless checks of the settings (R83, R345): the cog at the top right of the start page opens
+## the window of four sheets — Settings, Rider, Connection, Workouts — and the header keeps no
+## tab of its own for the riders and the devices. What the rider asked to keep out of that window
+## is still checked here, on the settings page it replaced: this computer's graphics, its
+## courses' kept worlds (R101), the app's sounds (R125, #619) and About: the version, the commit
+## and the licences of everything in the app.
 ## Run: godot --headless --path app -s res://tests/settings_smoke.gd
 
 const MAIN_SCENE: String = "res://scenes/main.tscn"
@@ -17,11 +20,28 @@ func _run() -> void:
 	TranslationServer.set_locale("en")
 	var main: Control = (load(MAIN_SCENE) as PackedScene).instantiate()
 	root.add_child(main)
+	# Headless, the window is tiny unless sized like the app's.
+	root.size = Vector2i(1600, 900)
 	await process_frame
 	var start: StartPage = main.get_node("StartPage")
 	await _cog(start)
-	var dialog: SettingsDialog = start.get("_settings")
 	var orqwa: OrqwaApp = main.get_node("Orqwa")
+	_sheets(start.get("_settings"), start)
+	await _legacy(orqwa, main)
+	main.free()
+	if not _failed:
+		print("SETTINGS SMOKE TEST PASSED")
+	quit(1 if _failed else 0)
+
+
+## The settings the window keeps out of sight (R345) — the graphics with their details, the kept
+## worlds and regions, the app's sounds, About and the updates — checked on the page the window
+## replaced, so what stays in the code stays honest.
+func _legacy(orqwa: OrqwaApp, main: Control) -> void:
+	var dialog: SettingsDialog = SettingsDialog.new()
+	main.add_child(dialog)
+	dialog.bind(orqwa)
+	await process_frame
 	await _graphics(orqwa, dialog)
 	var world: RideWorld = main.get_node("World")
 	_tree_quality(world)
@@ -34,14 +54,11 @@ func _run() -> void:
 	_updates(orqwa, dialog, main)
 	await _in_german(dialog)
 	dialog.hide()
-	main.free()
-	if not _failed:
-		print("SETTINGS SMOKE TEST PASSED")
-	quit(1 if _failed else 0)
+	dialog.free()
 
 
-## The cog closes the header's row, right of the tabs, and opens the settings on Graphics; the
-## Devices tab keeps the devices alone.
+## The cog closes the header's row, right of the tabs, and opens the settings window on its first
+## sheet; the header keeps no tab of its own for the riders and the devices (R345).
 func _cog(start: StartPage) -> void:
 	var header: HBoxContainer = start.get_node("%Header")
 	var cog: Button = start.get("_settings_button")
@@ -54,28 +71,44 @@ func _cog(start: StartPage) -> void:
 	)
 	_check(cog.get_global_rect().position.x >= tab_bar.get_global_rect().end.x, "beside the tabs")
 	_check(cog.tooltip_text == "Settings", "it says what it opens")
-	_check(tab_bar.get_tab_title(StartPage.Tab.DEVICES) == "Devices", "the tab is Devices")
-	var devices: DevicesTab = start.get("_devices")
-	for text: String in ["Graphics", "Quality", "Full screen (F11)"]:
-		_check(not _shows(devices, text), "no %s among the devices" % text)
-	var dialog: SettingsDialog = start.get("_settings")
-	var tabs: TabContainer = dialog.get("_tabs")
-	tabs.current_tab = 1
-	# Headless, the window is tiny unless sized like the app's.
-	root.size = Vector2i(1600, 900)
-	await process_frame
+	# Five tabs, the riders' page and the devices' page gone: the window is the one way in (R345).
+	_check(tab_bar.get_tab_count() == 5, "five tabs: %d" % tab_bar.get_tab_count())
+	var tab_titles: Array = range(tab_bar.get_tab_count()).map(tab_bar.get_tab_title)
+	for gone: String in ["Profile", "Devices"]:
+		_check(not tab_titles.has(gone), "no %s tab left: %s" % [gone, tab_titles])
+	var window: SettingsWindow = start.get("_settings")
 	cog.pressed.emit()
 	await process_frame
-	_check(dialog.visible, "the cog opens the settings")
-	var window: Rect2i = Rect2i(Vector2i.ZERO, root.size)
+	_check(window.visible, "the cog opens the settings")
+	var bounds: Rect2i = Rect2i(Vector2i.ZERO, root.size)
 	_check(
-		window.encloses(Rect2i(dialog.position, dialog.size)),
-		"within the window: %s in %s" % [Rect2i(dialog.position, dialog.size), window]
+		bounds.encloses(Rect2i(window.position, window.size)),
+		"within the window: %s in %s" % [Rect2i(window.position, window.size), bounds]
 	)
-	_check(tabs.get_tab_count() == 4, "four tabs")
+
+
+## The window's four sheets: titled in the rider's order, each a page of its own, and the
+## Workouts tab hosted while the window is open and given back as it closes (R345).
+func _sheets(window: SettingsWindow, start: StartPage) -> void:
+	var tabs: TabContainer = window.get("_tabs")
+	_check(tabs.get_tab_count() == 4, "four sheets: %d" % tabs.get_tab_count())
 	var titles: Array = range(tabs.get_tab_count()).map(tabs.get_tab_title)
-	_check(titles == ["Graphics", "Courses", "Sound", "About"], "titled: %s" % [titles])
-	_check(tabs.current_tab == 0, "opening on Graphics")
+	var wanted: Array = ["Settings", "Rider", "Connection", "Workouts"]
+	_check(titles == wanted, "titled: %s" % [titles])
+	_check(tabs.current_tab == SettingsWindow.Sheet.PROGRAM, "opening on the settings sheet")
+	for index: int in range(tabs.get_tab_count()):
+		_check(tabs.get_tab_control(index).get_parent() == tabs, "sheet %d is a page" % index)
+	var workouts: WorkoutsTab = start.get("_workouts")
+	_check(
+		workouts.get_parent() == window.get("_workouts"),
+		"the workouts are hosted in the sheet: %s" % workouts.get_parent()
+	)
+	window.hide()
+	await process_frame
+	_check(
+		workouts.get_parent() == start.get("_tabs"),
+		"and given back to the page: %s" % workouts.get_parent()
+	)
 
 
 ## The quality is kept for this computer (R43, R78); full screen fills the app's window, not
@@ -356,9 +389,13 @@ func _sound(orqwa: OrqwaApp, dialog: SettingsDialog) -> void:
 func _ride_volumes(orqwa: OrqwaApp, sound: SoundSettings) -> void:
 	var wind: HSlider = sound.get("_wind")
 	var bike: HSlider = sound.get("_bike")
+	var voices: HSlider = sound.get("_voices")
 	wind.value = 0.0
 	bike.value = 0.0
-	_check(orqwa.default_ride_volumes() == {"wind": 0.0, "bike": 0.0}, "muted by default")
+	var kept: Dictionary = orqwa.default_ride_volumes()
+	_check(kept["wind"] == 0.0 and kept["bike"] == 0.0, "muted by default: %s" % [kept])
+	voices.value = 25.0
+	_check(orqwa.default_ride_volumes()["voices"] == 25.0, "the voices keep a volume (R345)")
 	var options: RideOptions = RideOptions.new()
 	root.add_child(options)
 	options.bind(orqwa)

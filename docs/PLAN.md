@@ -507,6 +507,19 @@ Built in rideable steps:
   screen) moved from the devices tab, now Devices; About with the version, the commit
   (`build.rs`) and the licence notices of ORQWA, Godot, FFmpeg, every Rust crate (cargo-about,
   checked to be current) and others' models and data (ADR 0018)
+- [x] The settings in one window of four sheets, each one screen (R345): the interface (the
+  language applying as it is chosen, units, the HUD's numbers), the video and graphics (quality, a
+  new window resolution, full screen) and the sound (the video's sound, the three volumes every
+  ride starts with, the chime); the rider (name, a new height field, weight, FTP, maximum heart
+  rate, age in years, sex), the bike (type, weight, position, and the shifting as its own row:
+  mechanical cassette or virtual gears), the road (surface); the five device slots as cards and a
+  scan; the workouts, with the plan's steps folded under a chart whose orange FTP line drags the
+  effort of every step. A style of its own: Inter, blue #099CF5, orange #F25C05, dark #262B31, a
+  light page on a dark frame. The riders' list and the devices' tab, the benchmark and the graphics
+  details, the phone remote and the shifter's buttons, the kept worlds and regions, the updates
+  and the licences stay in the code, not built in the menu by the rider's choice; a ride offers its
+  FTP and maximum heart rate on the summary and writes them only when the rider agrees; the
+  trainer difficulty, kept out of the menu, now defaults to 100 %
 - [x] About names the branch with the commit (R130): a pull request's own branch and last
   commit, not the merge CI builds
 - [x] Each shifter model has its own button assignments (R84): a Di2's channels no longer

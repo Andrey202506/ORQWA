@@ -1,7 +1,9 @@
 class_name StartPage
 extends Control
-## The start page (R38): tabs for Courses, Workouts (R58), Group Rides, History, Analysis (R61),
-## Profile and Devices, and the cog at the top right for settings (R83). The ride view is separate;
+## The start page (R38): tabs for Courses, Workouts (R58), Group Rides, History and Analysis (R61),
+## and the cog at the top right, which opens the settings window of four sheets (R83, R345). The
+## rider's page and the devices' page are that window's Rider and Connection sheets now: one place
+## sets a rider up and pairs a trainer, before a ride and during it. The ride view is separate;
 ## riding starts from a course's detail page or the Workouts tab.
 
 ## A ride has started with `options` (`RideOptions.options()`); a workout's also carry
@@ -12,6 +14,8 @@ signal ride_started(options: Dictionary)
 signal quit_requested
 
 enum Tab { COURSES, WORKOUTS, GROUP_RIDES, HISTORY, ANALYSIS, PROFILE, DEVICES }
+# The last two values name pages that stopped being tabs (R345); the numbers of the rest are the
+# ones the header's tabs have always had.
 
 ## Where the wordmark's letters sit in its drawing (its viewBox): their baseline is this share
 ## of its height above the bottom, the middle of their capitals this share above the baseline.
@@ -38,9 +42,12 @@ var _profile: ProfileTab = ProfileTab.new()
 var _devices: DevicesTab = DevicesTab.new()
 var _group: GroupRidesTab = GroupRidesTab.new()
 var _group_page: ScrollContainer = ScrollContainer.new()
-## This computer's graphics and the About tab (R83), behind [member _settings_button].
-var _settings: SettingsDialog = SettingsDialog.new()
+## The settings in their four sheets (R345), behind [member _settings_button].
+var _settings: SettingsWindow = SettingsWindow.new()
 var _settings_button: Button = Button.new()
+## The header's way to the devices' sheet (R345): a trainer has to be paired before the first
+## ride, so it stands beside the settings, not buried in them.
+var _connection_button: Button = Button.new()
 ## The cross in the header, left of the cog: quits the app from any tab (R344).
 var _exit_button: Button = Button.new()
 ## The options and ghost of the ride waiting for its world.
@@ -60,17 +67,18 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_history.bind(orqwa)
 	_analysis.bind(orqwa)
 	_profile.bind(orqwa)
-	_devices.bind(orqwa)
 	_group.bind(orqwa)
 	_orqwa.group_started.connect(_group_started, CONNECT_DEFERRED)
 	_orqwa.failed.connect(func(_message: String) -> void: _cancel_preparation())
 	_settings.bind(orqwa)
+	# One Workouts page: the window hosts this tab while it is open and gives it back as it closes.
+	_settings.host_workouts(_workouts)
+	_settings.riders_changed.connect(_refresh_courses)
 
 
 ## Back from a ride: records, history, courses and the rider's profile (R98) may have changed.
 func refresh() -> void:
 	_refresh_courses()
-	_profile.refresh()
 	_workouts.refresh()
 	_detail.refresh_records()
 	if _tabs.current_tab == Tab.HISTORY:
@@ -101,6 +109,23 @@ func _ready() -> void:
 	_tab_bar.size_flags_vertical = Control.SIZE_SHRINK_END
 	_tab_bar.clip_tabs = false
 	(%Header as HBoxContainer).add_child(_tab_bar)
+	# The way to the devices, before the way out and the settings, which end the row (R345).
+	_connection_button.icon = UiIcons.texture("link")
+	_connection_button.text = tr("Connection")
+	_connection_button.tooltip_text = tr(
+		"The trainer, the heart-rate strap, the sensors: pair them here"
+	)
+	_connection_button.focus_mode = Control.FOCUS_NONE
+	_connection_button.size_flags_vertical = Control.SIZE_SHRINK_END
+	_connection_button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color.TRANSPARENT))
+	_connection_button.add_theme_stylebox_override("hover", UiTheme.icon_button(UiTheme.SURFACE))
+	_connection_button.add_theme_stylebox_override(
+		"pressed", UiTheme.icon_button(Color(UiTheme.ACCENT, 0.18))
+	)
+	_connection_button.pressed.connect(
+		func() -> void: _settings.open(SettingsWindow.Sheet.CONNECTION)
+	)
+	(%Header as HBoxContainer).add_child(_connection_button)
 	# Same icon-button style as the cog, one step left of it: the header ends with settings.
 	_exit_button.icon = UiIcons.texture("cross")
 	_exit_button.tooltip_text = tr("Quit the application")
@@ -132,8 +157,6 @@ func _ready() -> void:
 		[_group_page, "Group Rides"],
 		[_history, "History"],
 		[_analysis, "Analysis"],
-		[_profile, "Profile"],
-		[_devices, "Devices"],
 	]:
 		# i18n-end
 		var node: Control = page[0]
@@ -141,6 +164,15 @@ func _ready() -> void:
 		node.name = title
 		_tabs.add_child(node)
 		_tab_bar.add_tab(tr(title))
+	# The riders' page and the devices' page are the window's sheets now (R345): kept as they
+	# were, not shown; the devices' page is left unbound so one owner asks the core for a device.
+	# In the tree and hidden, so the app's own checks and the screenshot tool reach them.
+	_profile.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_profile.hide()
+	add_child(_profile)
+	_devices.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_devices.hide()
+	add_child(_devices)
 	_courses.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_courses_page.add_child(_courses)
 	_world_detail.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -165,7 +197,9 @@ func _ready() -> void:
 	_workouts.start_requested.connect(_on_workout_requested)
 	_workouts.profile_change_requested.connect(_open_profile)
 	_workouts.ready_to_start.connect(_start_workout)
-	_group.devices_requested.connect(func() -> void: _tabs.current_tab = Tab.DEVICES)
+	_group.devices_requested.connect(
+		func() -> void: _settings.open(SettingsWindow.Sheet.CONNECTION)
+	)
 	_group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTheme.scroll_down_only(_group_page)
 	_group_page.add_child(_group)
@@ -310,7 +344,7 @@ func _on_tab_changed(tab: int) -> void:
 		_workouts.refresh()
 
 
-## Riding needs a trainer: without one, the Devices tab says what to do (R41).
+## Riding needs a trainer: without one, the window's Connection sheet says what to do (R41).
 func _on_ride_requested(options: Dictionary, ghost: Dictionary) -> void:
 	if not _pending_ride.is_empty() or not _pending_workout.is_empty():
 		return
@@ -318,9 +352,9 @@ func _on_ride_requested(options: Dictionary, ghost: Dictionary) -> void:
 		_tabs.current_tab = Tab.GROUP_RIDES
 		return
 	_detail.show_status("")
-	if not _devices.connect_selected():
-		_detail.show_status(tr("No trainer connected. Choose one under Devices."))
-		_tabs.current_tab = Tab.DEVICES
+	if not _settings.connect_selected():
+		_detail.show_status(tr("No trainer connected. Pair one in the Connection settings."))
+		_settings.open(SettingsWindow.Sheet.CONNECTION)
 		return
 	_pending_ride = [options, ghost]
 	_detail.build()
@@ -332,9 +366,9 @@ func _on_workout_requested(workout: Dictionary, course_path: String) -> void:
 	if _group_active():
 		_tabs.current_tab = Tab.GROUP_RIDES
 		return
-	if not _devices.connect_selected():
-		_workouts.show_status(tr("No trainer connected. Choose one under Devices."))
-		_tabs.current_tab = Tab.DEVICES
+	if not _settings.connect_selected():
+		_workouts.show_status(tr("No trainer connected. Pair one in the Connection settings."))
+		_settings.open(SettingsWindow.Sheet.CONNECTION)
 		return
 	_pending_workout = workout
 	_workout_on_course = not course_path.is_empty()
@@ -375,10 +409,9 @@ func _start_workout() -> void:
 
 
 ## The bike, surface and position are the profile's (R342), and the course page's line above
-## Ride points at them: the rider lands on the profile tab, not on some settings page.
+## Ride points at them: the rider lands on the window's Rider sheet, where those figures live.
 func _open_profile() -> void:
-	_tabs.current_tab = Tab.PROFILE
-	_tab_bar.current_tab = Tab.PROFILE
+	_settings.open(SettingsWindow.Sheet.RIDER)
 
 
 func _start_ride() -> void:

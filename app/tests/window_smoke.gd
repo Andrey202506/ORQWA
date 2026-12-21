@@ -155,7 +155,7 @@ func _ride_fullscreen(main: Control, ride: RideScreen, box: CheckBox, headless: 
 			"full screen offers a different icon and a way back to a window"
 		)
 		var start: StartPage = main.get_node("StartPage")
-		var settings: SettingsDialog = start.get("_settings")
+		var settings: SettingsWindow = start.get("_settings")
 		settings.open()
 		await _settle()
 		_check(box.button_pressed, "opening graphics follows the ride button")
@@ -380,7 +380,7 @@ func _small_window(locale: String, ride: String) -> void:
 	await _settle()
 	_fits(start, room, "%s, a course's page" % locale)
 	await _course_building(start, room, locale)
-	var settings_dialog: SettingsDialog = start.get("_settings")
+	var settings_dialog: SettingsWindow = start.get("_settings")
 	settings_dialog.open()
 	await _dialog_fits(settings_dialog, room, locale)
 	var rider_dialog: ProfileDialog = start.find_children("*", "ProfileDialog", true, false)[0]

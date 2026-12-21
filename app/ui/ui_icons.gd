@@ -105,6 +105,26 @@ const PATHS: Dictionary[String, String] = {
 	),
 	"nearer": '<circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-5.2-5.2M8 10.5h5M10.5 8v5"/>',
 	"further": '<circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-5.2-5.2M8 10.5h5"/>',
+	# A cup with two handles, on a foot: a figure the app found in a ride and offers to keep
+	# (R345).
+	"trophy":
+	(
+		'<path d="M8.5 4h7v3.5a3.5 3.5 0 0 1-7 0z"/><path d="M8.5 5H5.8a2.7 2.7 0 0 0 2.7 4.2"/>'
+		+ '<path d="M15.5 5h2.7a2.7 2.7 0 0 1-2.7 4.2"/><path d="M12 11v4"/><path d="M9.5 20h5"/>'
+		+ '<path d="M10.2 15h3.6l.5 5h-4.6z"/>'
+	),
+	# Two links: the way into the devices' sheet (R345).
+	"link":
+	(
+		'<path d="M9.8 14.2l4.4-4.4"/><path d="M11.2 6.8l1.4-1.4a3.4 3.4 0 0 1 4.8 4.8l-1.4 1.4"/>'
+		+ '<path d="M12.8 17.2l-1.4 1.4a3.4 3.4 0 0 1-4.8-4.8l1.4-1.4"/>'
+	),
+	# An open door: the way out of the app (R344).
+	"door":
+	(
+		'<path d="M4.5 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/>'
+		+ '<path d="M13.6 12.4h.01"/>'
+	),
 }
 static var _cache: Dictionary[String, ImageTexture] = {}
 

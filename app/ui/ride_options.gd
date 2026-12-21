@@ -67,8 +67,10 @@ func _init() -> void:
 	_difficulty.min_value = 0.0
 	_difficulty.max_value = 100.0
 	_difficulty.step = 5.0
-	_difficulty.value = 50.0
-	_difficulty.tooltip_text = tr("Share of the road gradient you feel on the trainer")
+	_difficulty.value = 100.0
+	_difficulty.tooltip_text = tr(
+		"Share of the road gradient you feel on the trainer; 100 % feels the climb whole"
+	)
 	_flat_descents.text = tr("Ride descents like flat roads")
 	# Wrapped rather than widening the options past a small window (R94).
 	_flat_descents.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -181,16 +183,22 @@ func set_difficulty(value: float) -> void:
 	_update_labels()
 
 
-## Sets wind and bicycle sound to the volumes every ride starts with (#619), without emitting
-## `changed`.
+## Sets wind, bicycle sound and the friends' voices to the volumes every ride starts with
+## (#619, R345), and the video's sound to what this computer chose for video rides, without
+## emitting `changed`.
 func set_default_volumes() -> void:
 	if _orqwa == null:
 		return
 	var volumes: Dictionary = _orqwa.default_ride_volumes()
 	var wind: float = volumes["wind"]
 	var bike: float = volumes["bike"]
+	var voices: float = float(volumes.get("voices", 60.0))
 	_wind_volume.set_value_no_signal(wind)
 	_bike_volume.set_value_no_signal(bike)
+	# A group ride sets its own gain from its status, so this is only the starting point.
+	_voice_volume.set_value_no_signal(voices)
+	# A ride's own choice overrules this once the rider touches the box.
+	_video_sound.set_pressed_no_signal(_orqwa.video_sound_default())
 	_update_labels()
 
 
@@ -198,7 +206,7 @@ func set_default_volumes() -> void:
 func set_options(options: Dictionary) -> void:
 	var camera_mode: int = options.get("camera", 0)
 	var camera_angle: int = options.get("camera_angle", 0)
-	var difficulty: float = options.get("difficulty", 50.0)
+	var difficulty: float = options.get("difficulty", 100.0)
 	var flat_descents: bool = options.get("flat_descents", false)
 	var time: String = options.get("time", "Midday")
 	var weather: String = options.get("weather", "Clear")

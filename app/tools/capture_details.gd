@@ -24,7 +24,11 @@ func _run() -> void:
 		var orqwa: OrqwaApp = _main.get_node("Orqwa")
 		var start: StartPage = _main.get_node("StartPage")
 		var tabs: TabContainer = start.get("_tabs")
-		tabs.current_tab = StartPage.Tab.DEVICES
+		# The devices' page is a sheet of the settings window now (R345): shown for the picture.
+		tabs.hide()
+		var page: DevicesTab = start.get("_devices")
+		page.show()
+		page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		var devices: DevicesTab = start.find_children("*", "DevicesTab", true, false)[0]
 		devices.set_process(false)
 		for pair: Array in [

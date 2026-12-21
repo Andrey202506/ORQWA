@@ -2761,9 +2761,6 @@ msgstr "Маршрут не загружен."
 msgid "No signal"
 msgstr "Нет сигнала"
 
-#: app/scenes/start_page.gd
-msgid "No trainer connected. Choose one under Devices."
-msgstr "Тренажёр не подключён. Выберите его в «Устройства»."
 
 #: core/orqwa-app/src/failure.rs
 msgid "No trainer is connected."
@@ -3710,9 +3707,6 @@ msgstr "Пол"
 msgid "Shadows"
 msgstr "Тени"
 
-#: app/ui/ride_options.gd
-msgid "Share of the road gradient you feel on the trainer"
-msgstr "Доля уклона дороги, которую вы чувствуете на тренажёре"
 
 #: app/ui/group_activity_picker.gd
 msgid "Share with the group"
@@ -5036,3 +5030,247 @@ msgid "%s · %s · %s · %s"
 msgstr "%s · %s · %s · %s"
 msgid "Rolling resistance and air drag of your choice; gravel on a fat bike is field-calibrated"
 msgstr "Сопротивление качению и сопротивление воздуха от вашего выбора; фэтбайк на гравии откалиброван по реальному заезду"
+
+#: app/ui/workouts_sheet.gd
+msgid "%d steps"
+msgstr "%d шагов"
+
+#: app/ui/workouts_sheet.gd
+msgid "+ %d more steps"
+msgstr "+ ещё %d шагов"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "A ride's FTP: %d W"
+msgstr "FTP по заезду: %d Вт"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "A ride's maximum heart rate: %d bpm"
+msgstr "Макс. пульс по заезду: %d уд/мин"
+
+#: app/ui/program_sheet.gd
+msgid "A short chime as a card tells of a climb topped, a record, a mile"
+msgstr "Короткий сигнал, когда карточка рассказывает о подъёме, рекорде или миле."
+
+#: app/ui/program_sheet.gd
+msgid "Applies at once"
+msgstr "Применяется сразу"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "Apply"
+msgstr "Применить"
+
+#: app/scenes/ride_summary_dialog.gd
+msgid "Apply to your profile?"
+msgstr "Применить в профиле?"
+
+#: app/ui/rider_sheet.gd
+msgid "Beats a minute; a ride may offer to update it"
+msgstr "Ударов в минуту; заезд может предложить обновить"
+
+#: app/ui/program_sheet.gd
+msgid "Bicycle"
+msgstr "Велосипед"
+
+#: app/ui/rider_sheet.gd
+msgid "Centimetres; 0 is not set"
+msgstr "Сантиметры; 0 — не задано"
+
+#: app/ui/program_sheet.gd
+msgid "Chime with the ride's moments"
+msgstr "Сигнал вместе с карточками заезда"
+
+#: app/scenes/start_page.gd app/ui/settings_window.gd
+msgid "Connection"
+msgstr "Подключение"
+
+#: app/ui/connection_sheet.gd
+msgid "Control"
+msgstr "Управление"
+
+#: app/ui/connection_sheet.gd
+msgid "Every device"
+msgstr "Все устройства"
+
+#: app/ui/program_sheet.gd
+msgid "Every video ride starts with this"
+msgstr "Так начинается каждый видео-заезд"
+
+#: app/ui/program_sheet.gd app/ui/sound_settings.gd
+msgid "Friends' voices"
+msgstr "Голоса друзей"
+
+#: app/ui/program_sheet.gd
+msgid "From the next ride"
+msgstr "Со следующего заезда"
+
+#: app/ui/program_sheet.gd
+msgid "Full screen"
+msgstr "Полный экран"
+
+#: app/ui/rider_sheet.gd
+msgid "Height"
+msgstr "Рост"
+
+#: app/ui/program_sheet.gd
+msgid "How distances, weights and speeds are shown"
+msgstr "Как показывать расстояние, вес и скорость"
+
+#: app/ui/rider_sheet.gd
+msgid "How the gears you ride are shifted"
+msgstr "Как переключаются передачи"
+
+#: app/ui/rider_sheet.gd
+msgid "In years; 0 means not set"
+msgstr "В годах; 0 — не задано"
+
+#: app/ui/program_sheet.gd
+msgid "Interface"
+msgstr "Интерфейс"
+
+#: app/ui/rider_sheet.gd
+msgid "Maximum heart rate"
+msgstr "Макс. пульс"
+
+#: app/ui/rider_sheet.gd
+msgid "Mechanical (cassette)"
+msgstr "Механические (кассета)"
+
+#: app/translations/extra-msgids.txt
+msgid "Mechanical: the gears you shift with your own derailleurs."
+msgstr "Механические — переключаете сами, своими переключателями, как на дороге."
+
+#: app/ui/connection_sheet.gd
+msgid "No trainer"
+msgstr "Нет тренажёра"
+
+#: app/scenes/start_page.gd
+msgid "No trainer connected. Pair one in the Connection settings."
+msgstr "Тренажёр не подключён. Подключите его в «Подключении»."
+
+#: app/ui/rider_sheet.gd
+msgid "Optional, for calories from heart rate. Separate from the rider on the bike."
+msgstr "По желанию, для калорий по пульсу. Не связано с аватаром."
+
+#: app/ui/program_sheet.gd
+msgid "Ride screen"
+msgstr "Экран заезда"
+
+#: app/ui/rider_sheet.gd
+msgid "Rider's name"
+msgstr "Имя гонщика"
+
+#: app/ui/rider_sheet.gd
+msgid "Rolling resistance follows it"
+msgstr "От него зависит сопротивление качению"
+
+#: app/ui/program_sheet.gd
+msgid "Screen size"
+msgstr "Разрешение экрана"
+
+#: app/ui/ride_options.gd
+msgid "Share of the road gradient you feel on the trainer; 100 % feels the climb whole"
+msgstr "Доля уклона, которую вы чувствуете на тренажёре; 100 % — весь подъём"
+
+#: app/ui/rider_sheet.gd
+msgid "Shifting"
+msgstr "Переключения"
+
+#: app/ui/workout_effort_chart.gd
+msgid "Step %d"
+msgstr "Шаг %d"
+
+#: app/ui/workouts_sheet.gd
+msgid "Steps (%d)"
+msgstr "Шаги (%d)"
+
+#: app/ui/program_sheet.gd
+msgid "The HUD's numbers"
+msgstr "Цифры HUD"
+
+#: app/ui/rider_sheet.gd
+msgid "The bike"
+msgstr "Велосипед"
+
+#: app/ui/rider_sheet.gd
+msgid "The fastest your heart goes; a ride offers a higher figure when it sees one"
+msgstr "Самый высокий ваш пульс; заезд предложит больше, если увидит"
+
+#: app/ui/program_sheet.gd
+msgid "The figures on the ride's screen, and where they stand"
+msgstr "Какие цифры на экране заезда и где они стоят"
+
+#: app/ui/program_sheet.gd
+msgid "The language of the app's own words; it changes as you choose it"
+msgstr "Язык интерфейса; меняется сразу при выборе"
+
+#: app/ui/program_sheet.gd
+msgid "The numbers to show"
+msgstr "Какие цифры показывать"
+
+#: app/ui/program_sheet.gd
+msgid "The numbers to show…"
+msgstr "Какие цифры показывать…"
+
+#: app/ui/rider_sheet.gd
+msgid "The power you can hold for an hour; a ride offers a better figure when it finds one"
+msgstr "Мощность, которую вы держите час; заезд предложит больше, если найдёт"
+
+#: app/ui/rider_sheet.gd
+msgid "The rider"
+msgstr "Гонщик"
+
+#: app/ui/rider_sheet.gd
+msgid "The road"
+msgstr "Дорога"
+
+#: app/ui/program_sheet.gd
+msgid "The sound of a video course, when it has one"
+msgstr "Звук видео-курса, если он есть"
+
+#: app/scenes/start_page.gd
+msgid "The trainer, the heart-rate strap, the sensors: pair them here"
+msgstr "Тренажёр, нагрудный датчик пульса и остальные устройства — подключите здесь"
+
+#: app/ui/program_sheet.gd
+msgid "The window's size; full screen fills the display"
+msgstr "Размер окна; полный экран — на весь дисплей"
+
+#: app/ui/connection_sheet.gd
+msgid "Trainer · resistance"
+msgstr "Тренажёр · сопротивление"
+
+#: app/ui/program_sheet.gd
+msgid "Video and graphics"
+msgstr "Видео и графика"
+
+#: app/ui/rider_sheet.gd
+msgid "Virtual (Zwift)"
+msgstr "Виртуальные (Zwift)"
+
+#: app/translations/extra-msgids.txt
+msgid "Virtual: a single cog, 24 gears the app shifts with ↑ and ↓."
+msgstr "Виртуальные: одна звезда, 24 передачи включает приложение клавишами ↑ и ↓."
+
+#: app/ui/program_sheet.gd
+msgid "Voices in a group ride"
+msgstr "Голоса в групповом заезде"
+
+#: app/ui/sound_settings.gd
+msgid "Voices in a group ride; 0 mutes them"
+msgstr "Голоса в групповом заезде; 0 — выключить"
+
+#: app/ui/rider_sheet.gd
+msgid "Watts; a ride may offer to update it"
+msgstr "Ватты; заезд может предложить обновить"
+
+#: app/ui/program_sheet.gd
+msgid "Wind and rain"
+msgstr "Ветер и дождь"
+
+#: app/ui/rider_sheet.gd
+msgid "Your age in years; it grows by one each New Year. 0 means not set."
+msgstr "Ваш возраст в годах; растёт каждый Новый год. 0 — не задано."
+
+#: app/ui/rider_sheet.gd
+msgid "Your height; 0 means not set"
+msgstr "Ваш рост; 0 — не задано"

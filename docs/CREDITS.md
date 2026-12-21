@@ -13,6 +13,18 @@ The Windows MSI embeds the setup dialogs and unelevated launch action from
 [WiX Toolset 7.0.1](https://github.com/wixtoolset/wix/tree/v7.0.1), distributed under the
 [Microsoft Reciprocal License](https://github.com/wixtoolset/wix/blob/v7.0.1/LICENSE.TXT).
 
+## Interface typeface
+
+The settings window (R345) sets its words in [Inter](https://rsms.me/inter/) 4.0 by Rasmus
+Andersson, under the [SIL Open Font License 1.1](https://openfontlicense.org/). The three faces
+the sheets draw with — `Inter-Regular.ttf`, `Inter-SemiBold.ttf`, `Inter-Bold.ttf` — and the
+licence text ship with the app under `app/fonts/`, whose `OFL-Inter.txt` is the notice OFL asks
+to travel with the font. Inter carries Cyrillic and a geometric bold that still reads as a
+heading at the small sizes the sheets use, which the engine's stock face does not. The fonts are
+a text face, not scenery, so the CC0/CC BY rule above is not the one that governs them; OFL
+leaves the app's own GPL-3.0 source untouched. No font is fetched at run time, and no font service
+is contacted: the words draw from what is installed.
+
 ## Group networking
 
 Group networking in the app and CLI uses [rustls](https://github.com/rustls/rustls)

@@ -246,6 +246,74 @@ pub fn effort_test_ftp(
     ))
 }
 
+/// The best effort of a ride an FTP is read from: 20 minutes (R345), as in the usual 20-minute
+/// test.
+const RIDE_FTP_WINDOW: Duration = Duration::from_mins(20);
+/// Share of the best 20 minutes the rider can hold for an hour: the usual estimate of FTP from
+/// them, as `ftp_estimate::estimate_ftp` falls back to it.
+const RIDE_FTP_SHARE: f64 = 0.95;
+/// Below this watts the ride was an easy spin, whatever its best quarter-hour looked like.
+const RIDE_FTP_MIN_WATTS: f64 = 100.0;
+/// Below this beats a peak says nothing about a rider's maximum: it is riding, not effort.
+const MAX_HEART_RATE_FLOOR: f64 = 120.0;
+/// Fewer heart-rate records than this cannot show a peak: one stray sample is a sensor's slip.
+const MIN_HEART_RATE_RECORDS: usize = 3;
+
+/// The FTP one ride shows (R345): 95 % of its best 20 minutes. `None` where the ride cannot say:
+/// power recorded for less than 20 minutes, a ride too easy through, or a best quarter-hour that
+/// is no effort either.
+#[must_use]
+pub fn ride_ftp(samples: &[Sample]) -> Option<f32> {
+    let powers: Vec<f64> = samples
+        .iter()
+        .filter_map(|s| s.power.map(|p| p.0))
+        .collect();
+    let window = usize::try_from(RIDE_FTP_WINDOW.as_secs()).ok()?;
+    if powers.len() < window {
+        return None;
+    }
+    // The ride as a whole: 20 easy minutes at the start of a long interval session are no test.
+    if median(&powers)? < RIDE_FTP_MIN_WATTS {
+        return None;
+    }
+    let best = best_average_power(samples, RIDE_FTP_WINDOW)?;
+    // f32 is what the app offers the rider; a tenth of a watt is finer than power meters measure.
+    #[allow(clippy::cast_possible_truncation, clippy::cast_precision_loss)]
+    let estimate = (best.0 * RIDE_FTP_SHARE) as f32;
+    // A best quarter-hour of an easy spin is no FTP either.
+    (best.0 >= RIDE_FTP_MIN_WATTS).then_some(estimate)
+}
+
+/// The highest heart rate one ride reached (R345), offered as the rider's maximum when it is
+/// above what they have set. `None` where the ride was not hard enough to show a maximum, or
+/// barely recorded the heart rate at all.
+#[must_use]
+pub fn ride_max_heart_rate(samples: &[Sample]) -> Option<f32> {
+    let heart_rates: Vec<f64> = samples
+        .iter()
+        .filter_map(|s| s.heart_rate.map(|h| h.0))
+        .collect();
+    if heart_rates.len() < MIN_HEART_RATE_RECORDS {
+        return None;
+    }
+    let peak = maximum(&heart_rates)?;
+    #[allow(clippy::cast_possible_truncation, clippy::cast_precision_loss)] // beats per minute
+    let bpm = peak as f32;
+    (peak >= MAX_HEART_RATE_FLOOR).then_some(bpm)
+}
+
+/// The middle of `values` in order; the mean of the two middle ones for an even count. `None`
+/// for no values.
+fn median(values: &[f64]) -> Option<f64> {
+    let count = values.len();
+    let middle = count / 2;
+    let mut ordered = values.to_vec();
+    ordered.sort_by(f64::total_cmp);
+    // An odd count has its middle value twice: the midpoint of a value with itself is that
+    // value, and for an even count it is the mean of the two in the middle.
+    (count > 0).then(|| f64::midpoint(ordered[middle.saturating_sub(1)], ordered[middle]))
+}
+
 /// The rider's time and power over one stretch of the route, e.g. a climb.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Effort {
@@ -566,6 +634,70 @@ mod tests {
             "left during the second effort"
         );
         assert_eq!(effort_test_ftp(&samples, &[], 0.9), None, "no efforts");
+    }
+
+    #[test]
+    fn a_rides_ftp_is_ninety_five_percent_of_its_best_twenty_minutes() {
+        // 20 minutes at 300 W, then an hour at 150 W: an easy ride with one hard quarter-hour.
+        let mut powers: Vec<Option<f64>> = vec![Some(300.0); 1200];
+        powers.extend(std::iter::repeat_n(Some(150.0), 3600));
+        let samples = ride(&powers);
+
+        // The median 150 W is an effort worth reading; 95 % of the best 20 minutes, 300 W.
+        assert_eq!(ride_ftp(&samples), Some(285.0));
+        assert_eq!(
+            ride_ftp(&samples[..1199]),
+            None,
+            "one second short of the window in records"
+        );
+        // A ride with power recorded for barely ten minutes cannot fill 20 of them, however hard.
+        let sparse = ride(
+            &(0..3600)
+                .map(|s| (s < 600).then_some(300.0))
+                .collect::<Vec<Option<f64>>>(),
+        );
+        assert_eq!(ride_ftp(&sparse), None, "ten minutes of power");
+        // An hour spun at 60 W: the window is full, the ride is not an effort.
+        assert_eq!(
+            ride_ftp(&ride(&vec![Some(60.0); 3600])),
+            None,
+            "an easy spin says nothing about FTP"
+        );
+        assert_eq!(ride_ftp(&ride(&vec![None; 3600])), None, "no power");
+        assert_eq!(ride_ftp(&[]), None, "no ride");
+    }
+
+    #[test]
+    fn a_rides_peak_heart_rate_needs_a_real_effort_and_more_than_a_stray_record() {
+        // An hour at 140 bpm with one minute at 178: the peak of the ride.
+        let mut samples = ride(&vec![Some(200.0); 3600]);
+        for sample in samples.iter_mut().skip(1800).take(60) {
+            sample.heart_rate = Some(BeatsPerMinute(178.0));
+        }
+
+        assert_eq!(ride_max_heart_rate(&samples), Some(178.0));
+
+        // The heart rate sensor told once a minute, and the rest is noise: three records, not
+        // two, are what a peak is read from.
+        let mut few = ride(&vec![Some(200.0); 3600]);
+        for sample in &mut few {
+            sample.heart_rate = None;
+        }
+        for sample in few.iter_mut().take(2) {
+            sample.heart_rate = Some(BeatsPerMinute(190.0));
+        }
+        assert_eq!(ride_max_heart_rate(&few), None, "two records");
+
+        let mut easy = ride(&vec![Some(150.0); 600]);
+        for sample in &mut easy {
+            sample.heart_rate = Some(BeatsPerMinute(110.0));
+        }
+        assert_eq!(
+            ride_max_heart_rate(&easy),
+            None,
+            "110 bpm is riding, not the top of an effort"
+        );
+        assert_eq!(ride_max_heart_rate(&[]), None, "no ride");
     }
 
     #[test]

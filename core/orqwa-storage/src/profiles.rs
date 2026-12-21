@@ -55,6 +55,9 @@ pub struct StoredProfile {
 struct ProfileFile {
     name: String,
     rider_mass_kg: f64,
+    /// Height in cm; nothing for files from before the rider could say it, and for a value out
+    /// of the range the app writes.
+    height_cm: Option<u16>,
     bike_mass_kg: f64,
     ftp_w: f64,
     max_heart_rate_bpm: f64,
@@ -233,6 +236,7 @@ impl From<&Profile> for ProfileFile {
         Self {
             name: p.name.clone(),
             rider_mass_kg: p.rider_mass.0,
+            height_cm: height_cm(p.height_cm),
             bike_mass_kg: p.bike_mass.0,
             ftp_w: p.ftp.0,
             max_heart_rate_bpm: p.max_heart_rate.0,
@@ -298,12 +302,23 @@ fn shares(percent: &[f64]) -> Vec<f64> {
     percent.iter().map(|p| p / 100.0).collect()
 }
 
+/// A height the app accepts, in cm: below it the file holds a typo, a centimetre count from
+/// another unit, or 0 for nothing said; above it nobody rides.
+const MIN_HEIGHT_CM: u16 = 50;
+const MAX_HEIGHT_CM: u16 = 250;
+
+/// A height in cm, `None` for 0 (nothing said) and for anything out of the range the app writes.
+fn height_cm(cm: Option<u16>) -> Option<u16> {
+    cm.filter(|cm| (MIN_HEIGHT_CM..=MAX_HEIGHT_CM).contains(cm))
+}
+
 impl ProfileFile {
     fn into_profile(self, reference_year: u16) -> Profile {
         let f = self;
         Profile {
             name: f.name,
             rider_mass: Kilograms(f.rider_mass_kg),
+            height_cm: height_cm(f.height_cm),
             bike_mass: Kilograms(f.bike_mass_kg),
             ftp: Watts(f.ftp_w),
             max_heart_rate: BeatsPerMinute(f.max_heart_rate_bpm),
@@ -392,6 +407,9 @@ struct Settings {
     /// The wind and bicycle volumes every ride starts with (#619).
     wind_volume_pct: Option<f64>,
     bike_volume_pct: Option<f64>,
+    /// The volume of the friends' voices every ride starts with; nothing for files from before
+    /// there were voices to hear.
+    voices_volume_pct: Option<f64>,
     /// Whether the app filled the screen, from before R78 made it the computer's; carried over
     /// once by [`carry_over`], then gone.
     fullscreen: Option<bool>,
@@ -1072,14 +1090,16 @@ pub fn set_sounds(data_dir: &Path, on: bool) -> Result<(), ProfileError> {
     save_settings(data_dir, &settings)
 }
 
-/// The wind and bicycle volumes a ride starts with (#619); a ride's own options change them
-/// for that ride only.
+/// The wind, bicycle and friends' voice volumes a ride starts with (#619); a ride's own options
+/// change them for that ride only.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct RideVolumes {
     /// Wind, and rain in rainy weather; zero mutes it.
     pub wind: Percent,
     /// Chain, freewheel and gear shifts; zero mutes them.
     pub bike: Percent,
+    /// The voices the rider's friends speak with in a group ride; zero mutes them.
+    pub voices: Percent,
 }
 
 impl Default for RideVolumes {
@@ -1087,11 +1107,13 @@ impl Default for RideVolumes {
         Self {
             wind: Percent(50.0),
             bike: Percent(50.0),
+            // Loud enough to hear a friend over the wind, quiet enough to talk over it.
+            voices: Percent(80.0),
         }
     }
 }
 
-/// The volumes every ride starts with; half until the rider chooses others.
+/// The volumes every ride starts with; the defaults until the rider chooses others.
 #[must_use]
 pub fn ride_volumes(data_dir: &Path) -> RideVolumes {
     let settings = settings(data_dir);
@@ -1099,6 +1121,7 @@ pub fn ride_volumes(data_dir: &Path) -> RideVolumes {
     RideVolumes {
         wind: settings.wind_volume_pct.map_or(default.wind, Percent),
         bike: settings.bike_volume_pct.map_or(default.bike, Percent),
+        voices: settings.voices_volume_pct.map_or(default.voices, Percent),
     }
 }
 
@@ -1110,6 +1133,7 @@ pub fn set_ride_volumes(data_dir: &Path, volumes: RideVolumes) -> Result<(), Pro
     let mut settings = settings(data_dir);
     settings.wind_volume_pct = Some(volumes.wind.0.clamp(0.0, 100.0));
     settings.bike_volume_pct = Some(volumes.bike.0.clamp(0.0, 100.0));
+    settings.voices_volume_pct = Some(volumes.voices.0.clamp(0.0, 100.0));
     save_settings(data_dir, &settings)
 }
 
@@ -1347,7 +1371,12 @@ mod tests {
         assert_eq!(
             ride_volumes(&dir),
             RideVolumes::default(),
-            "half until chosen"
+            "half wind and bike, the friends loud until chosen"
+        );
+        assert_eq!(
+            ride_volumes(&dir).voices,
+            Percent(80.0),
+            "the friends loud enough to hear over the wind (R345)"
         );
         set_sounds(&dir, false).unwrap();
 
@@ -1356,14 +1385,15 @@ mod tests {
             RideVolumes {
                 wind: Percent(0.0),
                 bike: Percent(0.0),
+                voices: Percent(0.0),
             },
         )
         .unwrap();
 
         let muted = ride_volumes(&dir);
         assert_eq!(
-            (muted.wind, muted.bike),
-            (Percent(0.0), Percent(0.0)),
+            (muted.wind, muted.bike, muted.voices),
+            (Percent(0.0), Percent(0.0), Percent(0.0)),
             "#619"
         );
         assert!(!sounds(&dir), "the other settings stay");
@@ -1372,11 +1402,42 @@ mod tests {
             RideVolumes {
                 wind: Percent(150.0),
                 bike: Percent(-5.0),
+                voices: Percent(150.0),
             },
         )
         .unwrap();
         let kept = ride_volumes(&dir);
-        assert_eq!((kept.wind, kept.bike), (Percent(100.0), Percent(0.0)));
+        assert_eq!(
+            (kept.wind, kept.bike, kept.voices),
+            (Percent(100.0), Percent(0.0), Percent(100.0)),
+            "each stays within 0–100 %"
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn settings_without_the_voices_key_keep_the_wind_and_bike_chosen() {
+        let dir = temp_dir("ride-volumes-voices");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join(SETTINGS_FILE),
+            "wind_volume_pct = 20.0\nbike_volume_pct = 30.0\n",
+        )
+        .unwrap();
+
+        let volumes = ride_volumes(&dir);
+
+        assert_eq!(
+            (volumes.wind, volumes.bike),
+            (Percent(20.0), Percent(30.0)),
+            "the file from before the voices were a volume of their own"
+        );
+        assert_eq!(
+            volumes.voices,
+            RideVolumes::default().voices,
+            "a missing key is the default, not silence"
+        );
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]
@@ -1573,6 +1634,7 @@ mod tests {
         let zoe = Profile {
             name: "Zoë".to_owned(),
             ftp: Watts(310.0),
+            height_cm: Some(183),
             units: UnitSystem::Imperial,
             language: "de".to_owned(),
             avatar: Avatar::Male,
@@ -1688,6 +1750,10 @@ mod tests {
             "riders hear the warm voice first (R124)"
         );
         assert_eq!(profile.rides_per_week, None);
+        assert_eq!(
+            profile.height_cm, None,
+            "a rider from before the height was asked has said nothing"
+        );
         assert!(
             !profile.gradient_colours,
             "elevation colours stay off until the rider opts in (R242)"
@@ -1712,6 +1778,45 @@ mod tests {
             "hands on the hoods"
         );
         std::fs::remove_dir_all(data).unwrap();
+    }
+
+    #[test]
+    fn a_height_said_is_kept_and_a_nonsense_one_is_not_read_back() {
+        let data = temp_dir("height");
+        let rider = Profile {
+            height_cm: Some(190),
+            ..Profile::default()
+        };
+
+        save(&data, "rider", &rider).unwrap();
+
+        let path = profile_dir(&data, "rider").join(PROFILE_FILE);
+        let text = std::fs::read_to_string(&path).unwrap();
+        assert!(text.contains("height_cm = 190"), "{text}");
+        assert_eq!(load(&data, "rider").unwrap(), rider);
+        std::fs::remove_dir_all(&data).unwrap();
+
+        // Read straight from the file: 0 is nothing said, and a number no rider has is a typo
+        // from another unit, an app or a keyboard.
+        for (written, kept) in [
+            ("0", None),
+            ("49", None),
+            ("251", None),
+            ("65535", None),
+            ("190", Some(190)),
+            ("50", Some(50)),
+            ("250", Some(250)),
+        ] {
+            let file: ProfileFile =
+                toml::from_str(&format!("name = 'Rider'\nheight_cm = {written}\n")).unwrap();
+            assert_eq!(
+                file.into_profile(2026).height_cm,
+                kept,
+                "height_cm = {written}"
+            );
+        }
+        let file: ProfileFile = toml::from_str("name = 'Rider'\n").unwrap();
+        assert_eq!(file.into_profile(2026).height_cm, None, "no key");
     }
 
     #[test]
