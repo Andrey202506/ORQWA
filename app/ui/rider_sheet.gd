@@ -50,12 +50,12 @@ func _init() -> void:
 	columns.max_columns = 2
 	columns.add_theme_constant_override("h_separation", 40)
 	columns.add_theme_constant_override("v_separation", 20)
-	# The same framing as the program sheet: each section in a card, two cells in the smallest
-	# window the layouts are made for, and room for the rows each section holds (R94).
+	# The same framing and the same floor as the program sheet: the card's own room is counted
+	# into the cell, so two of them stand in the smallest window the layouts are made for (R94).
 	var sections: Array[Control] = [_rider_section(), _bike_section(), _road_section()]
 	for cell: Control in sections:
 		var box: PanelContainer = ZwiftStyle.card(cell)
-		box.custom_minimum_size = Vector2(360, 180)
+		box.custom_minimum_size = Vector2(300, 150)
 		columns.add_child(box)
 	add_child(UiTheme.scrolling(columns))
 
