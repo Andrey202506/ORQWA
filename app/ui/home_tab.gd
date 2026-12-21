@@ -1,0 +1,195 @@
+class_name HomeTab
+extends VBoxContainer
+## The start page's home (R347), in the settings window's face (R345): the week the rider is in,
+## the rider's own figures, what is planned for today, the ride closed last, the group ride's
+## state, and the courses kept. Every card leads to the page the rides come from, so the home is
+## a way in, never a copy of those pages.
+
+## A page was chosen by the name the start page knows: "courses", "workouts", "group",
+## "history", "analysis".
+signal page_chosen(page: StringName)
+## A course was chosen by the name the rider sees.
+signal course_chosen(name: String)
+
+## The courses the home lists before the page of courses takes over.
+const SHOWN_COURSES: int = 5
+
+var _goal: Label = Label.new()
+var _figures: Label = Label.new()
+var _me: Label = Label.new()
+var _plan: Button = Button.new()
+var _last: Button = Button.new()
+var _group: Button = Button.new()
+var _courses: VBoxContainer = VBoxContainer.new()
+var _courses_caption: Label = Label.new()
+var _orqwa: OrqwaApp = null
+var _workouts: WorkoutsTab = null
+var _imperial: bool = false
+
+
+func _init() -> void:
+	add_theme_constant_override("separation", 16)
+	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_child(ZwiftStyle.section(tr("This week")))
+	var promo: PanelContainer = ZwiftStyle.card()
+	var rows: VBoxContainer = VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 6)
+	_goal.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
+	_goal.add_theme_font_size_override("font_size", 19)
+	rows.add_child(_goal)
+	_figures.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	rows.add_child(_figures)
+	promo.add_child(rows)
+	add_child(promo)
+	add_child(ZwiftStyle.section(tr("You")))
+	var me: PanelContainer = ZwiftStyle.card()
+	_me.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_me.add_theme_font_size_override("font_size", 15)
+	me.add_child(_me)
+	add_child(me)
+	add_child(ZwiftStyle.section(tr("For you")))
+	var ways: VBoxContainer = VBoxContainer.new()
+	ways.add_theme_constant_override("separation", 10)
+	_plan.pressed.connect(func() -> void: page_chosen.emit(&"workouts"))
+	_last.pressed.connect(func() -> void: page_chosen.emit(&"history"))
+	_group.pressed.connect(func() -> void: page_chosen.emit(&"group"))
+	for button: Button in [_plan, _last, _group]:
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.focus_mode = Control.FOCUS_NONE
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 48
+		ways.add_child(button)
+	add_child(ways)
+	_courses_caption.text = tr("My courses")
+	_courses.add_theme_constant_override("separation", 6)
+	add_child(ZwiftStyle.section(_courses_caption.text))
+	add_child(_courses)
+
+
+## The app whose figures the home shows; `workouts` gives the plan the rider is on.
+func bind(orqwa: OrqwaApp, workouts: WorkoutsTab) -> void:
+	_orqwa = orqwa
+	_workouts = workouts
+
+
+## The week, the rider, the plan, the last ride, the group and the courses, as they stand now.
+func refresh() -> void:
+	if _orqwa == null:
+		return
+	var profile: Dictionary = _orqwa.profile()
+	_imperial = profile.get("units", "metric") == "imperial"
+	var bias: int = Time.get_time_zone_from_system().get("bias", 0)
+	var weeks: Array = _orqwa.weekly(7, bias)
+	var rides: int = 0
+	var distance: float = 0.0
+	var seconds: float = 0.0
+	var climbing: float = 0.0
+	if not weeks.is_empty():
+		var week: Dictionary = weeks[weeks.size() - 1]
+		rides = week.get("rides", 0)
+		distance = week.get("distance_m", 0.0)
+		seconds = week.get("time_s", 0.0)
+		climbing = week.get("climbing_m", 0.0)
+	var planned: int = profile.get("rides_per_week", 0)
+	var moment: Dictionary = {"kind": "week_plan", "rides": rides, "planned": planned}
+	var voice: String = profile.get("voice", "plain")
+	_goal.text = MomentLines.line(moment, voice, _imperial)
+	# A week with nothing planned and nothing ridden has no card of its own: say the plain fact.
+	if _goal.text.is_empty() or (rides == 0 and planned == 0):
+		_goal.text = tr("Rides this week: %d") % rides
+	_figures.text = _week_figures(distance, seconds, climbing)
+	_me.text = _me_line(profile)
+	_plan.text = _plan_line()
+	_last.text = _last_line()
+	_group.text = _group_line()
+	_fill_courses()
+
+
+## The week's load in the figures the ride's cards use.
+func _week_figures(distance: float, seconds: float, climbing: float) -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	parts.append(MomentLines.distance(distance, _imperial))
+	parts.append(UiTheme.duration(seconds))
+	parts.append(MomentLines.distance(climbing, _imperial) + " " + tr("climbing"))
+	return " · ".join(parts)
+
+
+## The rider's own figures, the ones every workout is built on.
+func _me_line(profile: Dictionary) -> String:
+	var ftp: int = profile.get("ftp_w", 0)
+	var mass: float = profile.get("rider_mass_kg", 0.0)
+	var height: int = profile.get("height_cm", 0)
+	var parts: PackedStringArray = PackedStringArray()
+	parts.append(tr("FTP %d W") % ftp)
+	parts.append("%0.1f kg" % mass)
+	if height > 0:
+		parts.append("%d cm" % height)
+	return " · ".join(parts)
+
+
+## The workout planned for today, or the way to the workouts' page.
+func _plan_line() -> String:
+	if _workouts == null:
+		return tr("Workouts")
+	var workout: Dictionary = _workouts.workout()
+	var plan: Dictionary = workout.get("plan", {})
+	var name: String = plan.get("name", "")
+	if not name.is_empty():
+		var steps: Array = plan.get("steps", [])
+		return "%s · %s" % [name, tr("%d steps") % steps.size()]
+	return tr("No plan for today: choose a workout")
+
+
+## The ride the rider closed last, and when it was.
+func _last_line() -> String:
+	var rides: Array = _orqwa.history()
+	if rides.is_empty():
+		return tr("No ride recorded yet")
+	var last: Dictionary = rides[0]
+	var name: String = last.get("name", "")
+	var distance: float = last.get("distance_m", 0.0)
+	var at: int = last.get("start_unix_s", 0)
+	var title: String = name if not name.is_empty() else tr("A ride")
+	return "%s · %s · %s" % [title, MomentLines.distance(distance, _imperial), UiTheme.date(at)]
+
+
+## The group ride as it stands: in it, looking, or the way to it.
+func _group_line() -> String:
+	var status: Dictionary = _orqwa.group_status()
+	var phase: String = status.get("phase", "")
+	if phase == "connected" or phase == "lobby":
+		return tr("Group ride: you are in it")
+	if phase == "searching" or phase == "connecting":
+		return tr("Group ride: looking for friends")
+	return tr("Group rides: friends, one workout, voice")
+
+
+## The courses the rider keeps, in the order the page of courses shows them.
+func _fill_courses() -> void:
+	for child: Node in _courses.get_children():
+		_courses.remove_child(child)
+		child.queue_free()
+	var courses: Array = _orqwa.courses()
+	_courses_caption.text = "%s (%d)" % [tr("My courses"), courses.size()]
+	var shown: int = mini(courses.size(), SHOWN_COURSES)
+	for index: int in range(shown):
+		var course: Dictionary = courses[index]
+		var name: String = course.get("name", "")
+		if name.is_empty():
+			var path: String = course.get("path", "")
+			name = path.get_file().get_basename()
+		var doing: bool = course.get("in_progress", false)
+		var button: Button = Button.new()
+		button.text = "%s · %s" % [name, tr("In progress")] if doing else name
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.focus_mode = Control.FOCUS_NONE
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 42
+		button.pressed.connect(course_chosen.emit.bind(name))
+		_courses.add_child(button)
+	if courses.size() > shown:
+		var more: Button = Button.new()
+		more.text = tr("All courses")
+		more.focus_mode = Control.FOCUS_NONE
+		more.pressed.connect(func() -> void: page_chosen.emit(&"courses"))
+		_courses.add_child(more)

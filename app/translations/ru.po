@@ -5293,3 +5293,45 @@ msgstr "Тренажёр и датчики: пять слотов и скан"
 
 msgid "Camera, difficulty, weather, HUD"
 msgstr "Камера, сложность тренажёра, погода, HUD"
+
+msgid "A ride"
+msgstr "Заезд"
+
+msgid "All courses"
+msgstr "Все курсы"
+
+msgid "FTP %d W"
+msgstr "FTP %d Вт"
+
+msgid "For you"
+msgstr "Для тебя"
+
+msgid "Group ride: looking for friends"
+msgstr "Групповой заезд: ищем друзей"
+
+msgid "Group ride: you are in it"
+msgstr "Групповой заезд: ты уже в нём"
+
+msgid "Group rides: friends, one workout, voice"
+msgstr "Групповые заезды: друзья, одна тренировка, голос"
+
+msgid "Home"
+msgstr "Дом"
+
+msgid "My courses"
+msgstr "Мои курсы"
+
+msgid "No plan for today: choose a workout"
+msgstr "На сегодня плана нет: выбери тренировку"
+
+msgid "No ride recorded yet"
+msgstr "Заездов ещё не записано"
+
+msgid "Rides this week: %d"
+msgstr "Заездов на неделе: %d"
+
+msgid "This week"
+msgstr "Эта неделя"
+
+msgid "climbing"
+msgstr "подъёмов"

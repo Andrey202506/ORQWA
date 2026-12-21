@@ -4046,3 +4046,45 @@ msgstr "Trainer und Sensoren: fünf Plätze und ein Scan"
 
 msgid "Camera, difficulty, weather, HUD"
 msgstr "Kamera, Trainer-Schwierigkeit, Wetter, HUD"
+
+msgid "A ride"
+msgstr "Eine Fahrt"
+
+msgid "All courses"
+msgstr "Alle routen"
+
+msgid "FTP %d W"
+msgstr "FTP %d W"
+
+msgid "For you"
+msgstr "Für dich"
+
+msgid "Group ride: looking for friends"
+msgstr "Gruppenfahrt: Freunde werden gesucht"
+
+msgid "Group ride: you are in it"
+msgstr "Gruppenfahrt: du bist dabei"
+
+msgid "Group rides: friends, one workout, voice"
+msgstr "Gruppenfahrten: Freunde, ein Workout, Stimme"
+
+msgid "Home"
+msgstr "Start"
+
+msgid "My courses"
+msgstr "Meine routen"
+
+msgid "No plan for today: choose a workout"
+msgstr "Heute kein Plan: wähle ein Workout"
+
+msgid "No ride recorded yet"
+msgstr "Noch keine Fahrt aufgezeichnet"
+
+msgid "Rides this week: %d"
+msgstr "Fahrten diese Woche: %d"
+
+msgid "This week"
+msgstr "Diese Woche"
+
+msgid "climbing"
+msgstr "Höhenmeter"

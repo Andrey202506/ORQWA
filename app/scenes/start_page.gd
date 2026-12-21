@@ -13,9 +13,10 @@ signal ride_started(options: Dictionary)
 ## any world build that is on its way.
 signal quit_requested
 
-enum Tab { COURSES, WORKOUTS, GROUP_RIDES, HISTORY, ANALYSIS, PROFILE, DEVICES }
+enum Tab { HOME, COURSES, WORKOUTS, GROUP_RIDES, HISTORY, ANALYSIS, PROFILE, DEVICES }
+# The home opens the page list (R347): the week, the rider, what is planned, the courses kept.
 # The last two values name pages that stopped being tabs (R345); the numbers of the rest are the
-# ones the header's tabs have always had.
+# ones the header's tabs have always had, one place along.
 
 ## Where the wordmark's letters sit in its drawing (its viewBox): their baseline is this share
 ## of its height above the bottom, the middle of their capitals this share above the baseline.
@@ -28,6 +29,9 @@ var _preparation_revision: int = 0
 var _tabs: TabContainer = TabContainer.new()
 ## The tabs' captions, in the header beside the logo so the two share one row.
 var _tab_bar: TabBar = TabBar.new()
+## The home: the week's figures, the rider's, the plan, the courses (R347).
+var _home_page: ScrollContainer = ScrollContainer.new()
+var _home: HomeTab = HomeTab.new()
 var _courses_page: Control = Control.new()
 var _courses: CoursesTab = CoursesTab.new()
 var _world_detail: WorldDetail = WorldDetail.new()
@@ -64,6 +68,7 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_detail.bind(orqwa)
 	_world_detail.bind(orqwa)
 	_workouts.bind(orqwa)
+	_home.bind(orqwa, _workouts)
 	_history.bind(orqwa)
 	_analysis.bind(orqwa)
 	_profile.bind(orqwa)
@@ -82,6 +87,8 @@ func refresh() -> void:
 	# (R345): take it home when the window is not on screen, and leave it where the rider looks.
 	if not _settings.visible:
 		_settings.release()
+	_show_avatar()
+	_home.refresh()
 	_refresh_courses()
 	_workouts.refresh()
 	_detail.refresh_records()
@@ -89,6 +96,52 @@ func refresh() -> void:
 		_history.open()
 	elif _tabs.current_tab == Tab.ANALYSIS:
 		_analysis.refresh()
+
+
+## A page the home's card asks for, by the name it gives (R347).
+func _show_page(page: StringName) -> void:
+	if page == &"courses":
+		_tabs.current_tab = Tab.COURSES
+	elif page == &"workouts":
+		_tabs.current_tab = Tab.WORKOUTS
+	elif page == &"group":
+		_tabs.current_tab = Tab.GROUP_RIDES
+	elif page == &"history":
+		_tabs.current_tab = Tab.HISTORY
+	elif page == &"analysis":
+		_tabs.current_tab = Tab.ANALYSIS
+
+
+## A course chosen on the home: its name in the page's own search box, so the rider lands on it
+## with the list around it (R347).
+func _open_course(name: String) -> void:
+	_tabs.current_tab = Tab.COURSES
+	_courses.search(name)
+
+
+## The header's entry into the settings, drawn as the market's round avatar: the rider's own
+## initial on the blue that asks to be clicked (R347). The cog's tooltip stays the word the
+## rider reads, and the button stays the last of the header's row (R83).
+func _show_avatar() -> void:
+	var written: String = ""
+	if _orqwa != null:
+		var profile: Dictionary = _orqwa.profile()
+		written = profile.get("name", "")
+	var initial: String = written.strip_edges()
+	_settings_button.icon = null
+	_settings_button.text = initial.left(1).to_upper() if not initial.is_empty() else "R"
+
+
+## A round chip in the blue of a choice (R345): the header's settings entry (R347).
+func _avatar_style() -> StyleBoxFlat:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = ZwiftStyle.BLUE
+	box.set_corner_radius_all(17)
+	box.content_margin_left = 6.0
+	box.content_margin_right = 6.0
+	box.content_margin_top = 4.0
+	box.content_margin_bottom = 4.0
+	return box
 
 
 ## Open the connected group again after an activity ends.
@@ -144,18 +197,30 @@ func _ready() -> void:
 	(%Header as HBoxContainer).add_child(_exit_button)
 	_settings_button.icon = UiIcons.texture("cog")
 	_settings_button.tooltip_text = tr("Settings")
+	_settings_button.add_theme_stylebox_override("normal", _avatar_style())
+	_settings_button.add_theme_stylebox_override("hover", _avatar_style())
+	_settings_button.add_theme_stylebox_override("pressed", _avatar_style())
+	_settings_button.add_theme_color_override("font_color", Color(1, 1, 1))
+	_settings_button.add_theme_color_override("font_hover_color", Color(1, 1, 1))
+	_settings_button.add_theme_color_override("font_pressed_color", Color(1, 1, 1))
+	_settings_button.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.BOLD))
+	_settings_button.add_theme_font_size_override("font_size", 15)
+	_settings_button.custom_minimum_size = Vector2(34, 34)
 	_settings_button.focus_mode = Control.FOCUS_NONE
 	_settings_button.size_flags_vertical = Control.SIZE_SHRINK_END
-	_settings_button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color.TRANSPARENT))
-	_settings_button.add_theme_stylebox_override("hover", UiTheme.icon_button(UiTheme.SURFACE))
-	_settings_button.add_theme_stylebox_override(
-		"pressed", UiTheme.icon_button(Color(UiTheme.ACCENT, 0.18))
-	)
 	_settings_button.pressed.connect(_settings.open)
 	(%Header as HBoxContainer).add_child(_settings_button)
 	add_child(_settings)
+	# The home opens the pages (R347): a scrollable page of its own, in the window's face.
+	_home_page.name = "Home"
+	UiTheme.scrolling(_home_page)
+	_home_page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_home_page.add_child(_home)
+	_home.page_chosen.connect(_show_page)
+	_home.course_chosen.connect(_open_course)
 	# i18n-begin
 	for page: Array in [
+		[_home_page, "Home"],
 		[_courses_page, "Courses"],
 		[_workouts, "Workouts"],
 		[_group_page, "Group Rides"],

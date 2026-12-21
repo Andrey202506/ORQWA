@@ -214,6 +214,13 @@ func filtered() -> bool:
 	return false
 
 
+## Looks for `words` among the courses, as the rider typing in the search box does (R347). The
+## box's text set by hand asks for no signal, so the list is asked to redraw.
+func search(words: String) -> void:
+	_search.text = words
+	refresh()
+
+
 ## Empties the search and turns every chip off; the order and groups stay.
 func clear_filters() -> void:
 	_search.text = ""

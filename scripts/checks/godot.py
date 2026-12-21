@@ -21,6 +21,7 @@ HEADLESS = """
 ride ui group_ui seasons touch summary workouts devices window dialog settings settings_window
 benchmark camera
 ride_menu
+home
 tree_lod building_detail hud course course_loading rider profile analysis upload error moment
 ride_clock picked_file world_file world_pieces authored_detail authored_texture performance
 licence_key
