@@ -3536,13 +3536,17 @@ impl OrqwaApp {
                 .and_then(|v| v.try_to::<f64>().ok())
                 .unwrap_or(default)
         };
+        // A word of the dictionary: `None` when the key is absent, so a field the panel did not
+        // send keeps the profile's own, as the panel reads what `profile()` gives it.
+        let text = |key: &str| -> Option<String> {
+            data.get(key)
+                .and_then(|v| v.try_to::<GString>().ok())
+                .map(|v| v.to_string())
+        };
         let defaults = Profile::default();
         let heart_rate_shares = shares(&data, "heart_rate_zones_pct");
         let profile = Profile {
-            name: data
-                .get("name")
-                .and_then(|v| v.try_to::<GString>().ok())
-                .map_or(defaults.name, |n| n.to_string()),
+            name: text("name").unwrap_or(defaults.name),
             rider_mass: Kilograms(number("rider_mass_kg", defaults.rider_mass.0)),
             // 0, or no key at all: the rider has not said how tall they are.
             #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // clamped
@@ -3557,34 +3561,18 @@ impl OrqwaApp {
             default_difficulty: Percent(
                 number("default_difficulty_pct", defaults.default_difficulty.0).clamp(0.0, 100.0),
             ),
-            language: data
-                .get("language")
-                .and_then(|v| v.try_to::<GString>().ok())
-                .map(|l| l.to_string())
-                .unwrap_or_default(),
-            units: if data
-                .get("units")
-                .and_then(|v| v.try_to::<GString>().ok())
-                .is_some_and(|u| u == "imperial")
-            {
+            language: text("language").unwrap_or_default(),
+            units: if text("units").is_some_and(|u| u == "imperial") {
                 UnitSystem::Imperial
             } else {
                 UnitSystem::Metric
             },
-            avatar: if data
-                .get("avatar")
-                .and_then(|v| v.try_to::<GString>().ok())
-                .is_some_and(|a| a == "male")
-            {
+            avatar: if text("avatar").is_some_and(|a| a == "male") {
                 Avatar::Male
             } else {
                 Avatar::Female
             },
-            map_style: if data
-                .get("map_style")
-                .and_then(|v| v.try_to::<GString>().ok())
-                .is_some_and(|m| m == "dark")
-            {
+            map_style: if text("map_style").is_some_and(|m| m == "dark") {
                 MapStyle::Dark
             } else {
                 MapStyle::Coloured
@@ -3598,12 +3586,7 @@ impl OrqwaApp {
             rides_per_week: Some(number("rides_per_week", 0.0).round().clamp(0.0, 14.0) as u8)
                 .filter(|n| *n > 0),
             // A rider saved without one, such as a new one, starts on the default (R98).
-            drivetrain: match data
-                .get("drivetrain")
-                .and_then(|v| v.try_to::<GString>().ok())
-                .map(|d| d.to_string())
-                .as_deref()
-            {
+            drivetrain: match text("drivetrain").as_deref() {
                 Some("cassette") => Drivetrain::Cassette,
                 Some("single_cog") => {
                     let teeth = |key: &str, default: f64| {
