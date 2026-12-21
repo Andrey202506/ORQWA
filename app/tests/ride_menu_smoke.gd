@@ -97,7 +97,8 @@ func _run() -> void:
 		tabs.current_tab == SettingsWindow.Sheet.CONNECTION,
 		"on the devices' sheet: %s" % tabs.current_tab
 	)
-	_check(not tabs.is_tab_visible(SettingsWindow.Sheet.WORKOUTS), "and no workouts sheet here")
+	var sheet: Control = tabs.get_tab_control(SettingsWindow.Sheet.WORKOUTS)
+	_check(not sheet.visible, "and no workouts sheet here")
 	window.release()
 	window.hide()
 	# The ride's own settings, which the bar's cog has always opened.

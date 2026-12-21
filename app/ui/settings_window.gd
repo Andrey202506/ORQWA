@@ -109,9 +109,11 @@ func release() -> void:
 
 
 ## The Workouts sheet is the start page's tab, borrowed while the window is open: a window
-## opened from a ride has no tab to borrow, so the sheet is put out of the tabs (R346).
+## opened from a ride has no tab to borrow, so the sheet is put out of the tabs (R346). The
+## tabs are hidden by the name `set_tab_hidden`, which is what this Godot offers a container
+## (its bar takes the visible form, as `RideSettingsDialog` shows).
 func show_workouts(show: bool) -> void:
-	_tabs.set_tab_visible(Sheet.WORKOUTS, show)
+	_tabs.set_tab_hidden(Sheet.WORKOUTS, not show)
 
 
 ## Opens the window on its Workouts sheet, the way the header's button does.
