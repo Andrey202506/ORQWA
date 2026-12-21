@@ -65,12 +65,14 @@ func _init() -> void:
 	columns.max_columns = 2
 	columns.add_theme_constant_override("h_separation", 40)
 	columns.add_theme_constant_override("v_separation", 20)
-	# Each section names the cell it needs: wide enough to read, narrow enough for two of them in
-	# the smallest window the layouts are made for (R94). The grid counts its columns from those.
+	# Each section stands in a card of its own, as the mock draws the sheets, and names the cell it
+	# needs: wide enough to read, narrow enough for two of them in the smallest window the layouts
+	# are made for (R94). The grid counts its columns from those.
 	var sections: Array[Control] = [_interface_section(), _screen_section(), _sound_section()]
 	for cell: Control in sections:
-		cell.custom_minimum_size = Vector2(360, 180)
-		columns.add_child(cell)
+		var box: PanelContainer = ZwiftStyle.card(cell)
+		box.custom_minimum_size = Vector2(360, 180)
+		columns.add_child(box)
 	add_child(UiTheme.scrolling(columns))
 	add_child(_chime_sound)
 
