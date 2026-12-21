@@ -57,14 +57,10 @@ func _run() -> void:
 	for wanted: String in WAYS:
 		_check(wanted in words, "the menu holds the way %s: %s" % [wanted, [words]])
 	_check(not "Main menu" in words, "the saving button says Save (R346)")
-	_check(
-		words.find("Save") < words.find("Quit without saving"),
-		"saving comes before losing the ride: %s" % [words]
-	)
-	_check(
-		words.find("Ride settings") < words.find("Connection"),
-		"the settings and the devices, one after the other: %s" % [words]
-	)
+	# The order the rider asked for is the whole list, not two pairs: the way back to the ride
+	# first, then the ways that end it - keeping before losing - and the ways of the trainer's
+	# room and the devices after them (R346).
+	_check(_in_order(words, WAYS), "the menu's ways, one after the other: %s" % [words])
 	# The effort's two steps: the trainer is asked for less, then back to where it stood.
 	var options: Dictionary = ride.get("_options")
 	var at_first: float = options.get("difficulty", 100.0)
@@ -134,6 +130,17 @@ func _ways(menu: RidePauseMenu) -> PackedStringArray:
 		if not child.text.is_empty():
 			words.append(child.text)
 	return words
+
+
+## Each name comes after the one before it in the row of words, top to bottom.
+func _in_order(words: PackedStringArray, wanted: Array[String]) -> bool:
+	var at: int = 0
+	for name: String in wanted:
+		var found: int = words.find(name, at)
+		if found < 0:
+			return false
+		at = found + 1
+	return true
 
 
 ## A pointer moved into the ride: what wakes the corner's layer.
