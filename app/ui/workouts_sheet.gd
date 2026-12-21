@@ -39,8 +39,14 @@ func _init() -> void:
 	block.add_child(_fold)
 	block.add_child(_summary)
 	block.add_child(_steps)
-	add_child(_title())
-	add_child(block)
+	# The sheet's own scroll: the plan's steps unfold to a line each, and a long plan would ask
+	# the window for more room than the layouts are made for (R94). `scrolling` builds the
+	# container and takes the content into it - the page is a plain page above it.
+	var body: VBoxContainer = VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	body.add_child(_title())
+	body.add_child(block)
+	add_child(UiTheme.scrolling(body))
 
 
 func _title() -> Control:
