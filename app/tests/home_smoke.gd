@@ -64,9 +64,11 @@ func _run() -> void:
 	var caption: Label = home.get("_courses_caption")
 	_check(caption.text.begins_with("My courses"), "the courses kept: %s" % caption.text)
 	var listed: VBoxContainer = home.get("_courses")
+	var kept: int = mini(orqwa.courses().size(), HomeTab.SHOWN_COURSES)
+	# The list names the courses it shows, and adds the way to the rest when more are kept.
 	_check(
-		listed.get_child_count() == mini(orqwa.courses().size(), HomeTab.SHOWN_COURSES),
-		"so many courses listed: %d" % listed.get_child_count()
+		listed.get_child_count() == kept + (1 if orqwa.courses().size() > kept else 0),
+		"so many courses listed, and the way to the rest: %d" % listed.get_child_count()
 	)
 	# The header's entry into the settings: round, named for what it opens, last in the row.
 	var header: HBoxContainer = start.get_node("%Header")
