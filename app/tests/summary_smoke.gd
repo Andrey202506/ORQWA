@@ -166,6 +166,10 @@ func _run() -> void:
 	summary.custom_action.emit(&"discard")
 	var confirm: ConfirmationDialog = summary.get("_confirm_discard")
 	_check(confirm.visible and FileAccess.file_exists(saved), "discard asks before deleting")
+	_check(
+		_footer_button(summary, "Discard ride").icon == UiIcons.texture("bin"),
+		"the way of throwing the ride away shows the app's bin (R346)"
+	)
 	confirm.hide()
 	confirm.confirmed.emit()
 	_check(not FileAccess.file_exists(saved) and start.visible, "confirmed discard returns home")

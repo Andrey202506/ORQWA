@@ -62,6 +62,15 @@ func _ready() -> void:
 	add_child(rows)
 	var discard: Button = add_button(tr("Discard ride"), true, "discard")
 	UiTheme.danger_button(discard)
+	# The way of parting with a ride is drawn as the app draws deleting everywhere else: the
+	# plugin's bin, beside the word (R346).
+	discard.icon = UiIcons.texture("bin")
+	# The way of parting with a ride, drawn as the app draws deleting everywhere else: the
+	# plugin's bin (R346).
+	discard.icon = UiIcons.texture("bin")
+	# The way of parting with a ride the market's screen shows as a bin, and the app's own
+	# deleting has always carried the plugin's bin icon (R346).
+	discard.icon = UiIcons.texture("bin")
 	add_button(tr("View details"), false, "details")
 	custom_action.connect(_on_action)
 	confirmed.connect(_keep)
