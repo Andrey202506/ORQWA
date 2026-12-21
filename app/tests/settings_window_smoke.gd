@@ -71,7 +71,8 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	var sheet: ProgramSheet = window.get("_program")
 	var language: OptionButton = sheet.get("_language")
 	_check(language.get_item_text(0) == "System language", "the system's own language first")
-	_check(sheet.get("_units").selected() == 0, "metric by default")
+	var units: Segments = sheet.get("_units")
+	_check(units.selected() == 0, "metric by default")
 	language.select(2)
 	language.item_selected.emit(2)
 	await process_frame
@@ -245,10 +246,8 @@ func _connection(window: SettingsWindow) -> void:
 		)
 	)
 	await process_frame
-	_check(
-		sheet.get("_scan_note").text == "Found 2 device(s)",
-		"the scan tells what it found: %s" % sheet.get("_scan_note").text
-	)
+	var note: Label = sheet.get("_scan_note")
+	_check(note.text == "Found 2 device(s)", "the scan tells what it found: %s" % note.text)
 	_check(_listed(trainer, "KICKR CORE"), "the trainer's slot lists what the scan found")
 	_check(trainer.selected > 0, "a device used last is the slot's choice (R41)")
 	var heart: OptionButton = options[ConnectionSheet.HEART_RATE]
@@ -356,10 +355,11 @@ func _restore(orqwa: OrqwaApp, before: Dictionary) -> void:
 	orqwa.set_default_ride_volumes(50.0, 50.0, voices)
 
 
-## Whether `option` lists `device_name` among its choices.
+## Whether `option` lists `device_name` among its choices: a slot names a device with the signal
+## it answers at (R107), so the name leads the line rather than standing alone in it.
 func _listed(option: OptionButton, device_name: String) -> bool:
 	for index: int in range(option.item_count):
-		if option.get_item_text(index) == device_name:
+		if option.get_item_text(index).begins_with(device_name):
 			return true
 	return false
 
