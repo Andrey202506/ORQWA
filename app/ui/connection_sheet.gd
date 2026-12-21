@@ -226,7 +226,8 @@ func _reset() -> void:
 	_names.clear()
 	_show_state(TRAINER, "")
 	for role: String in ROLES:
-		_show_state(role, _states.get(role, ""))
+		var state: String = _states.get(role, "")
+		_show_state(role, state)
 	_select_cadence_source()
 
 
@@ -400,7 +401,8 @@ func _reconnect_remembered() -> void:
 ## The devices the app has, by name, before any scan has filled the slots (R41).
 func _show_remembered() -> void:
 	for device: Dictionary in _orqwa.devices():
-		var role: String = _role_of(device["kind"])
+		var kind: String = device["kind"]
+		var role: String = _role_of(kind)
 		if role.is_empty():
 			continue
 		var device_name: String = device["name"]
@@ -443,7 +445,8 @@ func _on_device_failed(device_name: String, reason: String) -> void:
 
 func _on_remembered_missing(names: PackedStringArray) -> void:
 	for role: String in ROLES:
-		if names.has(_expected.get(role, "")):
+		var kept: String = _expected.get(role, "")
+		if names.has(kept):
 			_show_state(role, "missing")
 	_show_scan(tr("Not found: %s. Wake the devices, then scan again.") % ", ".join(names))
 

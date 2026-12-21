@@ -67,19 +67,19 @@ func refresh() -> void:
 		return
 	var profile: Dictionary = _orqwa.profile()
 	_name.text = profile.get("name", "")
-	_set(_height, profile.get("height_cm", 0.0))
-	_set(_mass, profile.get("rider_mass_kg", 75.0))
-	_set(_ftp, profile.get("ftp_w", 200.0))
-	_set(_max_heart_rate, profile.get("max_heart_rate_bpm", 185.0))
+	_fill_spin(_height, profile.get("height_cm", 0.0))
+	_fill_spin(_mass, profile.get("rider_mass_kg", 75.0))
+	_fill_spin(_ftp, profile.get("ftp_w", 200.0))
+	_fill_spin(_max_heart_rate, profile.get("max_heart_rate_bpm", 185.0))
 	# The app's dictionary carries Variants: read them as typed values, as `float(…)` on a
 	# Variant is an unsafe cast the project's typed-strict build turns into a parse error.
 	var age: float = profile.get("calorie_age", 0.0)
 	_age.max_value = maxf(100.0, age)
-	_set(_age, age)
+	_fill_spin(_age, age)
 	_age_year = profile.get("calorie_age_year", 0)
-	_set(_bike_mass, profile.get("bike_mass_kg", 8.0))
-	_set(_chainring, profile.get("chainring", 50.0))
-	_set(_cog, profile.get("cog", 14.0))
+	_fill_spin(_bike_mass, profile.get("bike_mass_kg", 8.0))
+	_fill_spin(_chainring, profile.get("chainring", 50.0))
+	_fill_spin(_cog, profile.get("cog", 14.0))
 	_sex.select(maxi(ProfileForm.CALORIE_SEXES.find(profile.get("calorie_sex", "")), 0))
 	_bike_type.select(maxi(ProfileForm.BIKE_TYPES.find(profile.get("bike_type", "road")), 0))
 	_position.select(
@@ -232,7 +232,10 @@ func _show_teeth() -> void:
 		tooth.visible = virtual
 
 
-func _set(spin: SpinBox, value: Variant) -> void:
+## A figure of the profile in its box. Not named `_set`: the engine keeps that name for its own
+## property hook `_set(StringName, Variant) -> bool`, and a helper of the same name with another
+## signature breaks the parse (R345).
+func _fill_spin(spin: SpinBox, value: Variant) -> void:
 	# The profile's dictionary carries Variants: read the number as a typed value, as `float(…)`
 	# on a Variant is an unsafe cast the project's typed-strict build turns into a parse error.
 	var number: float = value

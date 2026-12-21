@@ -81,7 +81,8 @@ func bind(orqwa: OrqwaApp) -> void:
 func refresh() -> void:
 	if _orqwa == null:
 		return
-	_select_language(_orqwa.profile().get("language", ""))
+	var language: String = _orqwa.profile().get("language", "")
+	_select_language(language)
 	_units.select(maxi(ProfileForm.UNITS.find(_units_key()), 0))
 	_select_quality(_orqwa.graphics_quality())
 	_fill_resolutions()
@@ -345,9 +346,8 @@ func _show_quality_note() -> void:
 	}
 	# i18n-end
 	var key: String = _orqwa.graphics_quality() if _orqwa != null else "medium"
-	_quality_note.text = (
-		tr(notes.get(key, notes["medium"])) + " " + tr("Applies from the next ride.")
-	)
+	var note: String = notes.get(key, notes["medium"])
+	_quality_note.text = (tr(note) + " " + tr("Applies from the next ride."))
 
 
 ## The editor of the numbers the ride's screen shows (R51, R207), in a window of its own, dark
@@ -358,7 +358,7 @@ func _open_hud() -> void:
 	_hud_layouts = [_orqwa.hud_layout(false), _orqwa.hud_layout(true)]
 	_hud_index = 0
 	_hud_choice.select(0)
-	_hud_editor.edit(_hud_layouts[0], _orqwa.profile().get("units", "metric") == "imperial")
+	_hud_editor.edit(_hud_layouts[0], _imperial())
 	UiScale.popup(_hud, Vector2i(900, 640))
 
 
@@ -382,7 +382,7 @@ func _build_hud() -> void:
 func _on_hud_choice(index: int) -> void:
 	_hud_layouts[_hud_index] = _hud_editor.layout()
 	_hud_index = index
-	_hud_editor.edit(_hud_layouts[index], _orqwa.profile().get("units", "metric") == "imperial")
+	_hud_editor.edit(_hud_layouts[index], _imperial())
 
 
 func _save_hud() -> void:
@@ -397,7 +397,14 @@ func _save_profile(fields: Dictionary) -> void:
 	var profile: Dictionary = _orqwa.profile()
 	for key: String in fields:
 		profile[key] = fields[key]
-	_orqwa.save_profile(profile.get("id", ""), profile)
+	var id: String = profile.get("id", "")
+	_orqwa.save_profile(id, profile)
+
+
+## Miles and feet, as the profile's own word says; the HUD's numbers follow it (R51).
+func _imperial() -> bool:
+	var units: String = _orqwa.profile().get("units", "metric")
+	return units == "imperial"
 
 
 ## The app's own window, not this sheet's dialog (R78).
