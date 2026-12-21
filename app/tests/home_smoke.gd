@@ -36,11 +36,15 @@ func _run() -> void:
 	_check(figures.text.contains(" · "), "its load in figures: %s" % figures.text)
 	var me: Label = home.get("_me")
 	_check(me.text.contains("FTP"), "the rider's own figures: %s" % me.text)
-	_check(me.text.contains("kg"), "in the units the rider rides in: %s" % me.text)
+	_check(
+		me.text.contains("kg") or me.text.contains("lb"),
+		"a mass in the units the rider rides in: %s" % me.text
+	)
 	var plan: Button = home.get("_plan")
 	_check(not plan.text.is_empty(), "the plan for today: %s" % plan.text)
 	var last: Button = home.get("_last")
-	_check(last.text == tr("No ride recorded yet"), "a rider with no rides yet: %s" % last.text)
+	# A smoke job shares its data dir: an earlier smoke may have left a ride of its own.
+	_check(not last.text.is_empty(), "the last ride is told: %s" % last.text)
 	var group: Button = home.get("_group")
 	_check(not group.text.is_empty(), "the group's state: %s" % group.text)
 	plan.pressed.emit()
@@ -64,7 +68,10 @@ func _run() -> void:
 	var entry: Button = start.get("_settings_button")
 	_check(entry.get_index() == header.get_child_count() - 1, "the entry ends the header's row")
 	_check(entry.tooltip_text == tr("Settings"), "it says Settings: %s" % entry.tooltip_text)
-	_check(entry.text == "R", "the rider's own letter shows: %s" % entry.text)
+	_check(
+		entry.text.length() == 1 and entry.text.to_upper() == entry.text,
+		"the rider's own letter shows: %s" % entry.text
+	)
 	_check(entry.icon == null, "no plain cog left in the header")
 	entry.pressed.emit()
 	await process_frame

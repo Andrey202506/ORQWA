@@ -110,6 +110,7 @@ func _run() -> void:
 	settings._back.pressed.emit()
 	await create_timer(0.4).timeout
 	_check(not settings.visible, "and the way back to the ride closes them")
+	_check(orqwa.is_paused(), "the ride stays paused, as from the bar's cog (R342)")
 	# The compact overlay leaves no controls on screen.
 	ride.set_overlay(true)
 	await process_frame
@@ -119,7 +120,6 @@ func _run() -> void:
 	await process_frame
 	_check(not hotspot.awake, "and the corner wakes by the pointer, not by the overlay")
 	_check(not hotspot.frozen, "and lets it wake again when the ride is whole")
-	_check(not orqwa.is_paused(), "the overlay left the ride going")
 	orqwa.finish_ride()
 	main.free()
 	if not _failed:
