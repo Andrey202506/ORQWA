@@ -2303,6 +2303,10 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
+#: app/ui/home_tab.gd
+msgid "Hours ridden in each week"
+msgstr ""
+
 #: app/ui/profile_form.gd
 msgid "How ORQWA tells you of climbs topped, milestones and records during the ride"
 msgstr ""

@@ -18,6 +18,7 @@ const SHOWN_RIDES: int = 4
 
 var _goal: Label = Label.new()
 var _figures: Label = Label.new()
+var _bars: WeeklyBars = WeeklyBars.new()
 var _me: Label = Label.new()
 var _plan: Button = Button.new()
 var _last: Button = Button.new()
@@ -44,6 +45,12 @@ func _init() -> void:
 	rows.add_child(_figures)
 	promo.add_child(rows)
 	add_child(promo)
+	# The weeks behind this one, in the same panel the analysis page draws its weeks with (R64).
+	var progress: PanelContainer = ZwiftStyle.card()
+	_bars.custom_minimum_size = Vector2(0, 120)
+	_bars.tooltip_text = tr("Hours ridden in each week")
+	progress.add_child(_bars)
+	add_child(progress)
 	add_child(ZwiftStyle.section(tr("You")))
 	var me: PanelContainer = ZwiftStyle.card()
 	_me.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -105,6 +112,7 @@ func refresh() -> void:
 	if _goal.text.is_empty() or (rides == 0 and planned == 0):
 		_goal.text = tr("Rides this week: %d") % rides
 	_figures.text = _week_figures(distance, seconds, climbing)
+	_fill_weeks(bias)
 	_me.text = _me_line(profile)
 	_plan.text = _plan_line()
 	_last.text = _last_line()
@@ -120,6 +128,24 @@ func _week_figures(distance: float, seconds: float, climbing: float) -> String:
 	parts.append(UiTheme.duration(seconds))
 	parts.append(MomentLines.distance(climbing, _imperial) + " " + tr("climbing"))
 	return " · ".join(parts)
+
+
+## The last twelve weeks, one bar of ridden time each, as the analysis page draws them (R64).
+func _fill_weeks(bias: int) -> void:
+	var weeks: Array = _orqwa.weekly(84, bias)
+	var starts: PackedInt64Array = PackedInt64Array()
+	var stacks: Array[PackedFloat64Array] = []
+	for week: Dictionary in weeks:
+		var start: int = week.get("start_unix_s", 0)
+		var time: float = week.get("time_s", 0.0)
+		starts.append(start)
+		stacks.append(PackedFloat64Array([time]))
+	_bars.set_weeks(starts, stacks, [ZwiftStyle.BLUE], PackedStringArray(), _hours)
+
+
+## The axis and the readout of the week's bars: hours and minutes in the rider's units.
+func _hours(value: float) -> String:
+	return UiTheme.duration(value)
 
 
 ## The rider's own figures, the ones every workout is built on.

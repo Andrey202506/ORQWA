@@ -4091,3 +4091,6 @@ msgstr "Höhenmeter"
 
 msgid "Recent rides"
 msgstr "Letzte Fahrten"
+
+msgid "Hours ridden in each week"
+msgstr "Stunden pro Woche"
