@@ -142,9 +142,17 @@ static func build() -> Theme:
 ## The font file at `path`, the engine's own when it is not there (a build that has not imported
 ## its assets yet), so a window still opens and says what it holds.
 static func font_file(path: String) -> Font:
-	var resource: Resource = ResourceLoader.load(path)
-	var loaded: Font = resource as Font
-	return loaded if loaded != null else ThemeDB.fallback_font
+	if ResourceLoader.exists(path):
+		var loaded: Font = ResourceLoader.load(path) as Font
+		if loaded != null:
+			return loaded
+	# A build exported without importing its assets carries the raw file and not the imported
+	# face: the engine reads such a font itself (`load_dynamic_font`), and only when that fails
+	# as well does the window wear the engine's own face (R345).
+	var raw: FontFile = FontFile.new()
+	if raw.load_dynamic_font(path) == OK:
+		return raw
+	return ThemeDB.fallback_font
 
 
 ## A group's caption: small, bold, upper case, with a rule under it, as the mock's sections are.
