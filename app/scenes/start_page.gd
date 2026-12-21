@@ -164,7 +164,11 @@ func _ready() -> void:
 	(%Header as HBoxContainer).add_child(gap)
 	_tab_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tab_bar.size_flags_vertical = Control.SIZE_SHRINK_END
-	_tab_bar.clip_tabs = false
+	# The bar clips its tabs: a page added to the row - the home's name (R347) - must not ask the
+	# header for more width than the window has. An unclipped bar demands the whole sum of its
+	# tabs, and in a narrow window the header, the bar and the pages fall out of step with each
+	# other: the same page measures a different room for the two riders of a group ride (R342).
+	_tab_bar.clip_tabs = true
 	(%Header as HBoxContainer).add_child(_tab_bar)
 	# The way to the devices, before the way out and the settings, which end the row (R345).
 	_connection_button.icon = UiIcons.texture("link")
