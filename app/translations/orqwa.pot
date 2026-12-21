@@ -4887,6 +4887,10 @@ msgstr ""
 msgid "Weekly"
 msgstr ""
 
+#: app/ui/home_tab.gd
+msgid "Weeks"
+msgstr ""
+
 #: app/scenes/profile_tab.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
 msgid "Weight"
 msgstr ""

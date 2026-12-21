@@ -5341,3 +5341,6 @@ msgstr "Последние заезды"
 
 msgid "Hours ridden in each week"
 msgstr "Часы по неделям"
+
+msgid "Weeks"
+msgstr "Недели"
