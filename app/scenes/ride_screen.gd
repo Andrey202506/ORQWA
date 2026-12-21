@@ -55,6 +55,11 @@ var _toast_left: float = 0.0
 var _moment_card: MomentCard = MomentCard.new()
 ## Simulated rides (fake trainer): speed, jumps on map and profile, free camera (#53).
 var _bar: RideBar = RideBar.new()
+## The corner's way into the ride's menu, its effort and its camera, awake while the pointer
+## moves and gone a few seconds after it rests (R346).
+var _hotspot: RideMenuHotspot = RideMenuHotspot.new()
+## The devices, opened from the ride's menu in the settings' own window (R346).
+var _connection_window: SettingsWindow = null
 var _cameras: RideCameraControls = RideCameraControls.new()
 ## The group ride's window, its offer, the listening card and the chime (R180, R194, #424).
 var _cards: RideGroupCards = RideGroupCards.new()
@@ -219,6 +224,17 @@ func _ready() -> void:
 	_bar.speed_chosen.connect(_set_time_scale)
 	_bar.folded_changed.connect(func(folded: bool) -> void: _orqwa.set_ride_bar_folded(folded))
 	add_child(_bar)
+	# The corner's row sits above the bar, in the same corner, and wakes with the pointer (R346).
+	_hotspot.set_anchors_and_offsets_preset(
+		Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24
+	)
+	_hotspot.grow_horizontal = Control.GROW_DIRECTION_END
+	_hotspot.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hotspot.position.y -= 52.0
+	_hotspot.menu_requested.connect(_toggle_pause)
+	_hotspot.difficulty_stepped.connect(_step_difficulty)
+	_hotspot.camera_requested.connect(_turn_camera)
+	add_child(_hotspot)
 	_cameras.attach(self, _bar, _show_toast)
 	($HudColumn as VBoxContainer).add_child(_assistance)
 	_cards.build(self, _bar, is_overlay)
@@ -235,6 +251,8 @@ func _ready() -> void:
 	_menu.main_menu_requested.connect(_on_menu_main_menu)
 	_menu.quit_without_saving.connect(_on_abort_requested)
 	_menu.app_quit_requested.connect(app_quit_requested.emit)
+	_menu.settings_requested.connect(_open_settings)
+	_menu.connection_requested.connect(_open_connection)
 	add_child(_moment_card)
 	_moment_card.shown.connect(func(_text: String) -> void: _cards.play_chime())
 	add_child(_overlay_hud)
@@ -404,6 +422,8 @@ func set_overlay(on: bool) -> void:
 		for control: Control in _hidden_by_overlay:
 			control.show()
 		_hidden_by_overlay.clear()
+		# The corner's row keeps to its own rule: asleep until the pointer moves (R346).
+		_hotspot.awake = false
 	_show_assistance(_orqwa.ride_state())
 
 
@@ -435,6 +455,23 @@ func _open_settings() -> void:
 	_settings_dialog.edit(_options, _orqwa.hud_layout(not _workout.is_empty()), _imperial, world)
 
 
+## The devices, in the settings' own window: the ride's menu asks, and the rider's trainer and
+## sensors are paired without leaving the ride (R346). The workouts are the start page's, so
+## that sheet stays out of the window here.
+func _open_connection() -> void:
+	if _connection_window == null:
+		_connection_window = SettingsWindow.new()
+		add_child(_connection_window)
+		_connection_window.bind(_orqwa)
+		_connection_window.show_workouts(false)
+	_connection_window.open(SettingsWindow.Sheet.CONNECTION)
+
+
+## The view turns to its next camera, as the keyboard's C does: chase, first person, drone.
+func _turn_camera() -> void:
+	_show_toast(tr("Camera: %s") % tr(_world.cycle_camera()))
+
+
 func _on_options_changed(options: Dictionary) -> void:
 	for key: String in ["workout", "on_course"]:
 		if _options.has(key):
@@ -444,6 +481,7 @@ func _on_options_changed(options: Dictionary) -> void:
 	var difficulty: float = options["difficulty"]
 	var flat_descents: bool = options["flat_descents"]
 	_orqwa.adjust_ride(difficulty, flat_descents)
+	_hotspot.show_level(difficulty)
 	var video_sound: bool = options.get("video_sound", true)
 	_orqwa.set_video_sound(video_sound)
 	_apply_sound_options(options)
@@ -758,6 +796,7 @@ func _step_difficulty(step: int) -> void:
 	if difficulty < 0.0:
 		return
 	_options["difficulty"] = difficulty
+	_hotspot.show_level(difficulty)
 	_show_toast(tr("Trainer difficulty: %d %%") % roundi(difficulty))
 
 

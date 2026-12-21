@@ -108,6 +108,12 @@ func release() -> void:
 	_workouts.detach()
 
 
+## The Workouts sheet is the start page's tab, borrowed while the window is open: a window
+## opened from a ride has no tab to borrow, so the sheet is put out of the tabs (R346).
+func show_workouts(show: bool) -> void:
+	_tabs.set_tab_visible(Sheet.WORKOUTS, show)
+
+
 ## Opens the window on its Workouts sheet, the way the header's button does.
 func open_workouts() -> void:
 	open(Sheet.WORKOUTS)

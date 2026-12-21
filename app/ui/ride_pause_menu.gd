@@ -21,11 +21,19 @@ signal quit_without_saving
 ## The rider wants to leave the app: the root screen asks about the ride, as closing the
 ## window does — quit and save, quit without saving, or stay.
 signal app_quit_requested
+## The ride's own settings were asked for: camera, difficulty, weather, the screen's numbers
+## (R346), the way the bar's cog has always opened them.
+signal settings_requested
+## The devices were asked for: the window opens on its Connection sheet, where the trainer and
+## the sensors are paired (R346).
+signal connection_requested
 
 var _finish: Button = Button.new()
 var _home: Button = Button.new()
 var _app_exit: Button = Button.new()
 var _quit: Button = Button.new()
+var _settings: Button = Button.new()
+var _connection: Button = Button.new()
 ## The footer's Cancel is the menu's "Resume": Esc, Enter, Space and a click all go back to
 ## the ride, and the dialog focuses it as it opens.
 var _resume: Button = Button.new()
@@ -66,8 +74,10 @@ func _build_actions() -> void:
 	)
 	# Leaving for the start page finishes the ride the same way and saves it: a rider walking
 	# away from a ride means one that is over, and History is where they expect to find it.
-	# The ride that records nothing still goes home (see `RideScreen._go_home`).
-	_home.text = tr("Main menu")
+	# The ride that records nothing still goes home (see `RideScreen._go_home`). The market's
+	# menu names this SAVE, and the rider asked for the same word (R346).
+	_home.text = tr("Save")
+	_home.tooltip_text = tr("The ride is recorded, and the start page opens")
 	UiTheme.navigation_button(_home)
 	_home.pressed.connect(
 		func() -> void:
@@ -86,7 +96,23 @@ func _build_actions() -> void:
 	_quit.text = tr("Quit without saving")
 	UiTheme.danger_button(_quit)
 	_quit.pressed.connect(_ask_quit)
-	for button: Button in [_finish, _home, _app_exit, _quit]:
+	_settings.text = tr("Ride settings")
+	_settings.tooltip_text = tr("Camera, difficulty, weather, HUD")
+	UiTheme.navigation_button(_settings)
+	_settings.pressed.connect(
+		func() -> void:
+			hide()
+			settings_requested.emit()
+	)
+	_connection.text = tr("Connection")
+	_connection.tooltip_text = tr("The trainer and the sensors: five slots and a scan")
+	UiTheme.navigation_button(_connection)
+	_connection.pressed.connect(
+		func() -> void:
+			hide()
+			connection_requested.emit()
+	)
+	for button: Button in [_finish, _home, _quit, _settings, _connection, _app_exit]:
 		button.custom_minimum_size.y = 48.0
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		actions.add_child(button)

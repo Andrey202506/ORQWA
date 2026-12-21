@@ -815,11 +815,15 @@ msgstr ""
 msgid "Camera round to the right (Shift + →); in first person, look left"
 msgstr ""
 
+#: app/ui/ride_pause_menu.gd
+msgid "Camera, difficulty, weather, HUD"
+msgstr ""
+
 #: app/ui/ride_bar.gd
 msgid "Camera, difficulty, weather, HUD; finish or abort (keyboard: S)"
 msgstr ""
 
-#: app/scenes/ride_camera_controls.gd
+#: app/scenes/ride_camera_controls.gd app/scenes/ride_screen.gd
 msgid "Camera: %s"
 msgstr ""
 
@@ -1111,7 +1115,7 @@ msgstr ""
 msgid "Connecting…"
 msgstr ""
 
-#: app/scenes/start_page.gd app/ui/settings_window.gd
+#: app/scenes/start_page.gd app/ui/ride_pause_menu.gd app/ui/settings_window.gd
 msgid "Connection"
 msgstr ""
 
@@ -1637,6 +1641,10 @@ msgstr ""
 
 #: app/scenes/button_dialog.gd
 msgid "Each press shifts, changes the view, controls music or the workout, or does nothing."
+msgstr ""
+
+#: app/ui/ride_menu_hotspot.gd
+msgid "Easier: the trainer pushes less (E)"
 msgstr ""
 
 #: app/ui/profile_form.gd
@@ -2171,6 +2179,10 @@ msgstr ""
 msgid "Hard effort"
 msgstr ""
 
+#: app/ui/ride_menu_hotspot.gd
+msgid "Harder: the trainer pushes more (H)"
+msgstr ""
+
 #: app/ui/group_notices.gd
 msgid "Has left the group."
 msgstr ""
@@ -2591,10 +2603,6 @@ msgstr ""
 msgid "MSAA 4×"
 msgstr ""
 
-#: app/ui/ride_pause_menu.gd
-msgid "Main menu"
-msgstr ""
-
 #: app/ui/profile_form.gd app/ui/rider_sheet.gd
 msgid "Male"
 msgstr ""
@@ -2641,6 +2649,10 @@ msgstr ""
 
 #: app/ui/graphics_settings.gd
 msgid "Medium"
+msgstr ""
+
+#: app/ui/ride_menu_hotspot.gd
+msgid "Menu"
 msgstr ""
 
 #: app/ui/workout_editor.gd
@@ -3555,7 +3567,7 @@ msgstr ""
 msgid "Ride screen"
 msgstr ""
 
-#: app/scenes/ride_settings_dialog.gd
+#: app/scenes/ride_settings_dialog.gd app/ui/ride_pause_menu.gd
 msgid "Ride settings"
 msgstr ""
 
@@ -3739,7 +3751,7 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
-#: app/scenes/course_edit_dialog.gd app/scenes/profile_dialog.gd app/ui/segment_list.gd app/ui/workout_editor.gd
+#: app/scenes/course_edit_dialog.gd app/scenes/profile_dialog.gd app/ui/ride_pause_menu.gd app/ui/segment_list.gd app/ui/workout_editor.gd
 msgid "Save"
 msgstr ""
 
@@ -4283,6 +4295,10 @@ msgstr ""
 msgid "The ride is paused: the clock, the video and the trainer wait."
 msgstr ""
 
+#: app/ui/ride_pause_menu.gd
+msgid "The ride is recorded, and the start page opens"
+msgstr ""
+
 #: core/orqwa-app/src/failure.rs
 msgid "The ride is saved, but its segment times could not be saved to %s."
 msgstr ""
@@ -4329,6 +4345,10 @@ msgstr ""
 
 #: app/ui/profile_form.gd app/ui/rider_sheet.gd
 msgid "The surface your rides roll on. A course can set its own for the ride."
+msgstr ""
+
+#: app/ui/ride_pause_menu.gd
+msgid "The trainer and the sensors: five slots and a scan"
 msgstr ""
 
 #: app/scenes/start_page.gd
@@ -4525,6 +4545,10 @@ msgstr ""
 
 #: app/ui/course_settings.gd
 msgid "Turn map detail off?"
+msgstr ""
+
+#: app/ui/ride_menu_hotspot.gd
+msgid "Turn the view to the next camera (C)"
 msgstr ""
 
 #: app/scenes/group_rides_tab.gd app/ui/ride_bar.gd

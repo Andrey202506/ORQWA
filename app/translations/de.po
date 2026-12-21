@@ -3734,8 +3734,6 @@ msgid "Gravel bike"
 msgstr "Gravelbike"
 msgid "How you sit: the frontal area you show to the wind"
 msgstr "Wie du sitzt: die Stirnfläche, die du dem Wind bietest"
-msgid "Main menu"
-msgstr "Hauptmenü"
 msgid "Mountain bike"
 msgstr "Mountainbike"
 msgid "On the drops"
@@ -4027,3 +4025,24 @@ msgstr "Dein Alter in Jahren; es steigt zu jedem Jahreswechsel. 0 heisst nicht a
 #: app/ui/rider_sheet.gd
 msgid "Your height; 0 means not set"
 msgstr "Deine Körpergröße; 0 heisst nicht angegeben"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Easier: the trainer pushes less (E)"
+msgstr "Leichter: der Trainer schiebt weniger (E)"
+
+msgid "Harder: the trainer pushes more (H)"
+msgstr "Schwerer: der Trainer schiebt mehr (H)"
+
+msgid "Turn the view to the next camera (C)"
+msgstr "Die Ansicht in die nächste Kamera drehen (C)"
+
+msgid "The ride is recorded, and the start page opens"
+msgstr "Die Fahrt wird gespeichert, die Startseite öffnet sich"
+
+msgid "The trainer and the sensors: five slots and a scan"
+msgstr "Trainer und Sensoren: fünf Plätze und ein Scan"
+
+msgid "Camera, difficulty, weather, HUD"
+msgstr "Kamera, Trainer-Schwierigkeit, Wetter, HUD"

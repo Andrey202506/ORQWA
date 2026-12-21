@@ -2494,8 +2494,6 @@ msgid "MSAA 4×"
 msgstr "MSAA 4×"
 
 #: app/ui/ride_pause_menu.gd
-msgid "Main menu"
-msgstr "Главное меню"
 
 #: app/ui/profile_form.gd
 msgid "Male"
@@ -5274,3 +5272,24 @@ msgstr "Ваш возраст в годах; растёт каждый Новы�
 #: app/ui/rider_sheet.gd
 msgid "Your height; 0 means not set"
 msgstr "Ваш рост; 0 — не задано"
+
+msgid "Menu"
+msgstr "МЕНЮ"
+
+msgid "Easier: the trainer pushes less (E)"
+msgstr "Легче: тренажёр давит слабее (E)"
+
+msgid "Harder: the trainer pushes more (H)"
+msgstr "Тяжелее: тренажёр давит сильнее (H)"
+
+msgid "Turn the view to the next camera (C)"
+msgstr "Повернуть вид к следующей камере (C)"
+
+msgid "The ride is recorded, and the start page opens"
+msgstr "Заезд запишется, и откроется стартовая страница"
+
+msgid "The trainer and the sensors: five slots and a scan"
+msgstr "Тренажёр и датчики: пять слотов и скан"
+
+msgid "Camera, difficulty, weather, HUD"
+msgstr "Камера, сложность тренажёра, погода, HUD"

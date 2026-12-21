@@ -520,6 +520,13 @@ Built in rideable steps:
   and the licences stay in the code, not built in the menu by the rider's choice; a ride offers its
   FTP and maximum heart rate on the summary and writes them only when the rider agrees; the
   trainer difficulty, kept out of the menu, now defaults to 100 %
+- [x] The ride's corner and the ways its menu holds (R346): asleep in the bottom left until the
+  pointer moves, a МЕНЮ button, the trainer's effort between a minus and a plus with the percent
+  it stands at, and the view's turn to the next camera; the menu holds Resume, Finish ride,
+  Save (the market's word where "Main menu" stood: the ride recorded, the start page open), Quit
+  without saving, Ride settings and Connection — the devices in the settings' window, with the
+  workouts sheet left out — and the way out of the app (R344); the compact overlay leaves no
+  controls on screen
 - [x] About names the branch with the commit (R130): a pull request's own branch and last
   commit, not the merge CI builds
 - [x] Each shifter model has its own button assignments (R84): a Di2's channels no longer

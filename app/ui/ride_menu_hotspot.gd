@@ -1,0 +1,118 @@
+class_name RideMenuHotspot
+extends Control
+## The way into a ride's menu, in the bottom left corner, out of the rider's way until the
+## pointer moves (R346): the view stays whole, and the ride's saving, its effort and its camera
+## are one click away whenever the hand comes to rest in the corner. The layer goes away again a
+## few seconds after the pointer stops moving, as the ride's bar folds itself away (#189).
+
+## The ride's menu was asked for: the pause and the menu are one action (R342).
+signal menu_requested
+## The trainer should be asked a step harder (1) or easier (−1) (#139).
+signal difficulty_stepped(step: int)
+## The view should turn to its next camera, as the keyboard's C does.
+signal camera_requested
+
+## The seconds the pointer may keep quiet before the layer goes away.
+const HIDE_SECONDS: float = 5.0
+
+## The row is shown while the pointer has moved of late, and hidden when it has rested.
+var awake: bool = false:
+	set(value):
+		awake = value
+		visible = value
+		if value:
+			_quiet = 0.0
+
+var _row: HBoxContainer = HBoxContainer.new()
+var _menu: Button = Button.new()
+var _easier: Button = Button.new()
+var _level: Label = Label.new()
+var _harder: Button = Button.new()
+var _turn: Button = Button.new()
+var _quiet: float = HIDE_SECONDS
+var _hovered: bool = false
+
+
+func _init() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	custom_minimum_size = Vector2(430, 46)
+	_row.add_theme_constant_override("separation", 8)
+	_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_row)
+	_menu.text = tr("Menu")
+	_menu.focus_mode = Control.FOCUS_NONE
+	_menu.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.BOLD))
+	_menu.add_theme_font_size_override("font_size", 15)
+	_menu.add_theme_color_override("font_color", ZwiftStyle.INK)
+	_menu.add_theme_color_override("font_hover_color", ZwiftStyle.INK)
+	_menu.add_theme_color_override("font_pressed_color", ZwiftStyle.INK)
+	_menu.pressed.connect(menu_requested.emit)
+	_row.add_child(_menu)
+	_easier.text = "−"
+	_easier.tooltip_text = tr("Easier: the trainer pushes less (E)")
+	_easier.pressed.connect(func() -> void: difficulty_stepped.emit(-1))
+	_row.add_child(_easier)
+	_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_level.custom_minimum_size.x = 46
+	_level.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
+	_row.add_child(_level)
+	_harder.text = "+"
+	_harder.tooltip_text = tr("Harder: the trainer pushes more (H)")
+	_harder.pressed.connect(func() -> void: difficulty_stepped.emit(1))
+	_row.add_child(_harder)
+	_turn.icon = UiIcons.texture("camera", RideBar.ICON)
+	_turn.tooltip_text = tr("Turn the view to the next camera (C)")
+	_turn.pressed.connect(camera_requested.emit)
+	_row.add_child(_turn)
+	for button: Button in [_easier, _harder, _turn]:
+		button.focus_mode = Control.FOCUS_NONE
+		button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color(0, 0, 0, 0.45)))
+		button.add_theme_stylebox_override("hover", UiTheme.icon_button(Color(1, 1, 1, 0.16)))
+		button.add_theme_stylebox_override(
+			"pressed", UiTheme.icon_button(Color(UiTheme.ACCENT, 0.85))
+		)
+	_menu.add_theme_stylebox_override("normal", _corner_box())
+	_menu.add_theme_stylebox_override("hover", _corner_box())
+	_menu.add_theme_stylebox_override("pressed", _corner_box())
+	awake = false
+
+
+## The percent the trainer is asked for now, between the two steps of it.
+func show_level(percent: float) -> void:
+	_level.text = "%d %%" % roundi(percent)
+
+
+func _input(event: InputEvent) -> void:
+	# The pointer's motion wakes the layer; resting a while puts it away again.
+	if event is InputEventMouseMotion:
+		awake = true
+
+
+func _process(delta: float) -> void:
+	if not awake:
+		return
+	if _hovered:
+		_quiet = 0.0
+		return
+	_quiet += delta
+	if _quiet >= HIDE_SECONDS:
+		awake = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_MOUSE_ENTER:
+		_hovered = true
+	elif what == NOTIFICATION_MOUSE_EXIT:
+		_hovered = false
+
+
+## The corner's own button: the market's orange, on the dark view it rides over (R345).
+func _corner_box() -> StyleBoxFlat:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = ZwiftStyle.ORANGE
+	box.set_corner_radius_all(6)
+	box.content_margin_left = 14.0
+	box.content_margin_right = 14.0
+	box.content_margin_top = 6.0
+	box.content_margin_bottom = 6.0
+	return box
