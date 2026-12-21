@@ -63,6 +63,9 @@ func _init() -> void:
 	add_theme_constant_override("separation", 14)
 	var columns: ReflowGrid = ReflowGrid.new()
 	columns.max_columns = 2
+	# A cell wide enough to read, and narrow enough for two of them in the smallest window the
+	# layouts are made for (R94): the grid counts its columns from this floor.
+	columns.min_cell_size = Vector2i(360, 180)
 	columns.add_theme_constant_override("h_separation", 40)
 	columns.add_theme_constant_override("v_separation", 20)
 	columns.add_child(_interface_section())

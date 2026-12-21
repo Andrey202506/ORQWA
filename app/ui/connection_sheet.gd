@@ -89,6 +89,9 @@ func _init() -> void:
 	add_theme_constant_override("separation", 14)
 	var slots: ReflowGrid = ReflowGrid.new()
 	slots.max_columns = 3
+	# A card wide enough for a device's name and its state, and narrow enough for three of them
+	# in the smallest window the layouts are made for (R94).
+	slots.min_cell_size = Vector2i(280, 120)
 	slots.add_theme_constant_override("h_separation", 18)
 	slots.add_theme_constant_override("v_separation", 14)
 	for role: String in ROLES:

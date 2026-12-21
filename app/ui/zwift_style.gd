@@ -179,6 +179,10 @@ static func row(caption: String, control: Control, hint: String = "") -> Control
 	label.add_theme_font_override("font", font_file(SEMIBOLD))
 	label.add_theme_font_size_override("font_size", 13)
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# The caption wraps, so its words never set the floor under the window's width (R94): a long
+	# German name of a setting takes a second line rather than asking for a wider window.
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_child(label)
 	if not hint.is_empty():
 		var note: Label = hint_label(hint)
