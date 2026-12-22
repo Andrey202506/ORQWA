@@ -161,6 +161,10 @@ func _screen_section() -> Control:
 	_quality_note.add_theme_color_override("font_color", ZwiftStyle.MUTED)
 	_quality_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	block.add_child(ZwiftStyle.row(tr("Quality"), _quality, tr("From the next ride")))
+	# The note of the preset is the row's own word: what the chosen quality asks of the computer,
+	# and that it comes in from the next ride. It was made, kept up to date and never shown: a
+	# control that is not put in the tree draws nothing (R345).
+	block.add_child(_quality_note)
 	# Long numbers and names read alike in every language: never translate them.
 	_resolution.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_resolution.item_selected.connect(_apply_resolution)
