@@ -5275,6 +5275,10 @@ msgstr ""
 msgid "right %d %%"
 msgstr ""
 
+#: core/orqwa-devices/src/handle.rs
+msgid "the trainer did not answer. Check it is not connected to another program or phone, and press Search"
+msgstr ""
+
 #: app/translations/extra-msgids.txt
 msgid "tiles"
 msgstr ""

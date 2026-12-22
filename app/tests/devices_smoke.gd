@@ -410,6 +410,22 @@ func _trainer_of_the_core() -> void:
 	_check(window.connect_selected(), "the sheet lets a ride go to the core's trainer")
 	_check(orqwa.trainer_connected(), "the core's trainer stands untouched")
 	_check(window.state_of("trainer") == "", "the slot tells no tale it was not part of")
+	# A first connection of a trainer that answered nothing to what its advertisement promised
+	# (22.12, п. 1): the core's words are the rider's, read in their own language, and they say
+	# what to do about it.
+	const SILENT: String = (
+		"the trainer did not answer. Check it is not connected to another program or phone, "
+		+ "and press Search"
+	)
+	var sheet: ConnectionSheet = window.get("_connection")
+	sheet._show_state("trainer", "failed", SILENT)
+	var labels: Dictionary = sheet.get("_state_labels")
+	var line: Label = labels["trainer"]
+	_check(sheet.state_of("trainer") == "failed", "the silent trainer is told to have failed")
+	_check(
+		line.text == tr("Failed") + ": " + tr(SILENT),
+		"and the row says what the rider can do: %s" % line.text
+	)
 	window.free()
 	orqwa.free()
 

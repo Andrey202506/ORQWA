@@ -47,6 +47,16 @@ pub enum DeviceError {
     /// The device lacks a service the driver needs, by its full UUID.
     #[error("device lacks service {0}")]
     MissingService(&'static str),
+    /// The trainer promised a service in its advertisement and answered nothing when asked for
+    /// its characteristics: the system stack's cache of the device came back empty, and every
+    /// later read on the same view of it stays empty (22.12, п. 1, a KICKR that works over FTMS).
+    /// The words are the rider's: the devices sheet translates them.
+    // i18n-begin
+    #[error(
+        "the trainer did not answer. Check it is not connected to another program or phone, and press Search"
+    )]
+    // i18n-end
+    TrainerSilent,
     /// The device could not be found again after it dropped, e.g. out of reach.
     #[error("device not found")]
     NotFound,

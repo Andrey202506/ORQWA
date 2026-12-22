@@ -5153,6 +5153,10 @@ msgstr "Нет тренажёра"
 msgid "No trainer connected. Pair one in the Connection settings."
 msgstr "Тренажёр не подключён. Подключите его в разделе «Устройства»."
 
+#: core/orqwa-devices/src/handle.rs
+msgid "the trainer did not answer. Check it is not connected to another program or phone, and press Search"
+msgstr "Тренажёр не ответил. Проверь, не подключён ли он к другой программе или телефону, и нажми „Поиск“"
+
 #: app/ui/rider_sheet.gd
 msgid "Optional, for calories from heart rate. Separate from the rider on the bike."
 msgstr "По желанию, для калорий по пульсу. Не связано с аватаром."

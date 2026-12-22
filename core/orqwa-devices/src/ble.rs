@@ -33,6 +33,10 @@ use crate::zwift_click_v2::{self, Answer, Side};
 const RECONNECT_DELAY: Duration = Duration::from_secs(2);
 /// How long a reconnect scans for a device the system no longer knows.
 const RECONNECT_SCAN: Duration = Duration::from_secs(5);
+/// How many times in a row a trainer that answered nothing to what its advertisement promised is
+/// asked again, from a fresh view of the system's adapter, before the rider is left the word to
+/// press Search (22.12, п. 1).
+const MAX_SILENT_TRIES: u8 = 3;
 /// How long connecting and setting up may take before the attempt starts over.
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(30);
 /// A battery that does not answer in this time stays unknown rather than holding up the
@@ -65,6 +69,10 @@ pub struct DiscoveredDevice {
     pub model: Option<ControllerModel>,
     /// Signal strength in dBm at discovery, if known.
     pub rssi: Option<i16>,
+    /// The services the device named in its advertisement, by their full UUID: what it promised
+    /// to be. A trainer that promised FTMS and shows no FTMS characteristics after connecting
+    /// answered nothing, and the difference is only visible from the advertisement (22.12, п. 1).
+    pub advertised: Vec<String>,
     peripheral: Peripheral,
     /// Which of a Click v2's pods it is.
     side: Option<Side>,
@@ -164,6 +172,11 @@ impl Bluetooth {
                 kind,
                 model,
                 rssi: properties.rssi,
+                advertised: properties
+                    .services
+                    .iter()
+                    .map(ToString::to_string)
+                    .collect(),
                 peripheral,
                 side,
                 partner: None,
@@ -186,6 +199,7 @@ impl Bluetooth {
                 device,
                 channels,
                 last_control: None,
+                silent: 0,
                 resistance_range: ResistanceRange::default(),
                 trainer: Box::new(ResistanceRange::default()),
                 tacx_controls: tacx::Controls::default(),
@@ -281,6 +295,8 @@ struct Driver {
     device: DiscoveredDevice,
     channels: DriverChannels,
     last_control: Option<TrainerControl>,
+    /// How many times in a row the trainer answered nothing to what it promised (22.12, п. 1).
+    silent: u8,
     resistance_range: ResistanceRange,
     trainer: Box<dyn TrainerDriver>,
     tacx_controls: tacx::Controls,
@@ -327,6 +343,22 @@ impl Driver {
                 }
                 Err(error) => {
                     warn!(device = %self.device.name, %error, "connection failed");
+                    if matches!(error, DeviceError::TrainerSilent) {
+                        // The system stack kept an empty cache of the device: a fresh view of the
+                        // adapter drops it, and the trainer is looked for again by its identifier
+                        // after the delay. Three asks, and then the handle stops: the rider's
+                        // Search starts everything from scratch (22.12, п. 1).
+                        self.silent += 1;
+                        if self.silent >= MAX_SILENT_TRIES {
+                            let _ = self
+                                .channels
+                                .events
+                                .send(DeviceEvent::Failed(error.to_string()))
+                                .await;
+                            break;
+                        }
+                        self.renew_adapter().await;
+                    }
                     Some(error.to_string())
                 }
             };
@@ -388,6 +420,23 @@ impl Driver {
             }
         }
         Ok(())
+    }
+
+    /// A fresh view of the system's adapter: the stack's cache of the device - the empty list of
+    /// characteristics a failed read left behind - goes with the old view of it, so the next
+    /// lookup of the device by its identifier gives an object that will read its services
+    /// again (22.12, п. 1). Where the stack offers no adapter, the old view is kept.
+    async fn renew_adapter(&mut self) {
+        let renewed = async {
+            let manager = Manager::new().await?;
+            let adapters = manager.adapters().await?;
+            adapters.into_iter().next().ok_or(DeviceError::NoAdapter)
+        }
+        .await;
+        match renewed {
+            Ok(adapter) => self.adapter = adapter,
+            Err(error) => warn!(device = %self.device.name, %error, "adapter not renewed"),
+        }
     }
 
     /// One connection, from connecting until it drops or the handle goes away; a Click v2's
@@ -705,13 +754,21 @@ impl Driver {
         &mut self,
         peripheral: &Peripheral,
     ) -> Result<Characteristic, DeviceError> {
-        // Prefer FTMS on firmware offering both, just as discovery does.
-        if !peripheral
-            .characteristics()
+        // Prefer FTMS on firmware offering both, just as discovery does. What the device promised
+        // in its advertisement tells a trainer that answered nothing - the system stack's cache of
+        // its characteristics came back empty - from a Tacx tunnel, which has no FTMS to promise
+        // (22.12, п. 1).
+        let characteristics = peripheral.characteristics();
+        let has_ftms = characteristics
             .iter()
-            .any(|c| c.service_uuid == uuid_from_u16(ftms::SERVICE))
-        {
-            let characteristics = peripheral.characteristics();
+            .any(|c| c.service_uuid == uuid_from_u16(ftms::SERVICE));
+        let has_tacx = characteristics
+            .iter()
+            .any(|c| c.service_uuid.to_string() == tacx::SERVICE);
+        if trainer_path(&self.device.advertised, has_ftms, has_tacx) == TrainerPath::Silent {
+            return Err(DeviceError::TrainerSilent);
+        }
+        if !has_ftms {
             let find = |uuid: &str| {
                 characteristics
                     .iter()
@@ -911,6 +968,40 @@ fn is_trainer(properties: &PeripheralProperties) -> bool {
     })
 }
 
+/// What the trainer's driver should ride on: the advertisement says what the device promised,
+/// the characteristics say what it showed after connecting (22.12, п. 1).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum TrainerPath {
+    /// The FTMS service is there: the trainer is driven over it.
+    Ftms,
+    /// The Tacx tunnel, and only where the device promised it.
+    Tacx,
+    /// The device promised a service and showed none of its characteristics: it answered
+    /// nothing. The system stack's cache of the device is empty then and stays so on the same
+    /// view of it, so a fresh view is what is worth asking (22.12, п. 1).
+    Silent,
+}
+
+/// The rule of the three above, kept apart from the connecting code so that it can be read and
+/// checked on its own: FTMS is ridden where its characteristics are there; a device that
+/// promised FTMS and shows none answered nothing; the Tacx tunnel is ridden only where it was
+/// promised, and nowhere else.
+fn trainer_path(advertised: &[String], has_ftms: bool, has_tacx: bool) -> TrainerPath {
+    if has_ftms {
+        return TrainerPath::Ftms;
+    }
+    if advertised
+        .iter()
+        .any(|service| *service == uuid_from_u16(ftms::SERVICE).to_string())
+    {
+        return TrainerPath::Silent;
+    }
+    if has_tacx && advertised.iter().any(|service| service == tacx::SERVICE) {
+        return TrainerPath::Tacx;
+    }
+    TrainerPath::Silent
+}
+
 /// Looks a device up again by its identifier after it dropped. The Bluetooth stack may have
 /// forgotten the old peripheral (macOS does at once), so connecting it again would fail
 /// forever: ask the system for it by identifier, else scan for it.
@@ -978,6 +1069,37 @@ mod tests {
     use btleplug::api::CharPropFlags;
 
     use super::*;
+
+    #[test]
+    fn a_trainer_that_promised_ftms_and_showed_nothing_answered_nothing() {
+        let ftms = uuid_from_u16(ftms::SERVICE).to_string();
+        // Where FTMS is there, it is ridden: the firmware that offers both is driven on FTMS (R41).
+        assert_eq!(
+            trainer_path(std::slice::from_ref(&ftms), true, false),
+            TrainerPath::Ftms
+        );
+        // The KICKR of the ride on the 22nd: it promises FTMS, the system stack's cache of its
+        // characteristics came back empty, and the old code fell into the Tacx branch and named a
+        // UUID the device never spoke (22.12, п. 1).
+        assert_eq!(
+            trainer_path(std::slice::from_ref(&ftms), false, false),
+            TrainerPath::Silent
+        );
+        // A device that promised FTMS and shows a Tacx tunnel is not driven over the tunnel
+        // either: the promise is what was asked for, and the answer is missing.
+        assert_eq!(
+            trainer_path(&[ftms.clone(), tacx::SERVICE.to_owned()], false, true),
+            TrainerPath::Silent
+        );
+        // The Tacx tunnel, promised and shown, is ridden.
+        assert_eq!(
+            trainer_path(&[tacx::SERVICE.to_owned()], false, true),
+            TrainerPath::Tacx
+        );
+        // Nothing promised, and nothing shown: the same honest word.
+        assert_eq!(trainer_path(&[], false, false), TrainerPath::Silent);
+        assert_eq!(trainer_path(&[], false, true), TrainerPath::Silent);
+    }
 
     #[test]
     fn tacx_is_a_trainer_even_when_it_also_advertises_cycling_power() {

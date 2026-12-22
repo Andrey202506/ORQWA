@@ -1179,13 +1179,12 @@ impl App {
     /// Scans for trainers and heart-rate sensors; reports [`AppEvent::DevicesFound`].
     pub fn scan(&mut self, duration: Duration) {
         let tx = self.jobs_tx.clone();
-        let existing = self.bluetooth.clone();
         self.runtime.spawn(async move {
             let result = async {
-                let bluetooth = match existing {
-                    Some(bluetooth) => bluetooth,
-                    None => Bluetooth::new().await?,
-                };
+                // A search starts from scratch: a fresh view of the system's adapter, so a
+                // device that answered nothing to its promises is looked for while the stack's
+                // cache of it is empty, as the rider's word asks (22.12, п. 1).
+                let bluetooth = Bluetooth::new().await?;
                 let devices = bluetooth.scan(duration).await?;
                 Ok((bluetooth, devices))
             }

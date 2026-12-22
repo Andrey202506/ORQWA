@@ -3906,6 +3906,10 @@ msgstr "Kein Trainer"
 msgid "No trainer connected. Pair one in the Connection settings."
 msgstr "Kein Trainer verbunden — verbinde ihn unter Verbindung."
 
+#: core/orqwa-devices/src/handle.rs
+msgid "the trainer did not answer. Check it is not connected to another program or phone, and press Search"
+msgstr "Der Trainer hat nicht geantwortet. Prüfe, ob er nicht mit einem anderen Programm oder Telefon verbunden ist, und drücke Suche."
+
 #: app/ui/rider_sheet.gd
 msgid "Optional, for calories from heart rate. Separate from the rider on the bike."
 msgstr "Optional, für Kalorien aus der Herzfrequenz. Unabhängig vom Fahrer auf dem Fahrrad."
