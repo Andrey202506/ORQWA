@@ -229,14 +229,22 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 	gear.pressed.emit()
 	await process_frame
 	_check(
-		settings.visible and orqwa.is_paused() and settings._back.text == "Back to ride",
-		"the control bar opens Ride settings on a paused workout"
+		settings.visible and not orqwa.is_paused() and settings._back.text == "Back to ride",
+		"the control bar opens Ride settings on the ride as it runs (R342)"
 	)
 	settings._back.pressed.emit()
 	await process_frame
 	_check(
-		not settings.visible and orqwa.is_paused() and banner.is_visible_in_tree(),
-		"Back to ride keeps the workout paused"
+		not settings.visible and not orqwa.is_paused() and not banner.is_visible_in_tree(),
+		"Back to ride returns to the ride as it ran (R342)"
+	)
+	pause_button.pressed.emit()
+	await process_frame
+	# The bar's button is the pause and the menu in one action (R342): the ride stops and its menu
+	# opens, and the same button, taken again, closes the menu and goes on.
+	_check(
+		orqwa.is_paused() and menu.visible and banner.is_visible_in_tree(),
+		"the bar's button pauses the ride and opens its menu (R342)"
 	)
 	pause_button.pressed.emit()
 	_check(not orqwa.is_paused() and not banner.visible, "the control bar still resumes a ride")
@@ -246,6 +254,7 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 	key.keycode = KEY_P
 	key.pressed = true
 	root.push_input(key)
+	await process_frame
 	_check(orqwa.is_paused() and banner.visible, "P pauses with the bar folded")
 	bar.folded = was_folded
 	ride.set_overlay(true)
