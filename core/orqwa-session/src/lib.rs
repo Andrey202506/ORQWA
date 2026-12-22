@@ -21,7 +21,8 @@ use orqwa_domain::shifting::Shift;
 use orqwa_domain::telemetry::{CadenceSource, Telemetry, TrainerControl};
 use orqwa_domain::units::{GradePercent, Meters, MetersPerSecond, Percent, Rpm, Watts};
 use orqwa_physics::{
-    DescentMode, GEARS, GroupEffect, Motion, RiderSetup, VirtualGears, trainer_grade,
+    DescentMode, GEARS, GroupEffect, Motion, RiderSetup, TRAINER_SCALE_MAX, TRAINER_SCALE_MIN,
+    VirtualGears, trainer_grade,
 };
 use orqwa_routes::{Route, RoutePosition};
 use workout::{Workout, WorkoutControl, WorkoutState};
@@ -330,10 +331,14 @@ impl Ride {
     }
 
     /// Makes the trainer difficulty `steps` steps harder (easier if negative) during the ride,
-    /// from 0 to 100 %, and returns it; the trainer gets the new gradient on the next tick.
+    /// between the rider's floor of 50 % and the ceiling of 150 % (22.12, п. 7), and returns it;
+    /// the trainer gets the new gradient on the next tick.
     pub fn step_difficulty(&mut self, steps: i32) -> Percent {
         let difficulty = self.config.difficulty.0 + f64::from(steps) * DIFFICULTY_STEP;
-        self.adjust(Percent(difficulty.clamp(0.0, 100.0)), self.config.descent);
+        self.adjust(
+            Percent(difficulty.clamp(TRAINER_SCALE_MIN, TRAINER_SCALE_MAX)),
+            self.config.descent,
+        );
         self.config.difficulty
     }
 
@@ -936,8 +941,15 @@ mod tests {
 
         let first = controls.first().map(grade_of).unwrap();
         assert!((first - 4.8).abs() < 0.3, "at once: {controls:?}");
-        assert_eq!(ride.step_difficulty(10), Percent(100.0));
-        assert_eq!(ride.step_difficulty(-20), Percent(0.0));
+        assert_eq!(ride.step_difficulty(10), Percent(150.0));
+        // Above the full effort only the climbs grow: the 8 % road hears 12 % at 150 % (22.12,
+        // п. 7), and the buttons stop at the scale's edges - the floor is 50 %, not the flat.
+        let climbed = pedal(&mut ride, 300.0, 1).first().map(grade_of).unwrap();
+        assert!(
+            (climbed - 12.0).abs() < 0.3,
+            "the amplified climb: {climbed}"
+        );
+        assert_eq!(ride.step_difficulty(-20), Percent(50.0));
     }
 
     #[test]

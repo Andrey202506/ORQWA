@@ -34,7 +34,10 @@ use orqwa_domain::units::{
     BeatsPerMinute, Kilograms, Meters, MetersPerSecond, Percent, Rpm, Watts,
 };
 use orqwa_domain::workout::{Cue, Intensity, Plan, Step, Target};
-use orqwa_physics::{DescentMode, bike_mass, drag_area, lean_angle, rolling_resistance};
+use orqwa_physics::{
+    DescentMode, TRAINER_SCALE_MAX, TRAINER_SCALE_MIN, bike_mass, drag_area, lean_angle,
+    rolling_resistance,
+};
 use orqwa_routes::{ElevationSource, LocalProjection};
 use orqwa_session::estimate;
 use orqwa_session::workout::{EffortTest, HeartRateHold, RampTest, Workout};
@@ -3571,7 +3574,10 @@ impl OrqwaApp {
             power_zones: Profile::sane_power_zones(&shares(&data, "power_zones_pct")),
             heart_rate_zones: Profile::sane_heart_rate_zones(&heart_rate_shares),
             default_difficulty: Percent(
-                number("default_difficulty_pct", defaults.default_difficulty.0).clamp(0.0, 100.0),
+                // The rider's scale of the effort: 50 % to 150 % (22.12, п. 7); a panel's number
+                // outside it - an old file, a hand-edited one - is taken at the nearest edge.
+                number("default_difficulty_pct", defaults.default_difficulty.0)
+                    .clamp(TRAINER_SCALE_MIN, TRAINER_SCALE_MAX),
             ),
             language: text("language").unwrap_or_default(),
             units: if text("units").is_some_and(|u| u == "imperial") {

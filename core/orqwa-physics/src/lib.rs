@@ -267,11 +267,31 @@ impl DescentMode {
     }
 }
 
+/// The rider's scale of the trainer's effort stands between these two (22.12, п. 7): the
+/// full effort is 100 %, the easiest half of it, the hardest a half again more.
+pub const TRAINER_SCALE_MIN: f64 = 50.0;
+/// The hardest share of the effort the rider may ask for (22.12, п. 7).
+pub const TRAINER_SCALE_MAX: f64 = 150.0;
+/// Above the full effort the amplification of a climb never lifts the trainer's grade past this
+/// slope (22.12, п. 7): the trainer's own slope simulation keeps its room above it, and a road
+/// already steeper - the Twann course has 23 % - goes to the trainer as it stands.
+const TRAINER_GRADE_CAP: f64 = 20.0;
+
 /// The gradient the trainer should simulate: the road gradient scaled by the trainer
-/// difficulty (R14). Virtual speed always uses the unscaled road gradient.
+/// difficulty (R14, 22.12, п. 7). Below the full effort everything is scaled as it has always
+/// been. Above it only climbs grow, and never past the cap: a descent keeps the full effort's
+/// grade, and so does a road steeper than the cap. Virtual speed always uses the unscaled road
+/// gradient.
 #[must_use]
 pub fn trainer_grade(road: GradePercent, difficulty: Percent) -> GradePercent {
-    GradePercent(road.0 * difficulty.0.clamp(0.0, 100.0) / 100.0)
+    let scale = difficulty.0.clamp(TRAINER_SCALE_MIN, TRAINER_SCALE_MAX);
+    if scale > 100.0 {
+        if road.0 > 0.0 && road.0 <= TRAINER_GRADE_CAP {
+            return GradePercent((road.0 * scale / 100.0).min(TRAINER_GRADE_CAP));
+        }
+        return road;
+    }
+    GradePercent(road.0 * scale / 100.0)
 }
 
 /// Number of virtual gears (R9, ADR 0003).
@@ -789,17 +809,51 @@ mod tests {
 
     #[test]
     fn difficulty_scales_trainer_grade() {
+        // Below the full effort everything is scaled as it has always been (R14): the rider's
+        // half of the effort halves the grade, up and down alike.
         assert_eq!(
-            trainer_grade(GradePercent(10.0), Percent(50.0)),
-            GradePercent(5.0)
+            trainer_grade(GradePercent(6.0), Percent(50.0)),
+            GradePercent(3.0)
+        );
+        assert_eq!(
+            trainer_grade(GradePercent(-4.0), Percent(50.0)),
+            GradePercent(-2.0)
+        );
+        assert_eq!(
+            trainer_grade(GradePercent(6.0), Percent(100.0)),
+            GradePercent(6.0)
         );
         assert_eq!(
             trainer_grade(GradePercent(-4.0), Percent(100.0)),
             GradePercent(-4.0)
         );
+        // Above the full effort only the climbs grow: 6 % becomes 9 %, 16 % is stopped by the
+        // cap of +20 %, a road steeper than the cap (the Twann's 23 %) goes as it stands, and a
+        // descent keeps the full effort's grade (22.12, п. 7).
         assert_eq!(
-            trainer_grade(GradePercent(10.0), Percent(150.0)),
-            GradePercent(10.0)
+            trainer_grade(GradePercent(6.0), Percent(150.0)),
+            GradePercent(9.0)
+        );
+        assert_eq!(
+            trainer_grade(GradePercent(16.0), Percent(150.0)),
+            GradePercent(20.0)
+        );
+        assert_eq!(
+            trainer_grade(GradePercent(23.0), Percent(150.0)),
+            GradePercent(23.0)
+        );
+        assert_eq!(
+            trainer_grade(GradePercent(-4.0), Percent(150.0)),
+            GradePercent(-4.0)
+        );
+        // The scale's own edges: a figure under it asks the floor, over it the ceiling.
+        assert_eq!(
+            trainer_grade(GradePercent(6.0), Percent(0.0)),
+            GradePercent(3.0)
+        );
+        assert_eq!(
+            trainer_grade(GradePercent(6.0), Percent(200.0)),
+            GradePercent(9.0)
         );
     }
 

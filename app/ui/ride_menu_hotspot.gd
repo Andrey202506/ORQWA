@@ -14,6 +14,11 @@ signal camera_requested
 
 ## The seconds the pointer may keep quiet before the layer goes away.
 const HIDE_SECONDS: float = 5.0
+## The rider's scale of the trainer's effort (22.12, п. 7): at its edges the step that has
+## nowhere left to go is put away, so the rider does not press at a wall.
+const SCALE_FLOOR: float = 50.0
+## The hardest share of the effort the rider may ask for.
+const SCALE_CEIL: float = 150.0
 
 ## The row is shown while the pointer has moved of late, and hidden when it has rested.
 var awake: bool = false:
@@ -29,6 +34,7 @@ var frozen: bool = false
 
 var _row: HBoxContainer = HBoxContainer.new()
 var _menu: Button = Button.new()
+var _caption: Label = Label.new()
 var _easier: Button = Button.new()
 var _level: Label = Label.new()
 var _harder: Button = Button.new()
@@ -52,6 +58,14 @@ func _init() -> void:
 	_menu.add_theme_color_override("font_pressed_color", UiTheme.ON_ACCENT)
 	_menu.pressed.connect(menu_requested.emit)
 	_row.add_child(_menu)
+	# The word that says what the two steps reach for: on the trainer it is the road's grade
+	# that the rider feels (22.12, п. 7), not the speed and not the power.
+	_caption.text = tr("Trainer grade")
+	_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_caption.add_theme_font_override("font", UiTheme.font_regular())
+	_caption.add_theme_font_size_override("font_size", UiTheme.HINT)
+	_caption.add_theme_color_override("font_color", UiTheme.MUTED)
+	_row.add_child(_caption)
 	_easier.text = "−"
 	_easier.tooltip_text = tr("Easier: the trainer pushes less (E)")
 	_easier.pressed.connect(func() -> void: difficulty_stepped.emit(-1))
@@ -89,9 +103,12 @@ func _init() -> void:
 	awake = false
 
 
-## The percent the trainer is asked for now, between the two steps of it.
+## The percent the trainer is asked for now, between the two steps of it. At the scale's edges
+## the step that cannot go further is put away (22.12, п. 7).
 func show_level(percent: float) -> void:
 	_level.text = "%d %%" % roundi(percent)
+	_easier.disabled = percent <= SCALE_FLOOR
+	_harder.disabled = percent >= SCALE_CEIL
 
 
 func _input(event: InputEvent) -> void:

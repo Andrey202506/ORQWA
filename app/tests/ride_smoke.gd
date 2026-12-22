@@ -371,7 +371,14 @@ func _workout() -> void:
 	_check(is_equal_approx(_orqwa.step_intensity(1), 105.0), "5 % harder")
 	var harder: float = _orqwa.ride_state()["workout"]["intensity_pct"]
 	_check(is_equal_approx(harder, 105.0), "the intensity shows: %s" % harder)
-	_check(_orqwa.step_difficulty(-10) == 0.0, "no easier than flat")
+	_check(
+		_orqwa.step_difficulty(-10) == 50.0,
+		"no easier than the scale's floor of 50 % (22.12, п. 7)"
+	)
+	_check(
+		_orqwa.step_difficulty(20) == 150.0,
+		"no harder than the scale's ceiling of 150 % (22.12, п. 7)"
+	)
 	_check(
 		not _orqwa.start_workout({"kind": "plan", "id": "builtin:none"}, false, false), "unknown"
 	)

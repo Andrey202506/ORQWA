@@ -4274,6 +4274,10 @@ msgstr "Тренажёр"
 msgid "Trainer difficulty"
 msgstr "Сложность тренажёра"
 
+#: app/ui/ride_menu_hotspot.gd
+msgid "Trainer grade"
+msgstr "Уклон на тренажёре"
+
 #: app/scenes/button_dialog.gd
 msgid "Trainer difficulty +10 %"
 msgstr "Сложность тренажёра +10 %"
@@ -5166,8 +5170,8 @@ msgid "Screen size"
 msgstr "Разрешение экрана"
 
 #: app/ui/ride_options.gd
-msgid "Share of the road gradient you feel on the trainer; 100 % feels the climb whole"
-msgstr "Доля уклона, которую вы чувствуете на тренажёре; 100 % — весь подъём"
+msgid "Share of the gradient the trainer asks for: 100 % whole, 50 % half, 150 % climbs up to +20 %"
+msgstr "Доля уклона, которую просит тренажёр: 100 % — весь уклон, 50 % — половина, 150 % — подъёмы растут до +20 %"
 
 #: app/ui/rider_sheet.gd
 msgid "Shifting"

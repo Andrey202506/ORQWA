@@ -64,12 +64,16 @@ func _init() -> void:
 		_camera.add_item(camera_name)
 	for angle_name: String in RideCamera.ANGLES:
 		_camera_angle.add_item(angle_name)
-	_difficulty.min_value = 0.0
-	_difficulty.max_value = 100.0
-	_difficulty.step = 5.0
+	# The rider's scale of the trainer's effort: from the half of the full effort to a half again
+	# more, in steps of ten, with the mark standing at the full effort of 100 % (22.12, п. 7).
+	_difficulty.min_value = 50.0
+	_difficulty.max_value = 150.0
+	_difficulty.step = 10.0
 	_difficulty.value = 100.0
+	_difficulty.tick_count = 10
+	_difficulty.tick_split = 2
 	_difficulty.tooltip_text = tr(
-		"Share of the road gradient you feel on the trainer; 100 % feels the climb whole"
+		"Share of the gradient the trainer asks for: 100 % whole, 50 % half, 150 % climbs up to +20 %"
 	)
 	_flat_descents.text = tr("Ride descents like flat roads")
 	# Wrapped rather than widening the options past a small window (R94).

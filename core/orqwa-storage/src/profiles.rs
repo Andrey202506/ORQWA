@@ -370,7 +370,12 @@ impl ProfileFile {
             },
             power_zones: Profile::sane_power_zones(&shares(&f.power_zones_pct)),
             heart_rate_zones: Profile::sane_heart_rate_zones(&shares(&f.heart_rate_zones_pct)),
-            default_difficulty: Percent(f.default_difficulty_pct.clamp(0.0, 100.0)),
+            // The rider's scale of the trainer's effort runs from 50 % to 150 % (22.12, п. 7;
+            // the edges stand in `orqwa-physics` as `TRAINER_SCALE_MIN` and `TRAINER_SCALE_MAX`).
+            // A file written before the scale, or edited by hand, carries a number outside it:
+            // reading clamps it to the nearest edge and leaves the file as it is - the rider's
+            // own word is never rewritten behind their back.
+            default_difficulty: Percent(f.default_difficulty_pct.clamp(50.0, 150.0)),
         }
     }
 }
@@ -2131,6 +2136,31 @@ mod tests {
         set_active(&data, "anna").unwrap();
 
         assert_eq!(active(&data), Some("anna".to_owned()));
+        std::fs::remove_dir_all(data).unwrap();
+    }
+
+    #[test]
+    fn a_difficulty_outside_the_scale_reads_at_its_nearest_edge() {
+        // The rider's scale of the trainer's effort runs from 50 % to 150 % (22.12, п. 7). Files
+        // written before the scale, and files edited by hand, carry numbers outside it: reading
+        // asks the nearest edge, and the file keeps the rider's own word - reading rewrites
+        // nothing behind the rider's back.
+        let data = temp_dir("difficulty-scale");
+        let easy = Profile {
+            name: "Easy".to_owned(),
+            default_difficulty: Percent(30.0),
+            ..Profile::default()
+        };
+        save(&data, "easy", &easy).unwrap();
+        let text = std::fs::read_to_string(profile_dir(&data, "easy").join(PROFILE_FILE)).unwrap();
+        assert!(
+            text.contains("default_difficulty_pct = 30"),
+            "the file keeps the rider's word: {text}"
+        );
+        assert_eq!(
+            load(&data, "easy").unwrap().default_difficulty,
+            Percent(50.0)
+        );
         std::fs::remove_dir_all(data).unwrap();
     }
 }

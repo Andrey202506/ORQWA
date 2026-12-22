@@ -1905,6 +1905,10 @@ msgstr "Trainer"
 msgid "Trainer difficulty"
 msgstr "Trainer-Schwierigkeit"
 
+#: app/ui/ride_menu_hotspot.gd
+msgid "Trainer grade"
+msgstr "Steigung am Trainer"
+
 msgid "Trainer difficulty +10 %"
 msgstr "Trainer-Schwierigkeit +10 %"
 
@@ -3919,8 +3923,8 @@ msgid "Screen size"
 msgstr "Fenstergröße"
 
 #: app/ui/ride_options.gd
-msgid "Share of the road gradient you feel on the trainer; 100 % feels the climb whole"
-msgstr "Wie stark du die Steigung auf dem Trainer spürst; 100 % spürt den Anstieg ganz"
+msgid "Share of the gradient the trainer asks for: 100 % whole, 50 % half, 150 % climbs up to +20 %"
+msgstr "Wie stark der Trainer die Steigung abfordert: 100 % ganz, 50 % halb, 150 % lässt Anstiege bis +20 % wachsen"
 
 #: app/ui/rider_sheet.gd
 msgid "Shifting"

@@ -36,7 +36,8 @@ var _rider_mass: SpinBox = _spin(30.0, 200.0, 0.5, " kg")
 var _bike_mass: SpinBox = _spin(3.0, 40.0, 0.1, " kg")
 var _ftp: SpinBox = _spin(50.0, 600.0, 1.0, " W")
 var _max_heart_rate: SpinBox = _spin(100.0, 230.0, 1.0, " bpm")
-var _difficulty: SpinBox = _spin(0.0, 100.0, 5.0, " %")
+## The rider's scale of the trainer's effort: 50 % to 150 %, in steps of ten (22.12, п. 7).
+var _difficulty: SpinBox = _spin(50.0, 150.0, 10.0, " %")
 ## Rides a week the rider plans (R124), 0 for none.
 var _rides_per_week: SpinBox = _spin(0.0, 14.0, 1.0, "")
 var _units: OptionButton = OptionButton.new()

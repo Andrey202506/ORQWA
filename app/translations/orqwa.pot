@@ -3916,7 +3916,7 @@ msgid "Shadows"
 msgstr ""
 
 #: app/ui/ride_options.gd
-msgid "Share of the road gradient you feel on the trainer; 100 % feels the climb whole"
+msgid "Share of the gradient the trainer asks for: 100 % whole, 50 % half, 150 % climbs up to +20 %"
 msgstr ""
 
 #: app/ui/group_activity_picker.gd
@@ -4573,6 +4573,10 @@ msgstr ""
 
 #: app/scenes/ride_screen.gd
 msgid "Trainer difficulty: %d %%"
+msgstr ""
+
+#: app/ui/ride_menu_hotspot.gd
+msgid "Trainer grade"
 msgstr ""
 
 #: app/ui/connection_sheet.gd
