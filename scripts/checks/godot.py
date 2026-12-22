@@ -26,6 +26,11 @@ tree_lod building_detail hud course course_loading rider profile analysis upload
 ride_clock picked_file world_file world_pieces authored_detail authored_texture performance
 licence_key
  """.split()
+## The container draws with a software rasterizer (llvmpipe), so the suites that build a 3D world,
+## prepare a scene, or calibrate the graphics need the machine's own time. The number is a clock,
+## never an ask: the checks stay exactly as they are, and a suite that truly hangs is still named
+## as timed out (22.12, записи про Checks).
+SLOW = {"course_loading": 300, "benchmark": 300}
 
 
 def run_check(name, command, marker=None, seconds=180):
@@ -86,10 +91,11 @@ def main():
                 name,
                 [*godot, "--headless", "-s", f"res://tests/{name}_smoke.gd"],
                 f"{name.upper().replace('_', ' ')} SMOKE TEST PASSED",
+                SLOW.get(name, 180),
             )
         )
     for name, seconds, options in (
-        ("authored_reload", 120, ["--rendering-driver", "vulkan", "--resolution", "800x450"]),
+        ("authored_reload", 300, ["--rendering-driver", "vulkan", "--resolution", "800x450"]),
         ("surface", 120, ["--rendering-driver", "vulkan", "--resolution", "800x240"]),
         ("nameplate_render", 90, ["--rendering-driver", "vulkan", "--resolution", "800x450"]),
         ("path_card_render", 90, ["--rendering-driver", "vulkan", "--resolution", "320x240"]),

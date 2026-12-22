@@ -315,7 +315,10 @@ func _make_course(name: String) -> Dictionary:
 
 
 func _wait_until(condition: Callable, what: String) -> void:
-	var until: int = Time.get_ticks_msec() + 30000
+	# The scene's preparation is asked of the core and answered when the machine has built it: in
+	# the container that is a software rasterizer, and a course's world takes minutes there. The
+	# clock is widened, the ask is not: the same conditions, the same checks.
+	var until: int = Time.get_ticks_msec() + 90000
 	while not condition.call() and Time.get_ticks_msec() < until:
 		await process_frame
 	var satisfied: bool = condition.call()
