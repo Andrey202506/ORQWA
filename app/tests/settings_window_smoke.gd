@@ -393,8 +393,11 @@ func _settle() -> void:
 
 ## The room a sheet holds on the screen: its page is the one the window shows and is seen, the
 ## page and every card of the grid keep room of their own, and every control the sheet draws is
-## laid out inside the window - a control of no width, of no height, or one laid outside the
-## window is a control the rider does not see (R345).
+## laid out in the sheet's room, within the window's width and not above the sheet - a control of
+## no width, of no height, one laid over the window's edge or pushed above the sheet's own top is
+## a control the rider does not see (R345). A sheet whose story is longer than the window scrolls,
+## so the room asked for the controls that stand in the window NOW is a separate floor: a sheet
+## that draws nothing fails on it, whatever the scroll.
 func _room(window: SettingsWindow, sheet: int) -> void:
 	var tabs: TabContainer = window.get("_tabs")
 	var page: Control = tabs.get_tab_control(sheet)
@@ -413,6 +416,7 @@ func _room(window: SettingsWindow, sheet: int) -> void:
 	)
 	var frame: Rect2 = window.get_global_rect()
 	var shown: int = 0
+	var seen: int = 0
 	var cards: int = 0
 	for node: Node in page.find_children("*", "Control", true, false):
 		var control: Control = node as Control
@@ -436,26 +440,39 @@ func _room(window: SettingsWindow, sheet: int) -> void:
 				)
 			)
 			continue
-		var corner: Vector2 = place.end - Vector2(0.5, 0.5)
-		if not frame.has_point(place.position) or not frame.has_point(corner):
+		if place.position.x < frame.position.x - 1.0 or place.end.x > frame.end.x + 1.0:
 			_check(
 				false,
 				(
-					"the %s of sheet %d lies inside the window: %s in %s"
+					"the %s of sheet %d keeps the window's width: %s in %s"
 					% [control.get_class(), sheet, place, frame]
 				)
 			)
 			continue
+		if place.position.y < bounds.position.y - 1.0:
+			_check(
+				false,
+				(
+					"the %s of sheet %d stands in its sheet, not above it: %s at %s"
+					% [control.get_class(), sheet, place.size, place.position]
+				)
+			)
+			continue
 		shown += 1
+		if place.end.y <= bounds.end.y + 1.0:
+			seen += 1
 	print(
 		(
-			"SHEET %d: page %s at %s, window %s, cards %d, controls %d"
-			% [sheet, bounds.size, bounds.position, frame.size, cards, shown]
+			"SHEET %d: page %s at %s, window %s, cards %d, controls %d, in sight %d"
+			% [sheet, bounds.size, bounds.position, frame.size, cards, shown, seen]
 		)
 	)
 	_check(
 		shown >= SHOWN_FLOOR[sheet],
 		"sheet %d draws %d controls in room, %d asked for" % [sheet, shown, SHOWN_FLOOR[sheet]]
+	)
+	_check(
+		seen >= 3, "sheet %d shows %d controls in the room it has now, 3 asked for" % [sheet, seen]
 	)
 
 

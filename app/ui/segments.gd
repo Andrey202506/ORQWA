@@ -20,16 +20,16 @@ func setup(options: PackedStringArray, tooltip: String = "") -> void:
 		var button: Button = Button.new()
 		button.text = options[index]
 		button.toggle_mode = true
-		button.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
-		button.add_theme_font_size_override("font_size", 12)
+		button.add_theme_font_override("font", UiTheme.font_semibold())
+		button.add_theme_font_size_override("font_size", UiTheme.HINT)
 		button.add_theme_stylebox_override("normal", _segment(false))
 		button.add_theme_stylebox_override("hover", _segment(true))
 		button.add_theme_stylebox_override("pressed", _segment(true))
 		button.add_theme_stylebox_override("toggled", _chosen_box())
 		button.add_theme_stylebox_override("toggled_hover", _chosen_box())
-		button.add_theme_stylebox_override("focus", ZwiftStyle.focus_ring(7, 2))
+		button.add_theme_stylebox_override("focus", UiTheme.focus_ring(UiTheme.RADIUS_BUTTON, 2))
 		for state: String in ["font_color", "font_hover_color", "font_focus_color"]:
-			button.add_theme_color_override(state, ZwiftStyle.TEXT)
+			button.add_theme_color_override(state, UiTheme.TEXT)
 		for state: String in ["font_pressed_color", "font_toggled_color"]:
 			button.add_theme_color_override(state, Color(1, 1, 1))
 		button.pressed.connect(_on_pressed.bind(index))
@@ -41,17 +41,17 @@ func setup(options: PackedStringArray, tooltip: String = "") -> void:
 
 func _init() -> void:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = ZwiftStyle.FIELD
-	box.set_corner_radius_all(ZwiftStyle.RADIUS)
-	box.border_color = ZwiftStyle.EDGE
+	box.bg_color = UiTheme.CARD
+	box.set_corner_radius_all(UiTheme.RADIUS_CARD)
+	box.border_color = UiTheme.EDGE
 	box.set_border_width_all(1)
-	box.content_margin_left = 3
-	box.content_margin_right = 3
-	box.content_margin_top = 3
-	box.content_margin_bottom = 3
+	box.content_margin_left = UiTheme.NEAR
+	box.content_margin_right = UiTheme.NEAR
+	box.content_margin_top = UiTheme.NEAR
+	box.content_margin_bottom = UiTheme.NEAR
 	box.anti_aliasing = true
 	add_theme_stylebox_override("panel", box)
-	_row.add_theme_constant_override("separation", 0)
+	_row.add_theme_constant_override("separation", UiTheme.NEAR)
 	add_child(_row)
 
 
@@ -86,20 +86,20 @@ func _paint() -> void:
 
 
 static func _segment(hovered: bool) -> StyleBoxFlat:
-	return _segment_box(Color(ZwiftStyle.TEXT, 0.07) if hovered else Color(0, 0, 0, 0))
+	return _segment_box(Color(UiTheme.TEXT, 0.07) if hovered else Color(0, 0, 0, 0))
 
 
 static func _chosen_box() -> StyleBoxFlat:
-	return _segment_box(ZwiftStyle.BLUE)
+	return _segment_box(UiTheme.ACCENT)
 
 
 static func _segment_box(color: Color) -> StyleBoxFlat:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
 	box.bg_color = color
-	box.set_corner_radius_all(7)
-	box.content_margin_left = 12
-	box.content_margin_right = 12
-	box.content_margin_top = 6
-	box.content_margin_bottom = 6
+	box.set_corner_radius_all(UiTheme.RADIUS_BUTTON)
+	box.content_margin_left = UiTheme.NEAR
+	box.content_margin_right = UiTheme.NEAR
+	box.content_margin_top = UiTheme.NEAR
+	box.content_margin_bottom = UiTheme.NEAR
 	box.anti_aliasing = true
 	return box

@@ -60,11 +60,11 @@ var _orqwa: OrqwaApp
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 14)
+	add_theme_constant_override("separation", UiTheme.NEAR)
 	var columns: ReflowGrid = ReflowGrid.new()
 	columns.max_columns = 2
-	columns.add_theme_constant_override("h_separation", 40)
-	columns.add_theme_constant_override("v_separation", 20)
+	columns.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
+	columns.add_theme_constant_override("v_separation", UiTheme.MIDDLE)
 	# Each section stands in a card of its own, as the mock draws the sheets, and the card names
 	# the cell it needs: wide enough to read, and narrow enough - with the card's own margins -
 	# for two of them in the smallest window the layouts are made for (R94). Were the floor set at
@@ -72,12 +72,12 @@ func _init() -> void:
 	# grid would fall to a single column, taller than the window is.
 	var sections: Array[Control] = [_interface_section(), _screen_section(), _sound_section()]
 	for cell: Control in sections:
-		var box: PanelContainer = ZwiftStyle.card(cell)
+		var box: PanelContainer = UiTheme.card(cell)
 		box.custom_minimum_size = Vector2(300, 150)
 		columns.add_child(box)
 	# The body fills the sheet: a scroll that reserves its bar asks for no height of its own, and
 	# a sheet of rows would hand it none, clipping the sheet away (R345).
-	add_child(ZwiftStyle.sheet_body(columns))
+	add_child(UiTheme.sheet_body(columns))
 	add_child(_chime_sound)
 
 
@@ -135,17 +135,17 @@ func _interface_section() -> Control:
 		_language.add_item(tr(name) if code.is_empty() else name)
 	_language.item_selected.connect(_apply_language)
 	_language.tooltip_text = tr("The language of the app's own words; it changes as you choose it")
-	block.add_child(ZwiftStyle.row(tr("Language"), _language, tr("Applies at once")))
+	block.add_child(UiTheme.row(tr("Language"), _language, tr("Applies at once")))
 	_units.setup(
 		PackedStringArray([tr("Metric (km, kg)"), tr("Imperial (mi, lb)")]),
 		tr("How distances, weights and speeds are shown")
 	)
 	_units.chosen.connect(_apply_units)
-	block.add_child(ZwiftStyle.row(tr("Units"), _units))
+	block.add_child(UiTheme.row(tr("Units"), _units))
 	_hud_button.text = tr("The numbers to show…")
 	_hud_button.tooltip_text = tr("The figures on the ride's screen, and where they stand")
 	_hud_button.pressed.connect(_open_hud)
-	block.add_child(ZwiftStyle.row(tr("Ride screen"), _hud_button, tr("The HUD's numbers")))
+	block.add_child(UiTheme.row(tr("Ride screen"), _hud_button, tr("The HUD's numbers")))
 	return block
 
 
@@ -157,10 +157,10 @@ func _screen_section() -> Control:
 		_quality.add_item(tr(label))
 		_quality.set_item_metadata(_quality.item_count - 1, key)
 	_quality.item_selected.connect(_apply_quality)
-	_quality_note.add_theme_font_size_override("font_size", 11)
-	_quality_note.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	_quality_note.add_theme_font_size_override("font_size", UiTheme.HINT)
+	_quality_note.add_theme_color_override("font_color", UiTheme.MUTED)
 	_quality_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	block.add_child(ZwiftStyle.row(tr("Quality"), _quality, tr("From the next ride")))
+	block.add_child(UiTheme.row(tr("Quality"), _quality, tr("From the next ride")))
 	# The note of the preset is the row's own word: what the chosen quality asks of the computer,
 	# and that it comes in from the next ride. It was made, kept up to date and never shown: a
 	# control that is not put in the tree draws nothing (R345).
@@ -169,7 +169,7 @@ func _screen_section() -> Control:
 	_resolution.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_resolution.item_selected.connect(_apply_resolution)
 	block.add_child(
-		ZwiftStyle.row(
+		UiTheme.row(
 			tr("Screen size"), _resolution, tr("The window's size; full screen fills the display")
 		)
 	)
@@ -179,7 +179,7 @@ func _screen_section() -> Control:
 			_fullscreen_on = on
 			FullScreen.set_on(_app_window(), _orqwa, on)
 	)
-	block.add_child(ZwiftStyle.row(tr("Full screen"), _fullscreen))
+	block.add_child(UiTheme.row(tr("Full screen"), _fullscreen))
 	return block
 
 
@@ -192,9 +192,7 @@ func _sound_section() -> Control:
 			if _orqwa != null:
 				_orqwa.set_video_sound_default(on)
 	)
-	block.add_child(
-		ZwiftStyle.row(tr("Video"), _video_sound, tr("Every video ride starts with this"))
-	)
+	block.add_child(UiTheme.row(tr("Video"), _video_sound, tr("Every video ride starts with this")))
 	_volume(
 		block, tr("Wind and rain"), _wind, _wind_value, tr("Wind and rain volume; 0 mutes them")
 	)
@@ -331,10 +329,10 @@ func _volume(
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	value.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var box: HBoxContainer = HBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", UiTheme.NEAR)
 	box.add_child(slider)
 	box.add_child(value)
-	block.add_child(ZwiftStyle.row(caption, box))
+	block.add_child(UiTheme.row(caption, box))
 
 
 func _apply_volumes(_value: float) -> void:
@@ -381,7 +379,7 @@ func _build_hud() -> void:
 	_hud.title = tr("The numbers to show")
 	_hud.ok_button_text = tr("Done")
 	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 12)
+	rows.add_theme_constant_override("separation", UiTheme.NEAR)
 	_hud_choice.add_item(tr("Ride HUD"))
 	_hud_choice.add_item(tr("Workout HUD"))
 	_hud_choice.item_selected.connect(_on_hud_choice)
@@ -427,7 +425,7 @@ func _app_window() -> Window:
 
 func _block(caption: String) -> VBoxContainer:
 	var block: VBoxContainer = VBoxContainer.new()
-	block.add_theme_constant_override("separation", 10)
+	block.add_theme_constant_override("separation", UiTheme.NEAR)
 	block.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	block.add_child(ZwiftStyle.section(caption))
+	block.add_child(UiTheme.section(caption))
 	return block

@@ -45,20 +45,20 @@ var _orqwa: OrqwaApp
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 14)
+	add_theme_constant_override("separation", UiTheme.NEAR)
 	var columns: ReflowGrid = ReflowGrid.new()
 	columns.max_columns = 2
-	columns.add_theme_constant_override("h_separation", 40)
-	columns.add_theme_constant_override("v_separation", 20)
+	columns.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
+	columns.add_theme_constant_override("v_separation", UiTheme.MIDDLE)
 	# The same framing and the same floor as the program sheet: the card's own room is counted
 	# into the cell, so two of them stand in the smallest window the layouts are made for (R94).
 	var sections: Array[Control] = [_rider_section(), _bike_section(), _road_section()]
 	for cell: Control in sections:
-		var box: PanelContainer = ZwiftStyle.card(cell)
+		var box: PanelContainer = UiTheme.card(cell)
 		box.custom_minimum_size = Vector2(300, 150)
 		columns.add_child(box)
 	# The body fills the sheet, as the program sheet's does (R345).
-	add_child(ZwiftStyle.sheet_body(columns))
+	add_child(UiTheme.sheet_body(columns))
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -124,26 +124,26 @@ func _rider_section() -> Control:
 	var block: VBoxContainer = _block(tr("The rider"))
 	_name.placeholder_text = tr("Name")
 	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	block.add_child(ZwiftStyle.row(tr("Rider's name"), _name))
+	block.add_child(UiTheme.row(tr("Rider's name"), _name))
 	_height.tooltip_text = tr("Your height; 0 means not set")
-	block.add_child(ZwiftStyle.row(tr("Height"), _height, tr("Centimetres; 0 is not set")))
-	block.add_child(ZwiftStyle.row(tr("Weight"), _mass))
+	block.add_child(UiTheme.row(tr("Height"), _height, tr("Centimetres; 0 is not set")))
+	block.add_child(UiTheme.row(tr("Weight"), _mass))
 	_ftp.tooltip_text = tr(
 		"The power you can hold for an hour; a ride offers a better figure when it finds one"
 	)
-	block.add_child(ZwiftStyle.row(tr("FTP"), _ftp, tr("Watts; a ride may offer to update it")))
+	block.add_child(UiTheme.row(tr("FTP"), _ftp, tr("Watts; a ride may offer to update it")))
 	_max_heart_rate.tooltip_text = tr(
 		"The fastest your heart goes; a ride offers a higher figure when it sees one"
 	)
 	block.add_child(
-		ZwiftStyle.row(
+		UiTheme.row(
 			tr("Maximum heart rate"),
 			_max_heart_rate,
 			tr("Beats a minute; a ride may offer to update it")
 		)
 	)
 	_age.tooltip_text = tr(AGE_HINT)
-	block.add_child(ZwiftStyle.row(tr("Age"), _age, tr("In years; 0 means not set")))
+	block.add_child(UiTheme.row(tr("Age"), _age, tr("In years; 0 means not set")))
 	# i18n-begin
 	_sex.add_item("Not set")
 	_sex.add_item("Female")
@@ -152,7 +152,7 @@ func _rider_section() -> Control:
 	_sex.tooltip_text = tr(
 		"Optional, for calories from heart rate. Separate from the rider on the bike."
 	)
-	block.add_child(ZwiftStyle.row(tr("Sex"), _sex))
+	block.add_child(UiTheme.row(tr("Sex"), _sex))
 	return block
 
 
@@ -167,15 +167,15 @@ func _bike_section() -> Control:
 	_bike_type.tooltip_text = tr(
 		"The tyres and bars you ride: they set the rolling resistance and the air drag"
 	)
-	block.add_child(ZwiftStyle.row(tr("Bike type"), _bike_type))
-	block.add_child(ZwiftStyle.row(tr("Bike weight"), _bike_mass))
+	block.add_child(UiTheme.row(tr("Bike type"), _bike_type))
+	block.add_child(UiTheme.row(tr("Bike weight"), _bike_mass))
 	# i18n-begin
 	_position.add_item("On the drops")
 	_position.add_item("On the hoods")
 	_position.add_item("Sitting upright")
 	# i18n-end
 	_position.tooltip_text = tr("How you sit: the frontal area you show to the wind")
-	block.add_child(ZwiftStyle.row(tr("Riding position"), _position))
+	block.add_child(UiTheme.row(tr("Riding position"), _position))
 	(
 		_drivetrain
 		. setup(
@@ -186,9 +186,9 @@ func _bike_section() -> Control:
 	)
 	_drivetrain.chosen.connect(func(_index: int) -> void: _show_teeth())
 	block.add_child(
-		ZwiftStyle.row(tr("Shifting"), _drivetrain, tr("How the gears you ride are shifted"))
+		UiTheme.row(tr("Shifting"), _drivetrain, tr("How the gears you ride are shifted"))
 	)
-	_teeth = [ZwiftStyle.row(tr("Chainring"), _chainring), ZwiftStyle.row(tr("Cog"), _cog)]
+	_teeth = [UiTheme.row(tr("Chainring"), _chainring), UiTheme.row(tr("Cog"), _cog)]
 	for tooth: Control in _teeth:
 		block.add_child(tooth)
 	return block
@@ -204,7 +204,7 @@ func _road_section() -> Control:
 	_surface.tooltip_text = tr(
 		"The surface your rides roll on. A course can set its own for the ride."
 	)
-	block.add_child(ZwiftStyle.row(tr("Surface"), _surface, tr("Rolling resistance follows it")))
+	block.add_child(UiTheme.row(tr("Surface"), _surface, tr("Rolling resistance follows it")))
 	return block
 
 
@@ -249,9 +249,9 @@ func _fill_spin(spin: SpinBox, value: Variant) -> void:
 
 func _block(caption: String) -> VBoxContainer:
 	var block: VBoxContainer = VBoxContainer.new()
-	block.add_theme_constant_override("separation", 10)
+	block.add_theme_constant_override("separation", UiTheme.NEAR)
 	block.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	block.add_child(ZwiftStyle.section(caption))
+	block.add_child(UiTheme.section(caption))
 	return block
 
 

@@ -24,18 +24,18 @@ var _home_index: int = -1
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 12)
-	_summary.add_theme_font_size_override("font_size", 12)
-	_summary.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	add_theme_constant_override("separation", UiTheme.NEAR)
+	_summary.add_theme_font_size_override("font_size", UiTheme.HINT)
+	_summary.add_theme_color_override("font_color", UiTheme.MUTED)
 	_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_fold.add_theme_color_override("font_color", ZwiftStyle.BLUE)
-	_fold.add_theme_color_override("font_hover_color", ZwiftStyle.BLUE)
+	_fold.add_theme_color_override("font_color", UiTheme.ACCENT)
+	_fold.add_theme_color_override("font_hover_color", UiTheme.ACCENT)
 	_fold.focus_mode = Control.FOCUS_NONE
 	_fold.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_fold.pressed.connect(_toggle)
-	_steps.add_theme_constant_override("separation", 2)
+	_steps.add_theme_constant_override("separation", UiTheme.NEAR)
 	var block: VBoxContainer = VBoxContainer.new()
-	block.add_theme_constant_override("separation", 4)
+	block.add_theme_constant_override("separation", UiTheme.NEAR)
 	block.add_child(_fold)
 	block.add_child(_summary)
 	block.add_child(_steps)
@@ -43,13 +43,13 @@ func _init() -> void:
 	# the window for more room than the layouts are made for (R94). `scrolling` builds the
 	# container and takes the content into it - the page is a plain page above it.
 	var body: VBoxContainer = VBoxContainer.new()
-	body.add_theme_constant_override("separation", 12)
+	body.add_theme_constant_override("separation", UiTheme.NEAR)
 	body.add_child(_title())
 	body.add_child(block)
 	# The body fills the sheet above the tab it hosts: a scroll that reserves its bar asks for no
 	# height of its own, and a sheet of rows would hand it none, clipping the plan's steps away
 	# (R94, R345). Both fill, so the taller tab keeps its own room and the steps take what is left.
-	var scroll: ScrollContainer = ZwiftStyle.sheet_body(body)
+	var scroll: ScrollContainer = UiTheme.sheet_body(body)
 	# The fold and its line keep a strip of their own: the sheet's two parts both ask for the
 	# room, and a scroll that names no floor of its own is given none in the smallest window.
 	scroll.custom_minimum_size.y = 80.0
@@ -59,9 +59,9 @@ func _init() -> void:
 func _title() -> Control:
 	var caption: Label = Label.new()
 	caption.text = tr("Workouts")
-	caption.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
-	caption.add_theme_font_size_override("font_size", 11)
-	caption.add_theme_color_override("font_color", ZwiftStyle.GROUP)
+	caption.add_theme_font_override("font", UiTheme.font_semibold())
+	caption.add_theme_font_size_override("font_size", UiTheme.HINT)
+	caption.add_theme_color_override("font_color", UiTheme.MUTED)
 	caption.uppercase = true
 	return caption
 
@@ -121,8 +121,8 @@ func refresh() -> void:
 	if steps.size() > shown:
 		var more: Label = Label.new()
 		more.text = tr("+ %d more steps") % (steps.size() - shown)
-		more.add_theme_font_size_override("font_size", 11)
-		more.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+		more.add_theme_font_size_override("font_size", UiTheme.HINT)
+		more.add_theme_color_override("font_color", UiTheme.MUTED)
 		_steps.add_child(more)
 
 
@@ -163,10 +163,10 @@ func detach() -> void:
 ## rider set (R345).
 func _step_row(number: int, step: Dictionary) -> Control:
 	var row: HBoxContainer = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", UiTheme.NEAR)
 	var where: Label = Label.new()
 	where.text = "%d." % number
-	where.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	where.add_theme_color_override("font_color", UiTheme.MUTED)
 	where.custom_minimum_size.x = 26
 	row.add_child(where)
 	var name: Label = Label.new()
@@ -179,7 +179,7 @@ func _step_row(number: int, step: Dictionary) -> Control:
 	row.add_child(name)
 	var ask: Label = Label.new()
 	ask.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	ask.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
+	ask.add_theme_font_override("font", UiTheme.font_semibold())
 	var all_out: bool = step.get("all_out", false)
 	if all_out:
 		ask.text = tr("All out")
@@ -193,7 +193,7 @@ func _step_row(number: int, step: Dictionary) -> Control:
 	row.add_child(ask)
 	var length: Label = Label.new()
 	length.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	length.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	length.add_theme_color_override("font_color", UiTheme.MUTED)
 	length.custom_minimum_size.x = 64
 	length.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var step_seconds: float = step["duration_s"]

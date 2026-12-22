@@ -4,7 +4,7 @@ extends AcceptDialog
 ## sheets, each one screen with no scrolling inside it, switched by the tabs along the top —
 ## **Settings** (the interface, the video and graphics, the sound), **Rider** (the rider, then
 ## the bike, then the road), **Connection** (the five device slots and a scan) and **Workouts**
-## (the library, the editor, the plan's steps and their chart). Drawn by `ZwiftStyle`: a dark
+## (the library, the editor, the plan's steps and their chart). Drawn by `UiTheme`: a dark
 ## frame, a light page, blue segments, an orange action.
 ##
 ## The cog at the top right of the start page opens it (R83), and so does a ride's menu. The
@@ -26,7 +26,7 @@ var _orqwa: OrqwaApp
 
 
 func _ready() -> void:
-	theme = ZwiftStyle.build()
+	theme = UiTheme.build()
 	title = tr("Settings")
 	ok_button_text = tr("OK")
 	min_size = Vector2i(760, 480)
@@ -43,7 +43,7 @@ func _ready() -> void:
 		sheet.name = title
 		_tabs.add_child(sheet)
 	add_child(_tabs)
-	ZwiftStyle.paint_primary(get_ok_button())
+	UiTheme.paint_primary(get_ok_button())
 	confirmed.connect(_save)
 	# AcceptDialog has no `popup_hide` to watch: that signal is a Popup's, as a dropdown's. The
 	# dialog goes away through its two ways out, and it hides itself in both, so the workouts tab

@@ -86,11 +86,11 @@ var _orqwa: OrqwaApp
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 14)
+	add_theme_constant_override("separation", UiTheme.NEAR)
 	var slots: ReflowGrid = ReflowGrid.new()
 	slots.max_columns = 3
-	slots.add_theme_constant_override("h_separation", 18)
-	slots.add_theme_constant_override("v_separation", 14)
+	slots.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
+	slots.add_theme_constant_override("v_separation", UiTheme.NEAR)
 	# A card names the cell it needs: room for a device's name and its state, narrow enough for
 	# three of them in the smallest window the layouts are made for (R94). The grid counts its
 	# columns from those.
@@ -102,7 +102,7 @@ func _init() -> void:
 	scan.custom_minimum_size = Vector2(280, 120)
 	slots.add_child(scan)
 	# The body fills the sheet, as the other sheets' do (R345).
-	add_child(ZwiftStyle.sheet_body(slots))
+	add_child(UiTheme.sheet_body(slots))
 	_reset()
 
 
@@ -152,13 +152,13 @@ func scan() -> void:
 ## doing (R76).
 func _slot(role: String) -> Control:
 	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 8)
+	rows.add_theme_constant_override("separation", UiTheme.NEAR)
 	var label: Label = Label.new()
 	label.text = tr(CAPTIONS[role])
 	label.uppercase = true
-	label.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	label.add_theme_font_override("font", UiTheme.font_semibold())
+	label.add_theme_font_size_override("font_size", UiTheme.HINT)
+	label.add_theme_color_override("font_color", UiTheme.MUTED)
 	rows.add_child(label)
 	var option: OptionButton = OptionButton.new()
 	# Device names the riders know from their own sensors are never translated.
@@ -172,41 +172,41 @@ func _slot(role: String) -> Control:
 	search.focus_mode = Control.FOCUS_NONE
 	search.pressed.connect(func() -> void: _on_search(role))
 	var line: HBoxContainer = HBoxContainer.new()
-	line.add_theme_constant_override("separation", 8)
+	line.add_theme_constant_override("separation", UiTheme.NEAR)
 	line.add_child(option)
 	line.add_child(search)
 	rows.add_child(line)
 	var state: Label = Label.new()
 	state.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	state.add_theme_font_size_override("font_size", 11)
+	state.add_theme_font_size_override("font_size", UiTheme.HINT)
 	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_state_labels[role] = state
 	_states[role] = ""
 	rows.add_child(state)
-	return ZwiftStyle.card(rows)
+	return UiTheme.card(rows)
 
 
 func _scan_slot() -> Control:
 	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 10)
+	rows.add_theme_constant_override("separation", UiTheme.NEAR)
 	var label: Label = Label.new()
 	label.text = tr("Every device")
 	label.uppercase = true
-	label.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	label.add_theme_font_override("font", UiTheme.font_semibold())
+	label.add_theme_font_size_override("font_size", UiTheme.HINT)
+	label.add_theme_color_override("font_color", UiTheme.MUTED)
 	rows.add_child(label)
 	_scan_button.text = tr("Scan for all devices")
 	_scan_button.custom_minimum_size = Vector2(0, 40)
 	_scan_button.pressed.connect(scan)
-	ZwiftStyle.paint_secondary(_scan_button)
+	UiTheme.paint_secondary(_scan_button)
 	rows.add_child(_scan_button)
 	_scan_note.text = tr("Wake the devices first.")
-	_scan_note.add_theme_font_size_override("font_size", 11)
-	_scan_note.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	_scan_note.add_theme_font_size_override("font_size", UiTheme.HINT)
+	_scan_note.add_theme_color_override("font_color", UiTheme.MUTED)
 	_scan_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(_scan_note)
-	return ZwiftStyle.card(rows)
+	return UiTheme.card(rows)
 
 
 ## The fixed entries of a slot: what it means to have no device of that kind, and, for the
@@ -504,7 +504,7 @@ func _state_color(state: String) -> Color:
 		return Color(0.7, 0.45, 0.05)
 	if state in ["missing", "failed"]:
 		return Color(0.75, 0.22, 0.25)
-	return ZwiftStyle.MUTED
+	return UiTheme.MUTED
 
 
 ## Shows the cadence source the rider chose before (R72).

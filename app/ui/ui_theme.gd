@@ -513,7 +513,6 @@ static func section(caption: String) -> Control:
 static func row(caption: String, control: Control, hint: String = "") -> Control:
 	var line: HBoxContainer = HBoxContainer.new()
 	line.add_theme_constant_override("separation", MIDDLE)
-	line.custom_minimum_size.y = ROW_HEIGHT
 	var titles: VBoxContainer = VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 0)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
