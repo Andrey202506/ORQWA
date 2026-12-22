@@ -138,7 +138,7 @@ msgstr "%s отключился. Переподключение…"
 
 #: core/orqwa-app/src/failure.rs
 msgid "%s does not follow this course."
-msgstr "%s не совпадает с этим курсом."
+msgstr "%s не совпадает с этим маршрутом."
 
 #: core/orqwa-app/src/failure.rs
 msgid "%s does not follow this route."
@@ -154,11 +154,11 @@ msgstr "%s футов"
 
 #: core/orqwa-app/src/failure.rs
 msgid "%s has no GPS track. Import its GPX route, then add the video to the course."
-msgstr "У %s нет GPS-трека. Импортируйте GPX-маршрут, затем добавьте видео к курсу."
+msgstr "У %s нет GPS-трека. Импортируйте GPX-маршрут, затем добавьте видео к маршруту."
 
 #: app/scenes/courses_tab.gd
 msgid "%s has no GPS, so it cannot become a course by itself."
-msgstr "У %s нет GPS, поэтому он не может стать курсом."
+msgstr "У %s нет GPS, поэтому он не может стать маршрутом."
 
 #: core/orqwa-app/src/failure.rs
 msgid "%s has no timestamps for a ghost rider."
@@ -198,7 +198,7 @@ msgstr "%s открывается только по лицензионному �
 
 #: core/orqwa-app/src/failure.rs
 msgid "%s was not found. It holds the course's slopes: put it next to the RLV file."
-msgstr "%s не найден. В нём уклоны курса: положите его рядом с файлом RLV."
+msgstr "%s не найден. В нём уклоны маршрута: положите его рядом с файлом RLV."
 
 #: app/ui/segment_panel.gd
 msgid "%s · %s to go"
@@ -262,7 +262,7 @@ msgstr "Тест 2 × 8 мин"
 
 #: app/scenes/courses_tab.gd
 msgid "2. Open that course."
-msgstr "2. Откройте этот курс."
+msgstr "2. Откройте этот маршрут."
 
 #: core/orqwa-session/src/workout.rs
 msgid "20 minutes all out: start controlled, give everything in the second half"
@@ -294,7 +294,7 @@ msgstr "Баланс качества картинки и производите
 
 #: app/scenes/courses_tab.gd
 msgid "A course named “%s” exists already. Replace it, or keep both?"
-msgstr "Курс с названием «%s» уже есть. Заменить его или оставить оба?"
+msgstr "Маршрут с названием «%s» уже есть. Заменить его или оставить оба?"
 
 #: app/scenes/group_rides_tab.gd
 msgid "A friend must join before you can choose a fallback organizer."
@@ -330,7 +330,7 @@ msgstr "API-ключ"
 
 #: app/scenes/ride_settings_dialog.gd
 msgid "Abort without saving"
-msgstr "Прервать без сохранения"
+msgstr "Завершить без сохранения"
 
 #: app/scenes/settings_dialog.gd
 msgid "About"
@@ -494,7 +494,7 @@ msgstr "Анализ"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Android reports low memory (%s available). Close other apps or lower View distance, then reopen the course."
-msgstr "Android сообщает о нехватке памяти (свободно %s). Закройте другие приложения или уменьшите дальность прорисовки, затем снова откройте курс."
+msgstr "Android сообщает о нехватке памяти (свободно %s). Закройте другие приложения или уменьшите дальность прорисовки, затем снова откройте маршрут."
 
 #: app/ui/graphics_settings.gd
 msgid "Anti-aliasing"
@@ -594,7 +594,7 @@ msgstr "Доступно: перетащите поле сюда, чтобы д�
 
 #: core/orqwa-app/src/hud.rs
 msgid "Average ascent speed over the ride so far: total climbing divided by riding time, excluding pauses. Unavailable without a course or recorded riding time."
-msgstr "Средняя скорость набора за заезд: весь подъём, делённый на время езды без пауз. Без курса или записанного времени недоступна."
+msgstr "Средняя скорость набора за заезд: весь подъём, делённый на время езды без пауз. Без маршрута или записанного времени недоступна."
 
 #: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd
 msgid "Avg cadence"
@@ -734,7 +734,7 @@ msgstr "Камера"
 
 #: app/ui/ride_options.gd
 msgid "Camera angle"
-msgstr "Ракурс камеры"
+msgstr "Угол камеры"
 
 #: app/scenes/ride_camera_controls.gd
 msgid "Camera distance: %s"
@@ -774,7 +774,7 @@ msgstr "Оборот камеры вправо (Shift + →); от первог�
 
 #: app/ui/ride_bar.gd
 msgid "Camera, difficulty, weather, HUD; finish or abort (keyboard: S)"
-msgstr "Камера, сложность, погода, HUD; завершить или прервать (клавиша S)"
+msgstr "Камера, сложность, погода, цифры на экране; завершить заезд без сохранения (клавиша S)"
 
 #: app/scenes/ride_camera_controls.gd
 msgid "Camera: %s"
@@ -890,7 +890,7 @@ msgstr "Выбрать нового организатора"
 
 #: app/scenes/course_edit_dialog.gd
 msgid "Choose a video of this course"
-msgstr "Выберите видео этого курса"
+msgstr "Выберите видео этого маршрута"
 
 #: app/scenes/workouts_tab.gd
 msgid "Choose a workout file"
@@ -1138,7 +1138,7 @@ msgstr "Не удалось удалить %s."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not delete the rider profile."
-msgstr "Не удалось удалить профиль гонщика."
+msgstr "Не удалось удалить профиль райдера."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not delete the workout."
@@ -1194,7 +1194,7 @@ msgstr "Не удалось воспроизвести видео."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not prepare the course."
-msgstr "Не удалось подготовить курс."
+msgstr "Не удалось подготовить маршрут."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not prepare the map detail of %s."
@@ -1234,7 +1234,7 @@ msgstr "Не удалось сохранить %s."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not save the HUD layout."
-msgstr "Не удалось сохранить раскладку HUD."
+msgstr "Не удалось сохранить раскладку цифр на экране."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not save the account connection."
@@ -1242,15 +1242,15 @@ msgstr "Не удалось сохранить подключение аккау
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not save the course continuation point."
-msgstr "Не удалось сохранить точку продолжения курса."
+msgstr "Не удалось сохранить точку продолжения маршрута."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not save the course."
-msgstr "Не удалось сохранить курс."
+msgstr "Не удалось сохранить маршрут."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not save the rider profile."
-msgstr "Не удалось сохранить профиль гонщика."
+msgstr "Не удалось сохранить профиль райдера."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not save the segment."
@@ -1282,11 +1282,11 @@ msgstr "Не удалось запустить установщик обновл
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not store the course's 3D world. Check free storage and reopen the course."
-msgstr "Не удалось сохранить 3D-мир курса. Проверьте свободное место и снова откройте курс."
+msgstr "Не удалось сохранить 3D-мир маршрута. Проверьте свободное место и снова откройте маршрут."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not update the course."
-msgstr "Не удалось обновить курс."
+msgstr "Не удалось обновить маршрут."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not upload the activity to %s: %s"
@@ -1306,23 +1306,23 @@ msgstr "Страна"
 
 #: app/ui/group_activity_picker.gd
 msgid "Course"
-msgstr "Курс"
+msgstr "Маршрут"
 
 #: app/scenes/courses_tab.gd
 msgid "Course name in use"
-msgstr "Название курса занято"
+msgstr "Название маршрута занято"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Course preparation stopped unexpectedly."
-msgstr "Подготовка курса неожиданно прервалась."
+msgstr "Подготовка маршрута неожиданно остановилась."
 
 #: app/ui/group_activity_picker.gd
 msgid "Course preview"
-msgstr "Предпросмотр курса"
+msgstr "Предпросмотр маршрута"
 
 #: app/scenes/settings_dialog.gd app/scenes/start_page.gd
 msgid "Courses"
-msgstr "Курсы"
+msgstr "Маршруты"
 
 #: app/scenes/group_rides_tab.gd
 msgid "Create a ride"
@@ -1358,7 +1358,7 @@ msgstr "Тёмная"
 
 #: app/ui/profile_form.gd
 msgid "Dark, like the course cards"
-msgstr "Тёмная, как карточки курсов"
+msgstr "Тёмная, как карточки маршрутов"
 
 #: app/scenes/courses_tab.gd
 msgid "Date added"
@@ -1390,11 +1390,11 @@ msgstr "Удалить"
 
 #: app/scenes/course_detail.gd
 msgid "Delete course"
-msgstr "Удалить курс"
+msgstr "Удалить маршрут"
 
 #: app/scenes/course_detail.gd
 msgid "Delete course?"
-msgstr "Удалить курс?"
+msgstr "Удалить маршрут?"
 
 #: app/ui/course_settings.gd
 msgid "Delete region"
@@ -1410,11 +1410,11 @@ msgstr "Удалить заезд?"
 
 #: app/scenes/profile_tab.gd
 msgid "Delete rider"
-msgstr "Удалить гонщика"
+msgstr "Удалить райдера"
 
 #: app/scenes/profile_tab.gd
 msgid "Delete rider?"
-msgstr "Удалить гонщика?"
+msgstr "Удалить райдера?"
 
 #: app/ui/workout_editor.gd
 msgid "Delete workout?"
@@ -1462,11 +1462,11 @@ msgstr "Грунт"
 
 #: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd app/ui/ride_discard_dialog.gd
 msgid "Discard ride"
-msgstr "Отбросить заезд"
+msgstr "Удалить заезд"
 
 #: app/scenes/ride_summary_dialog.gd app/ui/ride_discard_dialog.gd
 msgid "Discard ride?"
-msgstr "Отбросить заезд?"
+msgstr "Удалить заезд?"
 
 #: app/scenes/profile_tab.gd
 msgid "Disconnect"
@@ -1526,7 +1526,7 @@ msgstr "Скачивание данных карты"
 
 #: core/orqwa-app/src/import.rs
 msgid "Downloading the course map"
-msgstr "Скачивание карты курса"
+msgstr "Скачивание карты маршрута"
 
 #: app/scenes/group_rides_tab.gd
 msgid "Downloading · %d %%"
@@ -1594,11 +1594,11 @@ msgstr "Изменить копию…"
 
 #: app/scenes/course_edit_dialog.gd
 msgid "Edit course"
-msgstr "Изменить курс"
+msgstr "Изменить маршрут"
 
 #: app/scenes/course_detail.gd
 msgid "Edit the course's name and video"
-msgstr "Изменить название и видео курса"
+msgstr "Изменить название и видео маршрута"
 
 #: app/scenes/profile_tab.gd app/scenes/workouts_tab.gd
 msgid "Edit…"
@@ -1618,7 +1618,7 @@ msgstr "Конец"
 
 #: app/scenes/group_rides_tab.gd
 msgid "End course for everyone"
-msgstr "Завершить курс для всех"
+msgstr "Завершить маршрут для всех"
 
 #: app/ui/ui_theme.gd
 msgid "Endurance"
@@ -1626,7 +1626,7 @@ msgstr "Выносливость"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Enter a name for the course."
-msgstr "Введите название курса."
+msgstr "Введите название маршрута."
 
 #: app/ui/licence_key_box.gd
 msgid "Enter the licence key you received with this world to ride it."
@@ -1658,7 +1658,7 @@ msgstr "Калории по мощности (КПД 24 %)."
 
 #: core/orqwa-app/src/hud.rs
 msgid "Estimated calories. Uses power first, then heart rate with your age and sex. Without either, you can choose an assumed effort in Rider settings."
-msgstr "Калории. Сначала мощность, потом пульс с возрастом и полом. Без них задайте предполагаемое усилие в настройках гонщика."
+msgstr "Калории. Сначала мощность, потом пульс с возрастом и полом. Без них задайте предполагаемое усилие в настройках райдера."
 
 #: app/scenes/courses_tab.gd
 msgid "Estimated time"
@@ -1862,7 +1862,7 @@ msgstr "Свернуть элементы управления"
 
 #: app/translations/extra-msgids.txt
 msgid "For more detailed 3D worlds, download the regions you ride in, then open a course to save that map detail in its .oqc file. Share the file, and the other rider can use the detail offline without downloading the region."
-msgstr "Для детальных 3D-миров скачайте регионы, по которым едете, затем откройте курс — детализация сохранится в файле .oqc. Передайте файл, и другой гонщик использует её офлайн без скачивания региона."
+msgstr "Для детальных 3D-миров скачайте регионы, по которым едете, затем откройте маршрут — детализация сохранится в файле .oqc. Передайте файл, и другой райдер использует её офлайн без скачивания региона."
 
 #: app/ui/graphics_settings.gd
 msgid "For powerful GPUs: the sharpest shadows, the most grass and the farthest view."
@@ -1978,7 +1978,7 @@ msgstr "GPX-маршруты"
 
 #: app/scenes/courses_tab.gd
 msgid "GPX routes, videos with GPS, route videos and course files"
-msgstr "GPX-маршруты, видео с GPS, видео маршрутов и файлы курсов"
+msgstr "GPX-маршруты, видео с GPS, видео маршрутов и файлы маршрутов"
 
 #: app/scenes/remote_dialog.gd core/orqwa-app/src/hud.rs
 msgid "Gear"
@@ -2034,7 +2034,7 @@ msgstr "Групповые заезды"
 
 #: app/ui/ride_bar.gd
 msgid "Group Rides: riders, voice chat, shared workout, leaving"
-msgstr "Групповые заезды: гонщики, голосовой чат, общая тренировка, выход"
+msgstr "Групповые заезды: райдеры, голосовой чат, общая тренировка, выход"
 
 #: app/scenes/group_rides_tab.gd
 msgid "Group connection ended. Your local ride continues."
@@ -2066,11 +2066,11 @@ msgstr "HC"
 
 #: app/scenes/profile_dialog.gd app/scenes/ride_settings_dialog.gd
 msgid "HUD"
-msgstr "HUD"
+msgstr "Цифры на экране"
 
 #: app/ui/hud_editor.gd
 msgid "HUD: drop figures where you want them"
-msgstr "HUD: бросайте поля куда нужно"
+msgstr "Цифры на экране: бросайте поля куда нужно"
 
 #: app/ui/moment_lines.gd
 msgid "Half the ride is done already, keep it rolling!"
@@ -2439,7 +2439,7 @@ msgstr "Загружаем %s …"
 
 #: app/scenes/course_detail.gd app/scenes/workouts_tab.gd
 msgid "Loading the course"
-msgstr "Загрузка курса"
+msgstr "Загрузка маршрута"
 
 #: app/ui/region_picker.gd
 msgid "Loading the regions…"
@@ -2501,7 +2501,7 @@ msgstr "Мужчина"
 
 #: app/scenes/profile_tab.gd app/ui/profile_form.gd
 msgid "Male rider"
-msgstr "Гонщик"
+msgstr "Райдер"
 
 #: app/ui/ui_theme.gd
 msgid "Mar"
@@ -2637,7 +2637,7 @@ msgstr "Название"
 
 #: app/scenes/courses_tab.gd
 msgid "Name the course"
-msgstr "Название курса"
+msgstr "Название маршрута"
 
 #: app/scenes/ride_camera.gd app/ui/graphics_settings.gd
 msgid "Near"
@@ -2661,11 +2661,11 @@ msgstr "Новый ответ"
 
 #: app/scenes/profile_dialog.gd
 msgid "New rider"
-msgstr "Новый гонщик"
+msgstr "Новый райдер"
 
 #: app/scenes/profile_tab.gd
 msgid "New rider…"
-msgstr "Новый гонщик…"
+msgstr "Новый райдер…"
 
 #: app/scenes/workouts_tab.gd
 msgid "New workout…"
@@ -2705,11 +2705,11 @@ msgstr "Нет"
 
 #: core/orqwa-gd/src/lib.rs
 msgid "No calorie estimate. Connect power, or add your age and sex for heart rate, or choose an assumed effort in Rider settings."
-msgstr "Калории не считать. Подключите мощность, добавьте возраст и пол для пульса или задайте усилие в настройках гонщика."
+msgstr "Калории не считать. Подключите мощность, добавьте возраст и пол для пульса или задайте усилие в настройках райдера."
 
 #: core/orqwa-app/src/failure.rs
 msgid "No continuation point is available. Open the course again."
-msgstr "Точки продолжения нет. Снова откройте курс."
+msgstr "Точки продолжения нет. Снова откройте маршрут."
 
 #: app/scenes/courses_tab.gd
 msgid "No country"
@@ -2717,15 +2717,15 @@ msgstr "Без страны"
 
 #: app/ui/group_activity_picker.gd
 msgid "No course · workout only"
-msgstr "Без курса · только тренировка"
+msgstr "Без маршрута · только тренировка"
 
 #: app/scenes/courses_tab.gd
 msgid "No courses match"
-msgstr "Курсы не подходят"
+msgstr "Маршруты не подходят"
 
 #: app/scenes/courses_tab.gd
 msgid "No courses yet. Import a GPX route or a video to prepare your first course."
-msgstr "Курсов пока нет. Импортируйте GPX-маршрут или видео, чтобы создать первый."
+msgstr "Маршрутов пока нет. Импортируйте GPX-маршрут или видео, чтобы создать первый."
 
 #: app/ui/ride_devices.gd
 msgid "No devices connected yet: connect them under Devices on the start page."
@@ -2766,7 +2766,7 @@ msgstr "Тренажёр не подключён."
 
 #: core/orqwa-app/src/failure.rs
 msgid "No video course is loaded."
-msgstr "Видеокурс не загружен."
+msgstr "Видео маршрута не загружено."
 
 #: app/ui/ghost_picker.gd
 msgid "Nobody"
@@ -2890,7 +2890,7 @@ msgstr "ORQWA не смог определить, достанут ли вас �
 
 #: app/scenes/courses_tab.gd
 msgid "ORQWA courses"
-msgstr "Курсы ORQWA"
+msgstr "Маршруты ORQWA"
 
 #: app/scenes/account_dialog.gd
 msgid "ORQWA is connected. You can close this page."
@@ -2906,7 +2906,7 @@ msgstr "ORQWA актуален."
 
 #: app/translations/extra-msgids.txt
 msgid "ORQWA keeps each rendered world on this computer after it is built, so rides on that course start right away. A saved world uses about 10 MB per kilometre. If an update changes how the world looks, regenerate it from the course page."
-msgstr "ORQWA хранит построенные миры на этом компьютере, поэтому заезды по курсу стартуют сразу. Мир занимает около 10 МБ на километр. Если обновление меняет вид, перестройте мир на странице курса."
+msgstr "ORQWA хранит построенные миры на этом компьютере, поэтому заезды по маршруту стартуют сразу. Мир занимает около 10 МБ на километр. Если обновление меняет вид, перестройте мир на странице маршрута."
 
 #: app/scenes/remote_dialog.gd
 msgid "ORQWA remote"
@@ -2930,7 +2930,7 @@ msgstr "Вкл"
 
 #: app/scenes/workouts_tab.gd
 msgid "On a course, the trainer holds the workout's power while you ride through its 3D world"
-msgstr "На курсе тренажёр держит мощность тренировки, пока вы едете по 3D-миру"
+msgstr "На маршруте тренажёр держит мощность тренировки, пока вы едете по 3D-миру"
 
 #: app/ui/profile_form.gd
 msgid "On a single cog such as the Zwift Cog, ORQWA shifts 24 virtual gears: ↑ and ↓ while riding"
@@ -2938,7 +2938,7 @@ msgstr "На одной звезде, например Zwift Cog, ORQWA пере
 
 #: app/scenes/workouts_tab.gd
 msgid "On its own (HUD only)"
-msgstr "Отдельно (только HUD)"
+msgstr "Отдельно (только цифры на экране)"
 
 #: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "On the drops"
@@ -2962,11 +2962,11 @@ msgstr "Учтены только записанные секунды с дос�
 
 #: app/scenes/workouts_tab.gd
 msgid "Only the HUD, on top of other windows, e.g. over a video"
-msgstr "Только HUD, поверх остальных окон, например поверх видео"
+msgstr "Только цифры на экране, поверх остальных окон, например поверх видео"
 
 #: app/ui/ride_bar.gd
 msgid "Only the HUD, on top of other windows, e.g. over a video (O)"
-msgstr "Только HUD, поверх других окон, например поверх видео (O)"
+msgstr "Только цифры на экране, поверх других окон, например поверх видео (O)"
 
 #: app/ui/moment_lines.gd
 msgid "Only {left} left, so bring it home strong!"
@@ -2974,11 +2974,11 @@ msgstr "Осталось {left}, финал — сильным!"
 
 #: app/scenes/courses_tab.gd
 msgid "Open a GPX route, video, ORQWA course or world"
-msgstr "Открыть GPX-маршрут, видео, курс или мир ORQWA"
+msgstr "Открыть GPX-маршрут, видео, маршрут или мир ORQWA"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Open a course first."
-msgstr "Сначала откройте курс."
+msgstr "Сначала откройте маршрут."
 
 #: app/scenes/account_dialog.gd
 msgid "Open the login again"
@@ -3202,7 +3202,7 @@ msgstr "Подготовка 3D-сцены"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Preparing this course needs about %s more memory; %s is available after reserving %s for Android. Close other apps or lower View distance, then reopen the course."
-msgstr "Для подготовки курса нужно ещё около %s памяти; доступно %s после резерва %s под Android. Закройте другие приложения или уменьшите дальность прорисовки, затем снова откройте курс."
+msgstr "Для подготовки маршрута нужно ещё около %s памяти; доступно %s после резерва %s под Android. Закройте другие приложения или уменьшите дальность прорисовки, затем снова откройте маршрут."
 
 #: app/scenes/button_dialog.gd
 msgid "Press"
@@ -3210,7 +3210,7 @@ msgstr "Нажатие"
 
 #: app/scenes/profile_dialog.gd app/scenes/ride_settings_dialog.gd app/scenes/start_page.gd
 msgid "Profile"
-msgstr "Профиль"
+msgstr "Райдер"
 
 #: app/scenes/analysis_tab.gd app/scenes/courses_tab.gd
 msgid "Progress"
@@ -3394,11 +3394,11 @@ msgstr "Обратное"
 
 #: app/scenes/profile_dialog.gd app/scenes/profile_tab.gd app/scenes/ride_settings_dialog.gd
 msgid "Ride HUD"
-msgstr "HUD заезда"
+msgstr "Цифры на экране заезда"
 
 #: app/scenes/profile_tab.gd
 msgid "Ride as this rider"
-msgstr "Ехать как этот гонщик"
+msgstr "Ехать как этот райдер"
 
 #: app/ui/ride_options.gd
 msgid "Ride descents like flat roads"
@@ -3438,7 +3438,7 @@ msgstr "Итоги заезда"
 
 #: app/scenes/course_edit_dialog.gd
 msgid "Ride this course along a video of it"
-msgstr "Ехать по курсу вдоль его видео"
+msgstr "Ехать по маршруту вдоль его видео"
 
 #: app/scenes/group_rides_tab.gd
 msgid "Ride with friends"
@@ -3462,19 +3462,19 @@ msgstr "Заезд {rides} на неделе."
 
 #: app/scenes/profile_dialog.gd
 msgid "Rider"
-msgstr "Гонщик"
+msgstr "Райдер"
 
 #: app/scenes/profile_tab.gd app/ui/profile_form.gd
 msgid "Rider on the bike"
-msgstr "Гонщик на велосипеде"
+msgstr "Райдер на велосипеде"
 
 #: app/scenes/profile_dialog.gd
 msgid "Rider settings"
-msgstr "Настройки гонщика"
+msgstr "Настройки райдера"
 
 #: app/scenes/profile_tab.gd
 msgid "Riders"
-msgstr "Гонщики"
+msgstr "Райдеры"
 
 #: app/scenes/analysis_tab.gd
 msgid "Rides"
@@ -3498,7 +3498,7 @@ msgstr "Посадка"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Riding this course needs %s of free storage for its 3D world; %s is free. Free up some storage, then ride again."
-msgstr "Для этого курса нужно %s свободного места под 3D-мир; свободно %s. Освободите место и поезжайте снова."
+msgstr "Для этого маршрута нужно %s свободного места под 3D-мир; свободно %s. Освободите место и поезжайте снова."
 
 #: app/scenes/ride_camera.gd
 msgid "Right"
@@ -3547,7 +3547,7 @@ msgstr "Маршруты"
 
 #: app/scenes/courses_tab.gd
 msgid "Routes, videos, courses and worlds"
-msgstr "Маршруты, видео, курсы и миры"
+msgstr "Маршруты, видео, маршруты и миры"
 
 #: app/scenes/button_dialog.gd
 msgid "Row 1, left"
@@ -3651,7 +3651,7 @@ msgstr "Поиск"
 
 #: app/scenes/courses_tab.gd
 msgid "Search courses"
-msgstr "Поиск курсов"
+msgstr "Поиск маршрутов"
 
 #: app/scenes/devices_tab.gd
 msgid "Searching…"
@@ -3796,7 +3796,7 @@ msgstr "Кто-то вместе, кто-то вне сети"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Someone in this group already rides with your licence key. Every rider needs a key of their own."
-msgstr "В этой группе уже едут с вашим лицензионным ключом. Каждому гонщику нужен свой ключ."
+msgstr "В этой группе уже едут с вашим лицензионным ключом. Каждому райдеру нужен свой ключ."
 
 #: app/scenes/courses_tab.gd
 msgid "Sort"
@@ -4036,11 +4036,11 @@ msgstr "Каденс, который держать; 0 — не задавать
 
 #: core/orqwa-app/src/failure.rs
 msgid "The course is not ready yet."
-msgstr "Курс ещё не готов."
+msgstr "Маршрут ещё не готов."
 
 #: app/ui/segment_list.gd
 msgid "The course is prepared differently now."
-msgstr "Курс теперь подготовлен иначе."
+msgstr "Маршрут теперь подготовлен иначе."
 
 #: app/scenes/devices_tab.gd
 msgid "The devices used last connect by themselves. Search beside a row to find one of that kind."
@@ -4048,7 +4048,7 @@ msgstr "Прошлые устройства подключаются сами. �
 
 #: app/scenes/profile_tab.gd core/orqwa-app/src/failure.rs
 msgid "The only rider cannot be deleted"
-msgstr "Единственного гонщика удалить нельзя"
+msgstr "Единственного райдера удалить нельзя"
 
 #: app/scenes/group_rides_tab.gd
 msgid "The organizer controls workout timing for everyone."
@@ -4104,7 +4104,7 @@ msgstr "Итоги заезда сверяют с этим ваши заезды
 
 #: core/orqwa-app/src/failure.rs
 msgid "The rider profile was not found."
-msgstr "Профиль гонщика не найден."
+msgstr "Профиль райдера не найден."
 
 #: core/orqwa-app/src/failure.rs
 msgid "The route must end within the video."
@@ -4128,7 +4128,7 @@ msgstr "Службы, определяющие ваш адрес в интерн
 
 #: app/ui/profile_form.gd
 msgid "The surface your rides roll on. A course can set its own for the ride."
-msgstr "Покрытие ваших заездов. Курс может задать своё."
+msgstr "Покрытие ваших заездов. Маршрут может задать своё."
 
 #: app/ui/profile_form.gd
 msgid "The tyres and bars you ride: they set the rolling resistance and the air drag"
@@ -4152,19 +4152,19 @@ msgstr "У компьютера нет сети: подключите его к 
 
 #: core/orqwa-app/src/failure.rs
 msgid "This course already has a video."
-msgstr "У этого курса уже есть видео."
+msgstr "У этого маршрута уже есть видео."
 
 #: app/scenes/course_detail.gd
 msgid "This course has a video. Ride along it, or in the 3D world?"
-msgstr "У курса есть видео. Ехать вдоль него или в 3D-мире?"
+msgstr "У маршрута есть видео. Ехать вдоль него или в 3D-мире?"
 
 #: core/orqwa-app/src/failure.rs
 msgid "This course has no video."
-msgstr "У этого курса нет видео."
+msgstr "У этого маршрута нет видео."
 
 #: core/orqwa-app/src/failure.rs
 msgid "This course needs its video because it has no geographic route."
-msgstr "Курсу нужно видео: географического маршрута у него нет."
+msgstr "Маршруту нужно видео: географического маршрута у него нет."
 
 #: app/ui/update_dialog.gd
 msgid "This device lets no app install apps, so ORQWA cannot update itself."
@@ -4440,11 +4440,11 @@ msgstr "Видео"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Video %s was not found. Put it next to the course file."
-msgstr "Видео %s не найдено. Положите его рядом с файлом курса."
+msgstr "Видео %s не найдено. Положите его рядом с файлом маршрута."
 
 #: app/scenes/course_detail.gd
 msgid "Video added: this course is ridden along it now."
-msgstr "Видео добавлено: курс теперь проезжается вдоль него."
+msgstr "Видео добавлено: маршрут теперь проезжается вдоль него."
 
 #: app/scenes/course_detail.gd
 msgid "Video aligned with the route."
@@ -4452,7 +4452,7 @@ msgstr "Видео совмещено с маршрутом."
 
 #: app/scenes/course_detail.gd
 msgid "Video removed: this course is ridden in 3D."
-msgstr "Видео убрано: курс теперь проезжается в 3D."
+msgstr "Видео убрано: маршрут теперь проезжается в 3D."
 
 #: app/scenes/courses_tab.gd
 msgid "Video without GPS"
@@ -4616,7 +4616,7 @@ msgstr "Зима"
 
 #: app/ui/group_next_step.gd
 msgid "Withdraw the shared course or workout for everyone"
-msgstr "Отозвать общий курс или тренировку для всех"
+msgstr "Отозвать общий маршрут или тренировку для всех"
 
 #: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
 msgid "Work"
@@ -4628,7 +4628,7 @@ msgstr "Тренировка"
 
 #: app/scenes/profile_dialog.gd app/scenes/profile_tab.gd app/scenes/ride_settings_dialog.gd
 msgid "Workout HUD"
-msgstr "HUD тренировки"
+msgstr "Цифры на экране тренировки"
 
 #: app/ui/workout_editor.gd
 msgid "Workout editor"
@@ -4684,7 +4684,7 @@ msgstr "Мир: %s"
 
 #: app/scenes/group_rides_tab.gd app/ui/group_offer_card.gd
 msgid "Would you like to organize this ride? You will control the workout and welcome new riders. Accepting shares connection addresses with everyone in this group, using your connection settings."
-msgstr "Хотите организовать этот заезд? Вы будете управлять тренировкой и встречать новых гонщиков. Согласие передаст адреса соединения всем в группе, с вашими настройками."
+msgstr "Хотите организовать этот заезд? Вы будете управлять тренировкой и встречать новых райдеров. Согласие передаст адреса соединения всем в группе, с вашими настройками."
 
 #: app/scenes/button_dialog.gd
 msgid "Y (right pod)"
@@ -4708,7 +4708,7 @@ msgstr "Новую версию можно скачать на странице 
 
 #: app/ui/continuation_dialog.gd
 msgid "You haven't finished this course. Would you like to save your place?"
-msgstr "Курс не пройден. Сохранить, на чём вы остановились?"
+msgstr "Маршрут не пройден. Сохранить, на чём вы остановились?"
 
 #: app/ui/moment_lines.gd
 msgid "You held that step right on target, nicely done!"
@@ -4772,7 +4772,7 @@ msgstr "Ваше лучшее время на этом маршруте: %s"
 
 #: app/scenes/courses_tab.gd
 msgid "Your courses"
-msgstr "Ваши курсы"
+msgstr "Ваши маршруты"
 
 #: app/ui/moment_lines.gd
 msgid "Your first ride on {course} is done, and now you know the way!"
@@ -5013,12 +5013,12 @@ msgstr "★ Личный рекорд"
 #: app/scenes/group_riders_panel.gd
 msgctxt "In-ride group panel"
 msgid "Riders"
-msgstr "Гонщики"
+msgstr "Райдеры"
 
 #: app/scenes/course_detail.gd
 msgctxt "ride_action"
 msgid "Ride"
-msgstr "Поехать"
+msgstr "Поехали"
 
 #: app/scenes/ride_settings_dialog.gd
 msgctxt "ride_tab"
@@ -5079,7 +5079,7 @@ msgstr "Сигнал вместе с карточками заезда"
 
 #: app/scenes/start_page.gd app/ui/settings_window.gd
 msgid "Connection"
-msgstr "Подключение"
+msgstr "Устройства"
 
 #: app/ui/connection_sheet.gd
 msgid "Control"
@@ -5143,7 +5143,7 @@ msgstr "Нет тренажёра"
 
 #: app/scenes/start_page.gd
 msgid "No trainer connected. Pair one in the Connection settings."
-msgstr "Тренажёр не подключён. Подключите его в «Подключении»."
+msgstr "Тренажёр не подключён. Подключите его в разделе «Устройства»."
 
 #: app/ui/rider_sheet.gd
 msgid "Optional, for calories from heart rate. Separate from the rider on the bike."
@@ -5155,7 +5155,7 @@ msgstr "Экран заезда"
 
 #: app/ui/rider_sheet.gd
 msgid "Rider's name"
-msgstr "Имя гонщика"
+msgstr "Имя райдера"
 
 #: app/ui/rider_sheet.gd
 msgid "Rolling resistance follows it"
@@ -5183,7 +5183,7 @@ msgstr "Шаги (%d)"
 
 #: app/ui/program_sheet.gd
 msgid "The HUD's numbers"
-msgstr "Цифры HUD"
+msgstr "Цифры на экране"
 
 #: app/ui/rider_sheet.gd
 msgid "The bike"
@@ -5215,7 +5215,7 @@ msgstr "Мощность, которую вы держите час; заезд 
 
 #: app/ui/rider_sheet.gd
 msgid "The rider"
-msgstr "Гонщик"
+msgstr "Райдер"
 
 #: app/ui/rider_sheet.gd
 msgid "The road"
@@ -5223,7 +5223,7 @@ msgstr "Дорога"
 
 #: app/ui/program_sheet.gd
 msgid "The sound of a video course, when it has one"
-msgstr "Звук видео-курса, если он есть"
+msgstr "Звук видео-маршрута, если он есть"
 
 #: app/scenes/start_page.gd
 msgid "The trainer, the heart-rate strap, the sensors: pair them here"
@@ -5292,13 +5292,13 @@ msgid "The trainer and the sensors: five slots and a scan"
 msgstr "Тренажёр и датчики: пять слотов и скан"
 
 msgid "Camera, difficulty, weather, HUD"
-msgstr "Камера, сложность тренажёра, погода, HUD"
+msgstr "Камера, сложность тренажёра, погода, цифры на экране"
 
 msgid "A ride"
 msgstr "Заезд"
 
 msgid "All courses"
-msgstr "Все курсы"
+msgstr "Все маршруты"
 
 msgid "FTP %d W"
 msgstr "FTP %d Вт"
@@ -5316,10 +5316,10 @@ msgid "Group rides: friends, one workout, voice"
 msgstr "Групповые заезды: друзья, одна тренировка, голос"
 
 msgid "Home"
-msgstr "Дом"
+msgstr "Главная"
 
 msgid "My courses"
-msgstr "Мои курсы"
+msgstr "Мои маршруты"
 
 msgid "No plan for today: choose a workout"
 msgstr "На сегодня плана нет: выберите тренировку"
