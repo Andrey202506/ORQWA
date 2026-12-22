@@ -37,13 +37,13 @@ var _detail: Label = Label.new()
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 12)
+	add_theme_constant_override("separation", UiTheme.NEAR)
 	for metric: Dictionary in OrqwaApp.hud_metrics():
 		var id: String = metric["id"]
 		catalogue[id] = metric
 	# Kept in the tree between layouts, so it is freed with the panel.
 	_detail.hide()
-	_detail.add_theme_font_size_override("font_size", 13)
+	_detail.add_theme_font_size_override("font_size", UiTheme.HINT)
 	add_child(_detail)
 
 
@@ -68,7 +68,7 @@ func show_layout(layout: PackedStringArray) -> void:
 	var main: _Cell = _Cell.new(self, main_id, 0, false)
 	_tiles[main_id] = main
 	main.add_child(UiTheme.caption(_caption(main_id)))
-	main.add_child(_value_row(main_id, 48))
+	main.add_child(_value_row(main_id, UiTheme.RIDE_MAIN))
 	# Power figures get the rider's W/kg, % of FTP and zone underneath; heart rate its % of the
 	# maximum and zone.
 	_detail.visible = main_id in POWER_METRICS or main_id == HEART_RATE_METRIC
@@ -84,8 +84,8 @@ func show_layout(layout: PackedStringArray) -> void:
 
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 24)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.add_theme_constant_override("h_separation", UiTheme.FAR)
+	grid.add_theme_constant_override("v_separation", UiTheme.NEAR)
 	for i: int in range(1, layout.size()):
 		var id: String = layout[i]
 		var cell: _Cell = _Cell.new(self, id, i, true)
@@ -93,7 +93,7 @@ func show_layout(layout: PackedStringArray) -> void:
 		cell.custom_minimum_size = Vector2(98, 0)
 		_cells[id] = cell
 		cell.add_child(UiTheme.caption(_caption(id)))
-		cell.add_child(_value_row(id, 24))
+		cell.add_child(_value_row(id, UiTheme.RIDE_SIDE))
 		grid.add_child(cell)
 	add_child(grid)
 
@@ -199,7 +199,7 @@ func _caption(id: String) -> String:
 
 func _value_row(id: String, size: int) -> HBoxContainer:
 	var row: HBoxContainer = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
+	row.add_theme_constant_override("separation", UiTheme.NEAR)
 	var value: Label = UiTheme.value(size)
 	row.add_child(value)
 	var unit: String = _unit(catalogue[id])
@@ -207,7 +207,7 @@ func _value_row(id: String, size: int) -> HBoxContainer:
 		var unit_label: Label = Label.new()
 		unit_label.text = unit
 		unit_label.size_flags_vertical = Control.SIZE_SHRINK_END
-		unit_label.add_theme_font_size_override("font_size", maxi(11, size / 3))
+		unit_label.add_theme_font_size_override("font_size", UiTheme.HINT)
 		unit_label.add_theme_color_override("font_color", UiTheme.MUTED)
 		row.add_child(unit_label)
 	_values[id] = value

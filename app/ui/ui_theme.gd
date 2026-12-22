@@ -101,6 +101,9 @@ const CADENCE_COLOR: Color = Color(0.36, 0.82, 0.56)
 ## zones, charts and climb categories outside the palette), and this is the blue the bars have
 ## drawn in since they came.
 const CHART_BAR: Color = Color(0.04, 0.61, 0.96)
+## The app's face carrying those figures, made once and kept: a dynamic font caches its own
+## glyphs, and the ride asks for its numbers on every frame (А, п. 3).
+static var _figures: Font = null
 
 
 static func build() -> Theme:
@@ -410,10 +413,12 @@ static func caption(text: String) -> Label:
 	return label
 
 
-## A value label in the given size.
+## A value label in the given size: the ride's figures are tabular, so a column of digits keeps
+## its width as it counts and the block of the ride does not breathe (А, п. 3).
 static func value(size: int) -> Label:
 	var label: Label = Label.new()
 	label.text = "--"
+	label.add_theme_font_override("font", font_figures())
 	label.add_theme_font_size_override("font_size", size)
 	return label
 
@@ -483,16 +488,18 @@ static func font_semibold() -> Font:
 	return font_file(SEMIBOLD)
 
 
-## The app's face with tabular figures, for the ride's numbers (А, п. 3): the digits are set to
-## one width, so a column of them keeps its place as it counts. `bold` asks for SemiBold, the
-## face of the ride's figures. The plain face when the file cannot be read, so the numbers are
-## never left without a font.
-static func font_figures(bold: bool = true) -> Font:
+## The face of the ride's figures: SemiBold with tabular digits; the plain face when the file
+## cannot be read, so the numbers are never left without a font (А, п. 2-3).
+static func font_figures() -> Font:
+	if _figures != null:
+		return _figures
 	var font: FontFile = FontFile.new()
-	if font.load_dynamic_font(SEMIBOLD if bold else REGULAR) != OK:
-		return font_semibold() if bold else font_regular()
+	if font.load_dynamic_font(SEMIBOLD) != OK:
+		_figures = font_semibold()
+		return _figures
 	font.opentype_feature_overrides = FIGURES
-	return font
+	_figures = font
+	return _figures
 
 
 ## A section's name: the word above a block of rows, with a rule under it (А, п. 3).
