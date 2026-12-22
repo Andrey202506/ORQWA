@@ -62,6 +62,11 @@ func _watch_window(node: Node) -> void:
 
 func _forget_window(window: Window) -> void:
 	_subwindows.erase(window)
+	# The window leaves the tree, so its watch leaves with it: `node_added` brings it back a
+	# moment later, and a second join of the same pair answers with an error line in the log
+	# (22.12, п. 2). Erasing it from the list is not enough - the signal has to be let go too.
+	if window.visibility_changed.is_connected(_restart):
+		window.visibility_changed.disconnect(_restart)
 	_restart()
 
 

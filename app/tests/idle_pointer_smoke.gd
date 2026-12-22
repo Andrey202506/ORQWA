@@ -152,6 +152,34 @@ func _dialogs(main: Control) -> void:
 	_check(popup.visible, "the popup remains open beyond the idle delay")
 	_check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "popups also keep the pointer visible")
 	popup.free()
+	# A window that leaves the tree and comes back is watched once: on the way out the pointer
+	# lets its signal go, so the engine's «already connected» line stays out of the log (22.12, п. 2).
+	var back: PopupPanel = PopupPanel.new()
+	main.add_child(back)
+	await _settle()
+	_check(
+		back.visibility_changed.get_connections().size() == 1,
+		"the window is watched once: %d" % [back.visibility_changed.get_connections().size()]
+	)
+	main.remove_child(back)
+	await _settle()
+	_check(
+		back.visibility_changed.get_connections().is_empty(),
+		(
+			"leaving the tree lets the watch go: %d"
+			% [back.visibility_changed.get_connections().size()]
+		)
+	)
+	main.add_child(back)
+	await _settle()
+	_check(
+		back.visibility_changed.get_connections().size() == 1,
+		(
+			"the window that came back is watched once: %d"
+			% [back.visibility_changed.get_connections().size()]
+		)
+	)
+	back.free()
 
 
 ## The normal start/ride signals cover the views that must never hide the pointer (R201).
