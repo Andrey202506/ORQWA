@@ -66,21 +66,37 @@ func _run() -> void:
 	# first, then the ways that end it - keeping before losing - and the ways of the trainer's
 	# room and the devices after them (R346).
 	_check(_in_order(words, WAYS), "the menu's ways, one after the other: %s" % [words])
-	# The effort's two steps: the trainer is asked for less, then back to where it stood.
-	var options: Dictionary = ride.get("_options")
-	var at_first: float = options.get("difficulty", 100.0)
+	# The effort's two steps. This ride goes on a plan that asks the power straight (ERG), where
+	# the grade on the trainer has no part to play: the corner moves the plan's power and says
+	# which of the two efforts it moves, so the rider is never left guessing (22.12, п. 7).
+	# The corner's parts are read into words of their own type: the project names "unsafe_call_
+	# argument" and "unsafe_property_access" errors, and a Variant touched in place answers as a
+	# parse error that takes the whole suite down (22.12, запись 22:18).
+	var caption: Label = hotspot.get("_caption")
+	var level: Label = hotspot.get("_level")
+	var minus: Button = hotspot.get("_easier")
+	var plus: Button = hotspot.get("_harder")
+	_check(
+		caption.text == tr("Power of the plan"),
+		"the corner names the effort its steps move: %s" % caption.text
+	)
+	var at_first: float = _plan_power(orqwa)
+	_check(at_first > 0.0, "a plan's power is being ridden: %s" % at_first)
+	var grade_at_first: float = _grade_of(ride)
 	hotspot.difficulty_stepped.emit(-1)
 	await process_frame
-	options = ride.get("_options")
-	var easier: float = options.get("difficulty", 100.0)
-	_check(easier < at_first, "the minus asks for less: %s of %s" % [easier, at_first])
-	var shown: Label = hotspot.get("_level")
-	_check(shown.text == "%d %%" % roundi(easier), "and the row shows it: %s" % shown.text)
+	var easier: float = _plan_power(orqwa)
+	_check(easier < at_first, "the minus asks the plan for less: %s of %s" % [easier, at_first])
+	_check(level.text == "%d %%" % roundi(easier), "and the row counts it: %s" % level.text)
+	_check(not minus.disabled and not plus.disabled, "a plan's own steps keep both buttons open")
 	hotspot.difficulty_stepped.emit(1)
 	await process_frame
-	options = ride.get("_options")
-	var back: float = options.get("difficulty", 100.0)
-	_check(back == at_first, "the plus asks it back: %s of %s" % [back, at_first])
+	var back: float = _plan_power(orqwa)
+	_check(back == at_first, "the plus asks the plan back: %s of %s" % [back, at_first])
+	_check(
+		_grade_of(ride) == grade_at_first,
+		"and the grade on the trainer stands where the plan left it (ERG)"
+	)
 	# The view turns to its next camera, as the keyboard's C does.
 	var world: RideWorld = ride.get("_world")
 	var mode: int = world.camera()
@@ -121,6 +137,34 @@ func _run() -> void:
 	await process_frame
 	_check(not hotspot.awake, "and the corner wakes by the pointer, not by the overlay")
 	_check(not hotspot.frozen, "and lets it wake again when the ride is whole")
+	# The corner's own contract of the effort's two words and its edges (22.12, п. 7): the step
+	# that has nowhere left to go is put away, and the word beside the steps says which effort
+	# they move - the grade on the trainer, or the plan's power.
+	var corner: RideMenuHotspot = RideMenuHotspot.new()
+	root.add_child(corner)
+	var corner_level: Label = corner.get("_level")
+	var corner_caption: Label = corner.get("_caption")
+	var corner_minus: Button = corner.get("_easier")
+	var corner_plus: Button = corner.get("_harder")
+	corner.show_level(50.0)
+	_check(corner_level.text == "50 %", "the row counts the scale's floor: %s" % corner_level.text)
+	corner.show_edges(true, false)
+	_check(corner_minus.disabled and not corner_plus.disabled, "at the floor the minus is put away")
+	corner.show_edges(false, true)
+	_check(
+		not corner_minus.disabled and corner_plus.disabled, "at the ceiling the plus is put away"
+	)
+	corner.show_effort(false)
+	_check(
+		corner_caption.text == tr("Trainer grade"),
+		"the word says the grade on the trainer: %s" % corner_caption.text
+	)
+	corner.show_effort(true)
+	_check(
+		corner_caption.text == tr("Power of the plan"),
+		"or the plan's power, as the ride chooses: %s" % corner_caption.text
+	)
+	corner.free()
 	orqwa.finish_ride()
 	main.free()
 	if not _failed:
@@ -135,6 +179,23 @@ func _ways(menu: RidePauseMenu) -> PackedStringArray:
 		if not child.text.is_empty():
 			words.append(child.text)
 	return words
+
+
+## The plan's power the ride is asked for now, read through words of their own type: the project
+## names "unsafe_call_argument" an error, and a cast of a Variant in place is a parse error that
+## takes the whole suite down with it (22.12, запись 22:18).
+func _plan_power(orqwa: OrqwaApp) -> float:
+	var state: Dictionary = orqwa.ride_state()
+	var plan: Dictionary = state.get("workout", {})
+	var intensity: float = plan.get("intensity_pct", 0.0)
+	return intensity
+
+
+## The grade on the trainer the ride carries, read the same plain way.
+func _grade_of(ride: RideScreen) -> float:
+	var options: Dictionary = ride.get("_options")
+	var difficulty: float = options.get("difficulty", 100.0)
+	return difficulty
 
 
 ## Each name comes after the one before it in the row of words, top to bottom.

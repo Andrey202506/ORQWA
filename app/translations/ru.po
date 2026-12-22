@@ -4278,6 +4278,10 @@ msgstr "Сложность тренажёра"
 msgid "Trainer grade"
 msgstr "Уклон на тренажёре"
 
+#: app/ui/ride_menu_hotspot.gd
+msgid "Power of the plan"
+msgstr "Мощность плана"
+
 #: app/scenes/button_dialog.gd
 msgid "Trainer difficulty +10 %"
 msgstr "Сложность тренажёра +10 %"

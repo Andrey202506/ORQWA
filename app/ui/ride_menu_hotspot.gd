@@ -103,12 +103,24 @@ func _init() -> void:
 	awake = false
 
 
-## The percent the trainer is asked for now, between the two steps of it. At the scale's edges
-## the step that cannot go further is put away (22.12, п. 7).
+## The percent the corner counts now: the effort's share, between its two steps.
 func show_level(percent: float) -> void:
 	_level.text = "%d %%" % roundi(percent)
-	_easier.disabled = percent <= SCALE_FLOOR
-	_harder.disabled = percent >= SCALE_CEIL
+
+
+## The word the two steps reach for: the grade on the trainer, or the plan's power in a step
+## where the power is asked for straight (ERG) - there the grade has no part to play, and the
+## rider is told which of the two the buttons move (22.12, п. 7).
+func show_effort(power: bool) -> void:
+	_caption.text = tr("Power of the plan") if power else tr("Trainer grade")
+
+
+## At the scale's edges the step that has nowhere left to go is put away, so the rider does not
+## press at a wall (22.12, п. 7). Where the steps are not the scale's - a plan's power, whose
+## steps are the plan's own - both stay open.
+func show_edges(at_floor: bool, at_ceiling: bool) -> void:
+	_easier.disabled = at_floor
+	_harder.disabled = at_ceiling
 
 
 func _input(event: InputEvent) -> void:

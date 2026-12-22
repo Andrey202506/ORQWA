@@ -1909,6 +1909,10 @@ msgstr "Trainer-Schwierigkeit"
 msgid "Trainer grade"
 msgstr "Steigung am Trainer"
 
+#: app/ui/ride_menu_hotspot.gd
+msgid "Power of the plan"
+msgstr "Leistung des Plans"
+
 msgid "Trainer difficulty +10 %"
 msgstr "Trainer-Schwierigkeit +10 %"
 

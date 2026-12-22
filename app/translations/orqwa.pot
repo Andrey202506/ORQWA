@@ -3351,6 +3351,10 @@ msgstr ""
 msgid "Power meter"
 msgstr ""
 
+#: app/ui/ride_menu_hotspot.gd
+msgid "Power of the plan"
+msgstr ""
+
 #: app/scenes/devices_tab.gd
 msgid "Power pedals or crank: its power and cadence count instead of the trainer's"
 msgstr ""

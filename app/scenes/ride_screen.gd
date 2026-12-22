@@ -489,7 +489,8 @@ func _on_options_changed(options: Dictionary) -> void:
 	var difficulty: float = options["difficulty"]
 	var flat_descents: bool = options["flat_descents"]
 	_orqwa.adjust_ride(difficulty, flat_descents)
-	_hotspot.show_level(difficulty)
+	# The corner's word and its number: which of the two efforts its steps move (22.12, п. 7).
+	_sync_effort()
 	var video_sound: bool = options.get("video_sound", true)
 	_orqwa.set_video_sound(video_sound)
 	_apply_sound_options(options)
@@ -511,6 +512,8 @@ func _on_workout_changed(workout: Dictionary) -> void:
 	_options["workout"] = workout
 	_orqwa.change_workout(workout)
 	_workout_panel.show_workout(workout)
+	# A plan turned on, off, or to another shape: the corner says again which effort it moves.
+	_sync_effort()
 	var ftp: float = _orqwa.profile().get("ftp_w", 200.0)
 	_show_plan(ftp)
 
@@ -800,11 +803,20 @@ func _on_control_requested(control: String) -> void:
 func _step_difficulty(step: int) -> void:
 	if _finished:
 		return
+	# In a step of the plan that asks the power straight (ERG), the grade on the trainer has no
+	# part to play: the corner's steps reach for the plan's power there, as the keyboard's I and
+	# L have always done, and the corner's word says which of the two it moves (22.12, п. 7).
+	if _plan_asks_power():
+		_step_intensity(step)
+		return
 	var difficulty: float = _orqwa.step_difficulty(step)
 	if difficulty < 0.0:
 		return
 	_options["difficulty"] = difficulty
 	_hotspot.show_level(difficulty)
+	_hotspot.show_edges(
+		difficulty <= RideMenuHotspot.SCALE_FLOOR, difficulty >= RideMenuHotspot.SCALE_CEIL
+	)
 	_show_toast(tr("Trainer difficulty: %d %%") % roundi(difficulty))
 
 
@@ -814,7 +826,36 @@ func _step_intensity(step: int) -> void:
 		return
 	var intensity: float = _orqwa.step_intensity(step)
 	if intensity >= 0.0:
+		if _plan_asks_power():
+			# The corner counts what its steps move: the plan's power (22.12, п. 7).
+			_hotspot.show_level(intensity)
 		_show_toast(tr("Workout intensity: %d %%") % roundi(intensity))
+
+
+## Whether the plan asks the power straight (ERG): the core steps its powers, and answers with
+## nothing for a plan whose powers stand as they are (a heart-rate hold, an FTP test) - there the
+## grade on the trainer is what the rider rides on, and the corner's steps keep it (22.12, п. 7).
+func _plan_asks_power() -> bool:
+	return not _workout.is_empty() and _orqwa.step_intensity(0) >= 0.0
+
+
+## The corner says, in its word and its number, which effort its two steps move - the grade on
+## the trainer, or the plan's power - and puts away the step that has nowhere left to go (22.12,
+## п. 7). The numbers are read into words of their own type: the project names a cast of a
+## Variant in place an error, and that answer takes the app's load down.
+func _sync_effort() -> void:
+	var power: bool = _plan_asks_power()
+	_hotspot.show_effort(power)
+	if power:
+		var intensity: float = _orqwa.ride_state().get("workout", {}).get("intensity_pct", 100.0)
+		_hotspot.show_edges(false, false)
+		_hotspot.show_level(intensity)
+		return
+	var difficulty: float = _options.get("difficulty", 100.0)
+	_hotspot.show_level(difficulty)
+	_hotspot.show_edges(
+		difficulty <= RideMenuHotspot.SCALE_FLOOR, difficulty >= RideMenuHotspot.SCALE_CEIL
+	)
 
 
 ## On with the next step of a structured workout (#139, N).
