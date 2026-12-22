@@ -221,7 +221,9 @@ func _courses_tab() -> void:
 	_check(settings.visible, "a missing trainer opens the Connection sheet")
 	settings.hide()
 	await process_frame
-	_click_tab(tab_bar, StartPage.Tab.COURSES)
+	# The tab never left the routes: the window of the settings stands over them, and its closing
+	# is the return. R347 gave the routes' tab a rule of its own - a click on the tab that is
+	# already the tab brings the gallery back - and that ask is checked by the next pair, not here.
 	_check(detail.is_visible_in_tree(), "returning from a trainer prompt keeps the course")
 	_click_tab(tab_bar, StartPage.Tab.COURSES)
 	_check(courses.visible and not detail.visible, "the Courses tab brings the gallery back")
