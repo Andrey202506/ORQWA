@@ -49,7 +49,11 @@ func _init() -> void:
 	# The body fills the sheet above the tab it hosts: a scroll that reserves its bar asks for no
 	# height of its own, and a sheet of rows would hand it none, clipping the plan's steps away
 	# (R94, R345). Both fill, so the taller tab keeps its own room and the steps take what is left.
-	add_child(ZwiftStyle.sheet_body(body))
+	var scroll: ScrollContainer = ZwiftStyle.sheet_body(body)
+	# The fold and its line keep a strip of their own: the sheet's two parts both ask for the
+	# room, and a scroll that names no floor of its own is given none in the smallest window.
+	scroll.custom_minimum_size.y = 80.0
+	add_child(scroll)
 
 
 func _title() -> Control:
