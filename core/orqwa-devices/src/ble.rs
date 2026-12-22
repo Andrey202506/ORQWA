@@ -35,7 +35,9 @@ const RECONNECT_DELAY: Duration = Duration::from_secs(2);
 const RECONNECT_SCAN: Duration = Duration::from_secs(5);
 /// How many times in a row a trainer that answered nothing to what its advertisement promised is
 /// asked again, from a fresh view of the system's adapter, before the rider is left the word to
-/// press Search (22.12, п. 1).
+/// press Search (22.12, п. 1). This only closes the door for a trainer that has never connected:
+/// one that has worked is chased on, as it always was, so a drop in the middle of a ride does not
+/// lose the trainer for good.
 const MAX_SILENT_TRIES: u8 = 3;
 /// How long connecting and setting up may take before the attempt starts over.
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(30);
@@ -200,6 +202,7 @@ impl Bluetooth {
                 channels,
                 last_control: None,
                 silent: 0,
+                ever_connected: false,
                 resistance_range: ResistanceRange::default(),
                 trainer: Box::new(ResistanceRange::default()),
                 tacx_controls: tacx::Controls::default(),
@@ -297,6 +300,9 @@ struct Driver {
     last_control: Option<TrainerControl>,
     /// How many times in a row the trainer answered nothing to what it promised (22.12, п. 1).
     silent: u8,
+    /// Whether this device has been connected once: after that, a silence is chased on, not
+    /// closed (22.12, п. 1).
+    ever_connected: bool,
     resistance_range: ResistanceRange,
     trainer: Box<dyn TrainerDriver>,
     tacx_controls: tacx::Controls,
@@ -349,7 +355,12 @@ impl Driver {
                         // after the delay. Three asks, and then the handle stops: the rider's
                         // Search starts everything from scratch (22.12, п. 1).
                         self.silent += 1;
-                        if self.silent >= MAX_SILENT_TRIES {
+                        if self.silent >= MAX_SILENT_TRIES && !self.ever_connected {
+                            // Three fresh views of the adapter and no answer at all: the handle
+                            // goes away, saying so, and the rider's Search starts from scratch.
+                            // A trainer that has once worked is reconnected on, as the rider's
+                            // ride on the 22nd showed the drops need (22.12, п. 1).
+                            let _ = self.channels.events.send(DeviceEvent::Disconnected).await;
                             let _ = self
                                 .channels
                                 .events
@@ -357,6 +368,9 @@ impl Driver {
                                 .await;
                             break;
                         }
+                        // The old view of the device - the one the stack cached empty - is let go
+                        // before a fresh view is asked for.
+                        let _ = timeout(RECONNECT_DELAY, self.device.peripheral.disconnect()).await;
                         self.renew_adapter().await;
                     }
                     Some(error.to_string())
@@ -465,6 +479,10 @@ impl Driver {
                 return Err(DeviceError::Timeout);
             }
         };
+        // The device answered: the silence's count is wiped, and the driver remembers that this
+        // trainer has worked - a later silence is chased on, not closed (22.12, п. 1).
+        self.silent = 0;
+        self.ever_connected = true;
         if let Some(partner) = &partner {
             notifications = self.set_up_partner(partner, notifications).await;
         }
