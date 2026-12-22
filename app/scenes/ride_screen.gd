@@ -235,7 +235,10 @@ func _ready() -> void:
 	_hotspot.grow_horizontal = Control.GROW_DIRECTION_END
 	_hotspot.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_hotspot.position.y -= 52.0
-	_hotspot.menu_requested.connect(_toggle_pause)
+	# The corner's «МЕНЮ» is the ride's menu, not only its pause: the pause and the menu are one
+	# action, the same the bar's button and the keys take, so the rider never stands paused with
+	# no ways on the screen (R342, R346, #2 of the day's task).
+	_hotspot.menu_requested.connect(_pause_menu)
 	_hotspot.difficulty_stepped.connect(_step_difficulty)
 	_hotspot.camera_requested.connect(_turn_camera)
 	add_child(_hotspot)
