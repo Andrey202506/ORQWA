@@ -46,7 +46,10 @@ func _init() -> void:
 	body.add_theme_constant_override("separation", 12)
 	body.add_child(_title())
 	body.add_child(block)
-	add_child(UiTheme.scrolling(body))
+	# The body fills the sheet above the tab it hosts: a scroll that reserves its bar asks for no
+	# height of its own, and a sheet of rows would hand it none, clipping the plan's steps away
+	# (R94, R345). Both fill, so the taller tab keeps its own room and the steps take what is left.
+	add_child(ZwiftStyle.sheet_body(body))
 
 
 func _title() -> Control:

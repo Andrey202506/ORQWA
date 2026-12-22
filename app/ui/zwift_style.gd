@@ -278,6 +278,19 @@ static func slot(caption: String, body: Control, state: Label) -> PanelContainer
 	return card(rows)
 
 
+## A sheet's body: its content in a scroll of its own, given the room the sheet has (R345, R94).
+## The scroll is a `ScrollContainer` that reserves its bar, and such a container asks for no
+## height of its own at all - the engine counts only the width, and the height stays for the
+## room it is given. A sheet is a box of rows, so a scroll left to its own asking is handed
+## none of that room: it draws its content, and clips it away at its own height of nothing.
+## The window then shows its frame, its tabs and the paper behind them, while the sheet's own
+## words are cut off - the empty sheets of the evening's build. The body takes the sheet's room.
+static func sheet_body(content: Control) -> ScrollContainer:
+	var scroll: ScrollContainer = UiTheme.scrolling(content)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	return scroll
+
+
 ## The ring round a control that has the focus, for the keyboard and the remote (#228), in blue
 ## on paper.
 static func focus_ring(radius: int = RADIUS, outside: int = 3) -> StyleBoxFlat:

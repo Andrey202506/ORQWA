@@ -101,7 +101,8 @@ func _init() -> void:
 	var scan: Control = _scan_slot()
 	scan.custom_minimum_size = Vector2(280, 120)
 	slots.add_child(scan)
-	add_child(UiTheme.scrolling(slots))
+	# The body fills the sheet, as the other sheets' do (R345).
+	add_child(ZwiftStyle.sheet_body(slots))
 	_reset()
 
 

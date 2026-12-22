@@ -57,7 +57,8 @@ func _init() -> void:
 		var box: PanelContainer = ZwiftStyle.card(cell)
 		box.custom_minimum_size = Vector2(300, 150)
 		columns.add_child(box)
-	add_child(UiTheme.scrolling(columns))
+	# The body fills the sheet, as the program sheet's does (R345).
+	add_child(ZwiftStyle.sheet_body(columns))
 
 
 func bind(orqwa: OrqwaApp) -> void:

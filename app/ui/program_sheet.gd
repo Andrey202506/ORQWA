@@ -75,7 +75,9 @@ func _init() -> void:
 		var box: PanelContainer = ZwiftStyle.card(cell)
 		box.custom_minimum_size = Vector2(300, 150)
 		columns.add_child(box)
-	add_child(UiTheme.scrolling(columns))
+	# The body fills the sheet: a scroll that reserves its bar asks for no height of its own, and
+	# a sheet of rows would hand it none, clipping the sheet away (R345).
+	add_child(ZwiftStyle.sheet_body(columns))
 	add_child(_chime_sound)
 
 
