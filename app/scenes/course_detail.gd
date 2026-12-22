@@ -360,12 +360,12 @@ func _init() -> void:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.custom_minimum_size.y = 48.0
 		actions.add_child(button)
-	# Uniform minimum widths keep translated labels from changing the relative button sizes.
-	var action_width: float = 0.0
-	for button: Button in [_continue_button, _from_start, _reset_progress]:
-		action_width = maxf(action_width, button.get_combined_minimum_size().x)
-	for button: Button in [_continue_button, _from_start, _reset_progress]:
-		button.custom_minimum_size.x = action_width
+	# Uniform minimum widths keep translated labels from changing the relative button sizes. The
+	# measure is taken once the buttons stand in the tree, as a translation takes it (R342): a
+	# button not yet in the tree is measured in the engine's own face, and the app's face - Inter,
+	# which the build carries - sets its words wider, so the first measure would leave the widest
+	# label of the three over its brothers.
+	_size_continuation_actions.call_deferred()
 	_continue_button.pressed.connect(func() -> void: _choose_ride(true))
 	_from_start.pressed.connect(func() -> void: _choose_ride(false))
 	_reset_progress.pressed.connect(_on_reset_progress)
