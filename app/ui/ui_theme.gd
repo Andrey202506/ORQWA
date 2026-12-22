@@ -7,27 +7,27 @@ extends RefCounted
 ## the numbers, and the windows read them here.
 
 ## The dark every window stands on: #14181F.
-const BACKGROUND: Color = Color(0.078, 0.094, 0.122)
+const BACKGROUND: Color = Color("14181f")
 ## A card, a field, a panel of a block: #1F252E.
-const CARD: Color = Color(0.122, 0.145, 0.18)
+const CARD: Color = Color("1f252e")
 ## The edge of a card, a field, a rule between rows.
-const EDGE: Color = Color(0.231, 0.267, 0.322)
+const EDGE: Color = Color("3b4452")
 ## The one action of a screen and the chosen thing: #FF6B1A.
-const ACCENT: Color = Color(0.949, 0.42, 0.102)
+const ACCENT: Color = Color("ff6b1a")
 ## Words.
-const TEXT: Color = Color(1, 1, 1)
+const TEXT: Color = Color("ffffff")
 ## A word said aside, a hint under a name.
-const MUTED: Color = Color(0.663, 0.702, 0.757)
+const MUTED: Color = Color("a9b3c1")
 ## The dark of a ride's block over the road: the window's own dark, kept translucent.
-const PANEL: Color = Color(0.078, 0.094, 0.122, 0.72)
+const PANEL: Color = Color("14181f", 0.72)
 ## A surface a control rests on: the card of the window.
 const SURFACE: Color = CARD
 ## Actions that delete something, and devices not found or failed (R76): #E5484D.
-const DANGER: Color = Color(0.898, 0.282, 0.302)
+const DANGER: Color = Color("e5484d")
 ## Something on its way, e.g. a device connecting (R76).
-const WARNING: Color = Color(0.98, 0.75, 0.3)
+const WARNING: Color = Color("fabf4d")
 ## Something that worked, e.g. a device connected (R76).
-const SUCCESS: Color = Color(0.36, 0.82, 0.56)
+const SUCCESS: Color = Color("5dd18f")
 ## Words on the orange of a main action: the window's own dark, so it reads quietly.
 const ON_ACCENT: Color = BACKGROUND
 ## The corner of a panel: the card's 12 (А, п. 5).
@@ -58,7 +58,7 @@ const REGULAR: String = "res://fonts/Inter-Regular.ttf"
 const SEMIBOLD: String = "res://fonts/Inter-SemiBold.ttf"
 ## Tabular figures for the ride's numbers (А, п. 3): a column of digits keeps its width as it
 ## counts, so the panel of the ride does not breathe with every watt.
-const FIGURES: Dictionary = {"tnum": 1}
+const FIGURES_TAG: String = "tnum"
 # i18n-begin: zone and climb names are shown translated.
 ## Power zones 1–7 (Coggan): name and colour, as commonly used by training platforms.
 const POWER_ZONES: Array[Array] = [
@@ -97,10 +97,12 @@ const SEGMENT_COLOR: Color = Color(0.6, 0.84, 0.99)
 const POWER_COLOR: Color = Color(0.04, 0.61, 0.96)
 const HEART_RATE_COLOR: Color = Color(0.95, 0.33, 0.38)
 const CADENCE_COLOR: Color = Color(0.36, 0.82, 0.56)
-## The bars of a chart (the week's distance, R347): charts keep their own colours (А, п. 4 names
-## zones, charts and climb categories outside the palette), and this is the blue the bars have
-## drawn in since they came.
-const CHART_BAR: Color = Color(0.04, 0.61, 0.96)
+## The program's blue, the colour of what is shown and not of what is asked: the bars of a chart
+## and the week's distance, the profile of heights, the map and its arrow, a word that is a way,
+## the spinner of a wait, the ring of the focus, the edges of panels, the marks of a drag. А, п. 4
+## leaves zones, charts and climb categories outside the palette; and п. 4 of the day's task gives
+## the orange to the one action of a screen and to the chosen thing only.
+const INFO: Color = Color("099cf5")
 ## The app's face carrying those figures, made once and kept: a dynamic font caches its own
 ## glyphs, and the ride asks for its numbers on every frame (А, п. 3).
 static var _figures: Font = null
@@ -124,7 +126,7 @@ static func build() -> Theme:
 	for type: String in ["Button", "OptionButton"]:
 		theme.set_stylebox("normal", type, _button_box(SURFACE))
 		theme.set_stylebox("hover", type, _button_box(Color(1, 1, 1, 0.13)))
-		theme.set_stylebox("pressed", type, _button_box(Color(ACCENT, 0.85)))
+		theme.set_stylebox("pressed", type, _button_box(Color(INFO, 0.85)))
 		theme.set_stylebox("disabled", type, _button_box(Color(1, 1, 1, 0.04)))
 	# The focus a keyboard or the remote moves (#228); a click shows none (the project's
 	# gui/common/show_focus_state_on_pointer_event).
@@ -165,11 +167,11 @@ static func build() -> Theme:
 	theme.set_color("guide_color", "ItemList", Color(0, 0, 0, 0))
 
 	theme.set_stylebox("background", "ProgressBar", _box(Color(1, 1, 1, 0.1), 6, 0, 4))
-	theme.set_stylebox("fill", "ProgressBar", _box(ACCENT, 6, 0, 4))
+	theme.set_stylebox("fill", "ProgressBar", _box(INFO, 6, 0, 4))
 
 	theme.set_stylebox("slider", "HSlider", _box(Color(1, 1, 1, 0.14), 4, 0, 3))
-	theme.set_stylebox("grabber_area", "HSlider", _box(ACCENT, 4, 0, 3))
-	theme.set_stylebox("grabber_area_highlight", "HSlider", _box(ACCENT, 4, 0, 3))
+	theme.set_stylebox("grabber_area", "HSlider", _box(INFO, 4, 0, 3))
+	theme.set_stylebox("grabber_area_highlight", "HSlider", _box(INFO, 4, 0, 3))
 
 	# Dialogs are separate windows: they need the theme set on them and their own frame.
 	# Square: the frame rounds the window; rounded corners here would let the window's grey
@@ -217,11 +219,11 @@ static func build() -> Theme:
 		theme.set_stylebox("scroll", bar, _box(Color(0, 0, 0, 0), 3, 3, 3))
 		theme.set_stylebox("grabber", bar, _box(Color(1, 1, 1, 0.18), 3, 3, 3))
 		theme.set_stylebox("grabber_highlight", bar, _box(Color(1, 1, 1, 0.3), 3, 3, 3))
-		theme.set_stylebox("grabber_pressed", bar, _box(Color(ACCENT, 0.6), 3, 3, 3))
+		theme.set_stylebox("grabber_pressed", bar, _box(Color(INFO, 0.6), 3, 3, 3))
 
 	var popup: StyleBoxFlat = _box(Color(BACKGROUND, 0.98), RADIUS_BUTTON, NEAR, NEAR)
 	theme.set_stylebox("panel", "PopupMenu", popup)
-	theme.set_stylebox("hover", "PopupMenu", _box(Color(ACCENT, 0.35), 6, 8, 4))
+	theme.set_stylebox("hover", "PopupMenu", _box(Color(INFO, 0.35), 6, 8, 4))
 	theme.set_color("font_color", "PopupMenu", TEXT)
 	# A panel opening under a button, e.g. the gallery's filters (R85).
 	var popover: StyleBoxFlat = _box(Color(BACKGROUND, 0.98), RADIUS_CARD, MIDDLE, MIDDLE)
@@ -234,7 +236,7 @@ static func build() -> Theme:
 ## Stable group identities, shared by road avatars, map/profile marks and the gaps panel.
 static func group_color(id: int) -> Color:
 	var purple: Color = POWER_ZONES[6][1]
-	var colors: Array[Color] = [ACCENT, GHOST_COLOR, SUCCESS, WARNING, DANGER, purple, TEXT, MUTED]
+	var colors: Array[Color] = [INFO, GHOST_COLOR, SUCCESS, WARNING, DANGER, purple, TEXT, MUTED]
 	return colors[posmod(id, colors.size())]
 
 
@@ -269,7 +271,7 @@ static func success_button(button: Button) -> void:
 
 ## Uses the accent for actions that move between ride settings and the ride.
 static func navigation_button(button: Button) -> void:
-	_tint_button(button, ACCENT)
+	_tint_button(button, INFO)
 
 
 ## Separates groups of actions without competing with the buttons.
@@ -360,12 +362,12 @@ static func toggle_chip(text: String) -> Button:
 static func chip_action(text: String, icon: String) -> Button:
 	var button: Button = Button.new()
 	button.text = text
-	button.icon = UiIcons.texture(icon, 16, ACCENT)
+	button.icon = UiIcons.texture(icon, 16, INFO)
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_size_override("font_size", 13)
-	button.add_theme_color_override("font_color", ACCENT)
+	button.add_theme_color_override("font_color", INFO)
 	button.add_theme_color_override("font_hover_color", TEXT)
 	button.add_theme_color_override("font_pressed_color", TEXT)
 	var plain: StyleBoxFlat = chip(false)
@@ -389,7 +391,7 @@ static func initial(rider_name: String, size: int = 40) -> PanelContainer:
 	var badge: PanelContainer = PanelContainer.new()
 	badge.custom_minimum_size = Vector2(size, size)
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	badge.add_theme_stylebox_override("panel", _box(ACCENT, size / 2, 0, 0))
+	badge.add_theme_stylebox_override("panel", _box(INFO, size / 2, 0, 0))
 	var label: Label = Label.new()
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.text = rider_name.strip_edges().left(1).to_upper()
@@ -497,7 +499,12 @@ static func font_figures() -> Font:
 	if font.load_dynamic_font(SEMIBOLD) != OK:
 		_figures = font_semibold()
 		return _figures
-	font.opentype_feature_overrides = FIGURES
+	# The features are keyed by the number of the tag, which is how the text server reads them: a
+	# tag written out as a word turns into 0 there, and the digits go on jumping (4.7, TextServer
+	# .name_to_tag).
+	font.opentype_feature_overrides = {
+		TextServerManager.get_primary_interface().name_to_tag(FIGURES_TAG): 1
+	}
 	_figures = font
 	return _figures
 
@@ -674,7 +681,7 @@ static func focus_ring(radius: int = 10, outside: int = 3) -> StyleBoxFlat:
 	var ring: StyleBoxFlat = StyleBoxFlat.new()
 	ring.draw_center = false
 	ring.set_border_width_all(2)
-	ring.border_color = ACCENT
+	ring.border_color = INFO
 	ring.set_corner_radius_all(radius + outside)
 	ring.set_expand_margin_all(outside)
 	ring.anti_aliasing = true

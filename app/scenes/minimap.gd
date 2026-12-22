@@ -275,7 +275,7 @@ func _draw_rider(center: Vector2, angle: float) -> void:
 	)
 	_marks.draw_circle(center, 14.0, Color(0, 0, 0, 0.25))
 	_marks.draw_colored_polygon(arrow, Color.WHITE)
-	_marks.draw_polyline(arrow + PackedVector2Array([center + tip]), UiTheme.ACCENT, 1.5, true)
+	_marks.draw_polyline(arrow + PackedVector2Array([center + tip]), UiTheme.INFO, 1.5, true)
 
 
 ## A small "N" at the edge showing where north is in the rotated close view.

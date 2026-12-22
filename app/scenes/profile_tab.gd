@@ -95,7 +95,7 @@ func _card(rider: Dictionary, active: bool, deletable: bool) -> PanelContainer:
 	var card: PanelContainer = PanelContainer.new()
 	var box: StyleBoxFlat = UiTheme.panel()
 	if active:
-		box.border_color = Color(UiTheme.ACCENT, 0.8)
+		box.border_color = Color(UiTheme.INFO, 0.8)
 		box.set_border_width_all(2)
 	card.add_theme_stylebox_override("panel", box)
 	var rows: VBoxContainer = VBoxContainer.new()

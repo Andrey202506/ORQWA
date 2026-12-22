@@ -863,8 +863,8 @@ func _draw_ready_row() -> void:
 	if _own_row == null or not _can_mark_ready():
 		return
 	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = Color(UiTheme.ACCENT, 0.08)
-	box.border_color = Color(UiTheme.ACCENT, 0.3)
+	box.bg_color = Color(UiTheme.INFO, 0.08)
+	box.border_color = Color(UiTheme.INFO, 0.3)
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(10)
 	box.anti_aliasing = true

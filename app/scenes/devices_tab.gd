@@ -449,8 +449,8 @@ func _add_scan_result(row: HBoxContainer) -> void:
 	_scan_result.underline = LinkButton.UNDERLINE_MODE_ON_HOVER
 	_scan_result.focus_mode = Control.FOCUS_NONE
 	_scan_result.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_scan_result.add_theme_color_override("font_color", UiTheme.ACCENT)
-	_scan_result.add_theme_color_override("font_hover_color", UiTheme.ACCENT.lightened(0.35))
+	_scan_result.add_theme_color_override("font_color", UiTheme.INFO)
+	_scan_result.add_theme_color_override("font_hover_color", UiTheme.INFO.lightened(0.35))
 	_scan_result.add_theme_color_override("font_pressed_color", UiTheme.TEXT)
 	_scan_result.add_theme_color_override("font_hover_pressed_color", UiTheme.TEXT)
 	_scan_result.pressed.connect(_open_found)

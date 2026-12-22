@@ -96,10 +96,10 @@ func _tile(title_text: String, meaning: String, headphones: bool) -> Button:
 	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var normal: StyleBoxFlat = UiTheme.panel()
 	if headphones:
-		normal.border_color = Color(UiTheme.ACCENT, 0.6)
+		normal.border_color = Color(UiTheme.INFO, 0.6)
 	var hover: StyleBoxFlat = UiTheme.panel()
-	hover.border_color = UiTheme.ACCENT
-	hover.bg_color = Color(UiTheme.ACCENT, 0.08)
+	hover.border_color = UiTheme.INFO
+	hover.bg_color = Color(UiTheme.INFO, 0.08)
 	tile.add_theme_stylebox_override("normal", normal)
 	for state: String in ["hover", "pressed", "focus"]:
 		tile.add_theme_stylebox_override(state, hover)

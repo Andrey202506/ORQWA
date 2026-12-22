@@ -209,7 +209,7 @@ func _draw() -> void:
 	var outline: PackedVector2Array = PackedVector2Array()
 	for i: int in range(_profile.size()):
 		outline.append(_to_screen(_profile[i]))
-	var ridden_color: Color = Color(UiTheme.ACCENT, 0.55)
+	var ridden_color: Color = Color(UiTheme.INFO, 0.55)
 	var solid: float = OVERLAY_RIDDEN_ALPHA if shows_progress else RIDDEN_ALPHA
 	var fade: float = OVERLAY_FILL_FADE if shows_progress else FILL_FADE
 	for i: int in range(_profile.size() - 1):
@@ -272,9 +272,9 @@ func _draw() -> void:
 		var ghost: Vector2 = _to_screen(Vector2(_ghost_distance, _elevation_at(_ghost_distance)))
 		draw_circle(ghost, 4.0, UiTheme.GHOST_COLOR)
 	var rider: Vector2 = _to_screen(Vector2(_rider_distance, _elevation_at(_rider_distance)))
-	draw_line(Vector2(rider.x, 0), Vector2(rider.x, bottom), Color(UiTheme.ACCENT, 0.9), 1.5)
+	draw_line(Vector2(rider.x, 0), Vector2(rider.x, bottom), Color(UiTheme.INFO, 0.9), 1.5)
 	draw_circle(rider, 5.0, Color.WHITE)
-	draw_circle(rider, 3.0, UiTheme.ACCENT)
+	draw_circle(rider, 3.0, UiTheme.INFO)
 
 
 ## The area colour for a gradient in percent (R241): yellow on the flat, through green to dark

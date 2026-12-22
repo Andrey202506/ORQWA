@@ -69,7 +69,7 @@ func _init() -> void:
 	link.text = OrqwaCore.source_url()
 	link.uri = link.text
 	link.focus_mode = Control.FOCUS_NONE
-	link.add_theme_color_override("font_color", UiTheme.ACCENT)
+	link.add_theme_color_override("font_color", UiTheme.INFO)
 	source.add_child(link)
 	add_child(source)
 	add_child(UiTheme.caption(tr("Licences")))

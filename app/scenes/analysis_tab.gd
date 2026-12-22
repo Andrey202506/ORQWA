@@ -309,7 +309,7 @@ static func _trend_series() -> Array[Array]:
 		["five_minutes", PowerCurveChart.duration_label(300), UiTheme.POWER_ZONES[4][1]],
 		["twenty_minutes", PowerCurveChart.duration_label(1200), UiTheme.POWER_ZONES[3][1]],
 		["ftp", TranslationServer.translate("FTP"), UiTheme.TEXT],
-		["test", TranslationServer.translate("FTP test"), UiTheme.ACCENT],
+		["test", TranslationServer.translate("FTP test"), UiTheme.INFO],
 	]
 
 

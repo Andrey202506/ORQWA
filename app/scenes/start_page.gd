@@ -135,7 +135,7 @@ func _show_avatar() -> void:
 ## A round chip in the blue of a choice (R345): the header's settings entry (R347).
 func _avatar_style() -> StyleBoxFlat:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = UiTheme.CHART_BAR
+	box.bg_color = UiTheme.INFO
 	box.set_corner_radius_all(17)
 	box.content_margin_left = 6.0
 	box.content_margin_right = 6.0
@@ -181,7 +181,7 @@ func _ready() -> void:
 	_connection_button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color.TRANSPARENT))
 	_connection_button.add_theme_stylebox_override("hover", UiTheme.icon_button(UiTheme.SURFACE))
 	_connection_button.add_theme_stylebox_override(
-		"pressed", UiTheme.icon_button(Color(UiTheme.ACCENT, 0.18))
+		"pressed", UiTheme.icon_button(Color(UiTheme.INFO, 0.18))
 	)
 	_connection_button.pressed.connect(
 		func() -> void: _settings.open(SettingsWindow.Sheet.CONNECTION)
@@ -195,7 +195,7 @@ func _ready() -> void:
 	_exit_button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color.TRANSPARENT))
 	_exit_button.add_theme_stylebox_override("hover", UiTheme.icon_button(UiTheme.SURFACE))
 	_exit_button.add_theme_stylebox_override(
-		"pressed", UiTheme.icon_button(Color(UiTheme.ACCENT, 0.18))
+		"pressed", UiTheme.icon_button(Color(UiTheme.INFO, 0.18))
 	)
 	_exit_button.pressed.connect(func() -> void: quit_requested.emit())
 	(%Header as HBoxContainer).add_child(_exit_button)

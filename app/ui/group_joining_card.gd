@@ -66,7 +66,7 @@ func _ready() -> void:
 	guide.text = tr("Connection troubleshooting")
 	guide.uri = TROUBLESHOOTING
 	guide.underline = LinkButton.UNDERLINE_MODE_ON_HOVER
-	guide.add_theme_color_override("font_color", UiTheme.ACCENT)
+	guide.add_theme_color_override("font_color", UiTheme.INFO)
 	guide.add_theme_font_size_override("font_size", 13)
 	guide.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_why.add_child(guide)

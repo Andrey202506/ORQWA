@@ -364,7 +364,7 @@ class _Cell:
 			draw_rect(Rect2(-MARK_WIDTH - 4.0, 0.0, MARK_WIDTH, size.y), _zone)
 		if _mark == 0:
 			return
-		var color: Color = UiTheme.ACCENT
+		var color: Color = UiTheme.INFO
 		if _sideways:
 			var x: float = -MARK_WIDTH - 4.0 if _mark == 1 else size.x + 4.0
 			draw_rect(Rect2(x, 0.0, MARK_WIDTH, size.y), color)

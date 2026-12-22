@@ -64,7 +64,7 @@ func _init() -> void:
 func tell(
 	figure: String,
 	line: String,
-	accent: Color = UiTheme.ACCENT,
+	accent: Color = UiTheme.INFO,
 	heads_up := false,
 	live := Callable()
 ) -> void:
@@ -134,7 +134,7 @@ func _next() -> void:
 	_figure.visible = not figure.is_empty()
 	_figure.add_theme_color_override("font_color", accent)
 	_style.border_color = Color(accent, 0.7)
-	if accent == UiTheme.ACCENT:
+	if accent == UiTheme.INFO:
 		_burst.color_initial_ramp = _celebration
 	else:
 		_burst.color_initial_ramp = Gradient.new()
@@ -193,7 +193,7 @@ func _build_burst() -> void:
 	_burst.gravity = Vector2(0.0, 160.0)
 	_burst.scale_amount_min = 4.0
 	_burst.scale_amount_max = 7.0
-	var palette: Array[Color] = [UiTheme.ACCENT]
+	var palette: Array[Color] = [UiTheme.INFO]
 	for zone: Array in UiTheme.POWER_ZONES.slice(1):
 		var color: Color = zone[1]
 		palette.append(color)

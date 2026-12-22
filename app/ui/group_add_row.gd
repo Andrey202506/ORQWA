@@ -48,7 +48,7 @@ func _ready() -> void:
 	_check.text = tr("How to check")
 	_check.uri = GroupInviteCard.HOSTING_GUIDE
 	_check.underline = LinkButton.UNDERLINE_MODE_ON_HOVER
-	_check.add_theme_color_override("font_color", UiTheme.ACCENT)
+	_check.add_theme_color_override("font_color", UiTheme.INFO)
 	_check.add_theme_font_size_override("font_size", 13)
 	_check.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_check.hide()
@@ -64,12 +64,12 @@ func _plus() -> PanelContainer:
 	plus.custom_minimum_size = Vector2(36, 36)
 	plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var ring: StyleBoxFlat = StyleBoxFlat.new()
-	ring.bg_color = Color(UiTheme.ACCENT, 0.14)
+	ring.bg_color = Color(UiTheme.INFO, 0.14)
 	ring.set_corner_radius_all(18)
 	ring.anti_aliasing = true
 	plus.add_theme_stylebox_override("panel", ring)
 	var person: TextureRect = TextureRect.new()
-	person.texture = UiIcons.texture("person_add", 22, UiTheme.ACCENT)
+	person.texture = UiIcons.texture("person_add", 22, UiTheme.INFO)
 	person.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	plus.add_child(person)
 	return plus

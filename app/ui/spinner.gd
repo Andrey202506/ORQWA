@@ -35,4 +35,4 @@ func _draw() -> void:
 	var center: Vector2 = size / 2.0
 	var radius: float = minf(size.x, size.y) / 2.0 - WIDTH / 2.0
 	draw_arc(center, radius, 0.0, TAU, 48, UiTheme.SURFACE, WIDTH, true)
-	draw_arc(center, radius, _angle, _angle + ARC * TAU, 16, UiTheme.ACCENT, WIDTH, true)
+	draw_arc(center, radius, _angle, _angle + ARC * TAU, 16, UiTheme.INFO, WIDTH, true)

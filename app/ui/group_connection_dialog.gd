@@ -153,8 +153,8 @@ func _update_choice() -> void:
 	for key: String in _panels:
 		var style: StyleBoxFlat = UiTheme.panel()
 		if key == _mode:
-			style.border_color = UiTheme.ACCENT
-			style.bg_color = Color(UiTheme.ACCENT, 0.08)
+			style.border_color = UiTheme.INFO
+			style.bg_color = Color(UiTheme.INFO, 0.08)
 		_panels[key].add_theme_stylebox_override("panel", style)
 	get_ok_button().disabled = _mode.is_empty()
 	_more.visible = _mode in ["internet", "mixed"]

@@ -28,8 +28,8 @@ func _init() -> void:
 	_summary.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_summary.add_theme_color_override("font_color", UiTheme.MUTED)
 	_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_fold.add_theme_color_override("font_color", UiTheme.ACCENT)
-	_fold.add_theme_color_override("font_hover_color", UiTheme.ACCENT)
+	_fold.add_theme_color_override("font_color", UiTheme.INFO)
+	_fold.add_theme_color_override("font_hover_color", UiTheme.INFO)
 	_fold.focus_mode = Control.FOCUS_NONE
 	_fold.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_fold.pressed.connect(_toggle)

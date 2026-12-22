@@ -68,7 +68,7 @@ func _draw_bar(bar: Control, strength: float, centred: bool) -> void:
 	bar.draw_rect(track, UiTheme.SURFACE)
 	var start: float = bar.size.x * 0.5 if centred else 0.0
 	var length: float = strength * (bar.size.x * 0.5 if centred else bar.size.x)
-	var color: Color = UiTheme.WARNING if strength < 0.0 else UiTheme.ACCENT
+	var color: Color = UiTheme.WARNING if strength < 0.0 else UiTheme.INFO
 	var fill: Rect2 = Rect2(start + minf(length, 0.0), 3.0, absf(length), 6.0)
 	bar.draw_rect(fill, color)
 	if centred:

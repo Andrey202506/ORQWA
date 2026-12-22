@@ -64,7 +64,7 @@ func _draw() -> void:
 		return
 	var top: float = top_w()
 	var y: float = size.y - _ftp_w * _effort / top * size.y
-	var line: Color = UiTheme.ACCENT
+	var line: Color = UiTheme.INFO
 	draw_dashed_line(Vector2(0.0, y), Vector2(size.x, y), Color(line, 0.9), 2.0, 8.0, true)
 	draw_circle(Vector2(size.x - HANDLE_RADIUS - 2.0, y), HANDLE_RADIUS, Color(1, 1, 1))
 	draw_circle(Vector2(size.x - HANDLE_RADIUS - 2.0, y), HANDLE_RADIUS - 2.0, Color(line, 0.95))

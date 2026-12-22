@@ -20,7 +20,7 @@ func _init() -> void:
 	hide()
 	minimum_size_changed.connect(_fit)
 	var style: StyleBoxFlat = UiTheme.panel(0.94)
-	style.border_color = Color(UiTheme.ACCENT, 0.7)
+	style.border_color = Color(UiTheme.INFO, 0.7)
 	style.set_border_width_all(0)
 	style.border_width_top = 3
 	style.set_content_margin_all(PADDING)

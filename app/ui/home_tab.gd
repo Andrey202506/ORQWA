@@ -155,7 +155,7 @@ func _fill_weeks(bias: int) -> void:
 		var time: float = week.get("time_s", 0.0)
 		starts.append(start)
 		stacks.append(PackedFloat64Array([time]))
-	_bars.set_weeks(starts, stacks, [UiTheme.CHART_BAR], PackedStringArray(), _hours)
+	_bars.set_weeks(starts, stacks, [UiTheme.INFO], PackedStringArray(), _hours)
 
 
 ## The axis and the readout of the week's bars: hours and minutes in the rider's units.

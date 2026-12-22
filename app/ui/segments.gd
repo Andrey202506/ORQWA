@@ -30,8 +30,10 @@ func setup(options: PackedStringArray, tooltip: String = "") -> void:
 		button.add_theme_stylebox_override("focus", UiTheme.focus_ring(UiTheme.RADIUS_BUTTON, 2))
 		for state: String in ["font_color", "font_hover_color", "font_focus_color"]:
 			button.add_theme_color_override(state, UiTheme.TEXT)
-		for state: String in ["font_pressed_color", "font_toggled_color"]:
-			button.add_theme_color_override(state, Color(1, 1, 1))
+		button.add_theme_color_override("font_pressed_color", UiTheme.TEXT)
+		# The chosen segment carries the accent of the row, and the window's own dark words on it,
+		# as the main action of a screen does (А, п. 4).
+		button.add_theme_color_override("font_toggled_color", UiTheme.ON_ACCENT)
 		button.pressed.connect(_on_pressed.bind(index))
 		_row.add_child(button)
 		_buttons.append(button)
