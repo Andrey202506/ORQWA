@@ -70,8 +70,10 @@ func _init() -> void:
 	_difficulty.max_value = 150.0
 	_difficulty.step = 10.0
 	_difficulty.value = 100.0
+	# A mark every ten percent, the whole effort of 100 % standing among them. (`tick_split` is a
+	# Godot 3 name: 4.7 knows only `tick_count` and `ticks_relative`, and the project reads an
+	# unknown property of a typed control as a parse error - the Linux export said so.)
 	_difficulty.tick_count = 10
-	_difficulty.tick_split = 2
 	_difficulty.tooltip_text = tr(
 		"Share of the gradient the trainer asks for: 100 % whole, 50 % half, 150 % climbs up to +20 %"
 	)
