@@ -16,6 +16,7 @@ func _run() -> void:
 	_calorie_age_years()
 	_bike_and_surface()
 	_ride_profile()
+	_sheet_numbers()
 	if not _failed:
 		print("PROFILE SMOKE TEST PASSED")
 	quit(1 if _failed else 0)
@@ -263,6 +264,50 @@ func _ride_profile() -> void:
 	)
 	_check(power.size() == 6 and power[0] == 60.0, "with its zones: %s" % power)
 	dialog.free()
+
+
+## The rider sheet hands the core whole numbers: it rounds the height and the teeth of virtual
+## gears on its own (`rider_sheet.gd::_fields`). The core read a panel's numbers strictly, so an
+## int answered as nothing at all, and the rider lost the height and the teeth in silence: 183 cm
+## came back as «not said», 46 and 12 as the defaults 50 and 14 (22.12, п. 6). A height under the
+## storage's floor of 50 cm is read back as nothing said - the field says so, it does not keep a
+## quiet zero.
+func _sheet_numbers() -> void:
+	var app: OrqwaApp = OrqwaApp.new()
+	root.add_child(app)
+	var previous_id: String = app.profile()["id"]
+	var fields: Dictionary = {
+		"name": "Whole numbers",
+		"height_cm": 183,
+		"drivetrain": "single_cog",
+		"chainring": 46,
+		"cog": 12,
+	}
+	var id: String = app.save_profile("", fields)
+	_check(not id.is_empty(), "the sheet's rider is saved: %s" % id)
+	app.select_profile(id)
+	var kept: Dictionary = app.profile()
+	_check(
+		(
+			int(kept.get("height_cm", 0)) == 183
+			and int(kept.get("chainring", 0)) == 46
+			and int(kept.get("cog", 0)) == 12
+		),
+		"the sheet's whole numbers are kept: %s" % kept
+	)
+	fields["height_cm"] = 30
+	app.save_profile(id, fields)
+	var short: Dictionary = app.profile()
+	_check(
+		int(short.get("height_cm", 0)) == 0,
+		(
+			"a height the storage will not keep reads back as nothing said: %s"
+			% short.get("height_cm", 0)
+		)
+	)
+	app.select_profile(previous_id)
+	app.delete_profile(id)
+	app.free()
 
 
 func _check(condition: bool, what: String) -> void:

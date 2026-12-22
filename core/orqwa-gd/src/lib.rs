@@ -2951,7 +2951,10 @@ impl OrqwaApp {
         let number = |key: &str| {
             ghost
                 .get(key)
-                .and_then(|v| v.try_to::<f64>().ok())
+                // GDScript hands whole numbers over as ints (a ghost's watts of a lap are round),
+                // and the strict read of a float answers nothing for them: the relaxed read takes
+                // int and float alike (22.12, п. 6).
+                .and_then(|v| v.try_to_relaxed::<f64>().ok())
                 .unwrap_or(0.0)
         };
         let kind = ghost
@@ -3533,7 +3536,13 @@ impl OrqwaApp {
     fn save_profile(&mut self, id: GString, data: VarDictionary) -> GString {
         let number = |key: &str, default: f64| {
             data.get(key)
-                .and_then(|v| v.try_to::<f64>().ok())
+                // The panels of the settings hand whole numbers over as ints - the rider sheet
+                // rounds the height and the teeth itself (`rider_sheet.gd::_fields`) - and the
+                // strict read of a float answers nothing for an int, so the panel's word fell back
+                // to the default in silence: a height of 183 cm became «not said», the chainring of
+                // 46 and the cog of 12 came back as 50 and 14 (22.12, п. 6). The relaxed read
+                // accepts int and float alike.
+                .and_then(|v| v.try_to_relaxed::<f64>().ok())
                 .unwrap_or(default)
         };
         // A word of the dictionary: `None` when the key is absent, so a field the panel did not
@@ -3548,10 +3557,13 @@ impl OrqwaApp {
         let profile = Profile {
             name: text("name").unwrap_or(defaults.name),
             rider_mass: Kilograms(number("rider_mass_kg", defaults.rider_mass.0)),
-            // 0, or no key at all: the rider has not said how tall they are.
+            // 0, or no key at all: the rider has not said how tall they are. The storage keeps no
+            // height under 50 cm, so the panel's word under that floor is not kept here either:
+            // the field reads back as nothing said, and the rider sees that, instead of a height
+            // quietly turned to zero (22.12, п. 6).
             #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // clamped
             height_cm: Some(number("height_cm", 0.0).round().clamp(0.0, 400.0) as u16)
-                .filter(|cm| *cm > 0),
+                .filter(|cm| *cm >= 50),
             bike_mass: Kilograms(number("bike_mass_kg", defaults.bike_mass.0)),
             ftp: Watts(number("ftp_w", defaults.ftp.0)),
             max_heart_rate: BeatsPerMinute(number("max_heart_rate_bpm", defaults.max_heart_rate.0)),
@@ -5062,11 +5074,10 @@ fn plan_from(workout: &VarDictionary) -> Plan {
     };
     let number = |dict: &VarDictionary, key: &str| {
         dict.get(key)
-            .and_then(|v| {
-                v.try_to::<f64>()
-                    .ok()
-                    .or_else(|| v.try_to::<i32>().ok().map(f64::from))
-            })
+            // The plan's numbers reach us from GDScript, where a whole number is an int: the
+            // relaxed read takes int and float alike, and an int wider than 32 bits as well
+            // (22.12, п. 6).
+            .and_then(|v| v.try_to_relaxed::<f64>().ok())
             .unwrap_or(0.0)
     };
     let mut plan = Plan {
@@ -5117,11 +5128,9 @@ fn workout_from(workout: &VarDictionary, profile: &Profile) -> Workout {
     let number = |key: &str| {
         workout
             .get(key)
-            .and_then(|v| {
-                v.try_to::<f64>()
-                    .ok()
-                    .or_else(|| v.try_to::<i32>().ok().map(f64::from))
-            })
+            // The relaxed read is what that ask means: int and float alike, and an int of any
+            // width the script brings (22.12, п. 6).
+            .and_then(|v| v.try_to_relaxed::<f64>().ok())
             .unwrap_or(0.0)
     };
     let kind = workout
