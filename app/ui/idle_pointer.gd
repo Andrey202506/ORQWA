@@ -47,7 +47,14 @@ func _watch_window(node: Node) -> void:
 	if not node is Window or node == get_window():
 		return
 	var window: Window = node as Window
+	if window in _subwindows:
+		# A window walked twice - the start opens one, a sheet attaches to another - is watched
+		# once only: a second connect of the same pair answers with an error line in the log, and
+		# the list would carry the window twice.
+		return
 	_subwindows.append(window)
+	# The ring is drawn again when a window shows itself: it may have taken the mouse from the
+	# main one, and the pointer's rest is counted from then.
 	window.visibility_changed.connect(_restart)
 	window.tree_exiting.connect(_forget_window.bind(window), CONNECT_ONE_SHOT)
 	_restart()
