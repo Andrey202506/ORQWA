@@ -57,7 +57,7 @@ func _init() -> void:
 	back.pressed.connect(func() -> void: back_requested.emit())
 	header.add_child(back)
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_title.add_theme_font_size_override("font_size", 26)
+	_title.add_theme_font_size_override("font_size", UiTheme.TITLE)
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_title)
@@ -65,7 +65,7 @@ func _init() -> void:
 	_licensed.tooltip_text = tr("Change licence key")
 	_licensed.focus_mode = Control.FOCUS_NONE
 	_licensed.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_licensed.add_theme_font_size_override("font_size", 12)
+	_licensed.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_licensed.add_theme_color_override("font_color", UiTheme.SUCCESS)
 	_licensed.add_theme_color_override("font_hover_color", UiTheme.TEXT)
 	for state: String in ["normal", "hover", "pressed", "focus"]:
@@ -226,7 +226,7 @@ func _route_list(routes: Array, imperial: bool) -> PanelContainer:
 	panel.add_child(content)
 	var title: Label = Label.new()
 	title.text = tr("Routes")
-	title.add_theme_font_size_override("font_size", 18)
+	title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	content.add_child(title)
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 4
@@ -270,7 +270,7 @@ func _route_list(routes: Array, imperial: bool) -> PanelContainer:
 	_profile_name = Label.new()
 	_profile_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_profile_name.add_theme_color_override("font_color", UiTheme.MUTED)
-	_profile_name.add_theme_font_size_override("font_size", 13)
+	_profile_name.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_profile_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	content.add_child(_profile_name)
 	_profile = ElevationProfile.new()
@@ -330,5 +330,5 @@ static func _add_cell(grid: GridContainer, text: String, heading: bool = false) 
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	if heading:
 		label.add_theme_color_override("font_color", UiTheme.MUTED)
-		label.add_theme_font_size_override("font_size", 13)
+		label.add_theme_font_size_override("font_size", UiTheme.HINT)
 	grid.add_child(label)

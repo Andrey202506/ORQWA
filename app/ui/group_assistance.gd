@@ -53,7 +53,7 @@ func _row(label: Label, bar: Control) -> HBoxContainer:
 	row.add_theme_constant_override("separation", 8)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.custom_minimum_size.x = 104.0
-	label.add_theme_font_size_override("font_size", 13)
+	label.add_theme_font_size_override("font_size", UiTheme.HINT)
 	row.add_child(label)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.custom_minimum_size = Vector2(80.0, 12.0)

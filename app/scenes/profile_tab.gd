@@ -51,7 +51,7 @@ func _init() -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	var heading: Label = Label.new()
 	heading.text = tr("Riders")
-	heading.add_theme_font_size_override("font_size", 22)
+	heading.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(heading)
 	_add_button.icon = UiIcons.texture("plus")
@@ -113,7 +113,7 @@ func _card(rider: Dictionary, active: bool, deletable: bool) -> PanelContainer:
 	var name_label: Label = Label.new()
 	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	name_label.text = rider_name
-	name_label.add_theme_font_size_override("font_size", 20)
+	name_label.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	titles.add_child(name_label)
 	var figures: Label = Label.new()
 	figures.text = _key_figures(rider)

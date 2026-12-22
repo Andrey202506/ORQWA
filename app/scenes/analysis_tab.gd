@@ -290,7 +290,7 @@ func _progress_card() -> PanelContainer:
 	_trend.custom_minimum_size = Vector2(0, 260)
 	rows.add_child(_trend)
 	_estimate_row.add_theme_constant_override("separation", 16)
-	_estimate_text.add_theme_font_size_override("font_size", 16)
+	_estimate_text.add_theme_font_size_override("font_size", UiTheme.BODY)
 	_estimate_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_estimate_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_estimate_row.add_child(_estimate_text)
@@ -482,7 +482,7 @@ func _fill_zone_legend(zones: Array[Array]) -> void:
 		key.text = "Z%d %s" % [i + 1, tr(zone_name)]
 		var color: Color = zones[i][1]
 		key.add_theme_color_override("font_color", color)
-		key.add_theme_font_size_override("font_size", 12)
+		key.add_theme_font_size_override("font_size", UiTheme.HINT)
 		_zone_legend.add_child(key)
 
 

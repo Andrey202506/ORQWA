@@ -8,7 +8,7 @@ extends Label
 func _init() -> void:
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_theme_font_size_override("font_size", 18)
+	add_theme_font_size_override("font_size", UiTheme.SECTION)
 	hide()
 
 

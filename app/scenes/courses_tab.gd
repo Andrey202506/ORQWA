@@ -235,7 +235,7 @@ func _init() -> void:
 	var header: HBoxContainer = HBoxContainer.new()
 	header.add_theme_constant_override("separation", 24)
 	_heading.text = tr("Your courses")
-	_heading.add_theme_font_size_override("font_size", 22)
+	_heading.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	# On the toolbar's first line when it wraps.
 	_heading.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_heading.custom_minimum_size.y = TOOLBAR_HEIGHT
@@ -482,7 +482,7 @@ func _build_no_match() -> void:
 	_no_match.add_theme_constant_override("separation", 12)
 	var title: Label = Label.new()
 	title.text = tr("No courses match")
-	title.add_theme_font_size_override("font_size", 18)
+	title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_no_match.add_child(title)
 	var hint: Label = Label.new()
@@ -550,7 +550,7 @@ static func _kept(chosen: PackedStringArray, offered: PackedStringArray) -> Pack
 
 func _add_chips(caption: String, kind: String, names: PackedStringArray) -> void:
 	var label: Label = _toolbar_label(caption)
-	label.add_theme_font_size_override("font_size", 13)
+	label.add_theme_font_size_override("font_size", UiTheme.HINT)
 	label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_chips.add_child(label)
@@ -636,7 +636,7 @@ func _add_group(group: Dictionary) -> void:
 			# A country, named by the core.
 			title.text = label
 			title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		title.add_theme_font_size_override("font_size", 18)
+		title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 		header.add_child(title)
 		var count: Label = Label.new()
 		count.text = str(courses.size())

@@ -22,7 +22,7 @@ func _init() -> void:
 	rows.add_child(_title)
 	rows.add_child(_progress)
 	_best.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_best.add_theme_font_size_override("font_size", 13)
+	_best.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_best.add_theme_color_override("font_color", UiTheme.MUTED)
 	rows.add_child(_best)
 	var style: StyleBoxFlat = UiTheme.panel()

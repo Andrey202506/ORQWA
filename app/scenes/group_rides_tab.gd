@@ -746,7 +746,7 @@ func _show_roster(phase: String, host: bool) -> void:
 			_ready_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			_ready_pill.custom_minimum_size = Vector2(PILL_WIDTH, 34)
 			_ready_pill.clip_text = true
-			_ready_pill.add_theme_font_size_override("font_size", 14)
+			_ready_pill.add_theme_font_size_override("font_size", UiTheme.BODY)
 		elif pills and not away:
 			var ready: bool = rider["ready"]
 			row.add_child(GroupPill.make(ready, PILL_WIDTH))

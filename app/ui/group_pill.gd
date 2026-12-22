@@ -15,7 +15,7 @@ static func make(ready: bool, width: float) -> PanelContainer:
 		TranslationServer.translate("Ready") if ready else TranslationServer.translate("Not ready")
 	)
 	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	word.add_theme_font_size_override("font_size", 14)
+	word.add_theme_font_size_override("font_size", UiTheme.BODY)
 	word.add_theme_color_override("font_color", color)
 	pill.add_child(word)
 	return pill

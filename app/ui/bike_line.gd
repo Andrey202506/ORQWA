@@ -14,7 +14,7 @@ var _change: Button = Button.new()
 
 func _init() -> void:
 	add_theme_constant_override("separation", 10)
-	_line.add_theme_font_size_override("font_size", 15)
+	_line.add_theme_font_size_override("font_size", UiTheme.BODY)
 	_line.add_theme_color_override("font_color", UiTheme.MUTED)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL

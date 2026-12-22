@@ -16,7 +16,7 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	var title: Label = Label.new()
 	title.text = tr("Join friends")
-	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	add_child(title)
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)

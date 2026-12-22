@@ -161,7 +161,7 @@ func _bar_button(text: String, tooltip: String) -> Button:
 	button.text = text
 	button.tooltip_text = tooltip
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 12)
+	button.add_theme_font_size_override("font_size", UiTheme.HINT)
 	button.add_theme_stylebox_override("normal", UiTheme.hud_button())
 	return button
 

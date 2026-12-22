@@ -38,7 +38,7 @@ func _ready() -> void:
 	_badge_slot.add_child(UiTheme.initial("", 48))
 	header.add_child(_badge_slot)
 	_name_edit.placeholder_text = tr("Name")
-	_name_edit.add_theme_font_size_override("font_size", 22)
+	_name_edit.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	_name_edit.custom_minimum_size = Vector2(260, 0)
 	_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_name_edit.text_changed.connect(_show_initial)

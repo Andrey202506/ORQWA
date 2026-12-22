@@ -63,7 +63,7 @@ func show_riders(peers: Array, imperial: bool) -> void:
 			label.tooltip_text = rider_name
 			label.custom_minimum_size.x = 50
 			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			label.add_theme_font_size_override("font_size", 14)
+			label.add_theme_font_size_override("font_size", UiTheme.BODY)
 			heading.add_child(label)
 			_speaking[id] = speaking_icon()
 			heading.add_child(_speaking[id])
@@ -92,7 +92,7 @@ func _column(width: float) -> Label:
 	var label: Label = Label.new()
 	label.custom_minimum_size.x = width
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	label.add_theme_font_size_override("font_size", 13)
+	label.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_rows.add_child(label)
 	return label
 

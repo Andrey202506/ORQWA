@@ -50,7 +50,7 @@ func _init() -> void:
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# A long line in another language stays a short card.
 	_line.max_lines_visible = 3
-	_line.add_theme_font_size_override("font_size", 16)
+	_line.add_theme_font_size_override("font_size", UiTheme.BODY)
 	box.add_child(_line)
 	add_child(box)
 	_build_burst()

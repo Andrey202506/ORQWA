@@ -329,7 +329,7 @@ func _init() -> void:
 	_ride_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_ride_button.text = tr("Ride", "ride_action")
 	_ride_button.custom_minimum_size = Vector2(0, 56)
-	_ride_button.add_theme_font_size_override("font_size", 22)
+	_ride_button.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	_ride_button.add_theme_stylebox_override("normal", UiTheme.accent_button())
 	_ride_button.pressed.connect(_on_ride_pressed)
 	_ride_button.add_to_group(RemoteNavigation.FIRST)

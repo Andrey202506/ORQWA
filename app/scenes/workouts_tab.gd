@@ -186,7 +186,7 @@ func _init() -> void:
 	left.add_theme_constant_override("separation", 14)
 	var heading: Label = Label.new()
 	heading.text = tr("Workout")
-	heading.add_theme_font_size_override("font_size", 26)
+	heading.add_theme_font_size_override("font_size", UiTheme.TITLE)
 	left.add_child(heading)
 	var intro: Label = Label.new()
 	intro.text = tr("Hold a power or a heart rate, or ride a structured workout step by step.")
@@ -279,7 +279,7 @@ func _init() -> void:
 	_start_button.text = tr("Start")
 	_start_button.add_to_group(RemoteNavigation.FIRST)
 	_start_button.custom_minimum_size = Vector2(0, 56)
-	_start_button.add_theme_font_size_override("font_size", 22)
+	_start_button.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	_start_button.add_theme_stylebox_override("normal", UiTheme.accent_button())
 	_start_button.pressed.connect(_on_start_pressed)
 	# The bike the workout runs on, above Start as on the course page (R343): the same choice,

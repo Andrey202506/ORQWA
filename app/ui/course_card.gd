@@ -49,13 +49,13 @@ func _init(course: Dictionary, imperial: bool, interactive: bool = true) -> void
 		badge.add_theme_stylebox_override("panel", UiTheme.chip(true))
 		var label: Label = Label.new()
 		label.text = tr("In progress")
-		label.add_theme_font_size_override("font_size", 12)
+		label.add_theme_font_size_override("font_size", UiTheme.HINT)
 		badge.add_child(label)
 		margin.add_child(badge)
 		_path_card.add_child(margin)
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_title.text = course["name"]
-	_title.add_theme_font_size_override("font_size", 18)
+	_title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	# Sees the mouse for its tooltip; the click still reaches the card.
@@ -128,7 +128,7 @@ static func type_badge(text: String) -> PanelContainer:
 	badge.add_theme_stylebox_override("panel", UiTheme.chip(true))
 	var label: Label = Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", 12)
+	label.add_theme_font_size_override("font_size", UiTheme.HINT)
 	badge.add_child(label)
 	return badge
 

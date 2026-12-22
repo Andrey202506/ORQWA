@@ -50,7 +50,7 @@ func _ready() -> void:
 	bar.add_child(_status)
 	_fps.text = tr("%s fps") % "—"
 	_fps.custom_minimum_size = Vector2(110, 0)
-	_fps.add_theme_font_size_override("font_size", 24)
+	_fps.add_theme_font_size_override("font_size", UiTheme.RIDE_SIDE)
 	bar.add_child(_fps)
 	var stop: Button = Button.new()
 	stop.text = tr("Cancel")

@@ -34,7 +34,7 @@ func _init() -> void:
 	frame.add_child(_preview)
 	preview_content.add_child(frame)
 	_hint.add_theme_color_override("font_color", UiTheme.MUTED)
-	_hint.add_theme_font_size_override("font_size", 12)
+	_hint.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(280, 0)
 	preview_content.add_child(_hint)

@@ -80,7 +80,7 @@ func _build_choice() -> void:
 	_choice.add_theme_constant_override("separation", 18)
 	var question: Label = Label.new()
 	question.text = tr("How are you listening?")
-	question.add_theme_font_size_override("font_size", 20)
+	question.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	_choice.add_child(question)
 	var tiles: HBoxContainer = HBoxContainer.new()
 	tiles.add_theme_constant_override("separation", 16)
@@ -111,7 +111,7 @@ func _tile(title_text: String, meaning: String, headphones: bool) -> Button:
 	text.offset_top = 14
 	var name_label: Label = Label.new()
 	name_label.text = title_text
-	name_label.add_theme_font_size_override("font_size", 21)
+	name_label.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	text.add_child(name_label)
 	var meaning_label: Label = Label.new()
 	meaning_label.text = meaning
@@ -123,7 +123,7 @@ func _tile(title_text: String, meaning: String, headphones: bool) -> Button:
 		chip.add_theme_stylebox_override("panel", UiTheme.chip(true))
 		var recommended: Label = Label.new()
 		recommended.text = tr("Recommended")
-		recommended.add_theme_font_size_override("font_size", 12)
+		recommended.add_theme_font_size_override("font_size", UiTheme.HINT)
 		chip.add_child(recommended)
 		text.add_child(chip)
 	for label: Control in text.get_children():

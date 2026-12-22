@@ -160,7 +160,7 @@ func _build_form() -> void:
 	var hint: Label = Label.new()
 	hint.text = profile_hint()
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.add_theme_font_size_override("font_size", 13)
+	hint.add_theme_font_size_override("font_size", UiTheme.HINT)
 	hint.add_theme_color_override("font_color", UiTheme.MUTED)
 	_form.add_child(hint)
 	_check_note.text = (
@@ -172,7 +172,7 @@ func _build_form() -> void:
 		]
 	)
 	_check_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_check_note.add_theme_font_size_override("font_size", 13)
+	_check_note.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_check_note.add_theme_color_override("font_color", UiTheme.WARNING)
 	_check_note.hide()
 	_form.add_child(_check_note)

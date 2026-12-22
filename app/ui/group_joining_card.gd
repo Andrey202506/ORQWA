@@ -31,7 +31,7 @@ var _waiting_text: Label = Label.new()
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 16)
-	_title.add_theme_font_size_override("font_size", 22)
+	_title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	add_child(_title)
 	_where.add_theme_color_override("font_color", UiTheme.MUTED)
@@ -56,7 +56,7 @@ func _ready() -> void:
 	_renew.add_theme_stylebox_override("normal", accent)
 	_renew.pressed.connect(renewed.emit)
 	second.add_child(_renew)
-	_reason.add_theme_font_size_override("font_size", 13)
+	_reason.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_reason.add_theme_color_override("font_color", UiTheme.DANGER)
 	_reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_reason.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -67,7 +67,7 @@ func _ready() -> void:
 	guide.uri = TROUBLESHOOTING
 	guide.underline = LinkButton.UNDERLINE_MODE_ON_HOVER
 	guide.add_theme_color_override("font_color", UiTheme.INFO)
-	guide.add_theme_font_size_override("font_size", 13)
+	guide.add_theme_font_size_override("font_size", UiTheme.HINT)
 	guide.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_why.add_child(guide)
 	_why_row = _indented(_why)
@@ -93,7 +93,7 @@ func _step(number: String, text: Label) -> HBoxContainer:
 	row.add_theme_constant_override("separation", 10)
 	var badge: PanelContainer = UiTheme.initial(number, 24)
 	row.add_child(badge)
-	text.add_theme_font_size_override("font_size", 17)
+	text.add_theme_font_size_override("font_size", UiTheme.BODY)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL

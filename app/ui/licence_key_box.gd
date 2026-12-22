@@ -20,7 +20,7 @@ var _error: Label = Label.new()
 func _init() -> void:
 	add_theme_constant_override("separation", 8)
 	_status.text = tr("World locked")
-	_status.add_theme_font_size_override("font_size", 18)
+	_status.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	# The paused banner's yellow, so a locked world is not missed.
 	_status.add_theme_color_override("font_color", UiTheme.WARNING)
 	add_child(_status)

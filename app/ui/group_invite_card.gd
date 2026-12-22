@@ -15,7 +15,7 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	var title: Label = Label.new()
 	title.text = tr("Invite friends")
-	title.add_theme_font_size_override("font_size", 20)
+	title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	add_child(title)
 	var how: Label = Label.new()
 	how.text = tr("Send this invitation by chat, email or text message.")

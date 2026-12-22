@@ -85,7 +85,7 @@ func _init() -> void:
 	_notice.editable = false
 	_notice.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	_notice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_notice.add_theme_font_size_override("font_size", 13)
+	_notice.add_theme_font_size_override("font_size", UiTheme.HINT)
 	licences.add_child(_notice)
 	add_child(licences)
 	_translate()

@@ -158,7 +158,7 @@ func _init() -> void:
 	add_theme_constant_override("separation", 16)
 	var heading: Label = Label.new()
 	heading.text = tr("Devices")
-	heading.add_theme_font_size_override("font_size", 22)
+	heading.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	add_child(heading)
 	var note: Label = Label.new()
 	note.text = tr(

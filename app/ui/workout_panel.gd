@@ -18,11 +18,11 @@ func _init() -> void:
 	rows.add_child(_title)
 	rows.add_child(_target)
 	for label: Label in [_heart, _step]:
-		label.add_theme_font_size_override("font_size", 14)
+		label.add_theme_font_size_override("font_size", UiTheme.BODY)
 		label.add_theme_color_override("font_color", UiTheme.MUTED)
 		label.hide()
 		rows.add_child(label)
-	_cue.add_theme_font_size_override("font_size", 15)
+	_cue.add_theme_font_size_override("font_size", UiTheme.BODY)
 	_cue.add_theme_color_override("font_color", UiTheme.INFO)
 	_cue.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_cue.custom_minimum_size.x = 220.0

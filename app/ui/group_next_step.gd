@@ -85,7 +85,7 @@ func _ready() -> void:
 	# Every step's button the same size, whichever is next.
 	for button: Button in [_main, _cancel, _retry, _reconnect, _rejoin]:
 		button.custom_minimum_size.y = 48
-		button.add_theme_font_size_override("font_size", 17)
+		button.add_theme_font_size_override("font_size", UiTheme.BODY)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_action_slot.add_child(button)
 

@@ -31,7 +31,7 @@ func _init(rename_tooltip: String = "", in_place: bool = true) -> void:
 	add_theme_constant_override("separation", 8)
 	_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_edit.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_edit.add_theme_font_size_override("font_size", 26)
+	_edit.add_theme_font_size_override("font_size", UiTheme.TITLE)
 	_edit.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	_edit.tooltip_text = rename_tooltip
 	add_child(_edit)

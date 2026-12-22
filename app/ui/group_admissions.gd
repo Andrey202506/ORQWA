@@ -34,7 +34,7 @@ func _connecting_row() -> HBoxContainer:
 	row.add_child(slot)
 	var label: Label = Label.new()
 	label.text = tr("Connecting…")
-	label.add_theme_font_size_override("font_size", 17)
+	label.add_theme_font_size_override("font_size", UiTheme.BODY)
 	label.add_theme_color_override("font_color", UiTheme.MUTED)
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(label)

@@ -54,7 +54,7 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 12)
 	var title: Label = Label.new()
 	title.text = tr("What are we riding?")
-	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	add_child(title)
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.add_theme_color_override("font_color", UiTheme.MUTED)
@@ -66,7 +66,7 @@ func _ready() -> void:
 	var spinner: Spinner = Spinner.new(34.0)
 	spinner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_waiting.add_child(spinner)
-	_waiting_text.add_theme_font_size_override("font_size", 19)
+	_waiting_text.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	_waiting_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_waiting_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_waiting_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -134,7 +134,7 @@ func _reflow() -> void:
 
 ## A previewed course's or workout's name, where the organizer has their picker.
 func _shown_name(label: Label) -> Label:
-	label.add_theme_font_size_override("font_size", 17)
+	label.add_theme_font_size_override("font_size", UiTheme.BODY)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.hide()
