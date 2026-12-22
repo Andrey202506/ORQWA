@@ -287,23 +287,23 @@ func _sheet_numbers() -> void:
 	_check(not id.is_empty(), "the sheet's rider is saved: %s" % id)
 	app.select_profile(id)
 	var kept: Dictionary = app.profile()
+	# The figures are read into words of their own type: the project asks the calls to be plain
+	# (`unsafe_call_argument = 2`), and a cast of a `Variant` in place answers as a parse error,
+	# which takes the whole suite down with it - as `settings` fell today over `_sheets()`.
+	var kept_height: int = kept.get("height_cm", 0)
+	var kept_chainring: int = kept.get("chainring", 0)
+	var kept_cog: int = kept.get("cog", 0)
 	_check(
-		(
-			int(kept.get("height_cm", 0)) == 183
-			and int(kept.get("chainring", 0)) == 46
-			and int(kept.get("cog", 0)) == 12
-		),
+		kept_height == 183 and kept_chainring == 46 and kept_cog == 12,
 		"the sheet's whole numbers are kept: %s" % kept
 	)
 	fields["height_cm"] = 30
 	app.save_profile(id, fields)
 	var short: Dictionary = app.profile()
+	var short_height: int = short.get("height_cm", 0)
 	_check(
-		int(short.get("height_cm", 0)) == 0,
-		(
-			"a height the storage will not keep reads back as nothing said: %s"
-			% short.get("height_cm", 0)
-		)
+		short_height == 0,
+		"a height the storage will not keep reads back as nothing said: %s" % short_height
 	)
 	app.select_profile(previous_id)
 	app.delete_profile(id)
