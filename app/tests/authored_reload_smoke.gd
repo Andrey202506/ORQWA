@@ -170,10 +170,7 @@ func _mixed_courses(authored: Dictionary) -> void:
 
 
 func _wait(condition: Callable, message: String) -> void:
-	# The container draws with a software rasterizer (llvmpipe): a 3D world of an authored course
-	# - terrain, trees, the road - is built there in minutes, not seconds. The wait is a clock,
-	# not an ask: what the check wants is unchanged, it is only given the time the machine needs.
-	var until: int = Time.get_ticks_msec() + 90000
+	var until: int = Time.get_ticks_msec() + 20000
 	var frames: int = 0
 	var inspected: bool = false
 	while not condition.call() and Time.get_ticks_msec() < until:

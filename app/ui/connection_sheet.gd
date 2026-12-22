@@ -335,6 +335,13 @@ func _choose_trainer() -> bool:
 	if index == REMEMBERED:
 		return _look_again(TRAINER)
 	if index == NONE:
+		# The slot holds nothing - and the core may still have a trainer: a ride of the group's
+		# preparation, a device the app paired on its own, the simulated one of the checks. Then
+		# the ride can go, and the trainer standing there is not touched (22.12, п. 1 порядка
+		# Claude). R41 keeps its rule: no trainer in the slot and none at the core is a ride that
+		# cannot start, and the sheet says what to do.
+		if _orqwa.trainer_connected():
+			return true
 		_expected.erase(TRAINER)
 		_show_state(TRAINER, "")
 		return false

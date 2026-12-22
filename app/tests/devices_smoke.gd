@@ -2,7 +2,8 @@ extends SceneTree
 ## Headless checks of the Devices tab: the shifter's buttons (#139, R75), how each row tells
 ## what its device is doing (R76), what stands beside it: the device's reading, or why
 ## connecting failed (R80), that the devices are each rider's own (R82), what a scan found
-## (R107), and the phone remote (#228).
+## (R107), the phone remote (#228), and what a ride may ask of a trainer that only the core has
+## (R41, 22.12).
 ## Run: godot --headless --path app -s res://tests/devices_smoke.gd
 
 var _failed: bool = false
@@ -17,6 +18,7 @@ func _run() -> void:
 	_device_states()
 	_missed_devices()
 	_found_devices()
+	_trainer_of_the_core()
 	await _rider_devices()
 	await _phone_remote()
 	if not _failed:
@@ -385,6 +387,31 @@ static func _shown(labels: Array[Node], text: String) -> bool:
 		if label.visible and label.text == text:
 			return true
 	return false
+
+
+## The ride asks the devices' sheet for its trainer (R41). The sheet's own slot may hold nothing
+## while the core already has one - a trainer paired on its own, the simulated one of the checks,
+## the ride of a group - and then the ride must be let go, with the core's trainer left standing;
+## with no trainer in the slot and none at the core, the ride is not asked for, as R41 asks
+## (22.12, п. 1 порядка Claude).
+func _trainer_of_the_core() -> void:
+	var orqwa: OrqwaApp = OrqwaApp.new()
+	root.add_child(orqwa)
+	var window: SettingsWindow = SettingsWindow.new()
+	root.add_child(window)
+	window.bind(orqwa)
+	await process_frame
+	_check(
+		not window.connect_selected(),
+		"no trainer in the slot and none at the core: the ride does not start (R41)"
+	)
+	orqwa.connect_fake_trainer(150.0, 85.0)
+	_check(orqwa.trainer_connected(), "the core has a trainer of its own")
+	_check(window.connect_selected(), "the sheet lets a ride go to the core's trainer")
+	_check(orqwa.trainer_connected(), "the core's trainer stands untouched")
+	_check(window.state_of("trainer") == "", "the slot tells no tale it was not part of")
+	window.free()
+	orqwa.free()
 
 
 func _check(condition: bool, what: String) -> void:
