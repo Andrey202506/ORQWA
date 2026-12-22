@@ -495,17 +495,23 @@ static func font_semibold() -> Font:
 static func font_figures() -> Font:
 	if _figures != null:
 		return _figures
-	var font: FontFile = FontFile.new()
-	if font.load_dynamic_font(SEMIBOLD) != OK:
-		_figures = font_semibold()
+	# The face is taken from the build's own imported font, not from the file's bytes: an exported
+	# package carries the imported font, and reading the file there answers «Can't open file from
+	# path 'res://fonts/Inter-SemiBold.ttf'» and leaves the program an error line in its log.
+	var base: Font = null
+	if ResourceLoader.exists(SEMIBOLD):
+		base = ResourceLoader.load(SEMIBOLD) as Font
+	if base is FontFile:
+		var variation: FontFile = (base as FontFile).duplicate() as FontFile
+		# The features are keyed by the number of the tag, which is how the text server reads them:
+		# a tag written out as a word turns into 0 there, and the digits go on jumping (4.7,
+		# TextServer.name_to_tag).
+		variation.opentype_feature_overrides = {
+			TextServerManager.get_primary_interface().name_to_tag(FIGURES_TAG): 1
+		}
+		_figures = variation
 		return _figures
-	# The features are keyed by the number of the tag, which is how the text server reads them: a
-	# tag written out as a word turns into 0 there, and the digits go on jumping (4.7, TextServer
-	# .name_to_tag).
-	font.opentype_feature_overrides = {
-		TextServerManager.get_primary_interface().name_to_tag(FIGURES_TAG): 1
-	}
-	_figures = font
+	_figures = font_semibold()
 	return _figures
 
 
