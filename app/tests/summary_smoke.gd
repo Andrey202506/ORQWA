@@ -461,6 +461,7 @@ func _continuation(
 	_check(in_progress, "gallery marks the course in progress")
 	start.call("_open_course", course)
 	var page: CourseDetail = start.get("_detail")
+	var pages: TabContainer = start.get("_tabs")
 	for locale: String in ["en", "de"]:
 		TranslationServer.set_locale(locale)
 		page.refresh_records()
@@ -469,6 +470,12 @@ func _continuation(
 		var primary: Button = page.get("_continue_button")
 		var from_start: Button = page.get("_from_start")
 		var reset: Button = page.get("_reset_progress")
+		print(
+			(
+				"CONTINUATION %s: the page is seen %s, the start stands on tab %d"
+				% [locale, page.is_visible_in_tree(), pages.current_tab]
+			)
+		)
 		# The three actions share one floor, which is the app's own promise, and the row gives
 		# them the room in fractions: a fraction of a pixel is left behind on the last of them,
 		# so the room is asked to within a pixel and the floor is asked to be one and the same.

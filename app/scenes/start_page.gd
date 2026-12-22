@@ -323,6 +323,10 @@ func _open_course(course: Dictionary, from_world: bool = false) -> void:
 		return
 	_cancel_preparation()
 	_in_world = from_world
+	# A course's page stands on the courses' page of the tabs (R347): turned to from the home, it
+	# has to be brought out with its page, or it shows inside a hidden one - and a hidden control
+	# lays nothing out, so its words keep the room they asked in when they were last seen.
+	_tabs.current_tab = Tab.COURSES
 	_courses.hide()
 	_world_detail.hide()
 	_detail.show()
@@ -347,6 +351,8 @@ func _open_world(card: Dictionary, cover: PackedByteArray) -> void:
 		return
 	_cancel_preparation()
 	_in_world = true
+	# The world's page stands on the same page of the tabs, and is brought out the same way.
+	_tabs.current_tab = Tab.COURSES
 	_courses.hide()
 	_detail.hide()
 	_world_detail.show()
