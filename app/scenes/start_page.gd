@@ -410,6 +410,11 @@ func _show_gallery() -> void:
 	_detail.hide()
 	_world_detail.hide()
 	_courses.show()
+	# The gallery of routes lives on the routes' page: coming back to it from a course, from the
+	# 3D world, or after a course is deleted, the page is brought out, as opening a course brings
+	# it out (R347, Н п. 5). Left on another tab, the gallery is a hidden page, and Godot lays
+	# nothing out there - the chips and the filters of the list keep no room at all.
+	_tabs.current_tab = Tab.COURSES
 
 
 func _on_tab_changed(tab: int) -> void:
