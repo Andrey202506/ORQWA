@@ -40,16 +40,16 @@ var _hovered: bool = false
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(430, 46)
-	_row.add_theme_constant_override("separation", 8)
+	_row.add_theme_constant_override("separation", UiTheme.NEAR)
 	_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_row)
 	_menu.text = tr("Menu")
 	_menu.focus_mode = Control.FOCUS_NONE
-	_menu.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.BOLD))
-	_menu.add_theme_font_size_override("font_size", 15)
-	_menu.add_theme_color_override("font_color", ZwiftStyle.INK)
-	_menu.add_theme_color_override("font_hover_color", ZwiftStyle.INK)
-	_menu.add_theme_color_override("font_pressed_color", ZwiftStyle.INK)
+	_menu.add_theme_font_override("font", UiTheme.font_semibold())
+	_menu.add_theme_font_size_override("font_size", UiTheme.BODY)
+	_menu.add_theme_color_override("font_color", UiTheme.ON_ACCENT)
+	_menu.add_theme_color_override("font_hover_color", UiTheme.ON_ACCENT)
+	_menu.add_theme_color_override("font_pressed_color", UiTheme.ON_ACCENT)
 	_menu.pressed.connect(menu_requested.emit)
 	_row.add_child(_menu)
 	_easier.text = "−"
@@ -79,10 +79,10 @@ func _init() -> void:
 	# The two steps of the effort read as signs, not as menu words: bold, a size up, in a square
 	# the mock's round steps have (R346).
 	for step: Button in [_easier, _harder]:
-		step.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.BOLD))
-		step.add_theme_font_size_override("font_size", 18)
-	_level.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
-	_level.add_theme_font_size_override("font_size", 14)
+		step.add_theme_font_override("font", UiTheme.font_semibold())
+		step.add_theme_font_size_override("font_size", UiTheme.SECTION)
+	_level.add_theme_font_override("font", UiTheme.font_semibold())
+	_level.add_theme_font_size_override("font_size", UiTheme.BODY)
 	_menu.add_theme_stylebox_override("normal", _corner_box())
 	_menu.add_theme_stylebox_override("hover", _corner_box())
 	_menu.add_theme_stylebox_override("pressed", _corner_box())
@@ -123,7 +123,7 @@ func _notification(what: int) -> void:
 ## The corner's own button: the market's orange, on the dark view it rides over (R345).
 func _corner_box() -> StyleBoxFlat:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = ZwiftStyle.ORANGE
+	box.bg_color = UiTheme.ACCENT
 	box.set_corner_radius_all(6)
 	box.content_margin_left = 14.0
 	box.content_margin_right = 14.0

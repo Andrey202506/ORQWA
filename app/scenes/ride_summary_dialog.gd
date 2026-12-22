@@ -42,10 +42,10 @@ func _ready() -> void:
 	ok_button_text = tr("Save")
 	# And the market's shape of it: the saving button is the orange primary of the screen, the
 	# throwing-away stays the red one (R346).
-	ZwiftStyle.paint_primary(get_ok_button())
+	UiTheme.paint_primary(get_ok_button())
 	min_size = Vector2i(560, 300)
 	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 24)
+	rows.add_theme_constant_override("separation", UiTheme.MIDDLE)
 	rows.add_child(_title)
 	rows.add_child(_offer)
 	_assisted.text = tr("Assisted group ride · speed records excluded")
@@ -56,10 +56,10 @@ func _ready() -> void:
 	_title.edit_finished.connect(_rename)
 	rows.add_child(_recap)
 	_stats.max_columns = 3
-	_stats.add_theme_constant_override("h_separation", 32)
-	_stats.add_theme_constant_override("v_separation", 20)
+	_stats.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
+	_stats.add_theme_constant_override("v_separation", UiTheme.MIDDLE)
 	rows.add_child(_stats)
-	_segments.add_theme_constant_override("separation", 4)
+	_segments.add_theme_constant_override("separation", UiTheme.NEAR)
 	rows.add_child(_segments)
 	rows.add_child(_power_records)
 	add_child(rows)
@@ -139,14 +139,14 @@ func _build_offer() -> void:
 	_offer.add_theme_stylebox_override("panel", box)
 	_offer.hide()
 	var line: HBoxContainer = HBoxContainer.new()
-	line.add_theme_constant_override("separation", 12)
+	line.add_theme_constant_override("separation", UiTheme.NEAR)
 	var mark: TextureRect = TextureRect.new()
 	mark.texture = UiIcons.texture("trophy", 22, UiTheme.GHOST_COLOR)
 	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(mark)
 	_offer_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_offer_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_offer_text.add_theme_font_size_override("font_size", 15)
+	_offer_text.add_theme_font_size_override("font_size", UiTheme.BODY)
 	line.add_child(_offer_text)
 	_offer_apply.text = tr("Apply")
 	_offer_apply.focus_mode = Control.FOCUS_NONE
@@ -204,7 +204,7 @@ func _fill_segments(segments: Array) -> void:
 	_segments.add_child(UiTheme.caption(tr("Segments")))
 	for segment: Dictionary in segments:
 		var row: HBoxContainer = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 16)
+		row.add_theme_constant_override("separation", UiTheme.MIDDLE)
 		var name_label: Label = Label.new()
 		# The rider's own name for it, never translated.
 		name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

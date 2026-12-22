@@ -32,36 +32,36 @@ var _imperial: bool = false
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 16)
+	add_theme_constant_override("separation", UiTheme.MIDDLE)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	add_child(ZwiftStyle.section(tr("This week")))
+	add_child(UiTheme.section(tr("This week")))
 	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 6)
-	_goal.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
-	_goal.add_theme_font_size_override("font_size", 19)
+	rows.add_theme_constant_override("separation", UiTheme.NEAR)
+	_goal.add_theme_font_override("font", UiTheme.font_semibold())
+	_goal.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	rows.add_child(_goal)
-	_figures.add_theme_color_override("font_color", ZwiftStyle.MUTED)
+	_figures.add_theme_color_override("font_color", UiTheme.MUTED)
 	rows.add_child(_figures)
-	add_child(ZwiftStyle.card(rows))
+	add_child(UiTheme.card(rows))
 	# The weeks behind this one, in the same panel the analysis page draws its weeks with (R64).
 	var weeks: VBoxContainer = VBoxContainer.new()
-	weeks.add_theme_constant_override("separation", 6)
-	weeks.add_child(ZwiftStyle.section(tr("Weeks")))
+	weeks.add_theme_constant_override("separation", UiTheme.NEAR)
+	weeks.add_child(UiTheme.section(tr("Weeks")))
 	_bars.custom_minimum_size = Vector2(0, 120)
 	_bars.tooltip_text = tr("Hours ridden in each week")
 	weeks.add_child(_bars)
-	add_child(ZwiftStyle.card(weeks))
-	add_child(ZwiftStyle.section(tr("You")))
+	add_child(UiTheme.card(weeks))
+	add_child(UiTheme.section(tr("You")))
 	_me.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_me.add_theme_font_size_override("font_size", 15)
-	add_child(ZwiftStyle.card(_me))
-	add_child(ZwiftStyle.section(tr("For you")))
+	_me.add_theme_font_size_override("font_size", UiTheme.BODY)
+	add_child(UiTheme.card(_me))
+	add_child(UiTheme.section(tr("For you")))
 	# The three ways of riding stand side by side on a wide window, and one under another when it
 	# is narrow: the grid of cards the mock shows (R347).
 	var ways: ReflowGrid = ReflowGrid.new()
 	ways.max_columns = 3
-	ways.add_theme_constant_override("h_separation", 12)
-	ways.add_theme_constant_override("v_separation", 12)
+	ways.add_theme_constant_override("h_separation", UiTheme.NEAR)
+	ways.add_theme_constant_override("v_separation", UiTheme.NEAR)
 	_plan.pressed.connect(func() -> void: page_chosen.emit(&"workouts"))
 	_last.pressed.connect(func() -> void: page_chosen.emit(&"history"))
 	_group.pressed.connect(func() -> void: page_chosen.emit(&"group"))
@@ -75,19 +75,19 @@ func _init() -> void:
 	# section's rule (R347).
 	var lists: ReflowGrid = ReflowGrid.new()
 	lists.max_columns = 2
-	lists.add_theme_constant_override("h_separation", 24)
-	lists.add_theme_constant_override("v_separation", 12)
-	_rides.add_theme_constant_override("separation", 6)
+	lists.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
+	lists.add_theme_constant_override("v_separation", UiTheme.NEAR)
+	_rides.add_theme_constant_override("separation", UiTheme.NEAR)
 	var recent: VBoxContainer = VBoxContainer.new()
-	recent.add_theme_constant_override("separation", 6)
-	recent.add_child(ZwiftStyle.section(tr("Recent rides")))
+	recent.add_theme_constant_override("separation", UiTheme.NEAR)
+	recent.add_child(UiTheme.section(tr("Recent rides")))
 	recent.add_child(_rides)
 	recent.custom_minimum_size = Vector2(320, 0)
 	_courses_caption.text = tr("My courses")
-	_courses.add_theme_constant_override("separation", 6)
+	_courses.add_theme_constant_override("separation", UiTheme.NEAR)
 	var kept: VBoxContainer = VBoxContainer.new()
-	kept.add_theme_constant_override("separation", 6)
-	kept.add_child(ZwiftStyle.section(_courses_caption.text))
+	kept.add_theme_constant_override("separation", UiTheme.NEAR)
+	kept.add_child(UiTheme.section(_courses_caption.text))
 	kept.add_child(_courses)
 	kept.custom_minimum_size = Vector2(320, 0)
 	lists.add_child(recent)
@@ -155,7 +155,7 @@ func _fill_weeks(bias: int) -> void:
 		var time: float = week.get("time_s", 0.0)
 		starts.append(start)
 		stacks.append(PackedFloat64Array([time]))
-	_bars.set_weeks(starts, stacks, [ZwiftStyle.BLUE], PackedStringArray(), _hours)
+	_bars.set_weeks(starts, stacks, [UiTheme.CHART_BAR], PackedStringArray(), _hours)
 
 
 ## The axis and the readout of the week's bars: hours and minutes in the rider's units.
@@ -221,7 +221,7 @@ func _fill_rides() -> void:
 		child.queue_free()
 	var rides: Array = _orqwa.history()
 	if rides.is_empty():
-		_rides.add_child(ZwiftStyle.hint_label(tr("No ride recorded yet")))
+		_rides.add_child(UiTheme.hint_label(tr("No ride recorded yet")))
 		return
 	for index: int in range(1, mini(rides.size(), SHOWN_RIDES)):
 		var ride: Dictionary = rides[index]

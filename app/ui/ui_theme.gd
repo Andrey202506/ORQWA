@@ -97,6 +97,10 @@ const SEGMENT_COLOR: Color = Color(0.6, 0.84, 0.99)
 const POWER_COLOR: Color = Color(0.04, 0.61, 0.96)
 const HEART_RATE_COLOR: Color = Color(0.95, 0.33, 0.38)
 const CADENCE_COLOR: Color = Color(0.36, 0.82, 0.56)
+## The bars of a chart (the week's distance, R347): charts keep their own colours (А, п. 4 names
+## zones, charts and climb categories outside the palette), and this is the blue the bars have
+## drawn in since they came.
+const CHART_BAR: Color = Color(0.04, 0.61, 0.96)
 
 
 static func build() -> Theme:

@@ -135,7 +135,7 @@ func _show_avatar() -> void:
 ## A round chip in the blue of a choice (R345): the header's settings entry (R347).
 func _avatar_style() -> StyleBoxFlat:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = ZwiftStyle.BLUE
+	box.bg_color = UiTheme.CHART_BAR
 	box.set_corner_radius_all(17)
 	box.content_margin_left = 6.0
 	box.content_margin_right = 6.0
@@ -207,8 +207,8 @@ func _ready() -> void:
 	_settings_button.add_theme_color_override("font_color", Color(1, 1, 1))
 	_settings_button.add_theme_color_override("font_hover_color", Color(1, 1, 1))
 	_settings_button.add_theme_color_override("font_pressed_color", Color(1, 1, 1))
-	_settings_button.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.BOLD))
-	_settings_button.add_theme_font_size_override("font_size", 15)
+	_settings_button.add_theme_font_override("font", UiTheme.font_semibold())
+	_settings_button.add_theme_font_size_override("font_size", UiTheme.BODY)
 	_settings_button.custom_minimum_size = Vector2(34, 34)
 	_settings_button.focus_mode = Control.FOCUS_NONE
 	_settings_button.size_flags_vertical = Control.SIZE_SHRINK_END

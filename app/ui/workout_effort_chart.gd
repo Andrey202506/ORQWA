@@ -27,11 +27,12 @@ var _tip: Label = Label.new()
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_VSIZE
-	_tip.add_theme_font_override("font", ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD))
-	_tip.add_theme_font_size_override("font_size", 11)
-	_tip.add_theme_color_override("font_color", ZwiftStyle.TEXT)
+	_tip.add_theme_font_override("font", UiTheme.font_semibold())
+	_tip.add_theme_font_size_override("font_size", UiTheme.HINT)
+	_tip.add_theme_color_override("font_color", UiTheme.TEXT)
 	_tip.add_theme_stylebox_override(
-		"normal", _stylebox(Color(1, 1, 1, 0.94), ZwiftStyle.RADIUS, 8, 3)
+		"normal",
+		_stylebox(Color(UiTheme.CARD, 0.98), UiTheme.RADIUS_CARD, UiTheme.NEAR, UiTheme.NEAR)
 	)
 	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tip.visible = false
@@ -63,11 +64,11 @@ func _draw() -> void:
 		return
 	var top: float = top_w()
 	var y: float = size.y - _ftp_w * _effort / top * size.y
-	var line: Color = ZwiftStyle.ORANGE
+	var line: Color = UiTheme.ACCENT
 	draw_dashed_line(Vector2(0.0, y), Vector2(size.x, y), Color(line, 0.9), 2.0, 8.0, true)
 	draw_circle(Vector2(size.x - HANDLE_RADIUS - 2.0, y), HANDLE_RADIUS, Color(1, 1, 1))
 	draw_circle(Vector2(size.x - HANDLE_RADIUS - 2.0, y), HANDLE_RADIUS - 2.0, Color(line, 0.95))
-	var font: Font = ZwiftStyle.font_file(ZwiftStyle.SEMIBOLD)
+	var font: Font = UiTheme.font_semibold()
 	var text: String = "%s %d W · %d%%" % [tr("FTP"), roundi(_ftp_w), roundi(_effort * 100.0)]
 	var width: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_string(
