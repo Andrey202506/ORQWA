@@ -313,7 +313,10 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	chart.effort_changed.emit(1.2)
 	var scaled: Dictionary = workouts.workout()["plan"]
 	var raised: bool = true
-	for index: int in range(scaled.get("steps", []).size()):
+	# The steps of the scaled plan are read into a word of their own: `size()` of a `Variant` is a
+	# method of a Variant, and the project's settings name that a parse error (22.12).
+	var scaled_steps: Array = scaled.get("steps", [])
+	for index: int in range(scaled_steps.size()):
 		var step: Dictionary = scaled["steps"][index]
 		if step["from_w"] != null:
 			var base: Variant = plain_watts[index]

@@ -237,7 +237,7 @@ func _ride_profile() -> void:
 		"name": "R",
 		"ftp_w": 250.0,
 		"drivetrain": "cassette",
-		"default_difficulty_pct": 30.0,
+		"default_difficulty_pct": 70.0,
 	}
 	tab.edit(rider)
 	var form: ProfileForm = tab.get("_form")
@@ -259,7 +259,7 @@ func _ride_profile() -> void:
 	var rider_name: String = last.get("name", "")
 	var start_difficulty: float = last.get("default_difficulty_pct", 0.0)
 	_check(
-		single_cog == "single_cog" and rider_name == "R" and start_difficulty == 30.0,
+		single_cog == "single_cog" and rider_name == "R" and start_difficulty == 70.0,
 		"the whole profile: %s" % last
 	)
 	_check(power.size() == 6 and power[0] == 60.0, "with its zones: %s" % power)

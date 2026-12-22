@@ -129,10 +129,9 @@ func begin(options: Dictionary) -> void:
 	_bar.show_settings(true)
 	_bar.show_back(false)
 	_bar.show_pause(true)
-	# A new ride gives the corner back: its effort, and the way into the menu (R346).
+	# A new ride gives the corner back: its way into the menu (R346); its word and number come
+	# below, where the ride's plan is known to the screen (22.12, п. 7).
 	_hotspot.frozen = false
-	var at_first: float = options.get("difficulty", 100.0)
-	_hotspot.show_level(at_first)
 	_show_paused(false)
 	_menu.dismiss()
 	_leaving = false
@@ -150,6 +149,8 @@ func begin(options: Dictionary) -> void:
 	_place_workout_panel(on_its_own)
 	_workout_panel.visible = not _workout.is_empty()
 	_workout_panel.show_workout(_workout)
+	# The corner says which effort its two steps move on this ride (22.12, п. 7).
+	_sync_effort()
 	var rider: Dictionary = _orqwa.profile()
 	var ftp: float = rider.get("ftp_w", 200.0)
 	_settings_dialog.configure_workout(_orqwa.heart_rate_zones(), ftp, _orqwa.workouts())
@@ -827,7 +828,6 @@ func _step_intensity(step: int) -> void:
 	var intensity: float = _orqwa.step_intensity(step)
 	if intensity >= 0.0:
 		if _plan_asks_power():
-			# The corner counts what its steps move: the plan's power (22.12, п. 7).
 			_hotspot.show_level(intensity)
 		_show_toast(tr("Workout intensity: %d %%") % roundi(intensity))
 
@@ -840,14 +840,15 @@ func _plan_asks_power() -> bool:
 
 
 ## The corner says, in its word and its number, which effort its two steps move - the grade on
-## the trainer, or the plan's power - and puts away the step that has nowhere left to go (22.12,
-## п. 7). The numbers are read into words of their own type: the project names a cast of a
-## Variant in place an error, and that answer takes the app's load down.
+## the trainer, or the plan's power (22.12, п. 7). The readings go through words of their own
+## type: the project names a Variant touched in place an error, and that answer takes the load.
 func _sync_effort() -> void:
 	var power: bool = _plan_asks_power()
 	_hotspot.show_effort(power)
 	if power:
-		var intensity: float = _orqwa.ride_state().get("workout", {}).get("intensity_pct", 100.0)
+		var state: Dictionary = _orqwa.ride_state()
+		var plan: Dictionary = state.get("workout", {})
+		var intensity: float = plan.get("intensity_pct", 100.0)
 		_hotspot.show_edges(false, false)
 		_hotspot.show_level(intensity)
 		return
