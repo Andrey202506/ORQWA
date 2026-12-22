@@ -50,6 +50,11 @@ func _ready() -> void:
 	# returns to the page from each of them (R345).
 	confirmed.connect(release)
 	canceled.connect(release)
+	# The sheets take their content when the rider turns to them, not only when the window is
+	# opened on one (R345): the bar's click changes the tab, and the workouts sheet is the start
+	# page's page, borrowed while the window is open. Nothing asked for the borrowing on a click,
+	# so the sheet stood with its caption over an empty room.
+	_tabs.tab_changed.connect(_on_tab_changed)
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -99,6 +104,14 @@ func scan() -> void:
 func _save() -> void:
 	if _rider.save():
 		riders_changed.emit()
+
+
+## A sheet turned to by the bar's click: the workouts borrow the start page's tab, as opening the
+## window on that sheet does. The tab is given back when the window closes (`release`), and the
+## borrowing asks twice is the same as once (`attach` knows where its tab stands).
+func _on_tab_changed(index: int) -> void:
+	if index == Sheet.WORKOUTS:
+		_workouts.attach()
 
 
 ## Closing hands the Workouts tab back to the start page. The dialog's two ways out are watched

@@ -331,6 +331,32 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 		"the sheet gives the tab back to the page: %s" % workouts.get_parent()
 	)
 	_check(workouts.get_index() == StartPage.Tab.WORKOUTS, "and at the place it stood")
+	# The bar's click is the way a rider reaches this sheet, so turning to it must borrow the
+	# page as opening the window on the sheet does, and give it back on the window's close (R345).
+	window.open()
+	await _settle()
+	_check(
+		workouts.get_parent() == start.get("_tabs"),
+		(
+			"the window opened on its first sheet leaves the workouts on the page: %s"
+			% workouts.get_parent()
+		)
+	)
+	var tabs: TabContainer = window.get("_tabs")
+	tabs.get_tab_bar().set_current_tab(SettingsWindow.Sheet.WORKOUTS)
+	await _settle()
+	_check(
+		workouts.get_parent() == window.get("_workouts"),
+		"a click on the sheet's tab borrows the page: %s" % workouts.get_parent()
+	)
+	_room(window, SettingsWindow.Sheet.WORKOUTS)
+	window.release()
+	window.hide()
+	await process_frame
+	_check(
+		workouts.get_parent() == start.get("_tabs"),
+		"and the close gives it back: %s" % workouts.get_parent()
+	)
 
 
 ## Each sheet fits the smallest window the layouts are made for, in both languages (R94).
