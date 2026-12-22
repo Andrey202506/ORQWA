@@ -26,7 +26,9 @@ func _run() -> void:
 	var start: StartPage = main.get_node("StartPage")
 	await _cog(start)
 	var orqwa: OrqwaApp = main.get_node("Orqwa")
-	_sheets(start.get("_settings"), start)
+	# The window is read out of the start by name, which hands over a `Variant`; the sheets' checks
+	# ask for the window itself, so the read is given its type (4.7 reads types strictly).
+	_sheets(start.get("_settings") as SettingsWindow, start)
 	await _legacy(orqwa, main)
 	main.free()
 	if not _failed:

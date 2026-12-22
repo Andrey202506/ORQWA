@@ -8,9 +8,10 @@ extends SceneTree
 ## Run: godot --headless --path app -s res://tests/ride_menu_smoke.gd
 
 const MAIN_SCENE: String = "res://scenes/main.tscn"
-## The ways the rider asked the menu to hold (R346).
+## The ways the rider asked the menu's column to hold, top to bottom (R346): the ways that end
+## the ride - keeping before losing - and then the trainer's room and the devices. The way back to
+## the ride is not in this column: the dialog's footer carries it, and it is checked on its own.
 const WAYS: Array[String] = [
-	"Resume",
 	"Finish ride",
 	"Save",
 	"Quit without saving",
@@ -54,6 +55,10 @@ func _run() -> void:
 	var menu: RidePauseMenu = ride.get("_menu")
 	_check(orqwa.is_paused() and menu.visible, "the corner's button pauses and opens its menu")
 	var words: PackedStringArray = _ways(menu)
+	# The way back: the footer's Cancel is the menu's "Resume" (R346, and the keys - Esc, Enter,
+	# Space - go through it, so the word is asked where it stands, not in the column's order.
+	var back: Button = menu.get_cancel_button()
+	_check(back.text == tr("Resume"), "the footer says how to go back: %s" % back.text)
 	for wanted: String in WAYS:
 		_check(wanted in words, "the menu holds the way %s: %s" % [wanted, [words]])
 	_check(not "Main menu" in words, "the saving button says Save (R346)")

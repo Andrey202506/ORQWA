@@ -318,8 +318,11 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 		if step["from_w"] != null:
 			var base: Variant = plain_watts[index]
 			var shown_watts: float = step["from_w"]
-			var plain: float = base
-			if base != null and absf(shown_watts - plain * 1.2) > 0.51:
+			# The plan's own words are called `plain` above; this is one step's watts of it, and
+			# the two names must not meet in one scope (4.7 answers «already declared» and the
+			# whole check then fails to load).
+			var plain_watt: float = base
+			if base != null and absf(shown_watts - plain_watt * 1.2) > 0.51:
 				raised = false
 	_check(raised, "the effort moves every step's watts by the same share")
 	# The script cannot hide the window's own way of giving the tab back: the page asks first.

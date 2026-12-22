@@ -104,8 +104,8 @@ func _ride_settings() -> void:
 	_check(dialog._back.text == "Back to ride", "settings opened while riding")
 	var back_style: StyleBoxFlat = dialog._back.get_theme_stylebox("normal") as StyleBoxFlat
 	_check(
-		back_style.bg_color == Color(UiTheme.CARD, 1.0),
-		"settings back keeps the window's plain surface"
+		back_style.bg_color == Color(UiTheme.INFO, 0.2),
+		"settings back rides on the program's blue, not on the accent of the screen (А, п. 4)"
 	)
 	dialog.free()
 

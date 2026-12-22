@@ -14,8 +14,12 @@ func _run() -> void:
 	root.add_child(main)
 	await process_frame
 	var orqwa: OrqwaApp = main.get_node("Orqwa")
-	var start: StartPage = main.get_node("StartPage")
-	var settings: SettingsDialog = start.get("_settings")
+	# R345: the start's settings are the sheets window now, and the graphics' own control lives on
+	# the page the window replaced. The benchmark is asked on that page, the same way the settings
+	# the window keeps out of sight are checked in `settings_smoke`.
+	var settings: SettingsDialog = SettingsDialog.new()
+	main.add_child(settings)
+	settings.bind(orqwa)
 	var graphics: GraphicsSettings = settings.get("_graphics")
 	var original: String = orqwa.graphics_quality()
 	var options: Dictionary = orqwa.graphics_options()
