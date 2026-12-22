@@ -157,29 +157,30 @@ func _dialogs(main: Control) -> void:
 	var back: PopupPanel = PopupPanel.new()
 	main.add_child(back)
 	await _settle()
-	_check(
-		back.visibility_changed.get_connections().size() == 1,
-		"the window is watched once: %d" % [back.visibility_changed.get_connections().size()]
-	)
+	_check(_joins(pointer, back) == 1, "the window is watched once: %d" % _joins(pointer, back))
 	main.remove_child(back)
 	await _settle()
 	_check(
-		back.visibility_changed.get_connections().is_empty(),
-		(
-			"leaving the tree lets the watch go: %d"
-			% [back.visibility_changed.get_connections().size()]
-		)
+		_joins(pointer, back) == 0, "leaving the tree lets the watch go: %d" % _joins(pointer, back)
 	)
 	main.add_child(back)
 	await _settle()
 	_check(
-		back.visibility_changed.get_connections().size() == 1,
-		(
-			"the window that came back is watched once: %d"
-			% [back.visibility_changed.get_connections().size()]
-		)
+		_joins(pointer, back) == 1,
+		"the window that came back is watched once: %d" % _joins(pointer, back)
 	)
 	back.free()
+
+
+## How many times the pointer joined itself to this window's `visibility_changed`. The engine
+## keeps a watch of its own over a control going in and out of the tree, so the total count of
+## the signal's connections says nothing: only the pointer's are asked for here.
+func _joins(pointer: IdlePointer, window: Window) -> int:
+	var joins: int = 0
+	for joined: Callable in window.visibility_changed.get_connections():
+		if joined.get_object() == pointer and joined.get_method() == "_restart":
+			joins += 1
+	return joins
 
 
 ## The normal start/ride signals cover the views that must never hide the pointer (R201).

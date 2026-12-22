@@ -395,18 +395,20 @@ static func _shown(labels: Array[Node], text: String) -> bool:
 ## with no trainer in the slot and none at the core, the ride is not asked for, as R41 asks
 ## (22.12, п. 1 порядка Claude).
 func _trainer_of_the_core() -> void:
-	var orqwa: OrqwaApp = OrqwaApp.new()
-	root.add_child(orqwa)
-	var window: SettingsWindow = SettingsWindow.new()
-	root.add_child(window)
-	window.bind(orqwa)
+	# The app is taken whole, as the passing suites take it: the device layer wakes with the
+	# started app, and a bare `OrqwaApp` answers nothing for a trainer.
+	var main: Control = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	root.size = Vector2i(1600, 900)
 	await process_frame
+	var orqwa: OrqwaApp = main.get_node("Orqwa")
+	var window: SettingsWindow = main.get_node("StartPage").get("_settings")
 	_check(
 		not window.connect_selected(),
 		"no trainer in the slot and none at the core: the ride does not start (R41)"
 	)
-	orqwa.connect_fake_trainer(150.0, 85.0)
-	_check(orqwa.trainer_connected(), "the core has a trainer of its own")
+	_check(orqwa.connect_fake_trainer(150.0, 85.0), "the core takes a trainer of its own")
+	_check(orqwa.trainer_connected(), "and says the trainer is connected")
 	_check(window.connect_selected(), "the sheet lets a ride go to the core's trainer")
 	_check(orqwa.trainer_connected(), "the core's trainer stands untouched")
 	_check(window.state_of("trainer") == "", "the slot tells no tale it was not part of")
@@ -426,8 +428,7 @@ func _trainer_of_the_core() -> void:
 		line.text == tr("Failed") + ": " + tr(SILENT),
 		"and the row says what the rider can do: %s" % line.text
 	)
-	window.free()
-	orqwa.free()
+	main.free()
 
 
 func _check(condition: bool, what: String) -> void:

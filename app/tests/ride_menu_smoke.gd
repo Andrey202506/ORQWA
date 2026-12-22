@@ -91,8 +91,8 @@ func _run() -> void:
 	_check(not minus.disabled and not plus.disabled, "a plan's own steps keep both buttons open")
 	hotspot.difficulty_stepped.emit(1)
 	await process_frame
-	var back: float = _plan_power(orqwa)
-	_check(back == at_first, "the plus asks the plan back: %s of %s" % [back, at_first])
+	var asked_back: float = _plan_power(orqwa)
+	_check(asked_back == at_first, "the plus asks the plan back: %s of %s" % [asked_back, at_first])
 	_check(
 		_grade_of(ride) == grade_at_first,
 		"and the grade on the trainer stands where the plan left it (ERG)"
