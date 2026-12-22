@@ -25,11 +25,18 @@ home
 tree_lod building_detail hud course course_loading rider profile analysis upload error moment
 ride_clock picked_file world_file world_pieces authored_detail authored_texture performance
 licence_key
-""".split()
+ """.split()
 
 
 def run_check(name, command, marker=None, seconds=180):
-    """Fail on crashes, Godot errors, missing completion or a hung process tree."""
+    """Run one check and say what is wrong with it; an empty answer means it passed.
+
+    Crashes, Godot errors, a missing completion line and a hung process tree are all answered
+    here, and the whole log of the check is printed when it goes wrong. The caller decides
+    whether a broken check stops the run: the import and the main scene do (nothing later can
+    say anything true), a smoke suite only marks the run, so that one pass names every suite
+    that fell instead of only the first.
+    """
     print(f"Starting {name} (limit {seconds}s)", flush=True)
     started = time.monotonic()
     with subprocess.Popen(
@@ -45,25 +52,41 @@ def run_check(name, command, marker=None, seconds=180):
                 pass  # The process group exited just as its deadline expired.
             output, _ = process.communicate()
             print(output.decode(errors="replace"), flush=True)
-            raise RuntimeError(f"{name} timed out after {seconds}s") from None
+            return f"{name} timed out after {seconds}s"
     text = output.decode(errors="replace")
     completed = marker is None or re.search(marker, text, re.MULTILINE)
     if process.returncode or ERROR.search(AT_EXIT.sub("", text)) or not completed:
         print(text, flush=True)
-        raise RuntimeError(f"{name} failed (exit {process.returncode}, expected {marker!r})")
+        return f"{name} failed (exit {process.returncode}, expected {marker!r})"
     print(f"Passed {name} ({time.monotonic() - started:.1f}s)", flush=True)
+    return ""
+
+
+def run_must(name, command, marker=None, seconds=180):
+    """Run a check the rest of the run rests on, and stop the run when it falls."""
+    problem = run_check(name, command, marker, seconds)
+    if problem:
+        raise RuntimeError(problem) from None
 
 
 def main():
-    """Import once, then run the main scene, headless suites and display checks in order."""
+    """Import once, then run the main scene, headless suites and display checks in order.
+
+    Every suite is run, and the ones that fell are named together at the end. A red run stays
+    red and its exit code stays 1; what changes is that one pass tells the whole story, and not
+    the first line of it.
+    """
     godot = ["godot", "--path", str(ROOT / "app")]
-    run_check("Godot import", [*godot, "--headless", "--import"])
-    run_check("Main scene", [*godot, "--headless", "--quit-after", "10"], r"^ORQWA ")
+    run_must("Godot import", [*godot, "--headless", "--import"])
+    run_must("Main scene", [*godot, "--headless", "--quit-after", "10"], r"^ORQWA ")
+    failed = []
     for name in HEADLESS:
-        run_check(
-            name,
-            [*godot, "--headless", "-s", f"res://tests/{name}_smoke.gd"],
-            f"{name.upper().replace('_', ' ')} SMOKE TEST PASSED",
+        failed.append(
+            run_check(
+                name,
+                [*godot, "--headless", "-s", f"res://tests/{name}_smoke.gd"],
+                f"{name.upper().replace('_', ' ')} SMOKE TEST PASSED",
+            )
         )
     for name, seconds, options in (
         ("authored_reload", 120, ["--rendering-driver", "vulkan", "--resolution", "800x450"]),
@@ -74,15 +97,24 @@ def main():
         ("shadow_render", 120, ["--rendering-driver", "vulkan", "--resolution", "640x360"]),
         ("idle_pointer", 90, []),
     ):
-        run_check(
-            name,
-            [
-                "xvfb-run", "-a", *godot, "--audio-driver", "Dummy", *options,
-                "-s", f"res://tests/{name}_smoke.gd",
-            ],
-            f"{name.upper().replace('_', ' ')} SMOKE TEST PASSED",
-            seconds,
+        failed.append(
+            run_check(
+                name,
+                [
+                    "xvfb-run", "-a", *godot, "--audio-driver", "Dummy", *options,
+                    "-s", f"res://tests/{name}_smoke.gd",
+                ],
+                f"{name.upper().replace('_', ' ')} SMOKE TEST PASSED",
+                seconds,
+            )
         )
+    fell = [problem for problem in failed if problem]
+    if fell:
+        print(f"FAILED CHECKS ({len(fell)} of {len(failed)}):", flush=True)
+        for problem in fell:
+            print(f"  - {problem}", flush=True)
+        names = ", ".join(problem.split()[0] for problem in fell)
+        raise RuntimeError(f"{len(fell)} checks failed: {names}")
 
 
 if __name__ == "__main__":
