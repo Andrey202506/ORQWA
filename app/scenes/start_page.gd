@@ -199,7 +199,6 @@ func _ready() -> void:
 	)
 	_exit_button.pressed.connect(func() -> void: quit_requested.emit())
 	(%Header as HBoxContainer).add_child(_exit_button)
-	_settings_button.icon = UiIcons.texture("cog")
 	_settings_button.tooltip_text = tr("Settings")
 	_settings_button.add_theme_stylebox_override("normal", _avatar_style())
 	_settings_button.add_theme_stylebox_override("hover", _avatar_style())
@@ -214,6 +213,10 @@ func _ready() -> void:
 	_settings_button.size_flags_vertical = Control.SIZE_SHRINK_END
 	_settings_button.pressed.connect(_settings.open)
 	(%Header as HBoxContainer).add_child(_settings_button)
+	# The entry is drawn as an avatar from the first frame: the rider's letter, not the cog
+	# (R347). `refresh` says it again when the rider changes, and a start that has no rider yet
+	# shows the letter the program falls back to.
+	_show_avatar()
 	add_child(_settings)
 	# The home opens the pages (R347): a scrollable page of its own, in the window's face.
 	_home_page.name = "Home"
