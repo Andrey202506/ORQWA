@@ -469,13 +469,37 @@ func _continuation(
 		var primary: Button = page.get("_continue_button")
 		var from_start: Button = page.get("_from_start")
 		var reset: Button = page.get("_reset_progress")
-		_check(
+		# The three actions share one floor, which is the app's own promise, and the row gives
+		# them the room in fractions: a fraction of a pixel is left behind on the last of them,
+		# so the room is asked to within a pixel and the floor is asked to be one and the same.
+		var room: float = primary.custom_minimum_size.x
+		var equal: bool = true
+		for other: Button in [from_start, reset]:
+			if not is_equal_approx(other.custom_minimum_size.x, room):
+				equal = false
+			if absf(other.size.x - primary.size.x) > 1.0:
+				equal = false
+			if not is_equal_approx(other.size.y, primary.size.y):
+				equal = false
+		print(
 			(
-				primary.size.is_equal_approx(from_start.size)
-				and primary.size.is_equal_approx(reset.size)
-			),
-			"equal continuation actions in " + locale
+				"CONTINUATION %s: widths %s %s %s, floors %s %s %s, heights %s %s %s"
+				% [
+					locale,
+					primary.size.x,
+					from_start.size.x,
+					reset.size.x,
+					primary.custom_minimum_size.x,
+					from_start.custom_minimum_size.x,
+					reset.custom_minimum_size.x,
+					primary.size.y,
+					from_start.size.y,
+					reset.size.y,
+				]
+			)
 		)
+		_check(equal, "equal continuation actions in " + locale)
+		_check(room > 0.0, "the three actions name a floor of their own in " + locale)
 		var profile: ElevationProfile = page.get("_profile")
 		var marker: float = profile.get("_rider_distance")
 		_check(is_equal_approx(marker, stopped), "profile marks saved point")
