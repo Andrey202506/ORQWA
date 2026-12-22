@@ -1,19 +1,64 @@
 class_name UiTheme
 extends RefCounted
-## The app's visual style: dark translucent panels, pill buttons and the brand accent.
+## The app's one visual style (А): the dark of #14181F behind everything, cards of #1F252E, white
+## words, #A9B3C1 for what is said aside, #FF6B1A for the one action of a screen and for the
+## chosen thing, #E5484D for what destroys. Inter carries every word: Regular for the words,
+## SemiBold for the names. No window writes a size, a colour or a distance of its own: these are
+## the numbers, and the windows read them here.
 
-const ACCENT: Color = Color(0.04, 0.61, 0.96)
-const TEXT: Color = Color(0.94, 0.95, 0.97)
-const MUTED: Color = Color(0.64, 0.68, 0.74)
-const PANEL: Color = Color(0.06, 0.07, 0.09, 0.72)
-const SURFACE: Color = Color(1, 1, 1, 0.07)
-## Actions that delete something, and devices not found or failed (R76).
-const DANGER: Color = Color(0.93, 0.33, 0.36)
+## The dark every window stands on: #14181F.
+const BACKGROUND: Color = Color(0.078, 0.094, 0.122)
+## A card, a field, a panel of a block: #1F252E.
+const CARD: Color = Color(0.122, 0.145, 0.18)
+## The edge of a card, a field, a rule between rows.
+const EDGE: Color = Color(0.231, 0.267, 0.322)
+## The one action of a screen and the chosen thing: #FF6B1A.
+const ACCENT: Color = Color(0.949, 0.42, 0.102)
+## Words.
+const TEXT: Color = Color(1, 1, 1)
+## A word said aside, a hint under a name.
+const MUTED: Color = Color(0.663, 0.702, 0.757)
+## The dark of a ride's block over the road: the window's own dark, kept translucent.
+const PANEL: Color = Color(0.078, 0.094, 0.122, 0.72)
+## A surface a control rests on: the card of the window.
+const SURFACE: Color = CARD
+## Actions that delete something, and devices not found or failed (R76): #E5484D.
+const DANGER: Color = Color(0.898, 0.282, 0.302)
 ## Something on its way, e.g. a device connecting (R76).
 const WARNING: Color = Color(0.98, 0.75, 0.3)
 ## Something that worked, e.g. a device connected (R76).
 const SUCCESS: Color = Color(0.36, 0.82, 0.56)
-const RADIUS: int = 14
+## Words on the orange of a main action: the window's own dark, so it reads quietly.
+const ON_ACCENT: Color = BACKGROUND
+## The corner of a panel: the card's 12 (А, п. 5).
+const RADIUS: int = 12
+## Corners: a card 12, a button 8 (А, п. 5).
+const RADIUS_CARD: int = 12
+const RADIUS_BUTTON: int = 8
+
+## The sizes of words, the only ones the program knows (А, п. 3): a window's title, a section,
+## a body and a button, a hint.
+const TITLE: int = 28
+const SECTION: int = 20
+const BODY: int = 16
+const HINT: int = 13
+## The ride's figures: the power large, the rest small; tabular, so the digits do not jump.
+const RIDE_MAIN: int = 40
+const RIDE_SIDE: int = 24
+## The room of a button and of a setting's row (А, п. 5).
+const BUTTON_HEIGHT: int = 48
+const ROW_HEIGHT: int = 56
+## The only distances (А, п. 5).
+const NEAR: int = 8
+const MIDDLE: int = 16
+const FAR: int = 24
+const WIDE: int = 32
+## Inter, the one face of the program (А, п. 2): Regular and SemiBold, nothing else.
+const REGULAR: String = "res://fonts/Inter-Regular.ttf"
+const SEMIBOLD: String = "res://fonts/Inter-SemiBold.ttf"
+## Tabular figures for the ride's numbers (А, п. 3): a column of digits keeps its width as it
+## counts, so the panel of the ride does not breathe with every watt.
+const FIGURES: Dictionary = {"tnum": 1}
 # i18n-begin: zone and climb names are shown translated.
 ## Power zones 1–7 (Coggan): name and colour, as commonly used by training platforms.
 const POWER_ZONES: Array[Array] = [
@@ -56,7 +101,8 @@ const CADENCE_COLOR: Color = Color(0.36, 0.82, 0.56)
 
 static func build() -> Theme:
 	var theme: Theme = Theme.new()
-	theme.default_font_size = 15
+	theme.default_font = font_regular()
+	theme.default_font_size = BODY
 
 	theme.set_stylebox("panel", "PanelContainer", panel())
 	theme.set_stylebox("panel", "Panel", panel())
@@ -122,10 +168,10 @@ static func build() -> Theme:
 	# Square: the frame rounds the window; rounded corners here would let the window's grey
 	# background show through. Not anti-aliased either: that fades the outermost pixels, and
 	# the grey showed through them as thin lines along the dialog's edges (#48).
-	var dialog: StyleBoxFlat = _box(Color(0.09, 0.1, 0.12), 0, 20, 16)
+	var dialog: StyleBoxFlat = _box(BACKGROUND, 0, FAR, MIDDLE)
 	dialog.anti_aliasing = false
 	theme.set_stylebox("panel", "AcceptDialog", dialog)
-	var frame: StyleBoxFlat = _box(Color(0.09, 0.1, 0.12), RADIUS, 0, 0)
+	var frame: StyleBoxFlat = _box(BACKGROUND, RADIUS, 0, 0)
 	frame.expand_margin_top = 32
 	frame.expand_margin_left = 6
 	frame.expand_margin_right = 6
@@ -166,12 +212,12 @@ static func build() -> Theme:
 		theme.set_stylebox("grabber_highlight", bar, _box(Color(1, 1, 1, 0.3), 3, 3, 3))
 		theme.set_stylebox("grabber_pressed", bar, _box(Color(ACCENT, 0.6), 3, 3, 3))
 
-	var popup: StyleBoxFlat = _box(Color(0.09, 0.1, 0.12, 0.98), 10, 6, 6)
+	var popup: StyleBoxFlat = _box(Color(BACKGROUND, 0.98), RADIUS_BUTTON, NEAR, NEAR)
 	theme.set_stylebox("panel", "PopupMenu", popup)
 	theme.set_stylebox("hover", "PopupMenu", _box(Color(ACCENT, 0.35), 6, 8, 4))
 	theme.set_color("font_color", "PopupMenu", TEXT)
 	# A panel opening under a button, e.g. the gallery's filters (R85).
-	var popover: StyleBoxFlat = _box(Color(0.09, 0.1, 0.12, 0.98), 12, 16, 14)
+	var popover: StyleBoxFlat = _box(Color(BACKGROUND, 0.98), RADIUS_CARD, MIDDLE, MIDDLE)
 	popover.border_color = Color(1, 1, 1, 0.1)
 	popover.set_border_width_all(1)
 	theme.set_stylebox("panel", "PopupPanel", popover)
@@ -409,6 +455,197 @@ static func scroll_down_only(scroll: ScrollContainer) -> void:
 	scroll.add_child(TouchScroll.new(), false, Node.INTERNAL_MODE_BACK)
 
 
+## The font file at `path`, read as the build carries it: imported, then raw (a build that ships
+## its fonts unimported), and only at the last the engine's own face, so a window opens and says
+## what it holds (R345).
+static func font_file(path: String) -> Font:
+	if ResourceLoader.exists(path):
+		var loaded: Font = ResourceLoader.load(path) as Font
+		if loaded != null:
+			return loaded
+	var raw: FontFile = FontFile.new()
+	if raw.load_dynamic_font(path) == OK:
+		return raw
+	return ThemeDB.fallback_font
+
+
+## Inter Regular, the face of the words.
+static func font_regular() -> Font:
+	return font_file(REGULAR)
+
+
+## Inter SemiBold, the face of names and actions.
+static func font_semibold() -> Font:
+	return font_file(SEMIBOLD)
+
+
+## The app's face with tabular figures, for the ride's numbers (А, п. 3): the digits are set to
+## one width, so a column of them keeps its place as it counts. `bold` asks for SemiBold, the
+## face of the ride's figures. The plain face when the file cannot be read, so the numbers are
+## never left without a font.
+static func font_figures(bold: bool = true) -> Font:
+	var font: FontFile = FontFile.new()
+	if font.load_dynamic_font(SEMIBOLD if bold else REGULAR) != OK:
+		return font_semibold() if bold else font_regular()
+	font.opentype_feature_overrides = FIGURES
+	return font
+
+
+## A section's name: the word above a block of rows, with a rule under it (А, п. 3).
+static func section(caption: String) -> Control:
+	var rows: VBoxContainer = VBoxContainer.new()
+	rows.add_theme_constant_override("separation", NEAR)
+	var label: Label = Label.new()
+	label.text = caption
+	label.add_theme_font_override("font", font_semibold())
+	label.add_theme_font_size_override("font_size", SECTION)
+	label.add_theme_color_override("font_color", TEXT)
+	rows.add_child(label)
+	var rule: Panel = Panel.new()
+	rule.custom_minimum_size = Vector2(0, 2)
+	rule.add_theme_stylebox_override("panel", _box(EDGE, 1, 0, 0))
+	rows.add_child(rule)
+	return rows
+
+
+## A row of a window: the name of the setting and the word under it, one control at the row's
+## end; the row keeps the height the settings are laid out in (Д, А).
+static func row(caption: String, control: Control, hint: String = "") -> Control:
+	var line: HBoxContainer = HBoxContainer.new()
+	line.add_theme_constant_override("separation", MIDDLE)
+	line.custom_minimum_size.y = ROW_HEIGHT
+	var titles: VBoxContainer = VBoxContainer.new()
+	titles.add_theme_constant_override("separation", 0)
+	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var label: Label = Label.new()
+	label.text = caption
+	label.add_theme_font_override("font", font_semibold())
+	label.add_theme_font_size_override("font_size", BODY)
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# The name wraps, so its words never set the floor under the window's width (R94).
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	titles.add_child(label)
+	if not hint.is_empty():
+		titles.add_child(hint_label(hint))
+	line.add_child(titles)
+	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(control)
+	return line
+
+
+## A row that fills the page, for a card or a chart wider than the rows.
+static func full(child: Control) -> Control:
+	child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return child
+
+
+## A note in a row: the hint's size, muted, wrapping to the row's width.
+static func hint_label(hint: String) -> Label:
+	var note: Label = Label.new()
+	note.text = hint
+	note.add_theme_font_size_override("font_size", HINT)
+	note.add_theme_color_override("font_color", MUTED)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.size_flags_horizontal = Control.SIZE_FILL
+	return note
+
+
+## A card: the window's surface, an edge, a soft shadow (А, п. 4-5). A control the theme draws;
+## `content` is the box of rows it holds.
+static func card(content: Control) -> PanelContainer:
+	var box_panel: PanelContainer = PanelContainer.new()
+	var box: StyleBoxFlat = _box(CARD, RADIUS_CARD, MIDDLE, MIDDLE)
+	box.border_color = EDGE
+	box.set_border_width_all(1)
+	box.shadow_color = Color(0, 0, 0, 0.22)
+	box.shadow_size = 8
+	box.anti_aliasing = true
+	box_panel.add_theme_stylebox_override("panel", box)
+	box_panel.add_child(content)
+	return box_panel
+
+
+## A card of a device's slot: its name, the device it holds, and how that device is doing (R76).
+static func slot(caption: String, body: Control, state: Label) -> PanelContainer:
+	var rows: VBoxContainer = VBoxContainer.new()
+	rows.add_theme_constant_override("separation", NEAR)
+	var label: Label = Label.new()
+	label.text = caption
+	label.uppercase = true
+	label.add_theme_font_override("font", font_semibold())
+	label.add_theme_font_size_override("font_size", HINT)
+	label.add_theme_color_override("font_color", MUTED)
+	rows.add_child(label)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_child(body)
+	state.add_theme_font_size_override("font_size", HINT)
+	state.add_theme_color_override("font_color", MUTED)
+	rows.add_child(state)
+	return card(rows)
+
+
+## The one action of a screen, in the accent: ОК, «Поехали», «Продолжить» (А, п. 4).
+static func primary(text: String) -> Button:
+	var button: Button = Button.new()
+	button.text = text
+	return paint_primary(button)
+
+
+## A plain action of the window's surface: the accent belongs to the one action of a screen, and
+## to the chosen thing only (А, п. 4).
+static func secondary(text: String) -> Button:
+	var button: Button = Button.new()
+	button.text = text
+	return paint_secondary(button)
+
+
+## Paints an existing button as the one action of a screen: the accent under dark words.
+static func paint_primary(button: Button) -> Button:
+	button.add_theme_font_override("font", font_semibold())
+	button.add_theme_font_size_override("font_size", BODY)
+	for name: String in [
+		"font_color", "font_hover_color", "font_pressed_color", "font_focus_color"
+	]:
+		button.add_theme_color_override(name, ON_ACCENT)
+	button.add_theme_color_override("font_disabled_color", Color(ON_ACCENT, 0.4))
+	button.add_theme_stylebox_override("normal", _box(ACCENT, RADIUS_BUTTON, MIDDLE, NEAR))
+	button.add_theme_stylebox_override(
+		"hover", _box(ACCENT.lightened(0.12), RADIUS_BUTTON, MIDDLE, NEAR)
+	)
+	button.add_theme_stylebox_override(
+		"pressed", _box(ACCENT.darkened(0.15), RADIUS_BUTTON, MIDDLE, NEAR)
+	)
+	button.add_theme_stylebox_override(
+		"disabled", _box(Color(ACCENT, 0.35), RADIUS_BUTTON, MIDDLE, NEAR)
+	)
+	button.add_theme_stylebox_override("focus", focus_ring(RADIUS_BUTTON))
+	button.custom_minimum_size.y = BUTTON_HEIGHT
+	return button
+
+
+## Paints an existing button as a plain action of the window's surface.
+static func paint_secondary(button: Button) -> Button:
+	button.add_theme_font_override("font", font_semibold())
+	button.add_theme_font_size_override("font_size", BODY)
+	button.add_theme_stylebox_override("normal", _button_box(CARD))
+	button.add_theme_stylebox_override("hover", _button_box(Color(CARD, 1.0).lightened(0.08)))
+	button.add_theme_stylebox_override("pressed", _button_box(Color(CARD, 1.0).lightened(0.16)))
+	button.add_theme_stylebox_override("focus", focus_ring(RADIUS_BUTTON))
+	button.custom_minimum_size.y = BUTTON_HEIGHT
+	return button
+
+
+## A sheet's body: its content in a scroll of its own, given the room the sheet has (R345, R94).
+## A scroll that reserves its bar names no height of its own at all, and a sheet of rows hands it
+## none, so its content is drawn and clipped away at once: the body takes the sheet's room.
+static func sheet_body(content: Control) -> ScrollContainer:
+	var scroll: ScrollContainer = scrolling(content)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	return scroll
+
+
 static func _box(color: Color, radius: int, horizontal: int, vertical: int) -> StyleBoxFlat:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
 	box.bg_color = color
@@ -435,7 +672,7 @@ static func focus_ring(radius: int = 10, outside: int = 3) -> StyleBoxFlat:
 
 
 static func _button_box(color: Color) -> StyleBoxFlat:
-	return _box(color, 10, 14, 9)
+	return _box(color, RADIUS_BUTTON, MIDDLE, NEAR)
 
 
 ## A time as m:ss, or h:mm:ss from an hour.
