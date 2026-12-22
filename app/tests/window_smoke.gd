@@ -259,6 +259,10 @@ func _gallery_settles() -> void:
 	var gallery: VBoxContainer = courses.get("_gallery")
 	var scroll: ScrollContainer = gallery.get_parent()
 	root.size = Vector2i((Vector2(1600, 900) * root.content_scale_factor).round())
+	# R347: the start now lands on its home, and a page the start does not show lays out nothing
+	# at all - the gallery of a hidden page measures 0.0 wide. This check is about the room the
+	# cards keep when the bar of the scroll comes, so the courses' page is brought out first.
+	start._tabs.current_tab = StartPage.Tab.COURSES
 	_show_courses(courses, 1)
 	await _settle()
 	var unscrolled: float = gallery.size.x
