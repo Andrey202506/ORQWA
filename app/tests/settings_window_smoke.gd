@@ -5,11 +5,19 @@ extends SceneTree
 ## connection sheet pairs what a scan lists and reports how each device is doing, the workouts
 ## sheet hosts the start page's tab and gives it back, and the effort line of a plan's chart
 ## moves the watts of every step.
+## Every sheet is asked to show what it holds: the page, its cards and its controls must each
+## keep a room of their own on the screen, so a sheet that draws nothing fails here - the window
+## paints its frame, its tabs and the paper of its panel by itself, and existed checks that only
+## asked whether a node stands in the tree and what its text is stayed green over an empty screen.
 ## Run: godot --headless --path app -s res://tests/settings_window_smoke.gd
 
 const MAIN_SCENE: String = "res://scenes/main.tscn"
 ## The smallest window the layouts are made for (R94), in interface units.
 const SMALL: Vector2i = Vector2i(1024, 640)
+## The fewest controls a sheet must draw in room, by the sheet's number, for it to read as the
+## sheet it is: the program's fields, the rider's figures, the five slots and their scan, the
+## workouts the window borrows from the page.
+const SHOWN_FLOOR: Array[int] = [12, 12, 8, 3]
 
 var _failed: bool = false
 
@@ -28,10 +36,10 @@ func _run() -> void:
 	var orqwa: OrqwaApp = main.get_node("Orqwa")
 	var before: Dictionary = orqwa.profile()
 	var window: SettingsWindow = start.get("_settings")
-	_header(start, window)
-	_program(window, orqwa)
-	_rider(window, orqwa, before)
-	_connection(window)
+	await _header(start, window)
+	await _program(window, orqwa)
+	await _rider(window, orqwa, before)
+	await _connection(window)
 	await _workouts(window, start)
 	await _small(window)
 	_restore(orqwa, before)
@@ -68,6 +76,8 @@ func _header(start: StartPage, window: SettingsWindow) -> void:
 ## the app, and the sound keeps what the rider sets.
 func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	window.open()
+	await _settle()
+	_room(window, SettingsWindow.Sheet.PROGRAM)
 	var sheet: ProgramSheet = window.get("_program")
 	var language: OptionButton = sheet.get("_language")
 	_check(language.get_item_text(0) == "System language", "the system's own language first")
@@ -148,6 +158,8 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 ## The rider's sheet: its fields, and the profile it writes.
 func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void:
 	window.open(SettingsWindow.Sheet.RIDER)
+	await _settle()
+	_room(window, SettingsWindow.Sheet.RIDER)
 	var sheet: RiderSheet = window.get("_rider")
 	var name_edit: LineEdit = sheet.get("_name")
 	var height: SpinBox = sheet.get("_height")
@@ -209,6 +221,8 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 ## The connection sheet: five slots, and what a scan lists lands in the slot it belongs to.
 func _connection(window: SettingsWindow) -> void:
 	window.open(SettingsWindow.Sheet.CONNECTION)
+	await _settle()
+	_room(window, SettingsWindow.Sheet.CONNECTION)
 	var sheet: ConnectionSheet = window.get("_connection")
 	var options: Dictionary = sheet.get("_options")
 	_check(options.size() == 5, "five device slots: %d" % options.size())
@@ -273,6 +287,8 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	_check(workouts.get_parent() != window.get("_workouts"), "the tab is the page's own by default")
 	window.open(SettingsWindow.Sheet.WORKOUTS)
 	await process_frame
+	await _settle()
+	_room(window, SettingsWindow.Sheet.WORKOUTS)
 	_check(
 		workouts.get_parent() == window.get("_workouts"),
 		"the sheet hosts the workouts of the start page"
@@ -325,7 +341,8 @@ func _small(window: SettingsWindow) -> void:
 		root.size = SMALL
 		for sheet: int in range(SettingsWindow.Sheet.WORKOUTS + 1):
 			window.open(sheet)
-			await process_frame
+			await _settle()
+			_room(window, sheet)
 			var tabs: TabContainer = window.get("_tabs")
 			var page: Control = tabs.get_tab_control(sheet)
 			var need: Vector2 = page.get_combined_minimum_size()
@@ -339,6 +356,94 @@ func _small(window: SettingsWindow) -> void:
 	root.size = Vector2i(1600, 900)
 	TranslationServer.set_locale("en")
 	await process_frame
+
+
+## Lets the window's own passes finish: the popup sizes the window, the container lays its sheet
+## out a frame later, and a sheet's boxes settle one frame after that.
+func _settle() -> void:
+	await process_frame
+	await process_frame
+
+
+## The room a sheet holds on the screen: its page is the one the window shows and is seen, the
+## page and every card of the grid keep room of their own, and every control the sheet draws is
+## laid out inside the window - a control of no width, of no height, or one laid outside the
+## window is a control the rider does not see (R345).
+func _room(window: SettingsWindow, sheet: int) -> void:
+	var tabs: TabContainer = window.get("_tabs")
+	var page: Control = tabs.get_tab_control(sheet)
+	_check(page != null, "sheet %d is a page of the window" % sheet)
+	if page == null:
+		return
+	_check(
+		tabs.current_tab == sheet,
+		"sheet %d is the sheet the window shows: %d" % [sheet, tabs.current_tab]
+	)
+	_check(page.is_visible_in_tree(), "sheet %d stands on the screen" % sheet)
+	var bounds: Rect2 = page.get_global_rect()
+	_check(
+		bounds.size.x > 0.0 and bounds.size.y > 0.0,
+		"sheet %d has the window's room: %s" % [sheet, bounds.size]
+	)
+	var frame: Rect2 = window.get_global_rect()
+	var shown: int = 0
+	var cards: int = 0
+	for node: Node in page.find_children("*", "Control", true, false):
+		var control: Control = node as Control
+		if not control.visible:
+			continue
+		var place: Rect2 = control.get_global_rect()
+		if control.get_parent() is ReflowGrid:
+			cards += 1
+			_check(
+				place.size.x >= 200.0 and place.size.y >= 60.0,
+				"a card of sheet %d keeps its cell: %s" % [sheet, place.size]
+			)
+		if not _reads(control):
+			continue
+		if place.size.x <= 0.0 or place.size.y <= 0.0:
+			_check(
+				false,
+				(
+					"the %s of sheet %d is drawn in room: %s at %s"
+					% [control.get_class(), sheet, place.size, place.position]
+				)
+			)
+			continue
+		var corner: Vector2 = place.end - Vector2(0.5, 0.5)
+		if not frame.has_point(place.position) or not frame.has_point(corner):
+			_check(
+				false,
+				(
+					"the %s of sheet %d lies inside the window: %s in %s"
+					% [control.get_class(), sheet, place, frame]
+				)
+			)
+			continue
+		shown += 1
+	print(
+		(
+			"SHEET %d: page %s at %s, window %s, cards %d, controls %d"
+			% [sheet, bounds.size, bounds.position, frame.size, cards, shown]
+		)
+	)
+	_check(
+		shown >= SHOWN_FLOOR[sheet],
+		"sheet %d draws %d controls in room, %d asked for" % [sheet, shown, SHOWN_FLOOR[sheet]]
+	)
+
+
+## Whether `control` is a thing a rider reads and touches, so its room is the sheet's own.
+func _reads(control: Control) -> bool:
+	return (
+		control is Label
+		or control is Button
+		or control is LineEdit
+		or control is OptionButton
+		or control is SpinBox
+		or control is HSlider
+		or control is Segments
+	)
 
 
 func _restore(orqwa: OrqwaApp, before: Dictionary) -> void:
