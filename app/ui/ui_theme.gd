@@ -327,6 +327,17 @@ static func icon_button(color: Color) -> StyleBoxFlat:
 	return _box(color, 10, 9, 9)
 
 
+## Makes `button` one of the ride's icon buttons: the mark drawn at `size` pixels, a tooltip,
+## no focus of its own, and the flat states the bar's buttons have (#189, R276, 24.12 п. 10).
+static func tool_button(button: Button, icon: String, tooltip: String, size: int = 20) -> void:
+	button.icon = UiIcons.texture(icon, size)
+	button.tooltip_text = tooltip
+	button.focus_mode = Control.FOCUS_NONE
+	button.add_theme_stylebox_override("normal", icon_button(Color.TRANSPARENT))
+	button.add_theme_stylebox_override("hover", icon_button(Color(1, 1, 1, 0.13)))
+	button.add_theme_stylebox_override("pressed", icon_button(Color(INFO, 0.85)))
+
+
 ## A list entry that can be dragged; the highlighted one marks the HUD's large figure.
 static func chip(highlighted: bool) -> StyleBoxFlat:
 	var box: StyleBoxFlat = _box(Color(ACCENT, 0.22) if highlighted else SURFACE, 8, 12, 4)

@@ -18,7 +18,6 @@ func _run() -> void:
 	_workout_editor()
 	_course_cards()
 	await _rider_switch()
-	await _ride_bar()
 	await _summary_icons()
 	await _chart_legend()
 	await _live_chart_legend()
@@ -491,88 +490,6 @@ func _rider_switch() -> void:
 	profile["avatar"] = before
 	orqwa.save_profile(profile_id, profile)
 	main.queue_free()
-
-
-## The ride view's controls (#189): icons with tooltips, the simulation's speeds when
-## simulating, and a chevron that folds the bar away and back.
-func _ride_bar() -> void:
-	var screen: Control = Control.new()
-	screen.size = Vector2(1024, 640)
-	screen.theme = UiTheme.build()
-	root.add_child(screen)
-	var bar: RideBar = RideBar.new()
-	bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
-	bar.grow_horizontal = Control.GROW_DIRECTION_END
-	bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	screen.add_child(bar)
-	var tools: Control = bar.get("_tools")
-	for button: Button in [
-		bar.get("_settings"), bar.get("_overlay"), bar.get("_fullscreen"), bar.get("_fold")
-	]:
-		_check(
-			button.icon != null and not button.tooltip_text.is_empty(),
-			"an icon with a tooltip: %s" % button.tooltip_text
-		)
-		# The button is laid out with its normal box; another inset on hover pushed the icon
-		# onto its neighbour.
-		var inset: Vector2 = button.get_theme_stylebox("normal").get_minimum_size()
-		_check(
-			(
-				button.get_theme_stylebox("hover").get_minimum_size() == inset
-				and button.get_theme_stylebox("pressed").get_minimum_size() == inset
-			),
-			"the icon stays in place on hover and press: %s" % button.tooltip_text
-		)
-	_check(UiIcons.texture("cog").get_width() == RideBar.ICON, "icons drawn at their size")
-	var folds: Array[bool] = []
-	bar.folded_changed.connect(func(folded: bool) -> void: folds.append(folded))
-	var fold: Button = bar.get("_fold")
-	for simulating: bool in [false, true]:
-		bar.set_simulating(simulating)
-		await process_frame
-		await process_frame
-		var expanded: Vector2 = bar.size
-		var corner: Vector2 = bar.position + Vector2(0, bar.size.y)
-		folds.clear()
-		fold.pressed.emit()
-		await process_frame
-		await process_frame
-		_check(bar.folded and not tools.visible and folds == [true], "folded away: %s" % [folds])
-		var inset: Vector2 = bar.get_theme_stylebox("panel").get_minimum_size()
-		_check(bar.size.is_equal_approx(fold.size + inset), "folded: only room for the chevron")
-		_check(
-			(bar.position + Vector2(0, bar.size.y)).is_equal_approx(corner),
-			(
-				"folding keeps the bottom-left corner: %s, expected %s"
-				% [bar.position + Vector2(0, bar.size.y), corner]
-			)
-		)
-		fold.pressed.emit()
-		await process_frame
-		await process_frame
-		_check(not bar.folded and tools.visible and folds == [true, false], "unfolded again")
-		_check(bar.size.is_equal_approx(expanded), "unfolding restores room for every control")
-	bar.set_simulating(false)
-	var speeds: Control = bar.get("_simulation")
-	_check(not speeds.visible, "no speeds unless simulating")
-	bar.set_simulating(true)
-	var chosen: Array[float] = []
-	bar.speed_chosen.connect(func(scale: float) -> void: chosen.append(scale))
-	var buttons: Array[Button] = bar.get("_speed_buttons")
-	buttons[2].pressed.emit()
-	_check(speeds.visible and chosen == [5.0], "a speed chosen: %s" % [chosen])
-	bar.show_speed(10.0)
-	_check(
-		buttons[3].button_pressed and not buttons[2].button_pressed, "the speed in effect is marked"
-	)
-	bar.show_back(true)
-	var back: Button = bar.get("_back")
-	_check(back.visible and back.tooltip_text == "Back", "the way back shows")
-	var pause: Button = bar.get("_pause")
-	var pausing: Texture2D = pause.icon
-	bar.show_paused(true)
-	_check(pause.icon != pausing and pause.tooltip_text != "", "paused: play to go on")
-	screen.free()
 
 
 ## The rename, export and delete controls of a ride are icons with tooltips (#190); export

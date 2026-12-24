@@ -43,7 +43,7 @@ func _run() -> void:
 	await process_frame
 	var sound: RideSound = ride.get("_sound")
 	_check(not sound.playing, "the finished ride's playback stops behind the quick summary")
-	var bar: RideBar = ride.get("_bar")
+	var bar: RideDock = ride.get("_dock")
 	var back: Button = bar.get("_back")
 	_check(not back.visible, "a saved ride needs no extra finish button")
 	var stats: ReflowGrid = summary.get("_stats")
@@ -188,7 +188,7 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 	await _record_workout(orqwa, start)
 	_cancel_quit(main, root)
 	_check(not orqwa.is_paused(), "canceling quit leaves a running workout running")
-	var bar: RideBar = ride.get("_bar")
+	var bar: RideDock = ride.get("_dock")
 	var settings: RideSettingsDialog = ride.get("_settings_dialog")
 	var menu: RidePauseMenu = ride.get("_menu")
 	var pause_button: Button = bar.get("_pause")

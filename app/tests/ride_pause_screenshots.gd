@@ -36,11 +36,11 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 	check.call(not orqwa.is_paused(), "the menu's Resume goes on with the ride")
 	# The ride's corner, woken by the pointer: its menu button, and the effort standing between
 	# its two steps (R346).
-	var hotspot: RideMenuHotspot = ride.get("_hotspot")
-	hotspot.awake = true
+	var dock: RideDock = ride.get("_dock")
+	dock.awake = true
 	await tree.create_timer(0.2).timeout
 	viewport.get_texture().get_image().save_png(out.path_join("ride-corner.png"))
-	hotspot.awake = false
+	dock.awake = false
 	# The remote's pause waits without the menu: the banner alone, the controls under it.
 	ride._toggle_pause()
 	await tree.create_timer(0.4).timeout

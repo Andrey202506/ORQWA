@@ -87,7 +87,7 @@ func _fullscreen() -> void:
 	ride.overlay_requested.emit(true)
 	for i: int in range(3):
 		await process_frame
-	var bar: RideBar = ride.get("_bar")
+	var bar: RideDock = ride.get("_dock")
 	_check(not bar.is_visible_in_tree(), "the ride controls stay out of the overlay")
 	_check(headless or not FullScreen.is_on(window), "the overlay is a small window")
 	_press(KEY_F11)
@@ -138,7 +138,7 @@ func _escape(main: Control, headless: bool) -> void:
 ## still works after being folded. Run on a display as well: headless has no window mode.
 func _ride_fullscreen(main: Control, ride: RideScreen, box: CheckBox, headless: bool) -> void:
 	var orqwa: OrqwaApp = main.get_node("Orqwa")
-	var bar: RideBar = ride.get("_bar")
+	var bar: RideDock = ride.get("_dock")
 	var button: Button = bar.get("_fullscreen")
 	FullScreen.set_on(root, orqwa, false)
 	await _settle()

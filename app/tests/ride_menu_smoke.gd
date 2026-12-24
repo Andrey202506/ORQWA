@@ -41,13 +41,15 @@ func _run() -> void:
 	_check(orqwa.start_workout(workout, false, false), "a workout starts")
 	start.ride_started.emit({"workout": workout})
 	await create_timer(5.0).timeout
-	var hotspot: RideMenuHotspot = ride.get("_hotspot")
-	_check(not hotspot.awake and not hotspot.visible, "the corner sleeps while the pointer rests")
+	var dock: RideDock = ride.get("_dock")
+	var corner_row: Control = dock.get("_corner")
+	_check(not dock.awake and not corner_row.visible, "the corner sleeps while the pointer rests")
 	await _wake()
-	_check(hotspot.awake and hotspot.visible, "the pointer's motion wakes the corner")
-	var button: Button = hotspot.get("_menu")
+	_check(dock.awake and corner_row.visible, "the pointer's motion wakes the corner")
+	var button: Button = dock.get("_menu")
 	_check(button.text == tr("Menu"), "it says what it opens: %s" % button.text)
-	var level: Label = hotspot.get("_level")
+	var steps: RideEffortSteps = dock.get("_steps")
+	var level: Label = steps.get("_level")
 	_check(level.text.ends_with(" %"), "the effort stands between its steps: %s" % level.text)
 	_check(not orqwa.is_paused(), "the ride goes on before the menu is asked for")
 	button.pressed.emit()
@@ -135,12 +137,12 @@ func _run() -> void:
 	_check(hotspot.frozen, "and freezes it: no motion wakes it there")
 	ride.set_overlay(false)
 	await process_frame
-	_check(not hotspot.awake, "and the corner wakes by the pointer, not by the overlay")
-	_check(not hotspot.frozen, "and lets it wake again when the ride is whole")
+	_check(not dock.awake, "and the corner wakes by the pointer, not by the overlay")
+	_check(not dock.frozen, "and lets it wake again when the ride is whole")
 	# The corner's own contract of the effort's two words and its edges (22.12, п. 7): the step
 	# that has nowhere left to go is put away, and the word beside the steps says which effort
 	# they move - the grade on the trainer, or the plan's power.
-	var corner: RideMenuHotspot = RideMenuHotspot.new()
+	var corner: RideEffortSteps = RideEffortSteps.new()
 	root.add_child(corner)
 	var corner_level: Label = corner.get("_level")
 	var corner_caption: Label = corner.get("_caption")

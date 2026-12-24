@@ -859,7 +859,7 @@ func _group_motion() -> void:
 
 ## The group ride opens from the ride's control bar (#431), and only while in a group.
 func _ride_bar() -> void:
-	var bar: RideBar = RideBar.new()
+	var bar: RideDock = RideDock.new()
 	root.add_child(bar)
 	var group: Button = bar._group
 	_check(not group.is_visible_in_tree(), "no group button outside a group")

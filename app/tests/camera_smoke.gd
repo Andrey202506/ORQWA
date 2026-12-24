@@ -128,15 +128,23 @@ func _keys_and_buttons() -> void:
 	world.set_camera(RideWorld.CameraMode.CHASE)
 
 	var cameras: RideCameraControls = ride.get("_cameras")
-	var buttons: CameraBar = cameras.get("_buttons")
-	var bar: RideBar = ride.get("_bar")
+	var dock: RideDock = ride.get("_dock")
+	# The camera's row lives in the ride's dock above the tools' row: the container lays the rows
+	# one over the other, so nothing lies on anything (24.12, п. 10).
+	var camera_panel: PanelContainer = dock.get("_camera_panel")
+	var tools_panel: PanelContainer = dock.get("_tools_panel")
 	await process_frame
 	_check(
-		buttons.visible and buttons.get_rect().end.y <= bar.position.y,
-		"just above the ride bar: %s, %s" % [buttons.get_rect(), bar.get_rect()]
+		camera_panel.visible and camera_panel.get_rect().end.y <= tools_panel.position.y + 1.0,
+		(
+			"the camera's row sits above the tools, not on them: %s, %s"
+			% [camera_panel.get_rect(), tools_panel.get_rect()]
+		)
 	)
-	_check(buttons.size.y < bar.size.y, "smaller than the bar: %s" % buttons.size)
-	var row: Container = buttons.get_child(0)
+	_check(
+		camera_panel.size.y < tools_panel.size.y, "smaller than the tools: %s" % camera_panel.size
+	)
+	var row: Container = dock.get("_camera")
 	for button: Button in row.get_children():
 		_check(
 			button.icon != null and not button.tooltip_text.is_empty(),
@@ -146,11 +154,11 @@ func _keys_and_buttons() -> void:
 	_check(world.camera_angle() == 0, "the button goes round to the right")
 	(row.get_child(4) as Button).pressed.emit()
 	_check(view.distance == 2, "the button takes it further")
-	bar.folded = true
-	bar.folded_changed.emit(true)
-	_check(not buttons.visible, "folded away with the bar")
+	dock.folded = true
+	dock.folded_changed.emit(true)
+	_check(not camera_panel.visible, "folded away with the tools")
 	await _press(KEY_LEFT)
-	_check(world.camera_angle() == 7, "the keys work with the bar folded")
+	_check(world.camera_angle() == 7, "the keys work with the tools folded")
 
 	var orqwa: OrqwaApp = ride.get("_orqwa")
 	orqwa.control_requested.emit("camera_right")
@@ -168,10 +176,10 @@ func _keys_and_buttons() -> void:
 	_check(view.tilt == 2, "in first person the remote looks up")
 	world.set_camera(RideWorld.CameraMode.CHASE)
 
-	bar.folded = false
-	bar.folded_changed.emit(false)
+	dock.folded = false
+	dock.folded_changed.emit(false)
 	cameras.begin(false)
-	_check(not buttons.visible, "no buttons without a world to look at")
+	_check(not camera_panel.visible, "no buttons without a world to look at")
 	await _press(KEY_RIGHT)
 	_check(world.camera_angle() == 7, "nor keys")
 	orqwa.control_requested.emit("camera_right")

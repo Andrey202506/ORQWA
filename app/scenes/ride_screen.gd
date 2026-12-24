@@ -53,11 +53,10 @@ var _saved: bool = false
 var _toast_left: float = 0.0
 ## The moments of the ride (R124).
 var _moment_card: MomentCard = MomentCard.new()
-## Simulated rides (fake trainer): speed, jumps on map and profile, free camera (#53).
-var _bar: RideBar = RideBar.new()
-## The corner's way into the ride's menu, its effort and its camera, awake while the pointer
-## moves and gone a few seconds after it rests (R346).
-var _hotspot: RideMenuHotspot = RideMenuHotspot.new()
+## The ride's controls in the corner: the way into the menu, the two steps of the effort, the
+## camera's row of the 3D view, the tools with the simulation's speeds (#53, #189, R276, R346) -
+## one container that lays its rows one over the other (24.12, п. 10).
+var _dock: RideDock = RideDock.new()
 ## The devices, opened from the ride's menu in the settings' own window (R346).
 var _connection_window: SettingsWindow = null
 var _cameras: RideCameraControls = RideCameraControls.new()
@@ -126,16 +125,16 @@ func begin(options: Dictionary) -> void:
 	_gear = 0
 	_moment_card.clear()
 	_assistance.show_feedback({})
-	_bar.show_settings(true)
-	_bar.show_back(false)
-	_bar.show_pause(true)
+	_dock.show_settings(true)
+	_dock.show_back(false)
+	_dock.show_pause(true)
 	# A new ride gives the corner back: its way into the menu (R346); its word and number come
 	# below, where the ride's plan is known to the screen (22.12, п. 7).
-	_hotspot.frozen = false
+	_dock.frozen = false
 	_show_paused(false)
 	_menu.dismiss()
 	_leaving = false
-	_bar.folded = _orqwa.ride_bar_folded()
+	_dock.folded = _orqwa.ride_bar_folded()
 	_workout = options.get("workout", {})
 	var on_its_own: bool = not _workout.is_empty() and not options.get("on_course", false)
 	_charts.begin(on_its_own)
@@ -176,7 +175,7 @@ func begin(options: Dictionary) -> void:
 	# Workouts are not sped up: a simulated heart beats in real time.
 	var simulating: bool = _orqwa.simulating() and _workout.is_empty()
 	_simulating = simulating
-	_bar.set_simulating(simulating)
+	_dock.set_simulating(simulating)
 	_minimap.jumpable = simulating
 	_profile.jumpable = simulating
 	_set_time_scale(1.0)
@@ -219,40 +218,38 @@ func _ready() -> void:
 	_continuation_dialog.confirmed.connect(func() -> void: _finish_ride(true))
 	_continuation_dialog.canceled.connect(_finish_ride)
 	add_child(_continuation_dialog)
-	_bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
-	_bar.grow_horizontal = Control.GROW_DIRECTION_END
-	_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_bar.settings_requested.connect(_open_settings)
-	_bar.overlay_requested.connect(func() -> void: overlay_requested.emit(true))
-	_bar.fullscreen_requested.connect(fullscreen_requested.emit)
-	_bar.back_requested.connect(closed.emit)
-	_bar.speed_chosen.connect(_set_time_scale)
-	_bar.folded_changed.connect(func(folded: bool) -> void: _orqwa.set_ride_bar_folded(folded))
-	add_child(_bar)
-	# The corner's row sits above the bar, in the same corner, and wakes with the pointer (R346).
-	_hotspot.set_anchors_and_offsets_preset(
+	# The corner's controls are one stack: the way into the menu with the two steps of the
+	# effort on top, the camera's row, and the tools beneath (#189, R276, R346). The three rows
+	# no longer lean on each other's tops with hand-set offsets, so the camera's row of the 3D
+	# view lies over nothing (22.12, п. 10; 24.12).
+	_dock.set_anchors_and_offsets_preset(
 		Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24
 	)
-	_hotspot.grow_horizontal = Control.GROW_DIRECTION_END
-	_hotspot.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_hotspot.position.y -= 52.0
+	_dock.grow_horizontal = Control.GROW_DIRECTION_END
+	_dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_dock.settings_requested.connect(_open_settings)
+	_dock.overlay_requested.connect(func() -> void: overlay_requested.emit(true))
+	_dock.fullscreen_requested.connect(fullscreen_requested.emit)
+	_dock.back_requested.connect(closed.emit)
+	_dock.speed_chosen.connect(_set_time_scale)
+	_dock.folded_changed.connect(func(folded: bool) -> void: _orqwa.set_ride_bar_folded(folded))
 	# The corner's «МЕНЮ» is the ride's menu, not only its pause: the pause and the menu are one
 	# action, the same the bar's button and the keys take, so the rider never stands paused with
 	# no ways on the screen (R342, R346, #2 of the day's task).
-	_hotspot.menu_requested.connect(_pause_menu)
-	_hotspot.difficulty_stepped.connect(_step_difficulty)
-	_hotspot.camera_requested.connect(_turn_camera)
-	add_child(_hotspot)
-	_cameras.attach(self, _bar, _show_toast)
+	_dock.menu_requested.connect(_pause_menu)
+	_dock.difficulty_stepped.connect(_step_difficulty)
+	_dock.turn_requested.connect(_turn_camera)
+	add_child(_dock)
+	_cameras.attach(_dock, _show_toast)
 	($HudColumn as VBoxContainer).add_child(_assistance)
-	_cards.build(self, _bar, is_overlay)
+	_cards.build(self, _dock, is_overlay)
 	_overlay_hud.hide()
 	_overlay_hud.leave_requested.connect(func() -> void: overlay_requested.emit(false))
 	_overlay_hud.zoom_requested.connect(overlay_zoom_requested.emit)
 	_overlay_hud.pause_requested.connect(_toggle_pause)
 	# The bar's button and the keys pause the ride and open its menu together, and the second
 	# press closes the menu and goes on.
-	_bar.pause_requested.connect(_pause_menu)
+	_dock.pause_requested.connect(_pause_menu)
 	add_child(_menu)
 	_menu.resumed.connect(_on_menu_resumed)
 	_menu.finish_requested.connect(_on_finish_requested)
@@ -431,8 +428,8 @@ func set_overlay(on: bool) -> void:
 			control.show()
 		_hidden_by_overlay.clear()
 		# The corner's row keeps to its own rule: asleep until the pointer moves (R346).
-		_hotspot.awake = false
-	_hotspot.frozen = on
+		_dock.awake = false
+	_dock.frozen = on
 	_show_assistance(_orqwa.ride_state())
 
 
@@ -762,12 +759,12 @@ func _watch_frame_time(delta: float) -> void:
 
 func _set_time_scale(scale: float) -> void:
 	_time_scale = _orqwa.set_time_scale(scale) if _orqwa != null else 1.0
-	_bar.show_speed(_time_scale)
+	_dock.show_speed(_time_scale)
 
 
 func _step_time_scale(step: int) -> void:
-	var index: int = RideBar.TIME_SCALES.find(_time_scale)
-	_set_time_scale(RideBar.TIME_SCALES[clampi(index + step, 0, RideBar.TIME_SCALES.size() - 1)])
+	var index: int = RideDock.TIME_SCALES.find(_time_scale)
+	_set_time_scale(RideDock.TIME_SCALES[clampi(index + step, 0, RideDock.TIME_SCALES.size() - 1)])
 	_show_toast(tr("Simulation: %d×") % roundi(_time_scale))
 
 
@@ -814,9 +811,9 @@ func _step_difficulty(step: int) -> void:
 	if difficulty < 0.0:
 		return
 	_options["difficulty"] = difficulty
-	_hotspot.show_level(difficulty)
-	_hotspot.show_edges(
-		difficulty <= RideMenuHotspot.SCALE_FLOOR, difficulty >= RideMenuHotspot.SCALE_CEIL
+	_dock.show_level(difficulty)
+	_dock.show_edges(
+		difficulty <= RideEffortSteps.SCALE_FLOOR, difficulty >= RideEffortSteps.SCALE_CEIL
 	)
 	_show_toast(tr("Trainer difficulty: %d %%") % roundi(difficulty))
 
@@ -828,7 +825,7 @@ func _step_intensity(step: int) -> void:
 	var intensity: float = _orqwa.step_intensity(step)
 	if intensity >= 0.0:
 		if _plan_asks_power():
-			_hotspot.show_level(intensity)
+			_dock.show_level(intensity)
 		_show_toast(tr("Workout intensity: %d %%") % roundi(intensity))
 
 
@@ -844,18 +841,18 @@ func _plan_asks_power() -> bool:
 ## type: the project names a Variant touched in place an error, and that answer takes the load.
 func _sync_effort() -> void:
 	var power: bool = _plan_asks_power()
-	_hotspot.show_effort(power)
+	_dock.show_effort(power)
 	if power:
 		var state: Dictionary = _orqwa.ride_state()
 		var plan: Dictionary = state.get("workout", {})
 		var intensity: float = plan.get("intensity_pct", 100.0)
-		_hotspot.show_edges(false, false)
-		_hotspot.show_level(intensity)
+		_dock.show_edges(false, false)
+		_dock.show_level(intensity)
 		return
 	var difficulty: float = _options.get("difficulty", 100.0)
-	_hotspot.show_level(difficulty)
-	_hotspot.show_edges(
-		difficulty <= RideMenuHotspot.SCALE_FLOOR, difficulty >= RideMenuHotspot.SCALE_CEIL
+	_dock.show_level(difficulty)
+	_dock.show_edges(
+		difficulty <= RideEffortSteps.SCALE_FLOOR, difficulty >= RideEffortSteps.SCALE_CEIL
 	)
 
 
@@ -926,7 +923,7 @@ func _go_home() -> void:
 
 func _show_paused(paused: bool) -> void:
 	_pause_banner.visible = paused
-	_bar.show_paused(paused)
+	_dock.show_paused(paused)
 	_overlay_hud.show_paused(paused)
 
 
@@ -966,15 +963,15 @@ func stop_presentation() -> void:
 	_cards.window.hide()
 	_assistance.show_feedback({})
 	_moment_card.clear()
-	_bar.show_pause(false)
-	_bar.show_settings(false)
+	_dock.show_pause(false)
+	_dock.show_settings(false)
 
 
 func _finish_ride(remember: bool = false) -> void:
 	stop_presentation()
 	# The ride is over: the corner's effort and camera have nothing left to ask (R346).
-	_hotspot.frozen = true
-	_hotspot.awake = false
+	_dock.frozen = true
+	_dock.awake = false
 	if remember:
 		_orqwa.finish_ride_remembering()
 	else:
@@ -982,7 +979,7 @@ func _finish_ride(remember: bool = false) -> void:
 	if not _saved:
 		# Nothing to save (e.g. the trainer never connected): offer the way back.
 		_show_toast(tr("Nothing recorded."))
-		_bar.show_back(true)
+		_dock.show_back(true)
 	_go_home()
 
 

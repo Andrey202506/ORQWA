@@ -663,7 +663,7 @@ msgstr ""
 msgid "B (right pod)"
 msgstr ""
 
-#: app/scenes/course_detail.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/world_detail.gd app/ui/group_voice_dialog.gd app/ui/ride_bar.gd
+#: app/scenes/course_detail.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/world_detail.gd app/ui/group_voice_dialog.gd app/ui/ride_dock.gd
 msgid "Back"
 msgstr ""
 
@@ -795,7 +795,7 @@ msgstr ""
 msgid "Camera further away"
 msgstr ""
 
-#: app/ui/camera_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Camera further away, or look down (Shift + ↓)"
 msgstr ""
 
@@ -803,7 +803,7 @@ msgstr ""
 msgid "Camera nearer"
 msgstr ""
 
-#: app/ui/camera_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Camera nearer, or look up (Shift + ↑)"
 msgstr ""
 
@@ -811,7 +811,7 @@ msgstr ""
 msgid "Camera round to the left"
 msgstr ""
 
-#: app/ui/camera_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Camera round to the left (Shift + ←); in first person, look right"
 msgstr ""
 
@@ -819,7 +819,7 @@ msgstr ""
 msgid "Camera round to the right"
 msgstr ""
 
-#: app/ui/camera_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Camera round to the right (Shift + →); in first person, look left"
 msgstr ""
 
@@ -827,7 +827,7 @@ msgstr ""
 msgid "Camera, difficulty, weather, HUD"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Camera, difficulty, weather, HUD; finish or abort (keyboard: S)"
 msgstr ""
 
@@ -983,7 +983,7 @@ msgstr ""
 msgid "Clear filters"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Click the map or profile to jump · + / − speed · C: free camera, Shift + arrows or mouse to look"
 msgstr ""
 
@@ -1651,7 +1651,7 @@ msgstr ""
 msgid "Each press shifts, changes the view, controls music or the workout, or does nothing."
 msgstr ""
 
-#: app/ui/ride_menu_hotspot.gd
+#: app/ui/ride_effort_steps.gd
 msgid "Easier: the trainer pushes less (E)"
 msgstr ""
 
@@ -1791,7 +1791,7 @@ msgstr ""
 msgid "Everyone uses their own home internet connection. Recommended for riding with friends online."
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Exit full screen (Esc or F11)"
 msgstr ""
 
@@ -1947,7 +1947,7 @@ msgstr ""
 msgid "Flat"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Fold the controls away"
 msgstr ""
 
@@ -2067,7 +2067,7 @@ msgstr ""
 msgid "Full screen"
 msgstr ""
 
-#: app/ui/graphics_settings.gd app/ui/program_sheet.gd app/ui/ride_bar.gd
+#: app/ui/graphics_settings.gd app/ui/program_sheet.gd app/ui/ride_dock.gd
 msgid "Full screen (F11)"
 msgstr ""
 
@@ -2139,7 +2139,7 @@ msgstr ""
 msgid "Group Rides"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Group Rides: riders, voice chat, shared workout, leaving"
 msgstr ""
 
@@ -2207,7 +2207,7 @@ msgstr ""
 msgid "Hard effort"
 msgstr ""
 
-#: app/ui/ride_menu_hotspot.gd
+#: app/ui/ride_effort_steps.gd
 msgid "Harder: the trainer pushes more (H)"
 msgstr ""
 
@@ -2687,7 +2687,7 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
-#: app/ui/ride_menu_hotspot.gd
+#: app/ui/ride_menu_button.gd
 msgid "Menu"
 msgstr ""
 
@@ -2843,7 +2843,7 @@ msgstr ""
 msgid "Next camera"
 msgstr ""
 
-#: app/ui/camera_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Next camera (C)"
 msgstr ""
 
@@ -3143,7 +3143,7 @@ msgstr ""
 msgid "Only the HUD, on top of other windows, e.g. over a video"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Only the HUD, on top of other windows, e.g. over a video (O)"
 msgstr ""
 
@@ -3227,7 +3227,7 @@ msgstr ""
 msgid "Pause the ride (P)"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Pause the ride and open its menu: resume, finish, save or quit (Esc or P)"
 msgstr ""
 
@@ -3351,7 +3351,7 @@ msgstr ""
 msgid "Power meter"
 msgstr ""
 
-#: app/ui/ride_menu_hotspot.gd
+#: app/ui/ride_effort_steps.gd
 msgid "Power of the plan"
 msgstr ""
 
@@ -3571,7 +3571,7 @@ msgstr ""
 msgid "Resume"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Resume the ride and close its menu (Esc or P)"
 msgstr ""
 
@@ -3975,7 +3975,7 @@ msgstr ""
 msgid "Show or hide in the chart"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Show the controls"
 msgstr ""
 
@@ -3983,11 +3983,11 @@ msgstr ""
 msgid "Simulated ride · no records"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Simulation"
 msgstr ""
 
-#: app/ui/ride_bar.gd
+#: app/ui/ride_dock.gd
 msgid "Simulation speed"
 msgstr ""
 
@@ -4579,7 +4579,7 @@ msgstr ""
 msgid "Trainer difficulty: %d %%"
 msgstr ""
 
-#: app/ui/ride_menu_hotspot.gd
+#: app/ui/ride_effort_steps.gd
 msgid "Trainer grade"
 msgstr ""
 
@@ -4615,15 +4615,15 @@ msgstr ""
 msgid "Turn map detail off?"
 msgstr ""
 
-#: app/ui/ride_menu_hotspot.gd
+#: app/ui/ride_dock.gd
 msgid "Turn the view to the next camera (C)"
 msgstr ""
 
-#: app/scenes/group_rides_tab.gd app/ui/ride_bar.gd
+#: app/scenes/group_rides_tab.gd app/ui/ride_dock.gd
 msgid "Turn your microphone off"
 msgstr ""
 
-#: app/scenes/group_rides_tab.gd app/ui/ride_bar.gd
+#: app/scenes/group_rides_tab.gd app/ui/ride_dock.gd
 msgid "Turn your microphone on"
 msgstr ""
 

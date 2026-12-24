@@ -2,12 +2,11 @@ class_name RideCameraControls
 extends RefCounted
 ## The ride's camera keys and their buttons: C the next camera, Shift + left and right round
 ## the rider, Shift + up and down nearer and further, or in first person looking round, up and
-## down (R276); the same as small buttons just above the ride bar, which fold away with it while
-## the keys keep working.
+## down (R276); the same as the small row of buttons in the ride's dock, which goes away with a
+## folded dock and on a video course, while the keys keep working.
 
 var _world: RideWorld
-var _bar: RideBar
-var _buttons: CameraBar = CameraBar.new()
+var _dock: RideDock
 var _tell: Callable
 ## Whether there is a world to look at: not on video courses nor in a workout on its own.
 var _world_shown: bool = true
@@ -19,17 +18,14 @@ static func is_key(key: InputEventKey) -> bool:
 	return key.keycode == KEY_C or (key.shift_pressed and arrow)
 
 
-## Puts the buttons on `screen` above `bar`; what the camera does is told with `tell`.
-func attach(screen: Control, bar: RideBar, tell: Callable) -> void:
-	_bar = bar
+## Puts the camera's asks on the ride's dock; what the camera does is told with `tell`.
+func attach(dock: RideDock, tell: Callable) -> void:
+	_dock = dock
 	_tell = tell
-	screen.add_child(_buttons)
-	_buttons.camera_requested.connect(cycle)
-	_buttons.orbit_requested.connect(_turn.bind(false))
-	_buttons.distance_requested.connect(_turn.bind(true))
-	bar.item_rect_changed.connect(_place)
-	_buttons.resized.connect(_place)
-	bar.folded_changed.connect(func(_folded: bool) -> void: _show())
+	dock.camera_requested.connect(cycle)
+	dock.orbit_requested.connect(_turn.bind(false))
+	dock.distance_requested.connect(_turn.bind(true))
+	dock.folded_changed.connect(func(_folded: bool) -> void: _show())
 
 
 func bind(world: RideWorld) -> void:
@@ -95,9 +91,4 @@ func _turn(step: int, further: bool) -> void:
 
 
 func _show() -> void:
-	_buttons.visible = _world_shown and not _bar.folded
-
-
-func _place() -> void:
-	_buttons.reset_size()
-	_buttons.position = _bar.position - Vector2(0.0, _buttons.size.y + 6.0)
+	_dock.show_camera(_world_shown and not _dock.folded)

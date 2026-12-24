@@ -22,7 +22,7 @@ var chime: MomentChime = MomentChime.new()
 var _offer_pending: bool = false
 var _offered: bool = false
 var _orqwa: OrqwaApp
-var _bar: RideBar
+var _dock: RideDock
 var _in_overlay: Callable = Callable()
 
 
@@ -31,10 +31,10 @@ func bind(orqwa: OrqwaApp) -> void:
 	controls.bind(orqwa)
 
 
-## Builds the window and the cards over `host` and wires the bar's group and microphone
+## Builds the window and the cards over `host` and wires the dock's group and microphone
 ## buttons; `is_overlay` is the ride screen's: the overlay is too small for all of these.
-func build(host: Control, bar: RideBar, is_overlay: Callable) -> void:
-	_bar = bar
+func build(host: Control, dock: RideDock, is_overlay: Callable) -> void:
+	_dock = dock
 	_in_overlay = is_overlay
 	controls.compact = true
 	window.theme = UiTheme.build()
@@ -76,10 +76,10 @@ func build(host: Control, bar: RideBar, is_overlay: Callable) -> void:
 ## answered or withdrawn; the overlay is too small for it.
 func show_group(status: Dictionary) -> void:
 	var phase: String = status.get("phase", "idle")
-	_bar.show_group(phase != "idle")
+	_dock.show_group(phase != "idle")
 	var voice: bool = status.get("voice", false)
 	var microphone: bool = status.get("microphone", false)
-	_bar.show_microphone(voice, microphone)
+	_dock.show_microphone(voice, microphone)
 	_show_listen(status)
 	var consent: String = status.get("fallback_consent", "")
 	var standby: bool = status.get("standby_offer", false) and consent.is_empty()
