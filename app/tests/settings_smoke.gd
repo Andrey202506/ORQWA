@@ -26,9 +26,11 @@ func _run() -> void:
 	var start: StartPage = main.get_node("StartPage")
 	await _cog(start)
 	var orqwa: OrqwaApp = main.get_node("Orqwa")
-	# The window is read out of the start by name, which hands over a `Variant`; the sheets' checks
-	# ask for the window itself, so the read is given its type (4.7 reads types strictly).
-	_sheets(start.get("_settings") as SettingsWindow, start)
+	# The window is read out of the start by name, which hands over a `Variant`. The read lands in
+	# a word of its own type: the project reads a cast of a `Variant` as an error (`unsafe_cast`),
+	# and the set answered with exactly that (24.12).
+	var sheets: SettingsWindow = start.get("_settings")
+	_sheets(sheets, start)
 	await _legacy(orqwa, main)
 	main.free()
 	if not _failed:
@@ -101,16 +103,19 @@ func _sheets(window: SettingsWindow, start: StartPage) -> void:
 	for index: int in range(tabs.get_tab_count()):
 		_check(tabs.get_tab_control(index).get_parent() == tabs, "sheet %d is a page" % index)
 	var workouts: WorkoutsTab = start.get("_workouts")
+	# The hosts are read into words of their own type: `get()` hands over a `Variant`, and a
+	# comparison of a `Node` with a `Variant` is no answer for `_check()`.
+	var sheet_host: Node = window.get("_workouts")
 	_check(
-		workouts.get_parent() == window.get("_workouts"),
+		workouts.get_parent() == sheet_host,
 		"the workouts are hosted in the sheet: %s" % workouts.get_parent()
 	)
 	window.release()
 	window.hide()
 	await process_frame
+	var page_host: Node = start.get("_tabs")
 	_check(
-		workouts.get_parent() == start.get("_tabs"),
-		"and given back to the page: %s" % workouts.get_parent()
+		workouts.get_parent() == page_host, "and given back to the page: %s" % workouts.get_parent()
 	)
 
 
@@ -396,9 +401,12 @@ func _ride_volumes(orqwa: OrqwaApp, sound: SoundSettings) -> void:
 	wind.value = 0.0
 	bike.value = 0.0
 	var kept: Dictionary = orqwa.default_ride_volumes()
-	_check(kept["wind"] == 0.0 and kept["bike"] == 0.0, "muted by default: %s" % [kept])
+	var kept_wind: float = kept.get("wind", -1.0)
+	var kept_bike: float = kept.get("bike", -1.0)
+	_check(kept_wind == 0.0 and kept_bike == 0.0, "muted by default: %s" % [kept])
 	voices.value = 25.0
-	_check(orqwa.default_ride_volumes()["voices"] == 25.0, "the voices keep a volume (R345)")
+	var kept_voices: float = orqwa.default_ride_volumes().get("voices", -1.0)
+	_check(kept_voices == 25.0, "the voices keep a volume (R345)")
 	var options: RideOptions = RideOptions.new()
 	root.add_child(options)
 	options.bind(orqwa)

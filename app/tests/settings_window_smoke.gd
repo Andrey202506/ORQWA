@@ -87,7 +87,10 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	language.item_selected.emit(2)
 	await process_frame
 	_check(TranslationServer.get_locale() == "de", "German applies without a restart")
-	_check(orqwa.profile().get("language", "") == "de", "and is kept for the rider")
+	# The profile's words are read into typed words: `get()` hands over a `Variant`, and a
+	# comparison with a `Variant` is no answer for `_check()`.
+	var kept_language: String = orqwa.profile().get("language", "")
+	_check(kept_language == "de", "and is kept for the rider")
 	language.select(1)
 	language.item_selected.emit(1)
 	await process_frame
@@ -95,7 +98,8 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	var segments: Segments = sheet.get("_units")
 	segments.select(1)
 	segments.chosen.emit(1)
-	_check(orqwa.profile().get("units", "") == "imperial", "the units follow the segments")
+	var kept_units: String = orqwa.profile().get("units", "")
+	_check(kept_units == "imperial", "the units follow the segments")
 	segments.select(0)
 	segments.chosen.emit(0)
 	var quality: OptionButton = sheet.get("_quality")
@@ -146,8 +150,11 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	bike.value = 30.0
 	voices.value = 20.0
 	var volumes: Dictionary = orqwa.default_ride_volumes()
+	var kept_wind: float = volumes.get("wind", -1.0)
+	var kept_bike: float = volumes.get("bike", -1.0)
+	var kept_voices: float = volumes.get("voices", -1.0)
 	_check(
-		volumes["wind"] == 40.0 and volumes["bike"] == 30.0 and volumes["voices"] == 20.0,
+		kept_wind == 40.0 and kept_bike == 30.0 and kept_voices == 20.0,
 		"the three volumes are kept for every ride: %s" % [volumes]
 	)
 	_check(_shows(sheet, "Play the chime"), "the chime can be heard before it rides")
@@ -185,16 +192,21 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	var cassette: bool = drivetrain == "cassette"
 	shifting.select(1)
 	shifting.chosen.emit(1)
+	# The box of the teeth is a Control of its own word: `get_parent()` answers a `Node`, and
+	# `visible` is asked of a Control, not of a `Node` (the project reads that as an error).
+	var teeth_box: Control = chainring.get_parent()
 	_check(
-		teeth.has(chainring.get_parent()) and chainring.get_parent().visible,
+		teeth.has(teeth_box) and teeth_box.visible,
 		"virtual gears ask for the teeth of the drivetrain (R9)"
 	)
 	shifting.select(0 if cassette else 1)
 	shifting.chosen.emit(0 if cassette else 1)
-	_check(not cog.get_parent().visible, "a cassette has no teeth for the rider to set")
+	var cog_box: Control = cog.get_parent()
+	_check(not cog_box.visible, "a cassette has no teeth for the rider to set")
 	_check(sheet.save(), "OK writes what the sheet shows")
 	var saved: Dictionary = orqwa.profile()
-	_check(saved.get("name", "") == "Test rider", "the name is kept")
+	var saved_name: String = saved.get("name", "")
+	_check(saved_name == "Test rider", "the name is kept")
 	var kept_height: int = saved.get("height_cm", 0)
 	_check(kept_height == 183, "the height is kept (the new field)")
 	var kept_ftp: float = saved.get("ftp_w", 0.0)
@@ -284,13 +296,16 @@ func _connection(window: SettingsWindow) -> void:
 ## The workouts sheet hosts the start page's tab and lists the plan's steps, folded by default.
 func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	var workouts: WorkoutsTab = start.get("_workouts")
-	_check(workouts.get_parent() != window.get("_workouts"), "the tab is the page's own by default")
+	_check(
+		workouts.get_parent() != _host_of(window, "_workouts"),
+		"the tab is the page's own by default"
+	)
 	window.open(SettingsWindow.Sheet.WORKOUTS)
 	await process_frame
 	await _settle()
 	_room(window, SettingsWindow.Sheet.WORKOUTS)
 	_check(
-		workouts.get_parent() == window.get("_workouts"),
+		workouts.get_parent() == _host_of(window, "_workouts"),
 		"the sheet hosts the workouts of the start page"
 	)
 	var sheet: WorkoutsSheet = window.get("_workouts")
@@ -333,7 +348,7 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	window.hide()
 	await process_frame
 	_check(
-		workouts.get_parent() == start.get("_tabs"),
+		workouts.get_parent() == _host_of(start, "_tabs"),
 		"the sheet gives the tab back to the page: %s" % workouts.get_parent()
 	)
 	_check(workouts.get_index() == StartPage.Tab.WORKOUTS, "and at the place it stood")
@@ -342,7 +357,7 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	window.open()
 	await _settle()
 	_check(
-		workouts.get_parent() == start.get("_tabs"),
+		workouts.get_parent() == _host_of(start, "_tabs"),
 		(
 			"the window opened on its first sheet leaves the workouts on the page: %s"
 			% workouts.get_parent()
@@ -352,7 +367,7 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	tabs.get_tab_bar().set_current_tab(SettingsWindow.Sheet.WORKOUTS)
 	await _settle()
 	_check(
-		workouts.get_parent() == window.get("_workouts"),
+		workouts.get_parent() == _host_of(window, "_workouts"),
 		"a click on the sheet's tab borrows the page: %s" % workouts.get_parent()
 	)
 	_room(window, SettingsWindow.Sheet.WORKOUTS)
@@ -360,7 +375,7 @@ func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	window.hide()
 	await process_frame
 	_check(
-		workouts.get_parent() == start.get("_tabs"),
+		workouts.get_parent() == _host_of(start, "_tabs"),
 		"and the close gives it back: %s" % workouts.get_parent()
 	)
 
@@ -420,7 +435,10 @@ func _room(window: SettingsWindow, sheet: int) -> void:
 		bounds.size.x > 0.0 and bounds.size.y > 0.0,
 		"sheet %d has the window's room: %s" % [sheet, bounds.size]
 	)
-	var frame: Rect2 = window.get_global_rect()
+	# The window's room is measured by the sheet's own box: the sheets window is embedded, and
+	# a `Window` is no `Control` - it has no global rect of its own, while the sheet fills the
+	# window's client area and speaks in the same coordinates as the controls under it (24.12).
+	var frame: Rect2 = bounds
 	var shown: int = 0
 	var seen: int = 0
 	var cards: int = 0
@@ -473,9 +491,11 @@ func _room(window: SettingsWindow, sheet: int) -> void:
 			% [sheet, bounds.size, bounds.position, frame.size, cards, shown, seen]
 		)
 	)
+	# The number asked of this sheet is read into a word of its own type: indexing a Dictionary
+	# hands over a `Variant`, and `>=` of an `int` with a `Variant` is no answer for `_check()`.
+	var asked: int = SHOWN_FLOOR[sheet]
 	_check(
-		shown >= SHOWN_FLOOR[sheet],
-		"sheet %d draws %d controls in room, %d asked for" % [sheet, shown, SHOWN_FLOOR[sheet]]
+		shown >= asked, "sheet %d draws %d controls in room, %d asked for" % [sheet, shown, asked]
 	)
 	_check(
 		seen >= 3, "sheet %d shows %d controls in the room it has now, 3 asked for" % [sheet, seen]
@@ -525,6 +545,13 @@ func _shows(node: Node, text: String) -> bool:
 			if control.get("text") == text and (control as Control).is_visible_in_tree():
 				return true
 	return false
+
+
+## The host under an owner's name, read into a word of its own type: `get()` hands over a
+## `Variant`, and a comparison of a `Node` with a `Variant` is no answer for `_check()` (24.12).
+func _host_of(owner: Object, name: String) -> Node:
+	var host: Node = owner.get(name)
+	return host
 
 
 func _check(condition: bool, what: String) -> void:
