@@ -18,7 +18,7 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 	start.ride_started.emit({"workout": workout})
 	await tree.create_timer(5.0).timeout
 	check.call(orqwa.has_unsaved_recording(), "workout recorded")
-	ride._bar.pause_requested.emit()
+	ride._dock.pause_requested.emit()
 	await tree.create_timer(0.4).timeout
 	check.call(orqwa.is_paused() and ride._pause_banner.is_visible_in_tree(), "paused banner")
 	# The pause and its menu are one action, so the menu is what the rider sees (R342).
@@ -55,7 +55,7 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 		return
 	viewport.get_texture().get_image().save_png(out.path_join("quit-ride.png"))
 	dialog.get_ok_button().pressed.emit()
-	ride._bar._settings.pressed.emit()
+	ride._dock._settings.pressed.emit()
 	var settings: RideSettingsDialog = ride._settings_dialog
 	await tree.create_timer(0.4).timeout
 	check.call(settings.visible and orqwa.is_paused(), "ride settings open during a paused workout")
@@ -70,7 +70,7 @@ static func capture_course_settings(ride: RideScreen, out: String) -> void:
 	var tree: SceneTree = ride.get_tree()
 	var viewport: Viewport = ride.get_viewport()
 	var settings: RideSettingsDialog = ride._settings_dialog
-	ride._bar._settings.pressed.emit()
+	ride._dock._settings.pressed.emit()
 	await tree.create_timer(0.5).timeout
 	viewport.get_texture().get_image().save_jpg(out.path_join("ride-settings.jpg"), 0.9)
 	settings._tabs.current_tab = settings._profile.get_parent().get_index()

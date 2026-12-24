@@ -296,7 +296,7 @@ static func check_difficulty(tree: SceneTree, verify: Callable) -> void:
 	verify.call(
 		is_equal_approx(difficulty, 100.0), "the first group ride uses the saved 100% default"
 	)
-	ride._bar.settings_requested.emit()
+	ride._dock.settings_requested.emit()
 	var shown: float = ride._settings_dialog._options.options()["difficulty"]
 	verify.call(is_equal_approx(shown, 100.0), "the ride settings show the saved difficulty too")
 	ride._settings_dialog.hide()

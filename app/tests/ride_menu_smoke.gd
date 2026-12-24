@@ -49,8 +49,12 @@ func _run() -> void:
 	var button: Button = dock.get("_menu")
 	_check(button.text == tr("Menu"), "it says what it opens: %s" % button.text)
 	var steps: RideEffortSteps = dock.get("_steps")
-	var level: Label = steps.get("_level")
-	_check(level.text.ends_with(" %"), "the effort stands between its steps: %s" % level.text)
+	# The word of the effort read from the ride's own dock; the row's steps are asked below,
+	# where the ride's number is counted.
+	var ride_level: Label = steps.get("_level")
+	_check(
+		ride_level.text.ends_with(" %"), "the effort stands between its steps: %s" % ride_level.text
+	)
 	_check(not orqwa.is_paused(), "the ride goes on before the menu is asked for")
 	button.pressed.emit()
 	await create_timer(0.4).timeout

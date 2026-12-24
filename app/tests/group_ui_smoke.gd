@@ -22,7 +22,7 @@ func _run() -> void:
 	await _microphone_permissions()
 	await _voice_failures()
 	await _ride_window_columns()
-	_ride_bar()
+	_ride_dock()
 	_offer_card()
 	await _organizer_offer()
 	if not _failed:
@@ -858,7 +858,7 @@ func _group_motion() -> void:
 
 
 ## The group ride opens from the ride's control bar (#431), and only while in a group.
-func _ride_bar() -> void:
+func _ride_dock() -> void:
 	var bar: RideDock = RideDock.new()
 	root.add_child(bar)
 	var group: Button = bar._group
@@ -938,7 +938,7 @@ func _organizer_offer() -> void:
 	await process_frame
 	var ride: RideScreen = main.get_node("RideScreen")
 	var card: GroupOfferCard = ride._cards.offer
-	var group: Button = ride._bar._group
+	var group: Button = ride._dock._group
 	var roster: Array = [{"name": "Alex", "organizer": true}, {"name": "Sam", "me": true}]
 	ride._cards.show_group({"phase": "idle"})
 	_check(not group.visible and not card.visible, "nothing of the group outside one")

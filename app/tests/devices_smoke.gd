@@ -408,6 +408,10 @@ func _trainer_of_the_core() -> void:
 		"no trainer in the slot and none at the core: the ride does not start (R41)"
 	)
 	_check(orqwa.connect_fake_trainer(150.0, 85.0), "the core takes a trainer of its own")
+	# A connected device answers over the frames the app has to give it (the passing suites give
+	# the same room): the core is asked only after the frames.
+	for frame: int in range(3):
+		await process_frame
 	_check(orqwa.trainer_connected(), "and says the trainer is connected")
 	_check(window.connect_selected(), "the sheet lets a ride go to the core's trainer")
 	_check(orqwa.trainer_connected(), "the core's trainer stands untouched")

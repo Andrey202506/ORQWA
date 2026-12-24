@@ -72,7 +72,8 @@ func _ride_settings() -> void:
 	var wanted: Dictionary = {
 		"camera": 2,
 		"camera_angle": 6,
-		"difficulty": 75.0,
+		# The grade the scale can carry: fifty to one hundred and fifty in steps of ten (22.12, п. 7).
+		"difficulty": 80.0,
 		"flat_descents": true,
 		"time": "Evening",
 		"weather": "Rain",

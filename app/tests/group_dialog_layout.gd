@@ -16,7 +16,7 @@ static func check(tree: SceneTree, app: OrqwaApp, verify: Callable, tag: String)
 	var scroll: ScrollContainer = group.get_parent() as ScrollContainer
 	for room: Vector2 in [Vector2(1600, 900), Vector2(1280, 720), UiScale.MIN_WINDOW_SIZE]:
 		tree.root.size = Vector2i(room * tree.root.content_scale_factor)
-		ride._bar.group_requested.emit()
+		ride._dock.group_requested.emit()
 		await _settle(tree)
 		var status: Dictionary = _status()
 		group._show_status(status)
@@ -75,7 +75,7 @@ static func check(tree: SceneTree, app: OrqwaApp, verify: Callable, tag: String)
 		panel.hide()
 	# App resizing still constrains the panel and restores its preferred size when room returns.
 	tree.root.size = Vector2i(Vector2(1600, 900) * tree.root.content_scale_factor)
-	ride._bar.group_requested.emit()
+	ride._dock.group_requested.emit()
 	await _settle(tree)
 	var preferred: Vector2i = panel.size
 	tree.root.size = Vector2i(UiScale.MIN_WINDOW_SIZE * tree.root.content_scale_factor)

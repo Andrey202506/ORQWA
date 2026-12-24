@@ -122,7 +122,7 @@ func _idle_pointer() -> void:
 func _dialogs(main: Control) -> void:
 	var ride: RideScreen = main.get_node("RideScreen")
 	var dialog: AcceptDialog = ride._cards.window
-	ride._bar.group_requested.emit()
+	ride._dock.group_requested.emit()
 	await _settle()
 	_check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "the group dialog restores the pointer")
 	root.focus_entered.emit()
@@ -154,20 +154,21 @@ func _dialogs(main: Control) -> void:
 	popup.free()
 	# A window that leaves the tree and comes back is watched once: on the way out the pointer
 	# lets its signal go, so the engine's «already connected» line stays out of the log (22.12, п. 2).
+	# The pointer whose joins are counted is the app's own; the dialogs' checks run where the
+	# suite's `_idle_pointer()` word is not in scope.
+	var idle: IdlePointer = main.get("_idle_pointer")
 	var back: PopupPanel = PopupPanel.new()
 	main.add_child(back)
 	await _settle()
-	_check(_joins(pointer, back) == 1, "the window is watched once: %d" % _joins(pointer, back))
+	_check(_joins(idle, back) == 1, "the window is watched once: %d" % _joins(idle, back))
 	main.remove_child(back)
 	await _settle()
-	_check(
-		_joins(pointer, back) == 0, "leaving the tree lets the watch go: %d" % _joins(pointer, back)
-	)
+	_check(_joins(idle, back) == 0, "leaving the tree lets the watch go: %d" % _joins(idle, back))
 	main.add_child(back)
 	await _settle()
 	_check(
-		_joins(pointer, back) == 1,
-		"the window that came back is watched once: %d" % _joins(pointer, back)
+		_joins(idle, back) == 1,
+		"the window that came back is watched once: %d" % _joins(idle, back)
 	)
 	back.free()
 

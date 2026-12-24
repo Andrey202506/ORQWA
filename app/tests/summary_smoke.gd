@@ -296,7 +296,7 @@ func _cancel_quit(main: Control, owner: Window) -> void:
 func _finish_and_abort_from_settings(
 	orqwa: OrqwaApp, start: StartPage, ride: RideScreen, summary: RideSummaryDialog
 ) -> void:
-	var gear: Button = ride._bar._settings
+	var gear: Button = ride._dock._settings
 	var settings: RideSettingsDialog = ride._settings_dialog
 	await _record_workout(orqwa, start)
 	gear.pressed.emit()
