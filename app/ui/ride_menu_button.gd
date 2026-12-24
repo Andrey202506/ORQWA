@@ -8,6 +8,13 @@ extends Button
 ## The ride's menu was asked for: the pause and the menu are one action (R342).
 signal menu_requested
 
+## The ride has ended, or the compact overlay took the screen: the corner's word keeps away with
+## the panel, pointer or not (R346; 24.12, запись Claude 14:50).
+var frozen: bool = false:
+	set(value):
+		frozen = value
+		visible = not value
+
 
 func _init() -> void:
 	text = tr("Menu")

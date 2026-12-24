@@ -52,8 +52,8 @@ func build(host: Control, dock: RideDock, is_overlay: Callable) -> void:
 	host.add_child(window)
 	# Delayed connection warnings and live status must not move the window under the rider.
 	WindowBounds.attach(window).fit_contents = false
-	bar.group_requested.connect(func() -> void: UiScale.popup(window, Vector2i(980, 600)))
-	bar.microphone_requested.connect(controls.toggle_microphone)
+	dock.group_requested.connect(func() -> void: UiScale.popup(window, Vector2i(980, 600)))
+	dock.microphone_requested.connect(controls.toggle_microphone)
 	# Above the control bar, where it covers neither the HUD, the moments nor the map.
 	offer.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	offer.grow_horizontal = Control.GROW_DIRECTION_BOTH

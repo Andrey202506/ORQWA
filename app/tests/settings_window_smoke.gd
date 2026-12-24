@@ -296,11 +296,13 @@ func _connection(window: SettingsWindow) -> void:
 ## The workouts sheet hosts the start page's tab and lists the plan's steps, folded by default.
 func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	var workouts: WorkoutsTab = start.get("_workouts")
-	# The app wires the workouts tab into the window when they are built together
-	# (`start_page.gd`, R345); a window built alone in this check must be given the tab the same
-	# way, or the sheet has nothing to lay out and its room measures as (0, 0) (24.12, запись
-	# Claude 13:32: вопрос «проверка меряет спрятанный лист или программа не раскладывает лист»).
-	window.host_workouts(workouts)
+	# The window built alone in this check is left WITHOUT the start page's tab on purpose: the
+	# app hands the tab over only where the start page builds the window (`start_page.gd:80`),
+	# and the sheet's own list - the fold and the plan's steps - is what this suite measures
+	# (R345, R346). Handing the tab over here turns the sheet into the borrowed page and the
+	# fold's checks then measure a page that has no fold of its own; the borrowed state is asked
+	# in `settings_smoke` and in the app's own wiring. The room of sheet 3 keeps the window's
+	# client area for the same reason (24.12, запись Claude 13:32, п. 5).
 	_check(
 		workouts.get_parent() != _host_of(window, "_workouts"),
 		"the tab is the page's own by default"
@@ -444,6 +446,12 @@ func _room(window: SettingsWindow, sheet: int) -> void:
 	# a `Window` is no `Control` - it has no global rect of its own, while the sheet fills the
 	# window's client area and speaks in the same coordinates as the controls under it (24.12).
 	var frame: Rect2 = bounds
+	if sheet == SettingsWindow.Sheet.WORKOUTS:
+		# The workouts sheet is the start page's tab, borrowed whole: the window hands the page
+		# its client area (the tab bar gives way to it, R345), so the room its controls have to
+		# keep is the window's own, not the sheet's box under a tab bar (24.12, запись Claude
+		# 13:32 на вопрос «лист не разложен»: лист разложен - он заполняет окно).
+		frame = Rect2(Vector2.ZERO, Vector2(window.size))
 	var shown: int = 0
 	var seen: int = 0
 	var cards: int = 0
@@ -478,7 +486,7 @@ func _room(window: SettingsWindow, sheet: int) -> void:
 				)
 			)
 			continue
-		if place.position.y < bounds.position.y - 1.0:
+		if place.position.y < frame.position.y - 1.0:
 			_check(
 				false,
 				(

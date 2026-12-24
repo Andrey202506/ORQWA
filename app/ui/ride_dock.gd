@@ -120,12 +120,16 @@ func _init() -> void:
 	# The strip along the bottom center: a click there brings the panel up (п. 10). It is the
 	# first child, so the panel over it takes clicks first.
 	_strip.mouse_filter = Control.MOUSE_FILTER_STOP
-	_strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	# The strip is a band in the middle of the floor, not a line across the screen: the corner
+	# with the ride's word keeps its room to the last pixel (22.12, п. 10; the local Godot
+	# caught the wide band lying over the corner, 24.12).
+	_strip.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_strip.offset_left = -STRIP_WIDTH / 2.0
 	_strip.offset_right = STRIP_WIDTH / 2.0
 	_strip.offset_top = -STRIP_HEIGHT
 	_strip.offset_bottom = 0.0
 	_strip.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_strip.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_strip.gui_input.connect(_strip_input)
 	add_child(_strip)
 	# The panel and its arrow stand one over the other, centered on the strip.
@@ -351,7 +355,10 @@ func toggle() -> void:
 
 
 func _strip_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
+	# `pressed` belongs to a mouse button, not to any input event (4.7 reads the typed
+	# parameter strictly): the event is taken as a button first (24.12, Claude 14:50).
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if click != null and click.pressed:
 		toggle()
 
 

@@ -47,6 +47,8 @@ func _run() -> void:
 		menu_button.visible and menu_button.is_visible_in_tree(),
 		"the corner keeps its single orange word, always visible (п. 10)"
 	)
+	# The words are asked as the project's UI suites ask them: the CI's display runs in the plain
+	# locale, and on a Russian desktop these comparisons print the Russian words (24.12).
 	_check(menu_button.text == tr("Menu"), "it says what it opens: %s" % menu_button.text)
 	_check(dock.folded, "the panel of the ride's actions rests away at the first (п. 10)")
 	var steps: RideEffortSteps = dock.get("_steps")

@@ -45,7 +45,10 @@ func _run() -> void:
 	_check(not sound.playing, "the finished ride's playback stops behind the quick summary")
 	var bar: RideDock = ride.get("_dock")
 	var back: Button = bar.get("_back")
-	_check(not back.visible, "a saved ride needs no extra finish button")
+	# The ride's actions live in a cell of the panel (22.12, п. 10): a cell the ride does not
+	# offer is put away, and the button in it keeps its own word - the ask is whether the rider
+	# can see the way, which is the tree's answer.
+	_check(not back.is_visible_in_tree(), "a saved ride needs no extra finish button")
 	var stats: ReflowGrid = summary.get("_stats")
 	var captions: Array[String] = []
 	for cell: Node in stats.get_children():

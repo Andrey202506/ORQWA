@@ -5103,7 +5103,7 @@ msgstr "Со следующего заезда"
 
 #: app/ui/program_sheet.gd
 msgid "Full screen"
-msgstr "Полный экран"
+msgstr "Весь экран"
 
 #: app/ui/rider_sheet.gd
 msgid "Height"

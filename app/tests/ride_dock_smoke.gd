@@ -19,6 +19,10 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# The words the checks ask for are the sources the widgets store; the CI's display runs in
+	# the plain locale, so the suite fixes it and stays the same on a Russian desktop. Where the
+	# suite asks the Russian speech, it sets `ru` there and puts the fixed one back.
+	TranslationServer.set_locale("en")
 	await _panel_and_arrow()
 	await _cells_of_the_panel()
 	await _rides_and_windows()
@@ -100,19 +104,29 @@ func _cells_of_the_panel() -> void:
 		var box: VBoxContainer = cell as VBoxContainer
 		if box == null or box.get_child_count() < 2:
 			continue
+		# A cell the ride does not offer now (the group's, the microphone's, the back's) stands
+		# aside: its room is the collapsed one, and the ask is about the cells the rider sees.
+		if not box.is_visible_in_tree():
+			continue
 		var mark: Button = box.get_child(0) as Button
 		var word: Label = box.get_child(1) as Label
-		if mark == null or word == null or not mark.visible:
+		if word == null:
 			continue
-		_check(mark.icon != null, "the cell of %s has its mark" % word.text)
-		_check(not word.text.is_empty(), "and its word")
-		_check(
-			word.get_global_rect().position.y > mark.get_global_rect().position.y,
-			(
-				"the word %s stands under the mark: %s of %s"
-				% [word.text, word.get_global_rect().position.y, mark.get_global_rect().position.y]
+		if mark != null:
+			# The load cell's first part is the row of steps, not a single mark (22.12, п. 10).
+			_check(mark.icon != null, "the cell of %s has its mark" % word.text)
+			_check(
+				word.get_global_rect().position.y > mark.get_global_rect().position.y,
+				(
+					"the word %s stands under the mark: %s of %s"
+					% [
+						word.text,
+						word.get_global_rect().position.y,
+						mark.get_global_rect().position.y
+					]
+				)
 			)
-		)
+		_check(not word.text.is_empty(), "and its word")
 		words.append(word.text)
 	for asked: String in ["Pause", "Settings", "Camera", "Over windows", "Full screen", "Load"]:
 		_check(asked in words, "the panel offers %s: %s" % [asked, words])
@@ -148,7 +162,6 @@ func _cells_of_the_panel() -> void:
 	_check(not sim_panel.visible, "and are away without one")
 	# The camera's row opens upward: the cells of the first row keep their place (п. 2).
 	dock.set_mode(false, false, false)
-	var cells: HBoxContainer = dock.get("_cells")
 	var cells_before: Rect2 = cells.get_global_rect()
 	var camera_open: Button = dock.get("_camera_button")
 	camera_open.pressed.emit()
@@ -172,31 +185,53 @@ func _cells_of_the_panel() -> void:
 	camera_open.pressed.emit()
 	await process_frame
 	# The words of the cells must fit in Russian whole, without cutting and without ellipsis
-	# (24.12, запись Claude 13:42, п. 4).
+	# (24.12, запись Claude 13:42, п. 4): a panel built in the Russian speech is measured.
+	await _russian_fit()
+	screen.free()
+
+
+## The panel built while the Russian speech is on: every word of every cell fits its cell, and
+## the words the rider asked for in Russian are there (22.12, п. 10; 24.12 Claude 13:42, п. 4).
+func _russian_fit() -> void:
 	var before: String = TranslationServer.get_locale()
 	TranslationServer.set_locale("ru")
-	await process_frame
+	var screen: Control = Control.new()
+	screen.size = Vector2(1176, 660)
+	screen.theme = UiTheme.build()
+	root.add_child(screen)
+	var dock: RideDock = RideDock.new()
+	dock.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	screen.add_child(dock)
+	dock.toggle()
+	for frame: int in range(3):
+		await process_frame
 	var russian: PackedStringArray = PackedStringArray()
-	for node: Node in cells.get_children():
-		var cell: VBoxContainer = node as VBoxContainer
-		if cell == null or cell.get_child_count() < 2:
+	var cells: HBoxContainer = dock.get("_cells")
+	for rnode: Node in cells.get_children():
+		var rbox: VBoxContainer = rnode as VBoxContainer
+		if rbox == null or rbox.get_child_count() < 2:
 			continue
-		var word: Label = cell.get_child(1) as Label
-		if word == null or not word.visible:
+		if not rbox.is_visible_in_tree():
 			continue
-		russian.append(word.text)
+		var rword: Label = rbox.get_child(1) as Label
+		if rword == null or not rword.visible:
+			continue
+		russian.append(rword.text)
 		_check(
-			word.get_global_rect().size.x <= cell.get_global_rect().size.x + 0.5,
+			rword.get_global_rect().size.x <= rbox.get_global_rect().size.x + 0.5,
 			(
 				"the Russian word «%s» fits its cell: %s of %s"
-				% [word.text, word.get_global_rect().size.x, cell.get_global_rect().size.x]
+				% [rword.text, rword.get_global_rect().size.x, rbox.get_global_rect().size.x]
 			)
 		)
-	for named: String in ["Нагрузка", "Поверх окон", "Весь экран"]:
+	for named: String in ["Нагрузка", "Поверх окон", "Весь экран", "Пауза", "Настройки"]:
 		_check(named in russian, "the panel says %s in Russian: %s" % [named, [russian]])
-	TranslationServer.set_locale(before)
-	await process_frame
+	_check(
+		dock.get_global_rect().size.x >= 1176.0 - 1.0,
+		"the panel's screen is the smallest one: %s" % dock.get_global_rect().size
+	)
 	screen.free()
+	TranslationServer.set_locale(before)
 
 
 ## The ride's blocks, in the windows the layouts are made for, with the panel up and away: no
@@ -214,7 +249,21 @@ func _rides_and_windows() -> void:
 			_check(orqwa.connect_fake_trainer(180.0, 90.0), "the trainer is asked for")
 			for frame: int in range(3):
 				await process_frame
-			var options: Dictionary = {}
+			# A plain ride comes to the screen with the options the ride's own panel hands over
+			# (`RideOptions.options()`); a workout ride carries its plan (24.12, the local Godot
+			# caught the empty dictionary asking the app for a key it never got).
+			var options: Dictionary = {
+				"camera": 0,
+				"camera_angle": 0,
+				"difficulty": 100.0,
+				"flat_descents": false,
+				"time": "Day",
+				"weather": "Clear",
+				"season": "Summer",
+				"video_sound": false,
+				"wind_volume": 0.0,
+				"bike_volume": 75.0,
+			}
 			if workout:
 				var plan: Dictionary = {"kind": "power", "power_w": 180.0}
 				_check(orqwa.start_workout(plan, false, false), "a workout starts")
@@ -269,7 +318,7 @@ func _stand_clear(
 	room.append(corner.get_global_rect())
 	names.append("menu")
 	for block: Array in [["$HudColumn", "metrics"], ["%Minimap", "map"], ["%Profile", "profile"]]:
-		var node: Node = ride.get_node_or_null(String(block[0]))
+		var node: Node = ride.get_node_or_null(str(block[0]))
 		var control: Control = node as Control
 		if control == null:
 			continue
@@ -278,12 +327,10 @@ func _stand_clear(
 		if box == null or not control.is_visible_in_tree():
 			continue
 		room.append(box.get_global_rect())
-		names.append(String(block[1]))
-	var cards_page: RideGroupCards = ride.get("_cards")
-	var cards: Control = cards_page.window
-	if cards != null and cards.visible:
-		room.append(cards.get_global_rect())
-		names.append("cards")
+		names.append(str(block[1]))
+	# The group's cards stand in a dialog window of their own (`AcceptDialog`, a window, not a
+	# block laid out on the ride screen), and a dialog is meant to cover the ride: its room is
+	# asked in the group's suites, not here (24.12, запись Claude 14:50).
 	for i: int in range(room.size()):
 		for j: int in range(i + 1, room.size()):
 			var parts: Array[String] = ["panel", "arrow", "strip", "sim"]

@@ -142,7 +142,11 @@ func _ride_fullscreen(main: Control, ride: RideScreen, box: CheckBox, headless: 
 	var button: Button = bar.get("_fullscreen")
 	FullScreen.set_on(root, orqwa, false)
 	await _settle()
-	_check(button.is_visible_in_tree(), "full screen is available during a workout")
+	# The ride's actions stand in the panel the rider calls up (22.12, п. 10): the panel is
+	# brought up first, and the full screen is asked where the rider finds it.
+	bar.open()
+	await _settle()
+	_check(button.is_visible_in_tree(), "full screen is in the panel during a workout")
 	_check(button.tooltip_text == "Full screen (F11)", "the bar offers full screen")
 	var expand: Texture2D = button.icon
 	button.pressed.emit()
