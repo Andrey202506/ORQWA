@@ -75,8 +75,9 @@ func _cog(start: StartPage) -> void:
 	)
 	_check(cog.get_global_rect().position.x >= tab_bar.get_global_rect().end.x, "beside the tabs")
 	_check(cog.tooltip_text == "Settings", "it says what it opens")
-	# Five tabs, the riders' page and the devices' page gone: the window is the one way in (R345).
-	_check(tab_bar.get_tab_count() == 5, "five tabs: %d" % tab_bar.get_tab_count())
+	# Six pages, the riders' page and the devices' page gone: the window is the one way in (R345);
+	# the analysis page joined the line after that (24.12, запись Claude 13:32).
+	_check(tab_bar.get_tab_count() == 6, "the pages the app has: %d" % tab_bar.get_tab_count())
 	var tab_titles: Array = range(tab_bar.get_tab_count()).map(tab_bar.get_tab_title)
 	for gone: String in ["Profile", "Devices"]:
 		_check(not tab_titles.has(gone), "no %s tab left: %s" % [gone, tab_titles])
@@ -103,19 +104,25 @@ func _sheets(window: SettingsWindow, start: StartPage) -> void:
 	for index: int in range(tabs.get_tab_count()):
 		_check(tabs.get_tab_control(index).get_parent() == tabs, "sheet %d is a page" % index)
 	var workouts: WorkoutsTab = start.get("_workouts")
-	# The hosts are read into words of their own type: `get()` hands over a `Variant`, and a
-	# comparison of a `Node` with a `Variant` is no answer for `_check()`.
-	var sheet_host: Node = window.get("_workouts")
+	# A window opened on its settings sheet leaves the workouts page the start page's own: the
+	# tab is borrowed only when the window opens on that sheet, and only where the start page has
+	# handed it over (`host_workouts`, R345, R346) - which a window built alone in this check has
+	# never been given. The hosting of the borrowed tab is asked in `settings_window_smoke`,
+	# where the suite hands it over the way the app does (24.12, запись Claude 13:32).
+	var page_host: Node = start.get("_tabs")
 	_check(
-		workouts.get_parent() == sheet_host,
-		"the workouts are hosted in the sheet: %s" % workouts.get_parent()
+		workouts.get_parent() == page_host,
+		(
+			"the workouts stay the page's own while the settings sheet is open: %s"
+			% workouts.get_parent()
+		)
 	)
 	window.release()
 	window.hide()
 	await process_frame
-	var page_host: Node = start.get("_tabs")
 	_check(
-		workouts.get_parent() == page_host, "and given back to the page: %s" % workouts.get_parent()
+		workouts.get_parent() == page_host,
+		"and stay there when the window closes: %s" % workouts.get_parent()
 	)
 
 

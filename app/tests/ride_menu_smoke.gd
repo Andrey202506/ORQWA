@@ -81,8 +81,10 @@ func _run() -> void:
 	var words: PackedStringArray = _ways(menu)
 	# The way back: the footer's Cancel is the menu's "Resume" (R346, and the keys - Esc, Enter,
 	# Space - go through it, so the word is asked where it stands, not in the column's order.
-	var back: Button = menu.get_cancel_button()
-	_check(back.text == tr("Resume"), "the footer says how to go back: %s" % back.text)
+	# The way back is the button the menu itself makes as its cancel (`add_cancel_button`), read
+	# by its own word: an `AcceptDialog` has no `get_cancel_button` in 4.7 (24.12, Claude 13:32).
+	var resume: Button = menu.get("_resume")
+	_check(resume.text == tr("Resume"), "the footer says how to go back: %s" % resume.text)
 	for wanted: String in WAYS:
 		_check(wanted in words, "the menu holds the way %s: %s" % [wanted, [words]])
 	_check(not "Main menu" in words, "the saving button says Save (R346)")
@@ -96,10 +98,10 @@ func _run() -> void:
 	# The corner's parts are read into words of their own type: the project names "unsafe_call_
 	# argument" and "unsafe_property_access" errors, and a Variant touched in place answers as a
 	# parse error that takes the whole suite down (22.12, запись 22:18).
-	var caption: Label = hotspot.get("_caption")
-	var level: Label = hotspot.get("_level")
-	var minus: Button = hotspot.get("_easier")
-	var plus: Button = hotspot.get("_harder")
+	var caption: Label = steps.get("_caption")
+	var row_level: Label = steps.get("_level")
+	var minus: Button = steps.get("_easier")
+	var plus: Button = steps.get("_harder")
 	_check(
 		caption.text == tr("Power of the plan"),
 		"the corner names the effort its steps move: %s" % caption.text
@@ -107,13 +109,13 @@ func _run() -> void:
 	var at_first: float = _plan_power(orqwa)
 	_check(at_first > 0.0, "a plan's power is being ridden: %s" % at_first)
 	var grade_at_first: float = _grade_of(ride)
-	hotspot.difficulty_stepped.emit(-1)
+	dock.difficulty_stepped.emit(-1)
 	await process_frame
 	var easier: float = _plan_power(orqwa)
 	_check(easier < at_first, "the minus asks the plan for less: %s of %s" % [easier, at_first])
-	_check(level.text == "%d %%" % roundi(easier), "and the row counts it: %s" % level.text)
+	_check(row_level.text == "%d %%" % roundi(easier), "and the row counts it: %s" % row_level.text)
 	_check(not minus.disabled and not plus.disabled, "a plan's own steps keep both buttons open")
-	hotspot.difficulty_stepped.emit(1)
+	dock.difficulty_stepped.emit(1)
 	await process_frame
 	var asked_back: float = _plan_power(orqwa)
 	_check(asked_back == at_first, "the plus asks the plan back: %s of %s" % [asked_back, at_first])
@@ -121,12 +123,8 @@ func _run() -> void:
 		_grade_of(ride) == grade_at_first,
 		"and the grade on the trainer stands where the plan left it (ERG)"
 	)
-	# The view turns to its next camera, as the keyboard's C does.
-	var world: RideWorld = ride.get("_world")
-	var mode: int = world.camera()
-	hotspot.camera_requested.emit()
-	await process_frame
-	_check(world.camera() != mode, "the view turned: %s of %s" % [world.camera(), mode])
+	# The turning of the view is asked in `camera_smoke`, where the ride has a world to look at:
+	# the panel's camera row is a 3D thing, and this ride is a workout on its own (22.12, п. 10).
 	# The devices, in the settings' own window, with the workouts left out (R345, R346).
 	var pair: Button = menu.get("_connection")
 	pair.pressed.emit()

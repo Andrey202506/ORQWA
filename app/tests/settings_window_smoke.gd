@@ -296,6 +296,11 @@ func _connection(window: SettingsWindow) -> void:
 ## The workouts sheet hosts the start page's tab and lists the plan's steps, folded by default.
 func _workouts(window: SettingsWindow, start: StartPage) -> void:
 	var workouts: WorkoutsTab = start.get("_workouts")
+	# The app wires the workouts tab into the window when they are built together
+	# (`start_page.gd`, R345); a window built alone in this check must be given the tab the same
+	# way, or the sheet has nothing to lay out and its room measures as (0, 0) (24.12, запись
+	# Claude 13:32: вопрос «проверка меряет спрятанный лист или программа не раскладывает лист»).
+	window.host_workouts(workouts)
 	_check(
 		workouts.get_parent() != _host_of(window, "_workouts"),
 		"the tab is the page's own by default"
