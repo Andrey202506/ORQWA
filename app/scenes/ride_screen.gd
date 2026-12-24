@@ -145,6 +145,7 @@ func begin(options: Dictionary) -> void:
 	var max_heart_rate: float = _orqwa.profile().get("max_heart_rate_bpm", 185.0)
 	_charts.chart.heart_rate_range = Vector2(max_heart_rate * 0.5, max_heart_rate)
 	AuthoredWorld.show_credits(get_node("Attribution") as Label, _orqwa, not on_its_own)
+	AuthoredWorld.place_credits(get_node("Attribution") as Label)
 	for panel: Control in [%Minimap.get_parent(), %Profile.get_parent().get_parent()]:
 		panel.visible = not on_its_own
 	_place_workout_panel(on_its_own)
@@ -229,7 +230,6 @@ func _ready() -> void:
 	_dock.speed_chosen.connect(_set_time_scale)
 	_dock.folded_changed.connect(func(folded: bool) -> void: _orqwa.set_ride_bar_folded(folded))
 	_dock.difficulty_stepped.connect(_step_difficulty)
-	# The panel's «Pause» and the keys pause the ride and open its menu together (R342).
 	_dock.pause_requested.connect(_pause_menu)
 	_dock.spread_over(self)
 	_menu_button.place_in_corner()
@@ -289,11 +289,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key.keycode in [KEY_P, KEY_SPACE] and not _finished:
 		_pause_menu()
 	elif key.keycode == KEY_ESCAPE and not _finished:
-		# Esc in a ride opens the menu of the pause, in full screen as well (22.12, раздел Г:
-		# «открыть меню заезда, в том числе в полноэкранном режиме»). The size of the screen is
-		# the F11 button's and the window's own way back's business, not the first Esc's; the
-		# panel of actions was put away by the branch above, and a repeat Esc from the menu goes
-		# on with the ride.
+		# Esc in a ride opens the menu of the pause, in full screen as well (22.12, раздел Г).
+		# The size of the screen is F11's business, not the first Esc's.
 		_pause_menu()
 	elif key.keycode == KEY_S and not _finished:
 		_open_settings()
@@ -886,6 +883,9 @@ func _pause_menu() -> void:
 	if _menu.visible:
 		_on_menu_resumed()
 		return
+	# The panel of actions keeps out of the menu: nothing of it stands under the card (24.12,
+	# запись Claude 15:15, п. 8).
+	_dock.close()
 	overlay_requested.emit(false)
 	_toggle_pause()
 	if not _finished and _orqwa.is_paused():

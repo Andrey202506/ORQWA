@@ -126,6 +126,24 @@ func _cells_of_the_panel() -> void:
 					]
 				)
 			)
+		# The mark stands in the middle of its cell, over its word (24.12, запись Claude 15:15,
+		# п. 6), and the load cell keeps its word on the same line as the others.
+		var cell_rect: Rect2 = box.get_global_rect()
+		if mark != null:
+			_check(
+				absf(mark.get_global_rect().get_center().x - cell_rect.get_center().x) <= 2.0,
+				(
+					"the mark of %s is centred in its cell: %s of %s"
+					% [word.text, mark.get_global_rect().get_center().x, cell_rect.get_center().x]
+				)
+			)
+		_check(
+			absf(word.get_global_rect().get_center().x - cell_rect.get_center().x) <= 2.0,
+			(
+				"the word %s is centred in its cell: %s of %s"
+				% [word.text, word.get_global_rect().get_center().x, cell_rect.get_center().x]
+			)
+		)
 		_check(not word.text.is_empty(), "and its word")
 		words.append(word.text)
 	for asked: String in ["Pause", "Settings", "Camera", "Over windows", "Full screen", "Load"]:
@@ -151,6 +169,17 @@ func _cells_of_the_panel() -> void:
 	await process_frame
 	var sim_panel: Control = dock.get("_sim_panel")
 	_check(sim_panel.visible, "a ride with a fake trainer shows its speeds")
+	var speeds: Control = dock.get("_simulation")
+	_check(
+		speeds.is_visible_in_tree(),
+		"the row of the speeds 1x...20x stands in its box (24.12, запись Claude 15:15, п. 3)"
+	)
+	var marks: int = 0
+	for node: Node in speeds.get_children():
+		var speed_button: Button = node as Button
+		if speed_button != null and speed_button.visible:
+			marks += 1
+	_check(marks >= 2, "the box carries the speeds' buttons, not an empty dot: %d" % marks)
 	_check(
 		dock.sim_rect().end.y <= dock.panel_rect().position.y + 1.0,
 		(
@@ -180,6 +209,24 @@ func _cells_of_the_panel() -> void:
 		(
 			"the camera's row opens above the cells (п. 2): %s, %s"
 			% [camera_row.get_global_rect(), cells.get_global_rect()]
+		)
+	)
+	# The row of turning and distance: the marks are big enough to be seen, the press area not
+	# smaller than a thumb, and the row centred in the panel (24.12, запись Claude 15:15, п. 7).
+	for cnode: Node in camera_row.get_children():
+		var mark_button: Button = cnode as Button
+		if mark_button == null:
+			continue
+		var press: Rect2 = mark_button.get_global_rect()
+		_check(
+			press.size.x >= 40.0 and press.size.y >= 40.0,
+			"the camera row's mark has a thumb's press area: %s" % press.size
+		)
+	_check(
+		absf(camera_row.get_global_rect().get_center().x - dock.panel_rect().get_center().x) <= 2.0,
+		(
+			"the camera's row stands in the middle of the panel: %s of %s"
+			% [camera_row.get_global_rect().get_center().x, dock.panel_rect().get_center().x]
 		)
 	)
 	camera_open.pressed.emit()
@@ -314,6 +361,12 @@ func _stand_clear(
 	if sim.visible:
 		room.append(dock.sim_rect())
 		names.append("sim")
+	# The map's credits ride at the right edge and may not be covered: the license asks the line
+	# to stay readable (24.12, запись Claude 15:15, п. 9).
+	var credits: Label = ride.get_node("Attribution") as Label
+	if credits.is_visible_in_tree():
+		room.append(credits.get_global_rect())
+		names.append("credits")
 	var corner: Control = ride.get("_menu_button")
 	room.append(corner.get_global_rect())
 	names.append("menu")

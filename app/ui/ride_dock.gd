@@ -47,7 +47,7 @@ signal folded_changed(folded: bool)
 ## The panel's marks, drawn big: a hand on a touch screen hits them (п. 10).
 const ICON: int = 28
 ## The camera row's marks, kept small as the row of R276 was.
-const CAMERA_ICON: int = 16
+const CAMERA_ICON: int = 30
 ## The simulation's speeds the panel offers.
 const TIME_SCALES: Array[float] = [1.0, 2.0, 5.0, 10.0, 20.0]
 ## The seconds without the pointer's motion after which the panel puts itself away (п. 10).
@@ -63,7 +63,9 @@ var folded: bool = true:
 	set(value):
 		folded = value
 		_panel.visible = not value
-		_arrow.icon = UiIcons.texture("unfold" if value else "fold", 20)
+		# The arrow points up to call the panel out, and down to put it away (24.12, запись
+		# Claude 15:15, п. 5).
+		_arrow.icon = UiIcons.texture("up" if value else "down", 22)
 		_arrow.tooltip_text = (
 			tr("Open the ride's controls") if value else tr("Hide the ride's controls")
 		)
@@ -143,12 +145,12 @@ func _init() -> void:
 	_stack.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(_stack)
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	_panel.add_theme_stylebox_override("panel", UiTheme.bar())
+	_panel.add_theme_stylebox_override("panel", UiTheme.bar_dense())
 	_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	# The speeds of a ride simulated without a trainer stand in their own row above the panel,
 	# and only with a fake trainer (#53, #189; 24.12, запись Claude 13:42, п. 3).
 	_sim_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	_sim_panel.add_theme_stylebox_override("panel", UiTheme.bar())
+	_sim_panel.add_theme_stylebox_override("panel", UiTheme.bar_dense())
 	_sim_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_sim_panel.visible = false
 	_stack.add_child(_sim_panel)
@@ -159,6 +161,7 @@ func _init() -> void:
 	# The camera's row opens ABOVE the cells, and the cells do not jump: the panel stands on the
 	# arrow, and a new row pushes its top up (24.12, запись Claude 13:42, п. 2).
 	_camera.add_theme_constant_override("separation", 2)
+	_camera.alignment = BoxContainer.ALIGNMENT_CENTER
 	_camera.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_camera.visible = false
 	rows.add_child(_camera)
@@ -222,6 +225,9 @@ func _init() -> void:
 	# The two steps of the effort stand in the panel with the word they reach for (22.12, п. 7):
 	# the grade on the trainer, the plan's power in a step that asks watts straight.
 	_effort_word.text = tr("Load")
+	# The two steps of the load stand as tall as the cells' marks, so the word under them keeps
+	# the same line as the other words (24.12, запись Claude 15:15, п. 6).
+	_steps.custom_minimum_size = Vector2(0, 48)
 	_effort_word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_effort_word.add_theme_font_override("font", UiTheme.font_regular())
 	_effort_word.add_theme_font_size_override("font_size", UiTheme.HINT)
@@ -256,7 +262,6 @@ func _init() -> void:
 	# The simulation's speeds, when a ride is simulated without a trainer (#53, #189).
 	_simulation.add_theme_constant_override("separation", 4)
 	_simulation.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_simulation.visible = false
 	_sim_panel.add_child(_simulation)
 	var speeds: Label = UiTheme.caption(tr("Simulation"))
 	speeds.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -508,6 +513,8 @@ func _cell(
 	UiTheme.tool_button(button, icon, tip, ICON)
 	button.focus_mode = Control.FOCUS_NONE
 	button.custom_minimum_size = Vector2(64, 48)
+	# The mark stands in the middle of its cell, over its word (24.12, запись Claude 15:15, п. 6).
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.pressed.connect(action)
 	var word: Label = Label.new()
 	word.text = word_text
@@ -527,6 +534,9 @@ func _cell(
 func _camera_mark(icon: String, tooltip: String, action: Callable) -> void:
 	var button: Button = Button.new()
 	UiTheme.tool_button(button, icon, tooltip, CAMERA_ICON)
+	# The marks of turning and distance are struck on the move: the press area is not smaller
+	# than a thumb (24.12, запись Claude 15:15, п. 7).
+	button.custom_minimum_size = Vector2(44, 44)
 	for state: String in ["normal", "hover", "pressed"]:
 		(button.get_theme_stylebox(state) as StyleBoxFlat).set_content_margin_all(5.0)
 	button.pressed.connect(action)

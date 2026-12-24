@@ -120,6 +120,28 @@ static func show_credits(label: Label, orqwa: OrqwaApp, shown: bool) -> void:
 	label.text = " · ".join(orqwa.authored_attribution()) if orqwa.is_authored_world() else course
 
 
+## The place of the map's credits on the ride's screen (24.12, запись Claude 15:15, п. 9): the
+## line runs at the right edge of the view, and is as narrow as the room right of the panel's
+## arrow, so it ends to the right of the arrow and never under it. Where the window is small,
+## the words wrap in two lines. The line may not be taken away: the map's license asks for it.
+static func place_credits(label: Label) -> void:
+	# The anchors are a point at the bottom right, and the offsets cut a narrow band: 288 px
+	# wide, ending 12 px from the right edge. In the smallest window the panel's floor ends at
+	# 868 px, and the band begins at 876: the line ends to the right of the arrow, as asked, and
+	# the words wrap in the band's height when the window leaves them little room.
+	label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	label.offset_left = -300.0
+	label.offset_right = -12.0
+	label.offset_top = -52.0
+	label.offset_bottom = -12.0
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.clip_text = true
+	label.add_theme_font_size_override("font_size", 11)
+	label.add_theme_color_override("font_color", UiTheme.MUTED)
+
+
 ## Whether a world file's world is shown.
 func active() -> bool:
 	return _orqwa != null

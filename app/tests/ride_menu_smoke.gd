@@ -80,6 +80,8 @@ func _run() -> void:
 	await create_timer(0.4).timeout
 	var menu: RidePauseMenu = ride.get("_menu")
 	_check(orqwa.is_paused() and menu.visible, "the corner's button pauses and opens its menu")
+	# The panel of actions does not stay under the menu's card (24.12, запись Claude 15:15, п. 8).
+	_check(dock.folded, "the panel is put away when the ride's menu stands")
 	var words: PackedStringArray = _ways(menu)
 	# The way back stands first in the column, in the app's accent colour, and the dialog's keys
 	# (Esc, Enter, Space) go through it; the footer keeps no second copy of the word (22.12,

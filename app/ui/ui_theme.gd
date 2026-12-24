@@ -327,6 +327,15 @@ static func bar() -> StyleBoxFlat:
 	return _box(PANEL, 12, 6, 4)
 
 
+## The box of a panel that rides over the ride's picture: the same box, denser, so the ride's
+## numbers do not shine through the words under it (24.12, запись Claude 15:15, п. 10).
+static func bar_dense() -> StyleBoxFlat:
+	var box: StyleBoxFlat = _box(PANEL, 12, 6, 4)
+	# The flat box keeps its fill in `bg_color`; the alpha is what the panel needs denser.
+	box.bg_color = Color(PANEL.r, PANEL.g, PANEL.b, 0.85)
+	return box
+
+
 ## An icon button's box: square around a 20 px icon and as tall as a text button beside it.
 ## Every state needs the same margins, or the icon shifts when the box changes on hover.
 static func icon_button(color: Color) -> StyleBoxFlat:
