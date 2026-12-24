@@ -129,40 +129,32 @@ func _keys_and_buttons() -> void:
 
 	var cameras: RideCameraControls = ride.get("_cameras")
 	var dock: RideDock = ride.get("_dock")
-	# The camera's row lives in the ride's dock above the tools' row: the container lays the rows
-	# one over the other, so nothing lies on anything (24.12, п. 10).
-	var camera_panel: PanelContainer = dock.get("_camera_panel")
-	var tools_panel: PanelContainer = dock.get("_tools_panel")
-	await process_frame
-	_check(
-		camera_panel.visible and camera_panel.get_rect().end.y <= tools_panel.position.y + 1.0,
-		(
-			"the camera's row sits above the tools, not on them: %s, %s"
-			% [camera_panel.get_rect(), tools_panel.get_rect()]
-		)
-	)
-	_check(
-		camera_panel.size.y < tools_panel.size.y, "smaller than the tools: %s" % camera_panel.size
-	)
-	var row: Container = dock.get("_camera")
+	# The camera's row stands in the ride's panel and opens from its own cell (22.12, п. 10):
+	# the marks do what C and Shift + arrows do, for a hand on a mouse or a touch screen (R276).
+	var row: Control = dock.get("_camera")
+	var camera_cell: Control = dock.get("_camera_cell")
+	_check(camera_cell.visible, "a ride with a world to look at offers the camera cell")
+	_check(row.get_child_count() == 5, "the row has its five marks: %d" % row.get_child_count())
 	for button: Button in row.get_children():
 		_check(
 			button.icon != null and not button.tooltip_text.is_empty(),
 			"an icon with a tooltip: %s" % button.tooltip_text
 		)
+	dock.open()
+	await process_frame
 	(row.get_child(2) as Button).pressed.emit()
 	_check(world.camera_angle() == 0, "the button goes round to the right")
 	(row.get_child(4) as Button).pressed.emit()
 	_check(view.distance == 2, "the button takes it further")
-	dock.folded = true
-	dock.folded_changed.emit(true)
-	_check(not camera_panel.visible, "folded away with the tools")
+	dock.close()
+	await process_frame
+	_check(not row.is_visible_in_tree(), "the row goes away with the panel (п. 10)")
 	await _press(KEY_LEFT)
-	_check(world.camera_angle() == 7, "the keys work with the tools folded")
+	_check(world.camera_angle() == 7, "the keys work with the panel away")
 
 	var orqwa: OrqwaApp = ride.get("_orqwa")
 	orqwa.control_requested.emit("camera_right")
-	_check(world.camera_angle() == 0, "the remote goes round to the right with the bar folded")
+	_check(world.camera_angle() == 0, "the remote goes round to the right with the panel away")
 	orqwa.control_requested.emit("camera_nearer")
 	_check(view.distance == 1, "the remote brings the camera nearer")
 	orqwa.control_requested.emit("camera_further")
@@ -171,15 +163,16 @@ func _keys_and_buttons() -> void:
 	_check(world.camera_angle() == 7, "the remote goes round to the left")
 	world.set_camera(RideWorld.CameraMode.FIRST_PERSON)
 	orqwa.control_requested.emit("camera_left")
-	_check(view.look == 1, "in first person the remote swings the view like the camera bar")
+	_check(view.look == 1, "in first person the remote swings the view like the panel's row")
 	orqwa.control_requested.emit("camera_nearer")
 	_check(view.tilt == 2, "in first person the remote looks up")
 	world.set_camera(RideWorld.CameraMode.CHASE)
 
-	dock.folded = false
-	dock.folded_changed.emit(false)
+	dock.open()
 	cameras.begin(false)
-	_check(not camera_panel.visible, "no buttons without a world to look at")
+	await process_frame
+	_check(not camera_cell.visible, "no camera cell without a world to look at")
+	_check(not row.is_visible_in_tree(), "nor its row")
 	await _press(KEY_RIGHT)
 	_check(world.camera_angle() == 7, "nor keys")
 	orqwa.control_requested.emit("camera_right")

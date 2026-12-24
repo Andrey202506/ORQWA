@@ -956,9 +956,6 @@ msgstr "Trainingsbelastung und Form"
 msgid "Flat"
 msgstr "Flach"
 
-msgid "Fold the controls away"
-msgstr "Bedienelemente ausblenden"
-
 msgid "For powerful GPUs: the sharpest shadows, the most grass and the farthest view."
 msgstr "Für leistungsstarke Grafikkarten: die schärfsten Schatten, am meisten Gras und die weiteste Sicht."
 
@@ -1685,9 +1682,6 @@ msgstr "Anzeigen"
 
 msgid "Show or hide in the chart"
 msgstr "Im Diagramm ein- oder ausblenden"
-
-msgid "Show the controls"
-msgstr "Bedienelemente einblenden"
 
 msgid "Simulation"
 msgstr "Simulation"
@@ -4047,9 +4041,6 @@ msgstr "Leichter: der Trainer schiebt weniger (E)"
 msgid "Harder: the trainer pushes more (H)"
 msgstr "Schwerer: der Trainer schiebt mehr (H)"
 
-msgid "Turn the view to the next camera (C)"
-msgstr "Die Ansicht in die nächste Kamera drehen (C)"
-
 msgid "The ride is recorded, and the start page opens"
 msgstr "Die Fahrt wird gespeichert, die Startseite öffnet sich"
 
@@ -4109,3 +4100,21 @@ msgstr "Stunden pro Woche"
 
 msgid "Weeks"
 msgstr "Wochen"
+
+msgid "Camera: the next view (C), and the row of turning and distance - only in the 3D world"
+msgstr "Kamera: die nächste Ansicht (C) sowie die Reihe für Drehung und Abstand – nur in 3D"
+
+msgid "Hide the ride's controls"
+msgstr "Bedienung der Fahrt verbergen"
+
+msgid "Load"
+msgstr "Belastung"
+
+msgid "Open the ride's controls"
+msgstr "Bedienung der Fahrt zeigen"
+
+msgid "Over windows"
+msgstr "Über Fenstern"
+
+msgid "Plan power"
+msgstr "Leistung des Plans"

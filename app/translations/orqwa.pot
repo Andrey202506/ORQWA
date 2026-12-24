@@ -779,7 +779,7 @@ msgstr ""
 msgid "Calories"
 msgstr ""
 
-#: app/ui/ride_options.gd
+#: app/ui/ride_dock.gd app/ui/ride_options.gd
 msgid "Camera"
 msgstr ""
 
@@ -831,8 +831,12 @@ msgstr ""
 msgid "Camera, difficulty, weather, HUD; finish or abort (keyboard: S)"
 msgstr ""
 
-#: app/scenes/ride_camera_controls.gd app/scenes/ride_screen.gd
+#: app/scenes/ride_camera_controls.gd
 msgid "Camera: %s"
+msgstr ""
+
+#: app/ui/ride_dock.gd
+msgid "Camera: the next view (C), and the row of turning and distance - only in the 3D world"
 msgstr ""
 
 #: app/scenes/courses_tab.gd app/scenes/main.gd app/scenes/world_detail.gd app/ui/graphics_benchmark.gd app/ui/group_connection_dialog.gd app/ui/group_joining_card.gd app/ui/group_next_step.gd app/ui/group_voice_dialog.gd app/ui/ride_discard_dialog.gd app/ui/segment_list.gd app/ui/workout_editor.gd
@@ -1947,10 +1951,6 @@ msgstr ""
 msgid "Flat"
 msgstr ""
 
-#: app/ui/ride_dock.gd
-msgid "Fold the controls away"
-msgstr ""
-
 #: app/translations/extra-msgids.txt
 msgid "For more detailed 3D worlds, download the regions you ride in, then open a course to save that map detail in its .oqc file. Share the file, and the other rider can use the detail offline without downloading the region."
 msgstr ""
@@ -2063,7 +2063,7 @@ msgstr ""
 msgid "Front right"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/program_sheet.gd app/ui/ride_dock.gd
 msgid "Full screen"
 msgstr ""
 
@@ -2131,7 +2131,7 @@ msgstr ""
 msgid "Grey zone"
 msgstr ""
 
-#: app/scenes/courses_tab.gd
+#: app/scenes/courses_tab.gd app/ui/ride_dock.gd
 msgid "Group"
 msgstr ""
 
@@ -2265,6 +2265,10 @@ msgstr ""
 
 #: app/ui/group_connection_dialog.gd
 msgid "Helps friends in other homes reach you. Contacts public address lookup services; your ride data and voice are not sent to them. Turn this off only if you know you can connect without it."
+msgstr ""
+
+#: app/ui/ride_dock.gd
+msgid "Hide the ride's controls"
 msgstr ""
 
 #: app/ui/graphics_settings.gd
@@ -2579,6 +2583,10 @@ msgstr ""
 msgid "Listening for voice…"
 msgstr ""
 
+#: app/ui/ride_dock.gd
+msgid "Load"
+msgstr ""
+
 #: app/scenes/courses_tab.gd
 msgid "Loading %s …"
 msgstr ""
@@ -2703,7 +2711,7 @@ msgstr ""
 msgid "Metric (km, kg)"
 msgstr ""
 
-#: app/ui/group_voice_dialog.gd
+#: app/ui/group_voice_dialog.gd app/ui/ride_dock.gd
 msgid "Microphone"
 msgstr ""
 
@@ -3167,6 +3175,10 @@ msgstr ""
 msgid "Open the release page"
 msgstr ""
 
+#: app/ui/ride_dock.gd
+msgid "Open the ride's controls"
+msgstr ""
+
 #: app/ui/fitness_chart.gd
 msgid "Optimal"
 msgstr ""
@@ -3185,6 +3197,10 @@ msgstr ""
 
 #: app/scenes/group_rides_tab.gd
 msgid "Organizer"
+msgstr ""
+
+#: app/ui/ride_dock.gd
+msgid "Over windows"
 msgstr ""
 
 #: app/scenes/button_dialog.gd
@@ -3215,7 +3231,7 @@ msgstr ""
 msgid "Paste the reply a friend sent back"
 msgstr ""
 
-#: app/scenes/overlay_hud.gd app/scenes/remote_dialog.gd
+#: app/scenes/overlay_hud.gd app/scenes/remote_dialog.gd app/ui/ride_dock.gd
 msgid "Pause"
 msgstr ""
 
@@ -3281,6 +3297,10 @@ msgstr ""
 
 #: app/ui/workout_options.gd
 msgid "Plan"
+msgstr ""
+
+#: app/ui/ride_dock.gd
+msgid "Plan power"
 msgstr ""
 
 #: app/scenes/workouts_tab.gd
@@ -3567,7 +3587,7 @@ msgstr ""
 msgid "Reset progress"
 msgstr ""
 
-#: app/scenes/overlay_hud.gd app/scenes/remote_dialog.gd app/ui/ride_pause_menu.gd
+#: app/scenes/overlay_hud.gd app/scenes/remote_dialog.gd app/ui/ride_dock.gd app/ui/ride_pause_menu.gd
 msgid "Resume"
 msgstr ""
 
@@ -3907,7 +3927,7 @@ msgstr ""
 msgid "Set a start and an end point for the video on the route."
 msgstr ""
 
-#: app/scenes/settings_dialog.gd app/scenes/start_page.gd app/ui/settings_window.gd
+#: app/scenes/settings_dialog.gd app/scenes/start_page.gd app/ui/ride_dock.gd app/ui/settings_window.gd
 msgid "Settings"
 msgstr ""
 
@@ -3973,10 +3993,6 @@ msgstr ""
 
 #: app/scenes/ride_chart.gd
 msgid "Show or hide in the chart"
-msgstr ""
-
-#: app/ui/ride_dock.gd
-msgid "Show the controls"
 msgstr ""
 
 #: app/scenes/ride_summary_dialog.gd
@@ -4613,10 +4629,6 @@ msgstr ""
 
 #: app/ui/course_settings.gd
 msgid "Turn map detail off?"
-msgstr ""
-
-#: app/ui/ride_dock.gd
-msgid "Turn the view to the next camera (C)"
 msgstr ""
 
 #: app/scenes/group_rides_tab.gd app/ui/ride_dock.gd

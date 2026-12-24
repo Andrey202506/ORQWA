@@ -53,10 +53,12 @@ var _saved: bool = false
 var _toast_left: float = 0.0
 ## The moments of the ride (R124).
 var _moment_card: MomentCard = MomentCard.new()
-## The ride's controls in the corner: the way into the menu, the two steps of the effort, the
-## camera's row of the 3D view, the tools with the simulation's speeds (#53, #189, R276, R346) -
-## one container that lays its rows one over the other (24.12, п. 10).
+## The panel of the ride's actions at the bottom center: the cells, the camera's row, the
+## effort's steps (#53, #189, R276, R346; 22.12, п. 10).
 var _dock: RideDock = RideDock.new()
+## The single orange word in the bottom left corner, the ride's way into its menu: the pause and
+## the menu are one action (R342, R346). The panel holds everything else (22.12, п. 10).
+var _menu_button: RideMenuButton = RideMenuButton.new()
 ## The devices, opened from the ride's menu in the settings' own window (R346).
 var _connection_window: SettingsWindow = null
 var _cameras: RideCameraControls = RideCameraControls.new()
@@ -128,9 +130,9 @@ func begin(options: Dictionary) -> void:
 	_dock.show_settings(true)
 	_dock.show_back(false)
 	_dock.show_pause(true)
-	# A new ride gives the corner back: its way into the menu (R346); its word and number come
-	# below, where the ride's plan is known to the screen (22.12, п. 7).
+	# A new ride gives the corner and the panel back (R346; the effort's word comes below).
 	_dock.frozen = false
+	_menu_button.frozen = false
 	_show_paused(false)
 	_menu.dismiss()
 	_leaving = false
@@ -175,7 +177,8 @@ func begin(options: Dictionary) -> void:
 	# Workouts are not sped up: a simulated heart beats in real time.
 	var simulating: bool = _orqwa.simulating() and _workout.is_empty()
 	_simulating = simulating
-	_dock.set_simulating(simulating)
+	# The panel is laid for the kind of ride (22.12, п. 10).
+	_dock.set_mode(_orqwa.riding_along_video(), not _workout.is_empty(), simulating)
 	_minimap.jumpable = simulating
 	_profile.jumpable = simulating
 	_set_time_scale(1.0)
@@ -218,28 +221,29 @@ func _ready() -> void:
 	_continuation_dialog.confirmed.connect(func() -> void: _finish_ride(true))
 	_continuation_dialog.canceled.connect(_finish_ride)
 	add_child(_continuation_dialog)
-	# The corner's controls are one stack: the way into the menu with the two steps of the
-	# effort on top, the camera's row, and the tools beneath (#189, R276, R346). The three rows
-	# no longer lean on each other's tops with hand-set offsets, so the camera's row of the 3D
-	# view lies over nothing (22.12, п. 10; 24.12).
-	_dock.set_anchors_and_offsets_preset(
-		Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24
-	)
-	_dock.grow_horizontal = Control.GROW_DIRECTION_END
-	_dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	# The ride's actions are one panel at the bottom center, called by the arrow or by a click
+	# on the strip along the bottom, and put away by a second click, by Esc, or by itself after
+	# five seconds without the pointer's motion. It spreads over the screen and lets the
+	# pointer through, so the map under it stays clickable (22.12, п. 10).
+	_dock.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dock.settings_requested.connect(_open_settings)
 	_dock.overlay_requested.connect(func() -> void: overlay_requested.emit(true))
 	_dock.fullscreen_requested.connect(fullscreen_requested.emit)
 	_dock.back_requested.connect(closed.emit)
 	_dock.speed_chosen.connect(_set_time_scale)
 	_dock.folded_changed.connect(func(folded: bool) -> void: _orqwa.set_ride_bar_folded(folded))
-	# The corner's «МЕНЮ» is the ride's menu, not only its pause: the pause and the menu are one
-	# action, the same the bar's button and the keys take, so the rider never stands paused with
-	# no ways on the screen (R342, R346, #2 of the day's task).
-	_dock.menu_requested.connect(_pause_menu)
 	_dock.difficulty_stepped.connect(_step_difficulty)
-	_dock.turn_requested.connect(_turn_camera)
+	# The panel's «Pause» and the keys pause the ride and open its menu together (R342).
+	_dock.pause_requested.connect(_pause_menu)
 	add_child(_dock)
+	# The corner keeps the single orange word and nothing else (22.12, п. 10; R342, R346).
+	_menu_button.set_anchors_and_offsets_preset(
+		Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24
+	)
+	_menu_button.grow_horizontal = Control.GROW_DIRECTION_END
+	_menu_button.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_menu_button.menu_requested.connect(_pause_menu)
+	add_child(_menu_button)
 	_cameras.attach(_dock, _show_toast)
 	($HudColumn as VBoxContainer).add_child(_assistance)
 	_cards.build(self, _dock, is_overlay)
@@ -247,9 +251,6 @@ func _ready() -> void:
 	_overlay_hud.leave_requested.connect(func() -> void: overlay_requested.emit(false))
 	_overlay_hud.zoom_requested.connect(overlay_zoom_requested.emit)
 	_overlay_hud.pause_requested.connect(_toggle_pause)
-	# The bar's button and the keys pause the ride and open its menu together, and the second
-	# press closes the menu and goes on.
-	_dock.pause_requested.connect(_pause_menu)
 	add_child(_menu)
 	_menu.resumed.connect(_on_menu_resumed)
 	_menu.finish_requested.connect(_on_finish_requested)
@@ -283,6 +284,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if RideCameraControls.is_key(key):
 		_cameras.press(key)
+	elif key.keycode == KEY_A and not _finished:
+		# The key A calls the panel of the ride's actions up, and puts it away (22.12, п. 10).
+		_dock.toggle()
+	elif not _dock.folded and key.keycode == KEY_ESCAPE:
+		# Esc puts the panel away first; the pause and its menu come with the next Esc, as the
+		# rider expects them (22.12, п. 10).
+		_dock.close()
 	elif key.keycode in [KEY_UP, KEY_DOWN] and not _world.is_free_camera():
 		# Virtual gears (R9); with a cassette the rider shifts on the bike.
 		_orqwa.shift(1 if key.keycode == KEY_UP else -1)
@@ -427,9 +435,8 @@ func set_overlay(on: bool) -> void:
 		for control: Control in _hidden_by_overlay:
 			control.show()
 		_hidden_by_overlay.clear()
-		# The corner's row keeps to its own rule: asleep until the pointer moves (R346).
-		_dock.awake = false
 	_dock.frozen = on
+	_menu_button.frozen = on
 	_show_assistance(_orqwa.ride_state())
 
 
@@ -471,11 +478,6 @@ func _open_connection() -> void:
 		_connection_window.bind(_orqwa)
 		_connection_window.show_workouts(false)
 	_connection_window.open(SettingsWindow.Sheet.CONNECTION)
-
-
-## The view turns to its next camera, as the keyboard's C does: chase, first person, drone.
-func _turn_camera() -> void:
-	_show_toast(tr("Camera: %s") % tr(_world.cycle_camera()))
 
 
 func _on_options_changed(options: Dictionary) -> void:
@@ -971,7 +973,7 @@ func _finish_ride(remember: bool = false) -> void:
 	stop_presentation()
 	# The ride is over: the corner's effort and camera have nothing left to ask (R346).
 	_dock.frozen = true
-	_dock.awake = false
+	_menu_button.frozen = true
 	if remember:
 		_orqwa.finish_ride_remembering()
 	else:

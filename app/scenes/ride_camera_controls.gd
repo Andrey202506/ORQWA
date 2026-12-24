@@ -25,6 +25,8 @@ func attach(dock: RideDock, tell: Callable) -> void:
 	dock.camera_requested.connect(cycle)
 	dock.orbit_requested.connect(_turn.bind(false))
 	dock.distance_requested.connect(_turn.bind(true))
+	# The row goes away with the panel (п. 10): `close` puts the toggle down, and a ride without
+	# a world to look at has no row at all (R276).
 	dock.folded_changed.connect(func(_folded: bool) -> void: _show())
 
 
@@ -91,4 +93,4 @@ func _turn(step: int, further: bool) -> void:
 
 
 func _show() -> void:
-	_dock.show_camera(_world_shown and not _dock.folded)
+	_dock.set_camera_available(_world_shown)

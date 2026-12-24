@@ -59,8 +59,8 @@ static func check(tree: SceneTree, verify: Callable) -> void:
 					"assistance sits below the HUD with the same width"
 				)
 				verify.call(
-					not bounds.intersects(ride._dock.get_global_rect()),
-					"indicators clear ride controls"
+					not bounds.intersects(ride._dock.panel_rect()),
+					"indicators clear the panel of the ride's actions (22.12, п. 10)"
 				)
 				var side: Control = ride.get_node("RightColumnScroll")
 				verify.call(

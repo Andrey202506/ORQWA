@@ -34,13 +34,13 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 	resume.pressed.emit()
 	await tree.create_timer(0.4).timeout
 	check.call(not orqwa.is_paused(), "the menu's Resume goes on with the ride")
-	# The ride's corner, woken by the pointer: its menu button, and the effort standing between
-	# its two steps (R346).
+	# The ride's panel of actions, called up: its cells, the effort standing between its two
+	# steps, and the single orange word in the corner (R346, 22.12 п. 10).
 	var dock: RideDock = ride.get("_dock")
-	dock.awake = true
+	dock.open()
 	await tree.create_timer(0.2).timeout
 	viewport.get_texture().get_image().save_png(out.path_join("ride-corner.png"))
-	dock.awake = false
+	dock.close()
 	# The remote's pause waits without the menu: the banner alone, the controls under it.
 	ride._toggle_pause()
 	await tree.create_timer(0.4).timeout

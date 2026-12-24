@@ -79,3 +79,9 @@ func show_effort(power: bool) -> void:
 func show_edges(at_floor: bool, at_ceiling: bool) -> void:
 	_easier.disabled = at_floor
 	_harder.disabled = at_ceiling
+
+
+## The word beside the steps is put away: the panel's cell says the same word under the marks
+## (22.12, п. 10).
+func hide_caption() -> void:
+	_caption.visible = false

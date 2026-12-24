@@ -1856,10 +1856,6 @@ msgstr "Фитнес, утомление и форма"
 msgid "Flat"
 msgstr "Ровно"
 
-#: app/ui/ride_bar.gd
-msgid "Fold the controls away"
-msgstr "Свернуть элементы управления"
-
 #: app/translations/extra-msgids.txt
 msgid "For more detailed 3D worlds, download the regions you ride in, then open a course to save that map detail in its .oqc file. Share the file, and the other rider can use the detail offline without downloading the region."
 msgstr "Для детальных 3D-миров скачайте регионы, по которым едете, затем откройте маршрут — детализация сохранится в файле .oqc. Передайте файл, и другой райдер использует её офлайн без скачивания региона."
@@ -3754,10 +3750,6 @@ msgstr "Показывать частоту кадров и память в за
 msgid "Show or hide in the chart"
 msgstr "Показать или скрыть на графике"
 
-#: app/ui/ride_bar.gd
-msgid "Show the controls"
-msgstr "Показать элементы управления"
-
 #: app/scenes/ride_summary_dialog.gd
 msgid "Simulated ride · no records"
 msgstr "Симулированный заезд · без рекордов"
@@ -5294,9 +5286,6 @@ msgstr "Легче: тренажёр давит слабее (E)"
 msgid "Harder: the trainer pushes more (H)"
 msgstr "Тяжелее: тренажёр давит сильнее (H)"
 
-msgid "Turn the view to the next camera (C)"
-msgstr "Повернуть вид к следующей камере (C)"
-
 msgid "The ride is recorded, and the start page opens"
 msgstr "Заезд запишется, и откроется стартовая страница"
 
@@ -5356,3 +5345,21 @@ msgstr "Часы по неделям"
 
 msgid "Weeks"
 msgstr "Недели"
+
+msgid "Camera: the next view (C), and the row of turning and distance - only in the 3D world"
+msgstr "Камера: следующий вид (C) и ряд поворота и расстояния — только в 3D"
+
+msgid "Hide the ride's controls"
+msgstr "Спрятать управление заезда"
+
+msgid "Load"
+msgstr "Нагрузка"
+
+msgid "Open the ride's controls"
+msgstr "Показать управление заезда"
+
+msgid "Over windows"
+msgstr "Поверх окон"
+
+msgid "Plan power"
+msgstr "Мощность плана"

@@ -1,10 +1,15 @@
 extends SceneTree
-## Headless checks of the ride's dock: the tools that were the ride bar (#189), the camera's row
-## of the 3D view (R276) and the corner's row of the menu and the effort's steps (R346), laid one
-## over the other by one container (24.12, п. 10). The questions are the bar's own: the icons with
-## their tooltips, the simulation's speeds, the chevron that folds the tools away and back, and
-## now the standing of the rows - a row must not lie over a row.
+## Headless checks of the ride's panel of actions (22.12, п. 10): the panel at the bottom center
+## that hides itself behind an arrow, the single orange word left in the corner, the cells with
+## their words under the marks, and the standing of the ride's blocks - a panel, an arrow, the
+## metrics, the map, the profile and the group's cards must not lie over one another in the
+## windows the layouts are made for (1176×660, 1920×1080, 3840×2160), with the panel up and away,
+## in a plain ride, in a workout and in a group.
 ## Run: godot --headless --path app -s res://tests/ride_dock_smoke.gd
+
+const MAIN_SCENE: String = "res://scenes/main.tscn"
+## The windows the layouts are made for (22.12, п. 10).
+const WINDOWS: Array[Vector2i] = [Vector2i(1176, 660), Vector2i(1920, 1080), Vector2i(3840, 2160)]
 
 var _failed: bool = false
 
@@ -14,153 +19,213 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	await _fold_and_speeds()
-	await _rows_stacked()
+	await _panel_and_arrow()
+	await _cells_of_the_panel()
+	await _rides_and_windows()
 	if not _failed:
 		print("RIDE DOCK SMOKE TEST PASSED")
 	quit(1 if _failed else 0)
 
 
-## The ride view's controls (#189): icons with tooltips, the simulation's speeds when
-## simulating, and a chevron that folds the tools away and back. Moved out of `ui_smoke` whole
-## when the ride bar became the ride's dock (24.12, п. 10); the asks are the same.
-func _fold_and_speeds() -> void:
+## A screen of the window's size with a dock of the ride's own in it.
+func _screen(size: Vector2i) -> Control:
 	var screen: Control = Control.new()
-	screen.size = Vector2(1024, 640)
+	screen.size = Vector2(size.x, size.y)
 	screen.theme = UiTheme.build()
 	root.add_child(screen)
+	await process_frame
+	return screen
+
+
+## The panel is away at the first, the arrow shows, and the arrow, the strip and the key of the
+## ride all open and shut it (п. 10).
+func _panel_and_arrow() -> void:
+	var screen: Control = await _screen(Vector2i(1176, 660))
 	var dock: RideDock = RideDock.new()
-	dock.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
-	dock.grow_horizontal = Control.GROW_DIRECTION_END
-	dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	dock.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	screen.add_child(dock)
-	var tools: Control = dock.get("_tools")
-	# The tools sit in their own panel inside the dock: folding shrinks that panel to the
-	# chevron, while the corner's row of the menu stays where it is (24.12, п. 10).
-	var tools_panel: PanelContainer = dock.get("_tools_panel")
-	for button: Button in [
-		dock.get("_settings"), dock.get("_overlay"), dock.get("_fullscreen"), dock.get("_fold")
-	]:
-		_check(
-			button.icon != null and not button.tooltip_text.is_empty(),
-			"an icon with a tooltip: %s" % button.tooltip_text
-		)
-		# The button is laid out with its normal box; another inset on hover pushed the icon
-		# onto its neighbour.
-		var inset: Vector2 = button.get_theme_stylebox("normal").get_minimum_size()
-		_check(
-			(
-				button.get_theme_stylebox("hover").get_minimum_size() == inset
-				and button.get_theme_stylebox("pressed").get_minimum_size() == inset
-			),
-			"the icon stays in place on hover and press: %s" % button.tooltip_text
-		)
-	_check(UiIcons.texture("cog").get_width() == RideDock.ICON, "icons drawn at their size")
-	var folds: Array[bool] = []
-	dock.folded_changed.connect(func(folded: bool) -> void: folds.append(folded))
-	var fold: Button = dock.get("_fold")
-	for simulating: bool in [false, true]:
-		dock.set_simulating(simulating)
-		await process_frame
-		await process_frame
-		var expanded: Vector2 = tools_panel.size
-		var corner: Vector2 = tools_panel.position + Vector2(0, tools_panel.size.y)
-		folds.clear()
-		fold.pressed.emit()
-		await process_frame
-		await process_frame
-		_check(dock.folded and not tools.visible and folds == [true], "folded away: %s" % [folds])
-		var inset: Vector2 = tools_panel.get_theme_stylebox("panel").get_minimum_size()
-		_check(
-			tools_panel.size.is_equal_approx(fold.size + inset), "folded: only room for the chevron"
-		)
-		_check(
-			(tools_panel.position + Vector2(0, tools_panel.size.y)).is_equal_approx(corner),
-			(
-				"folding keeps the bottom-left corner: %s, expected %s"
-				% [tools_panel.position + Vector2(0, tools_panel.size.y), corner]
-			)
-		)
-		fold.pressed.emit()
-		await process_frame
-		await process_frame
-		_check(not dock.folded and tools.visible and folds == [true, false], "unfolded again")
-		_check(
-			tools_panel.size.is_equal_approx(expanded), "unfolding restores room for every control"
-		)
-	dock.set_simulating(false)
-	var speeds: Control = dock.get("_simulation")
-	_check(not speeds.visible, "no speeds unless simulating")
-	dock.set_simulating(true)
-	var chosen: Array[float] = []
-	dock.speed_chosen.connect(func(scale: float) -> void: chosen.append(scale))
-	var buttons: Array[Button] = dock.get("_speed_buttons")
-	buttons[2].pressed.emit()
-	_check(speeds.visible and chosen == [5.0], "a speed chosen: %s" % [chosen])
-	dock.show_speed(10.0)
-	_check(
-		buttons[3].button_pressed and not buttons[2].button_pressed, "the speed in effect is marked"
-	)
-	dock.show_back(true)
-	var back: Button = dock.get("_back")
-	_check(back.visible and back.tooltip_text == "Back", "the way back shows")
-	var pause: Button = dock.get("_pause")
-	var pausing: Texture2D = pause.icon
-	dock.show_paused(true)
-	_check(pause.icon != pausing and pause.tooltip_text != "", "paused: play to go on")
+	await process_frame
+	await process_frame
+	_check(dock.folded, "the panel rests away at the first (п. 10)")
+	var panel: Control = dock.get("_panel")
+	var arrow: Button = dock.get("_arrow")
+	_check(not panel.visible, "its panel is out of sight")
+	_check(arrow.visible and arrow.icon != null, "the arrow is what shows the panel can be called")
+	_check(not dock.arrow_rect().intersects(dock.panel_rect()), "the arrow keeps its room")
+	dock.toggle()
+	await process_frame
+	_check(not dock.folded and panel.visible, "the arrow calls the panel up")
+	_check(panel.get_rect().end.y <= screen.size.y, "the panel stands on the screen's floor")
+	var strip: Control = dock.get("_strip")
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.pressed = true
+	dock._strip_input(click)
+	await process_frame
+	_check(dock.folded, "a click on the strip puts the panel away again")
+	dock._strip_input(click)
+	await process_frame
+	_check(not dock.folded, "and a click on the strip calls it up")
+	# The panel puts itself away five seconds after the pointer stopped moving (п. 10).
+	await create_timer(RideDock.HIDE_SECONDS + 0.7).timeout
+	_check(dock.folded, "the panel goes away after five quiet seconds")
+	# The camera's row belongs to a world to look at, and opens from its own cell.
+	var camera_cell: Control = dock.get("_camera_cell")
+	var row: Control = dock.get("_camera")
+	dock.set_mode(true, false, false)
+	_check(not camera_cell.visible, "on a video course the camera cell has no part (п. 10)")
+	dock.set_mode(false, false, false)
+	_check(camera_cell.visible, "in the 3D world it has")
+	var camera: Button = dock.get("_camera_button")
+	camera.pressed.emit()
+	await process_frame
+	_check(row.visible, "the cell opens the row of turning and distance")
+	camera.pressed.emit()
+	await process_frame
+	_check(not row.visible, "and closes it")
 	screen.free()
 
 
-## The rows of the dock stand one over the other in the smallest window the layouts are made
-## for, and nothing lies on anything (22.12, п. 10 - on the 3D track the camera's row used to
-## lean over the corner's steps, and the corner was pushed up by hand).
-func _rows_stacked() -> void:
-	var screen: Control = Control.new()
-	screen.size = Vector2(1176, 660)
-	screen.theme = UiTheme.build()
-	root.add_child(screen)
+## The cells: the mark with the word under it, and the words the kinds of ride ask for (п. 10).
+func _cells_of_the_panel() -> void:
+	var screen: Control = await _screen(Vector2i(1176, 660))
 	var dock: RideDock = RideDock.new()
-	dock.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
-	dock.grow_horizontal = Control.GROW_DIRECTION_END
-	dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	dock.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	screen.add_child(dock)
-	dock.show_camera(true)
-	dock.awake = true
-	dock.set_simulating(true)
-	for frame: int in range(3):
-		await process_frame
-	var corner_row: Control = dock.get("_corner")
-	var camera_panel: PanelContainer = dock.get("_camera_panel")
-	var tools_panel: PanelContainer = dock.get("_tools_panel")
-	for pair: Array in [[corner_row, camera_panel], [camera_panel, tools_panel]]:
-		var above: Control = pair[0]
-		var below: Control = pair[1]
+	dock.toggle()
+	await process_frame
+	await process_frame
+	var words: PackedStringArray = PackedStringArray()
+	var cells: HBoxContainer = dock.get("_cells")
+	for cell: Node in cells.get_children():
+		var box: VBoxContainer = cell as VBoxContainer
+		if box == null or box.get_child_count() < 2:
+			continue
+		var mark: Button = box.get_child(0) as Button
+		var word: Label = box.get_child(1) as Label
+		if mark == null or word == null or not mark.visible:
+			continue
+		_check(mark.icon != null, "the cell of %s has its mark" % word.text)
+		_check(not word.text.is_empty(), "and its word")
 		_check(
-			not above.get_rect().intersects(below.get_rect()),
+			word.get_global_rect().position.y > mark.get_global_rect().position.y,
 			(
-				"the %s row and the %s row do not overlap: %s, %s"
-				% [above.get_class(), below.get_class(), above.get_rect(), below.get_rect()]
+				"the word %s stands under the mark: %s of %s"
+				% [word.text, word.get_global_rect().position.y, mark.get_global_rect().position.y]
 			)
 		)
-		_check(
-			above.get_rect().end.y <= below.get_rect().position.y + 1.0,
-			(
-				"the %s row stands above the %s row: %s, %s"
-				% [above.get_class(), below.get_class(), above.get_rect(), below.get_rect()]
-			)
-		)
-	_check(
-		tools_panel.get_rect().end.y <= screen.size.y,
-		(
-			"the dock keeps to the window's floor: %s of %s"
-			% [tools_panel.get_rect().end.y, screen.size.y]
-		)
-	)
-	_check(
-		corner_row.get_rect().position.x >= 0.0,
-		"the corner's row is in the window: %s" % corner_row.get_rect()
-	)
+		words.append(word.text)
+	for asked: String in ["Pause", "Settings", "Camera", "Over windows", "Full screen", "Load"]:
+		_check(asked in words, "the panel offers %s: %s" % [asked, words])
+	# The kinds of ride change which cells stand, and what the two steps reach for.
+	dock.set_mode(false, true, false)
+	var effort_word: Label = dock.get("_effort_word")
+	_check(effort_word.text == tr("Plan power"), "in a workout the steps ask the plan's power")
+	dock.set_mode(false, false, false)
+	_check(effort_word.text == tr("Load"), "on a ride the steps ask the load (п. 10)")
+	var group_cell: Control = dock.get("_group_cell")
+	var microphone_cell: Control = dock.get("_microphone_cell")
+	_check(not group_cell.visible, "no group cell outside a group ride")
+	dock.show_group(true)
+	_check(group_cell.visible, "a group ride brings its riders")
+	dock.show_microphone(true, false)
+	_check(microphone_cell.visible, "and the microphone, struck while it is off")
+	dock.show_group(false)
+	_check(not group_cell.visible, "and both go when the ride is alone")
 	screen.free()
+
+
+## The ride's blocks, in the windows the layouts are made for, with the panel up and away: no
+## two of them lie over one another (22.12, п. 10).
+func _rides_and_windows() -> void:
+	for size: Vector2i in WINDOWS:
+		for workout: bool in [false, true]:
+			var main: Control = (load(MAIN_SCENE) as PackedScene).instantiate()
+			root.add_child(main)
+			root.size = size
+			await process_frame
+			await process_frame
+			var orqwa: OrqwaApp = main.get_node("Orqwa")
+			var start: StartPage = main.get_node("StartPage")
+			_check(orqwa.connect_fake_trainer(180.0, 90.0), "the trainer is asked for")
+			for frame: int in range(3):
+				await process_frame
+			var options: Dictionary = {}
+			if workout:
+				var plan: Dictionary = {"kind": "power", "power_w": 180.0}
+				_check(orqwa.start_workout(plan, false, false), "a workout starts")
+				options = {"workout": plan}
+			start.ride_started.emit(options)
+			await create_timer(4.0).timeout
+			var ride: RideScreen = main.get_node("RideScreen")
+			var dock: RideDock = ride.get("_dock")
+			dock.show_group(true)
+			for opened: bool in [true, false]:
+				if opened:
+					dock.open()
+				else:
+					dock.close()
+				await process_frame
+				await process_frame
+				_stand_clear(ride, dock, size, workout, opened)
+			main.free()
+			await process_frame
+
+
+## Every visible block of the ride, with the panel in the state asked for: the pairs are asked
+## not to overlap. The panel, its arrow and the strip of the bottom are one place of the screen
+## and lean on one another by design (the arrow stands in the strip, the strip runs under the
+## panel and the panel takes the clicks first), so a pair of them is not asked; every part of
+## the panel is asked against every block of the ride (22.12, п. 10).
+func _stand_clear(
+	ride: RideScreen, dock: RideDock, size: Vector2i, workout: bool, opened: bool
+) -> void:
+	var room: Array[Rect2] = []
+	var names: Array[String] = []
+	var panel: Control = dock.get("_panel")
+	var words: String = (
+		"%dx%d %s %s"
+		% [size.x, size.y, "workout" if workout else "3D", "open" if opened else "away"]
+	)
+	if panel.visible:
+		room.append(dock.panel_rect())
+		names.append("panel")
+	room.append(dock.arrow_rect())
+	names.append("arrow")
+	# The strip along the bottom is a live click zone: the ride's blocks keep out of it, for a
+	# click there opens the panel (22.12, п. 10).
+	var strip: Control = dock.get("_strip")
+	room.append(strip.get_global_rect())
+	names.append("strip")
+	var corner: Control = ride.get("_menu_button")
+	room.append(corner.get_global_rect())
+	names.append("menu")
+	for block: Array in [["$HudColumn", "metrics"], ["%Minimap", "map"], ["%Profile", "profile"]]:
+		var node: Node = ride.get_node_or_null(String(block[0]))
+		var control: Control = node as Control
+		if control == null:
+			continue
+		var panel_of_block: Node = control.get_parent()
+		var box: Control = panel_of_block as Control
+		if box == null or not control.is_visible_in_tree():
+			continue
+		room.append(box.get_global_rect())
+		names.append(String(block[1]))
+	var cards_page: RideGroupCards = ride.get("_cards")
+	var cards: Control = cards_page.window
+	if cards != null and cards.visible:
+		room.append(cards.get_global_rect())
+		names.append("cards")
+	for i: int in range(room.size()):
+		for j: int in range(i + 1, room.size()):
+			if names[i] in ["panel", "arrow", "strip"] and names[j] in ["panel", "arrow", "strip"]:
+				continue
+			_check(
+				not room[i].intersects(room[j]),
+				(
+					"%s: the %s lies over the %s: %s, %s"
+					% [words, names[i], names[j], room[i], room[j]]
+				)
+			)
 
 
 func _check(condition: bool, what: String) -> void:

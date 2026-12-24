@@ -42,12 +42,13 @@ func _run() -> void:
 	start.ride_started.emit({"workout": workout})
 	await create_timer(5.0).timeout
 	var dock: RideDock = ride.get("_dock")
-	var corner_row: Control = dock.get("_corner")
-	_check(not dock.awake and not corner_row.visible, "the corner sleeps while the pointer rests")
-	await _wake()
-	_check(dock.awake and corner_row.visible, "the pointer's motion wakes the corner")
-	var button: Button = dock.get("_menu")
-	_check(button.text == tr("Menu"), "it says what it opens: %s" % button.text)
+	var menu_button: RideMenuButton = ride.get("_menu_button")
+	_check(
+		menu_button.visible and menu_button.is_visible_in_tree(),
+		"the corner keeps its single orange word, always visible (п. 10)"
+	)
+	_check(menu_button.text == tr("Menu"), "it says what it opens: %s" % menu_button.text)
+	_check(dock.folded, "the panel of the ride's actions rests away at the first (п. 10)")
 	var steps: RideEffortSteps = dock.get("_steps")
 	# The word of the effort read from the ride's own dock; the row's steps are asked below,
 	# where the ride's number is counted.
@@ -56,7 +57,24 @@ func _run() -> void:
 		ride_level.text.ends_with(" %"), "the effort stands between its steps: %s" % ride_level.text
 	)
 	_check(not orqwa.is_paused(), "the ride goes on before the menu is asked for")
-	button.pressed.emit()
+	# The key A calls the panel of actions up, and a first Esc puts it away without touching
+	# the ride (22.12, п. 10).
+	var wake: InputEventKey = InputEventKey.new()
+	wake.keycode = KEY_A
+	wake.pressed = true
+	root.push_input(wake)
+	await process_frame
+	_check(not dock.folded, "the key A calls the panel of actions up (п. 10)")
+	var away: InputEventKey = InputEventKey.new()
+	away.keycode = KEY_ESCAPE
+	away.pressed = true
+	root.push_input(away)
+	await process_frame
+	_check(
+		dock.folded and not orqwa.is_paused(),
+		"Esc puts the panel away and leaves the ride going (п. 10)"
+	)
+	menu_button.pressed.emit()
 	await create_timer(0.4).timeout
 	var menu: RidePauseMenu = ride.get("_menu")
 	_check(orqwa.is_paused() and menu.visible, "the corner's button pauses and opens its menu")
@@ -137,12 +155,14 @@ func _run() -> void:
 	# The compact overlay leaves no controls on screen.
 	ride.set_overlay(true)
 	await process_frame
-	_check(not hotspot.visible, "the overlay keeps the corner away")
-	_check(hotspot.frozen, "and freezes it: no motion wakes it there")
+	_check(not dock.visible, "the overlay keeps the panel of actions away")
+	_check(dock.frozen, "and freezes it: no motion wakes it there")
+	_check(not menu_button.visible, "and the corner's word is kept away with it")
 	ride.set_overlay(false)
 	await process_frame
-	_check(not dock.awake, "and the corner wakes by the pointer, not by the overlay")
-	_check(not dock.frozen, "and lets it wake again when the ride is whole")
+	_check(dock.visible and not dock.frozen, "the whole ride brings the panel back")
+	_check(not menu_button.frozen, "and the corner's word wakes with it")
+	_check(dock.folded, "the panel rests away again, as the rider left it (п. 10)")
 	# The corner's own contract of the effort's two words and its edges (22.12, п. 7): the step
 	# that has nowhere left to go is put away, and the word beside the steps says which effort
 	# they move - the grade on the trainer, or the plan's power.
