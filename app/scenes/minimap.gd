@@ -20,7 +20,9 @@ const TRACK_COLOR: Color = Color(1.0, 0.56, 0.2)
 const START_COLOR: Color = Color(0.3, 0.8, 0.45)
 const FINISH_COLOR: Color = Color(0.92, 0.3, 0.3)
 
-## The corner caption that switches between close view and whole route.
+## The corner caption of the map: it says what the click will do - the whole route, or the
+## riding followed - and not the mode the map is in (22.12, п. 9: the word «ЗАКРЫТЬ» in caps read
+## as a request to shut the map down).
 const CAPTION_WIDTH: float = 90.0
 const CAPTION_HEIGHT: float = 28.0
 
@@ -244,7 +246,9 @@ func _draw_marks() -> void:
 	if _follow:
 		_draw_north(view)
 	var font: Font = get_theme_default_font()
-	var label: String = (tr("Close") if _follow else tr("Route")).to_upper()
+	# The theme's small type, no caps, and the word of the ask: «Whole route» where the map
+	# follows the rider, «Follow me» where it shows the whole route (22.12, п. 9).
+	var label: String = tr("Whole route") if _follow else tr("Follow me")
 	_marks.draw_string(
 		font, Vector2(14, size.y - 12), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiTheme.MUTED
 	)

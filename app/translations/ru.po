@@ -5363,3 +5363,5 @@ msgstr "Поверх окон"
 
 msgid "Plan power"
 msgstr "Мощность плана"
+msgid "Follow me"
+msgstr "Следить"

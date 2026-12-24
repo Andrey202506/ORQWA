@@ -1043,7 +1043,7 @@ msgstr ""
 msgid "Climbing"
 msgstr ""
 
-#: app/scenes/minimap.gd app/ui/code_qr_dialog.gd
+#: app/ui/code_qr_dialog.gd
 msgid "Close"
 msgstr ""
 
@@ -1949,6 +1949,10 @@ msgstr ""
 
 #: app/scenes/courses_tab.gd
 msgid "Flat"
+msgstr ""
+
+#: app/scenes/minimap.gd
+msgid "Follow me"
 msgstr ""
 
 #: app/translations/extra-msgids.txt
@@ -3767,7 +3771,7 @@ msgstr ""
 msgid "Round-trip time from you to the organizer. Lower is better."
 msgstr ""
 
-#: app/scenes/minimap.gd app/scenes/world_detail.gd
+#: app/scenes/world_detail.gd
 msgid "Route"
 msgstr ""
 
@@ -4943,7 +4947,7 @@ msgstr ""
 msgid "Where will everyone ride?"
 msgstr ""
 
-#: app/scenes/history_screen.gd
+#: app/scenes/history_screen.gd app/scenes/minimap.gd
 msgid "Whole route"
 msgstr ""
 

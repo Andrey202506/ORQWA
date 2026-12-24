@@ -4118,3 +4118,5 @@ msgstr "Über Fenstern"
 
 msgid "Plan power"
 msgstr "Leistung des Plans"
+msgid "Follow me"
+msgstr "Folgen"
