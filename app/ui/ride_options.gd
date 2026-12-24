@@ -70,10 +70,14 @@ func _init() -> void:
 	_difficulty.max_value = 150.0
 	_difficulty.step = 10.0
 	_difficulty.value = 100.0
-	# A mark every ten percent, the whole effort of 100 % standing among them. (`tick_split` is a
-	# Godot 3 name: 4.7 knows only `tick_count` and `ticks_relative`, and the project reads an
-	# unknown property of a typed control as a parse error - the Linux export said so.)
-	_difficulty.tick_count = 10
+	# The scale's marks stand every ten percent, the whole effort of 100 % among them: the count
+	# covers the whole span from edge to edge, so fifty to one hundred and fifty asks eleven marks
+	# (a `tick_count` of ten would spread them over 11,1 % and leave no mark at the whole effort).
+	# `tick_split` is a Godot 3 name - 4.7's Slider knows `tick_count`, `ticks_on_borders` and
+	# `ticks_position`, and the project reads an unknown property of a typed control as a parse
+	# error, which took the Linux export down (22.12, п. 7).
+	_difficulty.tick_count = 11
+	_difficulty.ticks_on_borders = true
 	_difficulty.tooltip_text = tr(
 		"Share of the gradient the trainer asks for: 100 % whole, 50 % half, 150 % climbs up to +20 %"
 	)

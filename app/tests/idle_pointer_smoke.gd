@@ -177,8 +177,15 @@ func _dialogs(main: Control) -> void:
 ## the signal's connections says nothing: only the pointer's are asked for here.
 func _joins(pointer: IdlePointer, window: Window) -> int:
 	var joins: int = 0
-	for joined: Callable in window.visibility_changed.get_connections():
-		if joined.get_object() == pointer and joined.get_method() == "_restart":
+	# `get_connections()` answers one dictionary per connection (`signal`, `callable`, `flags`),
+	# not the callables themselves (4.7): the pointer's join hides behind the `callable` key.
+	for joined: Dictionary in window.visibility_changed.get_connections():
+		var target: Callable = joined["callable"]
+		if (
+			target.is_valid()
+			and target.get_object() == pointer
+			and target.get_method() == "_restart"
+		):
 			joins += 1
 	return joins
 
