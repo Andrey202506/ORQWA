@@ -3728,8 +3728,6 @@ msgid "Dirt"
 msgstr "Feldweg"
 msgid "Fat bike"
 msgstr "Fatbike"
-msgid "Finish ride"
-msgstr "Fahrt beenden"
 msgid "Gravel"
 msgstr "Schotter"
 msgid "Gravel bike"
@@ -4041,8 +4039,6 @@ msgstr "Leichter: der Trainer schiebt weniger (E)"
 msgid "Harder: the trainer pushes more (H)"
 msgstr "Schwerer: der Trainer schiebt mehr (H)"
 
-msgid "The ride is recorded, and the start page opens"
-msgstr "Die Fahrt wird gespeichert, die Startseite öffnet sich"
 
 msgid "The trainer and the sensors: five slots and a scan"
 msgstr "Trainer und Sensoren: fünf Plätze und ein Scan"
@@ -4120,3 +4116,15 @@ msgid "Plan power"
 msgstr "Leistung des Plans"
 msgid "Follow me"
 msgstr "Folgen"
+
+msgid "Finish and save"
+msgstr "Beenden und speichern"
+
+msgid "The ride ends, and nothing is kept"
+msgstr "Fahrt endet, nichts bleibt erhalten"
+
+msgid "The ride goes on, and this menu closes"
+msgstr "Fahrt geht weiter, dieses Menü schließt sich"
+
+msgid "The ride is recorded, and its summary opens"
+msgstr "Fahrt wird gespeichert, die Übersicht öffnet sich"

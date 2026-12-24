@@ -1821,8 +1821,6 @@ msgid "Finish & save"
 msgstr "Завершить и сохранить"
 
 #: app/ui/ride_pause_menu.gd
-msgid "Finish ride"
-msgstr "Завершить заезд"
 
 #: app/scenes/ride_screen.gd
 msgid "Finished"
@@ -5286,8 +5284,6 @@ msgstr "Легче: тренажёр давит слабее (E)"
 msgid "Harder: the trainer pushes more (H)"
 msgstr "Тяжелее: тренажёр давит сильнее (H)"
 
-msgid "The ride is recorded, and the start page opens"
-msgstr "Заезд запишется, и откроется стартовая страница"
 
 msgid "The trainer and the sensors: five slots and a scan"
 msgstr "Тренажёр и датчики: пять слотов и скан"
@@ -5365,3 +5361,15 @@ msgid "Plan power"
 msgstr "Мощность плана"
 msgid "Follow me"
 msgstr "Следить"
+
+msgid "Finish and save"
+msgstr "Завершить и сохранить"
+
+msgid "The ride ends, and nothing is kept"
+msgstr "Заезд заканчивается, и ничего не сохраняется"
+
+msgid "The ride goes on, and this menu closes"
+msgstr "Заезд продолжается, и это меню закрывается"
+
+msgid "The ride is recorded, and its summary opens"
+msgstr "Заезд записан, и откроются его итоги"

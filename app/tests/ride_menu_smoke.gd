@@ -9,15 +9,15 @@ extends SceneTree
 
 const MAIN_SCENE: String = "res://scenes/main.tscn"
 ## The ways the rider asked the menu's column to hold, top to bottom (R346): the ways that end
-## the ride - keeping before losing - and then the trainer's room and the devices. The way back to
-## the ride is not in this column: the dialog's footer carries it, and it is checked on its own.
+## the ride - keeping before losing. The way back stands FIRST in the column, in the app's
+## accent colour (22.12, раздел Г: «Продолжить (оранжевая), первой»), and leaving the application
+## is not a way of the ride: it stands below the column, a small line, checked on its own.
 const WAYS: Array[String] = [
-	"Finish ride",
-	"Save",
+	"Resume",
+	"Settings",
+	"Devices",
+	"Finish and save",
 	"Quit without saving",
-	"Ride settings",
-	"Connection",
-	"Quit the application",
 ]
 
 var _failed: bool = false
@@ -81,19 +81,67 @@ func _run() -> void:
 	var menu: RidePauseMenu = ride.get("_menu")
 	_check(orqwa.is_paused() and menu.visible, "the corner's button pauses and opens its menu")
 	var words: PackedStringArray = _ways(menu)
-	# The way back: the footer's Cancel is the menu's "Resume" (R346, and the keys - Esc, Enter,
-	# Space - go through it, so the word is asked where it stands, not in the column's order.
-	# The way back is the button the menu itself makes as its cancel (`add_cancel_button`), read
-	# by its own word: an `AcceptDialog` has no `get_cancel_button` in 4.7 (24.12, Claude 13:32).
+	# The way back stands first in the column, in the app's accent colour, and the dialog's keys
+	# (Esc, Enter, Space) go through it; the footer keeps no second copy of the word (22.12,
+	# раздел Г; п. Н: one name for one action). The keys are asked at the footer's cancel, which
+	# the dialog answers itself - an `AcceptDialog` of 4.7 has no `get_cancel_button` (13:32).
 	var resume: Button = menu.get("_resume")
-	_check(resume.text == tr("Resume"), "the footer says how to go back: %s" % resume.text)
+	var footer: Button = menu.get("_footer_back")
+	var settings_way: Button = menu.get("_settings")
+	var quit_way: Button = menu.get("_quit")
+	_check(resume.text == tr("Resume"), "the column's first word is the way back: %s" % resume.text)
+	_check(not footer.visible, "and the footer keeps no second copy of it")
+	_check(
+		resume.get_global_rect().position.y < settings_way.get_global_rect().position.y,
+		(
+			"the way back stands above the settings (раздел Г): %s, %s"
+			% [resume.get_global_rect(), settings_way.get_global_rect()]
+		)
+	)
 	for wanted: String in WAYS:
 		_check(wanted in words, "the menu holds the way %s: %s" % [wanted, [words]])
-	_check(not "Main menu" in words, "the saving button says Save (R346)")
-	# The order the rider asked for is the whole list, not two pairs: the way back to the ride
-	# first, then the ways that end it - keeping before losing - and the ways of the trainer's
-	# room and the devices after them (R346).
+	# One way ends the ride and keeps it. The two that did it before differed only in where the
+	# rider landed - the summary over the ride, or the start page with the summary (R113) - and
+	# the rider asked for one point (22.12, раздел Г; the difference is written in OTCHET.md).
+	_check(
+		not "Finish ride" in words and not "Save" in words,
+		"the two saving ways are gone: %s" % [words]
+	)
+	_check(not "Main menu" in words, "no way is named for the page's own sake")
+	# The order the rider asked for is the whole list: the way back first, then the ride's
+	# settings, then the devices, then keeping the ride, then losing it (22.12, раздел Г).
 	_check(_in_order(words, WAYS), "the menu's ways, one after the other: %s" % [words])
+	# Leaving the application is not a way of the ride: a small line below the column (раздел Г).
+	var app_exit: Button = menu.get("_app_exit")
+	_check(
+		app_exit.flat and app_exit.is_visible_in_tree(),
+		"the application's way out is a line, not a way of the ride"
+	)
+	_check(app_exit.get_parent() != quit_way.get_parent(), "it stands out of the column of ways")
+	_check(
+		app_exit.get_global_rect().position.y > quit_way.get_global_rect().end.y,
+		(
+			"and at the very bottom: %s of %s"
+			% [app_exit.get_global_rect(), quit_way.get_global_rect()]
+		)
+	)
+	# The ride goes dark under the menu, and the pause line is a row of its own: nothing of it
+	# lies over a button (24.12, запись Claude 13:42: «строка «Заезд на паузе…» поверх кнопки»).
+	var dim: ColorRect = dock.get("_dim")
+	_check(dim.visible, "the ride is darkened under its menu")
+	var pause_line: Label = menu.get("_pause_line")
+	var line_rect: Rect2 = pause_line.get_global_rect()
+	_check(
+		not line_rect.intersects(resume.get_global_rect()),
+		(
+			"the pause line stands over the ways, not on them: %s, %s"
+			% [line_rect, resume.get_global_rect()]
+		)
+	)
+	_check(
+		not line_rect.intersects(quit_way.get_global_rect()),
+		"and not on the last way either: %s, %s" % [line_rect, quit_way.get_global_rect()]
+	)
 	# The effort's two steps. This ride goes on a plan that asks the power straight (ERG), where
 	# the grade on the trainer has no part to play: the corner moves the plan's power and says
 	# which of the two efforts it moves, so the rider is never left guessing (22.12, п. 7).

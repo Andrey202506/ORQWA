@@ -81,6 +81,9 @@ var _strip: Control = Control.new()
 var _stack: VBoxContainer = VBoxContainer.new()
 var _arrow: Button = Button.new()
 var _panel: PanelContainer = PanelContainer.new()
+## The darkening the ride's menu stands on, kept with the panel: the panel knows the ride's
+## pause (22.12, раздел Г: «фон затемнён»).
+var _dim: RideDim = RideDim.new()
 ## The row of the simulated ride's speeds, standing above the panel (#53, 24.12 Claude 13:42).
 var _sim_panel: PanelContainer = PanelContainer.new()
 var _cells: HBoxContainer = HBoxContainer.new()
@@ -117,6 +120,7 @@ var _camera_available: bool = true
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_dim)
 	# The strip along the bottom center: a click there brings the panel up (п. 10). It is the
 	# first child, so the panel over it takes clicks first.
 	_strip.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -354,6 +358,13 @@ func toggle() -> void:
 		close()
 
 
+## Fills the ride's screen and is added to it: the panel spreads over the whole view and lets
+## the pointer through, so the map under it stays clickable (22.12, п. 10).
+func spread_over(screen: Control) -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	screen.add_child(self)
+
+
 func _strip_input(event: InputEvent) -> void:
 	# `pressed` belongs to a mouse button, not to any input event (4.7 reads the typed
 	# parameter strictly): the event is taken as a button first (24.12, Claude 14:50).
@@ -451,6 +462,12 @@ func show_paused(paused: bool) -> void:
 		else tr("Pause the ride and open its menu: resume, finish, save or quit (Esc or P)")
 	)
 	(_pause_cell.get_child(1) as Label).text = tr("Resume") if paused else tr("Pause")
+
+
+## The ride's menu stands over the darkened ride (22.12, раздел Г: «фон затемнён»); a pause the
+## remote took leaves the view bright, so the ride's screen asks for the darkening itself.
+func show_dim(on: bool) -> void:
+	_dim.visible = on
 
 
 ## Marks the speed in effect.

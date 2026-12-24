@@ -218,14 +218,10 @@ func _ready() -> void:
 	_settings_dialog.profile_changed.connect(_on_profile_changed)
 	_settings_dialog.finish_requested.connect(_on_finish_requested)
 	_settings_dialog.discard_requested.connect(_on_abort_requested)
+	_settings_dialog.visibility_changed.connect(_on_settings_closed)
 	_continuation_dialog.confirmed.connect(func() -> void: _finish_ride(true))
 	_continuation_dialog.canceled.connect(_finish_ride)
 	add_child(_continuation_dialog)
-	# The ride's actions are one panel at the bottom center, called by the arrow or by a click
-	# on the strip along the bottom, and put away by a second click, by Esc, or by itself after
-	# five seconds without the pointer's motion. It spreads over the screen and lets the
-	# pointer through, so the map under it stays clickable (22.12, п. 10).
-	_dock.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dock.settings_requested.connect(_open_settings)
 	_dock.overlay_requested.connect(func() -> void: overlay_requested.emit(true))
 	_dock.fullscreen_requested.connect(fullscreen_requested.emit)
@@ -235,13 +231,8 @@ func _ready() -> void:
 	_dock.difficulty_stepped.connect(_step_difficulty)
 	# The panel's «Pause» and the keys pause the ride and open its menu together (R342).
 	_dock.pause_requested.connect(_pause_menu)
-	add_child(_dock)
-	# The corner keeps the single orange word and nothing else (22.12, п. 10; R342, R346).
-	_menu_button.set_anchors_and_offsets_preset(
-		Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24
-	)
-	_menu_button.grow_horizontal = Control.GROW_DIRECTION_END
-	_menu_button.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_dock.spread_over(self)
+	_menu_button.place_in_corner()
 	_menu_button.menu_requested.connect(_pause_menu)
 	add_child(_menu_button)
 	_cameras.attach(_dock, _show_toast)
@@ -253,7 +244,6 @@ func _ready() -> void:
 	_overlay_hud.pause_requested.connect(_toggle_pause)
 	add_child(_menu)
 	_menu.resumed.connect(_on_menu_resumed)
-	_menu.finish_requested.connect(_on_finish_requested)
 	_menu.main_menu_requested.connect(_on_menu_main_menu)
 	_menu.quit_without_saving.connect(_on_abort_requested)
 	_menu.app_quit_requested.connect(app_quit_requested.emit)
@@ -465,6 +455,15 @@ func _open_settings() -> void:
 	_options["camera_angle"] = _world.camera_angle()
 	var world: bool = not _orqwa.riding_along_video()
 	_settings_dialog.edit(_options, _orqwa.hud_layout(not _workout.is_empty()), _imperial, world)
+
+
+## The settings the ride's menu asked for are closed: the menu comes back over the paused ride
+## (22.12, раздел Г: «после закрытия настроек возвращаться в это меню»). The panel's cell opens
+## them over a running ride, and that way leaves the ride running (R342).
+func _on_settings_closed() -> void:
+	if not _settings_dialog.visible and _menu.takes_settings_back() and not _finished:
+		_dock.show_dim(true)
+		_menu.open()
 
 
 ## The devices, in the settings' own window: the ride's menu asks, and the rider's trainer and
@@ -890,6 +889,7 @@ func _pause_menu() -> void:
 	overlay_requested.emit(false)
 	_toggle_pause()
 	if not _finished and _orqwa.is_paused():
+		_dock.show_dim(true)
 		_menu.open()
 
 
@@ -898,6 +898,7 @@ func _pause_menu() -> void:
 ## dialog also answers itself), so this follows the ride's state, not the menu's: a ride that is
 ## no longer paused is left alone.
 func _on_menu_resumed() -> void:
+	_dock.show_dim(false)
 	_menu.dismiss()
 	if not _finished and _orqwa.is_paused():
 		_toggle_pause()
@@ -958,6 +959,7 @@ func _on_ride_finished() -> void:
 func stop_presentation() -> void:
 	_finished = true
 	_pause_banner.hide()
+	_dock.show_dim(false)
 	_menu.dismiss()
 	_settings_dialog.dismiss()
 	_continuation_dialog.hide()

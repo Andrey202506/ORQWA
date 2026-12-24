@@ -39,3 +39,11 @@ func _corner_box() -> StyleBoxFlat:
 	box.content_margin_top = 6.0
 	box.content_margin_bottom = 6.0
 	return box
+
+
+## The corner of the ride's view: 24 px in from the bottom left, growing up and right, and
+## nothing else shares the corner (22.12, п. 10: the placement lives with the word it places).
+func place_in_corner() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
+	grow_horizontal = Control.GROW_DIRECTION_END
+	grow_vertical = Control.GROW_DIRECTION_BEGIN

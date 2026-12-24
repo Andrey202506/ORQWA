@@ -269,6 +269,12 @@ static func success_button(button: Button) -> void:
 	_tint_button(button, SUCCESS)
 
 
+## The rider's main way in a column of ways, in the app's accent colour: the ride's menu opens
+## and closes with it (22.12, раздел Г: «Продолжить (оранжевая)», и п. 10: the corner's word).
+static func primary_button(button: Button) -> void:
+	_tint_button(button, ACCENT)
+
+
 ## Uses the accent for actions that move between ride settings and the ride.
 static func navigation_button(button: Button) -> void:
 	_tint_button(button, INFO)
