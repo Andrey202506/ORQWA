@@ -367,6 +367,17 @@ func _stand_clear(
 	if credits.is_visible_in_tree():
 		room.append(credits.get_global_rect())
 		names.append("credits")
+		# The license asks the whole line to be readable: nothing clipped, and every wrapped
+		# line of it has room in the band (24.12, запись Claude 16:20, п. 1).
+		_check(not credits.clip_text, "the credits are not cut off")
+		var lines_need: float = credits.get_combined_minimum_size().y
+		_check(
+			credits.get_global_rect().size.y + 1.0 >= lines_need,
+			(
+				"the credits show all their lines: %s of %s"
+				% [credits.get_global_rect().size.y, lines_need]
+			)
+		)
 	var corner: Control = ride.get("_menu_button")
 	room.append(corner.get_global_rect())
 	names.append("menu")

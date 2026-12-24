@@ -515,6 +515,9 @@ func _cell(
 	button.custom_minimum_size = Vector2(64, 48)
 	# The mark stands in the middle of its cell, over its word (24.12, запись Claude 15:15, п. 6).
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# The box of the mark is shrunk to its own width and centred in the cell, so a wide word
+	# under it cannot pull the mark aside (24.12, запись Claude 16:20, п. 3).
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.pressed.connect(action)
 	var word: Label = Label.new()
 	word.text = word_text
