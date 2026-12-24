@@ -131,6 +131,71 @@ func _cells_of_the_panel() -> void:
 	_check(microphone_cell.visible, "and the microphone, struck while it is off")
 	dock.show_group(false)
 	_check(not group_cell.visible, "and both go when the ride is alone")
+	# The row of the simulated ride's speeds stands above the panel, in its own row (24.12,
+	# запись Claude 13:42, п. 3).
+	dock.set_mode(false, false, true)
+	await process_frame
+	var sim_panel: Control = dock.get("_sim_panel")
+	_check(sim_panel.visible, "a ride with a fake trainer shows its speeds")
+	_check(
+		dock.sim_rect().end.y <= dock.panel_rect().position.y + 1.0,
+		(
+			"the speeds stand above the panel, not under it: %s, %s"
+			% [dock.sim_rect(), dock.panel_rect()]
+		)
+	)
+	dock.set_mode(false, false, false)
+	_check(not sim_panel.visible, "and are away without one")
+	# The camera's row opens upward: the cells of the first row keep their place (п. 2).
+	dock.set_mode(false, false, false)
+	var cells: HBoxContainer = dock.get("_cells")
+	var cells_before: Rect2 = cells.get_global_rect()
+	var camera_open: Button = dock.get("_camera_button")
+	camera_open.pressed.emit()
+	await process_frame
+	var camera_row: Control = dock.get("_camera")
+	_check(camera_row.visible, "the cell opened the row of turning and distance")
+	_check(
+		cells.get_global_rect().is_equal_approx(cells_before),
+		(
+			"the cells did not jump when the row opened: %s, expected %s"
+			% [cells.get_global_rect(), cells_before]
+		)
+	)
+	_check(
+		camera_row.get_global_rect().end.y <= cells.get_global_rect().position.y + 1.0,
+		(
+			"the camera's row opens above the cells (п. 2): %s, %s"
+			% [camera_row.get_global_rect(), cells.get_global_rect()]
+		)
+	)
+	camera_open.pressed.emit()
+	await process_frame
+	# The words of the cells must fit in Russian whole, without cutting and without ellipsis
+	# (24.12, запись Claude 13:42, п. 4).
+	var before: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("ru")
+	await process_frame
+	var russian: PackedStringArray = PackedStringArray()
+	for node: Node in cells.get_children():
+		var cell: VBoxContainer = node as VBoxContainer
+		if cell == null or cell.get_child_count() < 2:
+			continue
+		var word: Label = cell.get_child(1) as Label
+		if word == null or not word.visible:
+			continue
+		russian.append(word.text)
+		_check(
+			word.get_global_rect().size.x <= cell.get_global_rect().size.x + 0.5,
+			(
+				"the Russian word «%s» fits its cell: %s of %s"
+				% [word.text, word.get_global_rect().size.x, cell.get_global_rect().size.x]
+			)
+		)
+	for named: String in ["Нагрузка", "Поверх окон", "Весь экран"]:
+		_check(named in russian, "the panel says %s in Russian: %s" % [named, [russian]])
+	TranslationServer.set_locale(before)
+	await process_frame
 	screen.free()
 
 
@@ -196,6 +261,10 @@ func _stand_clear(
 	var strip: Control = dock.get("_strip")
 	room.append(strip.get_global_rect())
 	names.append("strip")
+	var sim: Control = dock.get("_sim_panel")
+	if sim.visible:
+		room.append(dock.sim_rect())
+		names.append("sim")
 	var corner: Control = ride.get("_menu_button")
 	room.append(corner.get_global_rect())
 	names.append("menu")
@@ -217,7 +286,8 @@ func _stand_clear(
 		names.append("cards")
 	for i: int in range(room.size()):
 		for j: int in range(i + 1, room.size()):
-			if names[i] in ["panel", "arrow", "strip"] and names[j] in ["panel", "arrow", "strip"]:
+			var parts: Array[String] = ["panel", "arrow", "strip", "sim"]
+			if names[i] in parts and names[j] in parts:
 				continue
 			_check(
 				not room[i].intersects(room[j]),

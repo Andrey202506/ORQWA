@@ -81,6 +81,8 @@ var _strip: Control = Control.new()
 var _stack: VBoxContainer = VBoxContainer.new()
 var _arrow: Button = Button.new()
 var _panel: PanelContainer = PanelContainer.new()
+## The row of the simulated ride's speeds, standing above the panel (#53, 24.12 Claude 13:42).
+var _sim_panel: PanelContainer = PanelContainer.new()
 var _cells: HBoxContainer = HBoxContainer.new()
 var _camera: HBoxContainer = HBoxContainer.new()
 var _simulation: HBoxContainer = HBoxContainer.new()
@@ -135,10 +137,23 @@ func _init() -> void:
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_panel.add_theme_stylebox_override("panel", UiTheme.bar())
 	_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	# The speeds of a ride simulated without a trainer stand in their own row above the panel,
+	# and only with a fake trainer (#53, #189; 24.12, запись Claude 13:42, п. 3).
+	_sim_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	_sim_panel.add_theme_stylebox_override("panel", UiTheme.bar())
+	_sim_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_sim_panel.visible = false
+	_stack.add_child(_sim_panel)
 	_stack.add_child(_panel)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 6)
 	_panel.add_child(rows)
+	# The camera's row opens ABOVE the cells, and the cells do not jump: the panel stands on the
+	# arrow, and a new row pushes its top up (24.12, запись Claude 13:42, п. 2).
+	_camera.add_theme_constant_override("separation", 2)
+	_camera.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_camera.visible = false
+	rows.add_child(_camera)
 	_cells.add_theme_constant_override("separation", UiTheme.NEAR)
 	_cells.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rows.add_child(_cells)
@@ -211,12 +226,6 @@ func _init() -> void:
 	_effort_cell.add_child(_effort_word)
 	_cells.add_child(_effort_cell)
 	_steps.stepped.connect(difficulty_stepped.emit)
-	# The camera's row is opened from the panel's «Camera» cell, and only where there is a world
-	# to look at (R276, п. 10).
-	_camera.add_theme_constant_override("separation", 2)
-	_camera.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_camera.visible = false
-	rows.add_child(_camera)
 	_camera_mark("camera", tr("Next camera (C)"), camera_requested.emit)
 	_camera_mark(
 		"orbit_left",
@@ -240,7 +249,7 @@ func _init() -> void:
 	_simulation.add_theme_constant_override("separation", 4)
 	_simulation.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_simulation.visible = false
-	rows.add_child(_simulation)
+	_sim_panel.add_child(_simulation)
 	var speeds: Label = UiTheme.caption(tr("Simulation"))
 	speeds.mouse_filter = Control.MOUSE_FILTER_STOP
 	speeds.tooltip_text = tr(
@@ -361,7 +370,7 @@ func _camera_row_toggled() -> void:
 ## R194), a ride simulated without a trainer - the speeds (#53).
 func set_mode(video: bool, workout: bool, simulating: bool) -> void:
 	set_camera_available(not video)
-	_simulation.visible = simulating
+	_sim_panel.visible = simulating
 	_effort_word.text = tr("Plan power") if workout else tr("Load")
 	_steps.show_effort(workout)
 
@@ -391,6 +400,11 @@ func panel_rect() -> Rect2:
 ## The arrow's room, for the same asking.
 func arrow_rect() -> Rect2:
 	return _arrow.get_global_rect()
+
+
+## The row of the simulated ride's speeds, for the same asking (24.12, Claude 13:42, п. 3).
+func sim_rect() -> Rect2:
+	return _sim_panel.get_global_rect()
 
 
 ## The microphone shows in group voice, struck through while it is off (R194).

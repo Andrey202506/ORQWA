@@ -299,13 +299,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key.keycode in [KEY_P, KEY_SPACE] and not _finished:
 		_pause_menu()
 	elif key.keycode == KEY_ESCAPE and not _finished:
-		# Esc in a ride opens the menu of the pause. Full screen goes back to a window first, as
-		# the rest of the app does it (#439), so the rider sees the menu once the screen is theirs
-		# to look at; the bar's button opens it either way.
-		if FullScreen.is_on(get_window()):
-			fullscreen_requested.emit()
-		else:
-			_pause_menu()
+		# Esc in a ride opens the menu of the pause, in full screen as well (22.12, раздел Г:
+		# «открыть меню заезда, в том числе в полноэкранном режиме»). The size of the screen is
+		# the F11 button's and the window's own way back's business, not the first Esc's; the
+		# panel of actions was put away by the branch above, and a repeat Esc from the menu goes
+		# on with the ride.
+		_pause_menu()
 	elif key.keycode == KEY_S and not _finished:
 		_open_settings()
 	elif key.keycode in [KEY_H, KEY_E]:
