@@ -65,11 +65,11 @@ func _row(label: Label, bar: Control) -> HBoxContainer:
 
 func _draw_bar(bar: Control, strength: float, centred: bool) -> void:
 	var track: Rect2 = Rect2(0.0, 3.0, bar.size.x, 6.0)
-	bar.draw_rect(track, UiTheme.SURFACE)
+	bar.draw_rect(track, Color(UiTheme.RIDE_STRIP, 1.0))
 	var start: float = bar.size.x * 0.5 if centred else 0.0
 	var length: float = strength * (bar.size.x * 0.5 if centred else bar.size.x)
 	var color: Color = UiTheme.WARNING if strength < 0.0 else UiTheme.INFO
 	var fill: Rect2 = Rect2(start + minf(length, 0.0), 3.0, absf(length), 6.0)
 	bar.draw_rect(fill, color)
 	if centred:
-		bar.draw_line(Vector2(start, 0.0), Vector2(start, 12.0), UiTheme.MUTED, 1.0)
+		bar.draw_line(Vector2(start, 0.0), Vector2(start, 12.0), UiTheme.RIDE_MUTED, 1.0)

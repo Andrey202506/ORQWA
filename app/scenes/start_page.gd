@@ -242,6 +242,16 @@ func _ready() -> void:
 		node.name = title
 		_tabs.add_child(node)
 		_tab_bar.add_tab(tr(title))
+	# The main screen's field is the calm blue-grey of the day's palette, and the pages stand on
+	# it: the words that are not in a white card read light, as over the ride, while the cards
+	# keep their dark words (24.12, `TSVETA.md`: «Фон спокойный сине-серый #2A5069 … карточки
+	# белые»). The cards made by the theme's card factory carry their own ink, so they are not
+	# touched.
+	_tabs.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
+	_tabs.add_theme_color_override("font_hover_color", UiTheme.RIDE_TEXT)
+	_tabs.add_theme_color_override("font_pressed_color", UiTheme.RIDE_TEXT)
+	_tabs.add_theme_color_override("font_focus_color", UiTheme.RIDE_TEXT)
+	_tabs.add_theme_color_override("font_disabled_color", Color(UiTheme.RIDE_TEXT, 0.45))
 	# The riders' page and the devices' page are the window's sheets now (R345): kept as they
 	# were, not shown; the devices' page is left unbound so one owner asks the core for a device.
 	# In the tree and hidden, so the app's own checks and the screenshot tool reach them.

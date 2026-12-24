@@ -23,7 +23,7 @@ func _init() -> void:
 	rows.add_child(_progress)
 	_best.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_best.add_theme_font_size_override("font_size", UiTheme.HINT)
-	_best.add_theme_color_override("font_color", UiTheme.MUTED)
+	_best.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
 	rows.add_child(_best)
 	var style: StyleBoxFlat = UiTheme.panel()
 	style.content_margin_top = 10
@@ -49,7 +49,7 @@ func show_segment(segment: Variant) -> void:
 		_best.text = ""
 		if best != null:
 			var best_s: float = best
-			_best.add_theme_color_override("font_color", UiTheme.MUTED)
+			_best.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
 			_best.text = tr("Best %s") % UiTheme.duration(best_s)
 	else:
 		var length: float = info["length_m"]
@@ -71,7 +71,7 @@ func show_segment(segment: Variant) -> void:
 ## green when ahead.
 func _against_best(best: Variant, best_power: Variant, elapsed: float, share: float) -> String:
 	if best == null:
-		_best.add_theme_color_override("font_color", UiTheme.MUTED)
+		_best.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
 		return tr("First time")
 	var best_s: float = best
 	var text: String = tr("Best %s") % UiTheme.duration(best_s)
@@ -79,7 +79,7 @@ func _against_best(best: Variant, best_power: Variant, elapsed: float, share: fl
 		var power: float = best_power
 		text += " · %d W" % roundi(power)
 	if share < GAP_FROM:
-		_best.add_theme_color_override("font_color", UiTheme.MUTED)
+		_best.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
 		return text
 	var gap: float = elapsed - best_s * share
 	var ahead: bool = gap < 0.0

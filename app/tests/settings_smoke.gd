@@ -485,12 +485,14 @@ func _kept_worlds(courses: CourseSettings, worlds: VBoxContainer) -> void:
 	_check(bins.size() == 2, "a bin for each: %d" % bins.size())
 	for bin: Node in bins:
 		var button: Button = bin
-		var box: StyleBoxFlat = button.get_theme_stylebox("normal") as StyleBoxFlat
 		_check(
 			button.tooltip_text == "Delete world" and button.icon == UiIcons.texture("bin"),
 			"a bin saying what it deletes: %s" % button.tooltip_text
 		)
-		_check(box != null and Color(box.bg_color, 1.0).is_equal_approx(UiTheme.DANGER), "in red")
+		# The colour of destruction, as the day's palette lays it out: a white box with a red
+		# frame and red words, not the solid red plate of the dark era (24.12, `TSVETA.md`:
+		# «Опасная: белая с красной рамкой и красными словами»).
+		_check(PaletteChecks.marks_destruction(button), "in red")
 
 
 ## Map detail (ADR 0033): off until this computer turns it on, which lists the regions

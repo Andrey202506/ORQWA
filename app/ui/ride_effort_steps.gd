@@ -31,7 +31,7 @@ func _init() -> void:
 	_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_caption.add_theme_font_override("font", UiTheme.font_regular())
 	_caption.add_theme_font_size_override("font_size", UiTheme.HINT)
-	_caption.add_theme_color_override("font_color", UiTheme.MUTED)
+	_caption.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
 	add_child(_caption)
 	_easier.text = "-"
 	_easier.tooltip_text = tr("Easier: the trainer pushes less (E)")
@@ -39,7 +39,7 @@ func _init() -> void:
 	add_child(_easier)
 	_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_level.custom_minimum_size.x = 46
-	_level.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
+	_level.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
 	add_child(_level)
 	_harder.text = "+"
 	_harder.tooltip_text = tr("Harder: the trainer pushes more (H)")
@@ -48,11 +48,12 @@ func _init() -> void:
 	for button: Button in [_easier, _harder]:
 		button.focus_mode = Control.FOCUS_NONE
 		button.custom_minimum_size = Vector2(34, 34)
-		button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color(0, 0, 0, 0.45)))
-		button.add_theme_stylebox_override("hover", UiTheme.icon_button(Color(1, 1, 1, 0.16)))
-		button.add_theme_stylebox_override(
-			"pressed", UiTheme.icon_button(Color(UiTheme.ACCENT, 0.85))
-		)
+		# The steps' signs read as white marks on the panel's dark ground: no colored plate of
+		# their own (24.12, `TSVETA.md`: the ride's words and marks are white).
+		for state: String in ["normal", "hover", "pressed"]:
+			button.add_theme_stylebox_override(state, UiTheme.icon_button(Color(0, 0, 0, 0)))
+		for state: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+			button.add_theme_color_override(state, UiTheme.RIDE_TEXT)
 	# The two steps of the effort read as signs, not as menu words: bold, a size up, in a square
 	# the market's round steps have (R346).
 	for step: Button in [_easier, _harder]:

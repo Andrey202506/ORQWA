@@ -1,35 +1,70 @@
 class_name UiTheme
 extends RefCounted
-## The app's one visual style (А): the dark of #14181F behind everything, cards of #1F252E, white
-## words, #A9B3C1 for what is said aside, #FF6B1A for the one action of a screen and for the
-## chosen thing, #E5484D for what destroys. Inter carries every word: Regular for the words,
-## SemiBold for the names. No window writes a size, a colour or a distance of its own: these are
-## the numbers, and the windows read them here.
+## The app's one visual style (А, and the colors of 24.12, `TSVETA.md`): TWO surfaces, so that
+## white never stands on white.
+##
+## The windows, the pages and the dialogs are LIGHT: the field of #F4F4F4, cards and fields of
+## #FFFFFF, words of #171723, what is said aside of #5A5C68, the rules of #C8C9D0, the frame of a
+## field of #535461, the band of tabs of #2C2C33 with white words and the chosen tab of #535461
+## underlined by three pixels of the orange.
+##
+## What rides over the ride is DARK and translucent: blocks of #373D4C at 0.72, the bottom panel
+## at 0.90, a dark plate inside a block of #2C2C33, white figures and words, #C8C9D0 for the units
+## and the labels. The names of that set carry the prefix `RIDE_`.
+##
+## One accent for the one main action of a screen: #FA6618 with white SemiBold words. #0196D1
+## marks what is chosen and carries the panel's cells. #E72815 is what destroys, #00A848 is what
+## worked. Inter carries every word: Regular for the words, SemiBold for the names. No window
+## writes a size, a colour or a distance of its own: these are the numbers, and the windows read
+## them here. The layout, the fonts and the distances of (А) stand untouched; the palette of (А)
+## and its пп. 1 и 4 are cancelled by the day's wish (Andrey, 24.12 16:10).
 
-## The dark every window stands on: #14181F.
-const BACKGROUND: Color = Color("14181f")
-## A card, a field, a panel of a block: #1F252E.
-const CARD: Color = Color("1f252e")
-## The edge of a card, a field, a rule between rows.
-const EDGE: Color = Color("3b4452")
-## The one action of a screen and the chosen thing: #FF6B1A.
-const ACCENT: Color = Color("ff6b1a")
-## Words.
-const TEXT: Color = Color("ffffff")
-## A word said aside, a hint under a name.
-const MUTED: Color = Color("a9b3c1")
-## The dark of a ride's block over the road: the window's own dark, kept translucent.
-const PANEL: Color = Color("14181f", 0.72)
+## The field every window, page and dialog stands on: #F4F4F4.
+const BACKGROUND: Color = Color("f4f4f4")
+## A card, a field, a drop-down, a list of the windows: #FFFFFF.
+const CARD: Color = Color("ffffff")
+## The edge of a card, a field, a rule between rows: #C8C9D0.
+const EDGE: Color = Color("c8c9d0")
+## The frame of a field and of a switch, the chosen tab: #535461.
+const FIELD_EDGE: Color = Color("535461")
+## The band of a section's name: #E0E0E4.
+const SECTION_BAR: Color = Color("e0e0e4")
+## The band of tabs, words on it white: #2C2C33.
+const TAB_BAR: Color = Color("2c2c33")
+## The tab the rider stands on: #535461, underlined by the accent.
+const TAB_ACTIVE: Color = Color("535461")
+## The calm blue-grey field of the main screen, the top band darker: #2A5069.
+const MAIN_BG: Color = Color("2a5069")
+## The top band of the main screen: the field of MAIN_BG, deeper.
+const MAIN_TOP: Color = Color("22455a")
+## The one action of a screen and the chosen thing: #FA6618.
+const ACCENT: Color = Color("fa6618")
+## Words of the windows.
+const TEXT: Color = Color("171723")
+## A word said aside, a hint under a name: #5A5C68.
+const MUTED: Color = Color("5a5c68")
+## The dark of a ride's block over the road: #373D4C, translucent.
+const RIDE_PANEL: Color = Color("373d4c", 0.72)
+## The ride's bottom panel, where the ride's numbers shine under it: 0.90.
+const RIDE_PANEL_DENSE: Color = Color("373d4c", 0.90)
+## A dark plate for a label inside a ride's block: #2C2C33.
+const RIDE_STRIP: Color = Color("2c2c33")
+## Figures and words over the ride: white.
+const RIDE_TEXT: Color = Color("ffffff")
+## The units and the labels over the ride: #C8C9D0.
+const RIDE_MUTED: Color = Color("c8c9d0")
+## The panel of a block over the road: the ride's dark, kept translucent. The windows take CARD.
+const PANEL: Color = RIDE_PANEL
 ## A surface a control rests on: the card of the window.
 const SURFACE: Color = CARD
-## Actions that delete something, and devices not found or failed (R76): #E5484D.
-const DANGER: Color = Color("e5484d")
+## Actions that delete something, and devices not found or failed (R76): #E72815.
+const DANGER: Color = Color("e72815")
 ## Something on its way, e.g. a device connecting (R76).
 const WARNING: Color = Color("fabf4d")
-## Something that worked, e.g. a device connected (R76).
-const SUCCESS: Color = Color("5dd18f")
-## Words on the orange of a main action: the window's own dark, so it reads quietly.
-const ON_ACCENT: Color = BACKGROUND
+## Something that worked, e.g. a device connected, a ride saved (R76): #00A848.
+const SUCCESS: Color = Color("00a848")
+## Words on the orange of a main action and on the blue of a chosen one: white, SemiBold.
+const ON_ACCENT: Color = Color("ffffff")
 ## The corner of a panel: the card's 12 (А, п. 5).
 const RADIUS: int = 12
 ## Corners: a card 12, a button 8 (А, п. 5).
@@ -60,35 +95,37 @@ const SEMIBOLD: String = "res://fonts/Inter-SemiBold.ttf"
 ## counts, so the panel of the ride does not breathe with every watt.
 const FIGURES_TAG: String = "tnum"
 # i18n-begin: zone and climb names are shown translated.
-## Power zones 1–7 (Coggan): name and colour, as commonly used by training platforms.
+## Power zones 1–7 (Coggan): name and colour, taken from the day's palette (24.12, `TSVETA.md`):
+## the fills are these colours; words go on them only in white SemiBold, and yellow and grey are
+## never written as words on the light field.
 const POWER_ZONES: Array[Array] = [
-	["Recovery", Color(0.6, 0.62, 0.66)],
-	["Endurance", Color(0.25, 0.6, 0.95)],
-	["Tempo", Color(0.3, 0.8, 0.45)],
-	["Threshold", Color(0.98, 0.8, 0.2)],
-	["VO2max", Color(0.98, 0.55, 0.2)],
-	["Anaerobic", Color(0.95, 0.3, 0.3)],
+	["Recovery", Color("9a9ca5")],
+	["Endurance", Color("0095d1")],
+	["Tempo", Color("00bc4f")],
+	["Threshold", Color("ffd333")],
+	["VO2max", Color("fc5b16")],
+	["Anaerobic", Color("e72815")],
 	["Neuromuscular", Color(0.7, 0.4, 0.95)],
 ]
 ## Heart-rate zones 1–5: name and colour.
 const HEART_RATE_ZONES: Array[Array] = [
-	["Very light", Color(0.6, 0.62, 0.66)],
-	["Light", Color(0.25, 0.6, 0.95)],
-	["Moderate", Color(0.3, 0.8, 0.45)],
-	["Hard", Color(0.98, 0.55, 0.2)],
-	["Maximum", Color(0.95, 0.3, 0.3)],
+	["Very light", Color("9a9ca5")],
+	["Light", Color("0095d1")],
+	["Moderate", Color("00bc4f")],
+	["Hard", Color("ffd333")],
+	["Maximum", Color("fc5b16")],
 ]
 ## Climb categories as labelled by ORQWA, easiest first.
 const CLIMB_COLORS: Dictionary[String, Color] = {
-	"Climb": Color(0.6, 0.62, 0.66),
-	"Cat 4": Color(0.3, 0.8, 0.45),
-	"Cat 3": Color(0.98, 0.8, 0.2),
-	"Cat 2": Color(0.98, 0.55, 0.2),
-	"Cat 1": Color(0.95, 0.3, 0.3),
+	"Climb": Color("9a9ca5"),
+	"Cat 4": Color("00bc4f"),
+	"Cat 3": Color("ffd333"),
+	"Cat 2": Color("fc5b16"),
+	"Cat 1": Color("e72815"),
 	"HC": Color(0.7, 0.4, 0.95),
 }
 ## Ghost riders and pacers (R20) on the road, the map and the profile.
-const GHOST_COLOR: Color = Color(0.98, 0.55, 0.2)
+const GHOST_COLOR: Color = Color("fc5b16")
 ## The rider's own segments (R304) on the profile, the maps and in the ride's panel: a light tint
 ## of the accent, of the palette but apart from the climb categories and the ghost. On the maps
 ## it sits over the accent-blue route, so it is drawn wider there, on a dark outline.
@@ -102,7 +139,7 @@ const CADENCE_COLOR: Color = Color(0.36, 0.82, 0.56)
 ## the spinner of a wait, the ring of the focus, the edges of panels, the marks of a drag. А, п. 4
 ## leaves zones, charts and climb categories outside the palette; and п. 4 of the day's task gives
 ## the orange to the one action of a screen and to the chosen thing only.
-const INFO: Color = Color("099cf5")
+const INFO: Color = Color("0196d1")
 ## The app's face carrying those figures, made once and kept: a dynamic font caches its own
 ## glyphs, and the ride asks for its numbers on every frame (А, п. 3).
 static var _figures: Font = null
@@ -125,9 +162,9 @@ static func build() -> Theme:
 		theme.set_color("font_disabled_color", type, Color(TEXT, 0.35))
 	for type: String in ["Button", "OptionButton"]:
 		theme.set_stylebox("normal", type, _button_box(SURFACE))
-		theme.set_stylebox("hover", type, _button_box(Color(1, 1, 1, 0.13)))
+		theme.set_stylebox("hover", type, _button_box(Color(TEXT, 0.07)))
 		theme.set_stylebox("pressed", type, _button_box(Color(INFO, 0.85)))
-		theme.set_stylebox("disabled", type, _button_box(Color(1, 1, 1, 0.04)))
+		theme.set_stylebox("disabled", type, _button_box(Color(TEXT, 0.04)))
 	# The focus a keyboard or the remote moves (#228); a click shows none (the project's
 	# gui/common/show_focus_state_on_pointer_event).
 	for type: String in ["Button", "OptionButton", "CheckBox", "CheckButton"]:
@@ -145,7 +182,7 @@ static func build() -> Theme:
 
 	var field: StyleBoxFlat = _box(SURFACE, 10, 12, 8)
 	theme.set_stylebox("normal", "LineEdit", field)
-	theme.set_stylebox("focus", "LineEdit", _box(Color(1, 1, 1, 0.12), 10, 12, 8))
+	theme.set_stylebox("focus", "LineEdit", _box(Color(INFO, 0.12), 10, 12, 8))
 	theme.set_color("font_color", "LineEdit", TEXT)
 	# Long texts to read, such as the licences, and lists to pick from beside them.
 	theme.set_stylebox("normal", "TextEdit", field)
@@ -159,17 +196,17 @@ static func build() -> Theme:
 	for state: String in [
 		"selected", "selected_focus", "hovered_selected", "hovered_selected_focus"
 	]:
-		theme.set_stylebox(state, "ItemList", _box(Color(ACCENT, 0.18), 8, 8, 4))
+		theme.set_stylebox(state, "ItemList", _box(Color(INFO, 0.18), 8, 8, 4))
 	theme.set_color("font_color", "ItemList", MUTED)
 	theme.set_color("font_hovered_color", "ItemList", TEXT)
 	theme.set_color("font_selected_color", "ItemList", TEXT)
 	theme.set_constant("v_separation", "ItemList", 6)
 	theme.set_color("guide_color", "ItemList", Color(0, 0, 0, 0))
 
-	theme.set_stylebox("background", "ProgressBar", _box(Color(1, 1, 1, 0.1), 6, 0, 4))
+	theme.set_stylebox("background", "ProgressBar", _box(Color(TEXT, 0.1), 6, 0, 4))
 	theme.set_stylebox("fill", "ProgressBar", _box(INFO, 6, 0, 4))
 
-	theme.set_stylebox("slider", "HSlider", _box(Color(1, 1, 1, 0.14), 4, 0, 3))
+	theme.set_stylebox("slider", "HSlider", _box(Color(TEXT, 0.14), 4, 0, 3))
 	theme.set_stylebox("grabber_area", "HSlider", _box(INFO, 4, 0, 3))
 	theme.set_stylebox("grabber_area_highlight", "HSlider", _box(INFO, 4, 0, 3))
 
@@ -191,34 +228,38 @@ static func build() -> Theme:
 	theme.set_stylebox("embedded_unfocused_border", "Window", frame)
 	theme.set_color("title_color", "Window", TEXT)
 
-	# Tabs: plain captions, the current one underlined in the accent colour.
+	# The sheets' tabs: a dark band of #2C2C33 with white words, and the tab the rider stands on
+	# a plate of #535461 underlined by three pixels of the orange (24.12, `TSVETA.md`).
 	var tab: StyleBoxFlat = _box(Color(0, 0, 0, 0), 0, 14, 8)
-	var current_tab: StyleBoxFlat = tab.duplicate()
+	var current_tab: StyleBoxFlat = _box(TAB_ACTIVE, 0, 14, 8)
 	current_tab.border_color = ACCENT
-	current_tab.border_width_bottom = 2
+	current_tab.border_width_bottom = 3
 	theme.set_stylebox("tab_selected", "TabContainer", current_tab)
 	theme.set_stylebox("tab_unselected", "TabContainer", tab)
 	theme.set_stylebox("tab_hovered", "TabContainer", tab)
-	# The main navigation beside the logo: the current tab a soft accent pill.
-	theme.set_stylebox("tab_selected", "TabBar", _box(Color(ACCENT, 0.18), 10, 14, 6))
+	theme.set_color("font_selected_color", "TabContainer", RIDE_TEXT)
+	theme.set_color("font_unselected_color", "TabContainer", Color(RIDE_TEXT, 0.72))
+	theme.set_color("font_hovered_color", "TabContainer", RIDE_TEXT)
+	# The main screen's page row: words, and the chosen page a white plate with dark words, on
+	# the screen's own calm band (`MAIN_TOP`, painted by the start page).
+	theme.set_stylebox("tab_selected", "TabBar", _box(CARD, 10, 14, 6))
 	theme.set_stylebox("tab_unselected", "TabBar", _box(Color(0, 0, 0, 0), 10, 14, 6))
-	theme.set_stylebox("tab_hovered", "TabBar", _box(SURFACE, 10, 14, 6))
+	theme.set_stylebox("tab_hovered", "TabBar", _box(Color(RIDE_TEXT, 0.14), 10, 14, 6))
 	theme.set_constant("h_separation", "TabBar", 4)
-	for tabs: String in ["TabContainer", "TabBar"]:
-		theme.set_color("font_selected_color", tabs, TEXT)
-		theme.set_color("font_unselected_color", tabs, MUTED)
-		theme.set_color("font_hovered_color", tabs, TEXT)
-	theme.set_stylebox("tabbar_background", "TabContainer", StyleBoxEmpty.new())
+	theme.set_color("font_selected_color", "TabBar", TEXT)
+	theme.set_color("font_unselected_color", "TabBar", RIDE_MUTED)
+	theme.set_color("font_hovered_color", "TabBar", RIDE_TEXT)
+	theme.set_stylebox("tabbar_background", "TabContainer", _box(TAB_BAR, 0, 0, 0))
 	var tab_panel: StyleBoxFlat = _box(Color(0, 0, 0, 0), 0, 0, 16)
-	tab_panel.border_color = Color(1, 1, 1, 0.08)
+	tab_panel.border_color = EDGE
 	tab_panel.border_width_top = 1
 	theme.set_stylebox("panel", "TabContainer", tab_panel)
 
 	# Scroll bars: a slim light thumb, no track.
 	for bar: String in ["VScrollBar", "HScrollBar"]:
 		theme.set_stylebox("scroll", bar, _box(Color(0, 0, 0, 0), 3, 3, 3))
-		theme.set_stylebox("grabber", bar, _box(Color(1, 1, 1, 0.18), 3, 3, 3))
-		theme.set_stylebox("grabber_highlight", bar, _box(Color(1, 1, 1, 0.3), 3, 3, 3))
+		theme.set_stylebox("grabber", bar, _box(Color(TEXT, 0.22), 3, 3, 3))
+		theme.set_stylebox("grabber_highlight", bar, _box(Color(TEXT, 0.4), 3, 3, 3))
 		theme.set_stylebox("grabber_pressed", bar, _box(Color(INFO, 0.6), 3, 3, 3))
 
 	var popup: StyleBoxFlat = _box(Color(BACKGROUND, 0.98), RADIUS_BUTTON, NEAR, NEAR)
@@ -257,27 +298,62 @@ static func accent_button() -> StyleBoxFlat:
 	return _box(ACCENT, 12, 18, 10)
 
 
-## Marks `button` as deleting something: tinted red with light red text and icon, solid red
-## when pressed. Disabled, it looks like any other disabled button. The boxes keep the
-## theme's margins so the button stays the size of its neighbours.
+## Marks `button` as destroying something: a white box with a red frame and red words (24.12,
+## `TSVETA.md`: «Опасная: белая с красной рамкой и красными словами»).
 static func danger_button(button: Button) -> void:
-	_tint_button(button, DANGER)
+	_outlined_button(button, DANGER, DANGER)
 
 
-## Marks a positive ride action in the same style as the destructive buttons.
+## The ordinary way of the light windows: a white box, one pixel of #535461, dark words. The
+## day's palette leaves no green button - the green of SUCCESS tells of a status (a device
+## connected, a ride saved), not of a way to press (`TSVETA.md`, п. «Кнопки»).
 static func success_button(button: Button) -> void:
-	_tint_button(button, SUCCESS)
+	normal_button(button)
 
 
-## The rider's main way in a column of ways, in the app's accent colour: the ride's menu opens
-## and closes with it (22.12, раздел Г: «Продолжить (оранжевая)», и п. 10: the corner's word).
+## The rider's main way: solid orange with white words (22.12, раздел Г: «Продолжить (оранжевая)»,
+## 24.12, `TSVETA.md`: «Главная: сплошная оранжевая, белые слова»).
 static func primary_button(button: Button) -> void:
-	_tint_button(button, ACCENT)
+	_solid_button(button, ACCENT)
 
 
-## Uses the accent for actions that move between ride settings and the ride.
+## The ways that move between the ride's settings and the ride, and the ride's panel of cells:
+## solid #0196D1 with white words (24.12, `TSVETA.md`: «Настройки» и «Устройства» синие с белыми
+## словами», «кнопки нижней панели» INFO).
 static func navigation_button(button: Button) -> void:
-	_tint_button(button, INFO)
+	info_button(button)
+
+
+## A solid block of the chosen blue with white words.
+static func info_button(button: Button) -> void:
+	_solid_button(button, INFO)
+
+
+## The ordinary way of the light windows: a white box, a one-pixel frame, dark words.
+static func normal_button(button: Button) -> void:
+	_outlined_button(button, FIELD_EDGE, TEXT)
+
+
+## A cell of the ride's panel of actions: solid #0196D1 rounded by eight, the white mark in its
+## middle, the word under it white, and a white frame two pixels wide when the remote or the
+## keyboard stands on it (24.12, `TSVETA.md`: «Каждая ячейка синяя #0196D1 со скруглением 8,
+## белый значок по центру, подпись под ней белая. Фокус: белая рамка 2 px»).
+static func cell_button(button: Button) -> void:
+	var box: StyleBoxFlat = _box(INFO, RADIUS_BUTTON, 6, 4)
+	var hover: StyleBoxFlat = _box(INFO.lightened(0.12), RADIUS_BUTTON, 6, 4)
+	var pressed: StyleBoxFlat = _box(INFO.darkened(0.12), RADIUS_BUTTON, 6, 4)
+	button.add_theme_stylebox_override("normal", box)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("hover_pressed", hover)
+	for state: String in [
+		"icon_normal_color", "icon_focus_color", "icon_hover_color", "icon_pressed_color"
+	]:
+		button.add_theme_color_override(state, ON_ACCENT)
+	var ring: StyleBoxFlat = focus_ring()
+	ring.set_border_width_all(2)
+	ring.border_color = RIDE_TEXT
+	button.add_theme_stylebox_override("focus", ring)
 
 
 ## Separates groups of actions without competing with the buttons.
@@ -290,22 +366,55 @@ static func vertical_divider() -> VSeparator:
 	return divider
 
 
-static func _tint_button(button: Button, color: Color) -> void:
+## A white box with a coloured frame and coloured words: the ordinary way of a light window, and
+## the destructive one with the colour of DANGER (24.12, `TSVETA.md`: the translucent coloured
+## fills of the dark era are gone).
+static func _outlined_button(button: Button, edge: Color, words: Color) -> void:
+	var box: StyleBoxFlat = _button_box(CARD)
+	box.set_border_width_all(1)
+	box.border_color = edge
+	var hover: StyleBoxFlat = box.duplicate()
+	hover.bg_color = Color(edge, 0.10)
+	var pressed: StyleBoxFlat = box.duplicate()
+	pressed.bg_color = Color(edge, 0.22)
+	button.add_theme_stylebox_override("normal", box)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
 	var ring: StyleBoxFlat = focus_ring()
-	ring.border_color = color
+	ring.border_color = edge
 	button.add_theme_stylebox_override("focus", ring)
-	button.add_theme_stylebox_override("normal", _button_box(Color(color, 0.2)))
-	button.add_theme_stylebox_override("hover", _button_box(Color(color, 0.34)))
-	button.add_theme_stylebox_override("pressed", _button_box(Color(color, 0.85)))
-	var light: Color = color.lightened(0.45)
-	# Dialogs focus their OK button, which then draws in the focus colours.
-	for state: String in ["font_color", "font_focus_color", "font_hover_color"]:
-		button.add_theme_color_override(state, light)
-	# Icons are drawn near-white and tinted by these.
-	for state: String in ["icon_normal_color", "icon_focus_color", "icon_hover_color"]:
-		button.add_theme_color_override(state, light)
-	button.add_theme_color_override("font_pressed_color", Color(PANEL, 1.0))
-	button.add_theme_color_override("icon_pressed_color", Color(PANEL, 1.0))
+	# Dialogs focus their main button, which then draws in the focus colours.
+	for state: String in [
+		"font_color", "font_focus_color", "font_hover_color", "font_pressed_color"
+	]:
+		button.add_theme_color_override(state, words)
+	for state: String in [
+		"icon_normal_color", "icon_focus_color", "icon_hover_color", "icon_pressed_color"
+	]:
+		button.add_theme_color_override(state, words)
+
+
+## A solid block of `color` with white words: the screen's main action and the chosen blue.
+static func _solid_button(button: Button, color: Color) -> void:
+	button.add_theme_stylebox_override("normal", _button_box(color))
+	button.add_theme_stylebox_override("hover", _button_box(color.lightened(0.12)))
+	button.add_theme_stylebox_override("pressed", _button_box(color.darkened(0.12)))
+	var ring: StyleBoxFlat = focus_ring()
+	# The focus on a solid block is a white line, not a line of the block's own colour.
+	ring.border_color = RIDE_TEXT
+	button.add_theme_stylebox_override("focus", ring)
+	for state: String in [
+		"font_color",
+		"font_focus_color",
+		"font_hover_color",
+		"font_pressed_color",
+		"font_hover_pressed_color"
+	]:
+		button.add_theme_color_override(state, ON_ACCENT)
+	for state: String in [
+		"icon_normal_color", "icon_focus_color", "icon_hover_color", "icon_pressed_color"
+	]:
+		button.add_theme_color_override(state, ON_ACCENT)
 
 
 ## A button background for use over the 3D scene, as dark as the HUD panels.
@@ -342,12 +451,20 @@ static func icon_button(color: Color) -> StyleBoxFlat:
 	return _box(color, 10, 9, 9)
 
 
-## Makes `button` one of the ride's icon buttons: the mark drawn at `size` pixels, a tooltip,
-## no focus of its own, and the flat states the bar's buttons have (#189, R276, 24.12 п. 10).
-static func tool_button(button: Button, icon: String, tooltip: String, size: int = 20) -> void:
-	button.icon = UiIcons.texture(icon, size)
+## Makes `button` one of the ride's icon buttons: the mark drawn at `size` pixels in the colour
+## of what rides over the road (white), a tooltip, no focus of its own, and the flat states the
+## bar's buttons have (#189, R276, 24.12 п. 10; 24.12 `TSVETA.md`, п. 2: the marks over the ride
+## are white, the marks of the windows dark).
+static func tool_button(
+	button: Button, icon: String, tooltip: String, size: int = 20, mark: Color = RIDE_TEXT
+) -> void:
+	button.icon = UiIcons.texture(icon, size, mark)
 	button.tooltip_text = tooltip
 	button.focus_mode = Control.FOCUS_NONE
+	for state: String in [
+		"icon_normal_color", "icon_focus_color", "icon_hover_color", "icon_pressed_color"
+	]:
+		button.add_theme_color_override(state, mark)
 	button.add_theme_stylebox_override("normal", icon_button(Color.TRANSPARENT))
 	button.add_theme_stylebox_override("hover", icon_button(Color(1, 1, 1, 0.13)))
 	button.add_theme_stylebox_override("pressed", icon_button(Color(INFO, 0.85)))
@@ -608,6 +725,11 @@ static func card(content: Control) -> PanelContainer:
 	box.shadow_size = 8
 	box.anti_aliasing = true
 	box_panel.add_theme_stylebox_override("panel", box)
+	# The words of a card read on the white of the card, whatever the page's field is (24.12,
+	# `TSVETA.md`: the field of the main screen is the calm blue-grey, the cards stay white with
+	# dark words).
+	box_panel.add_theme_color_override("font_color", TEXT)
+	box_panel.add_theme_color_override("font_hover_color", TEXT)
 	box_panel.add_child(content)
 	return box_panel
 

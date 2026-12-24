@@ -4080,10 +4080,6 @@ msgstr "Заезд закончится, ничего не сохранится.
 msgid "The ride has started. No more friends can be added."
 msgstr "Заезд начался. Друзей больше не добавить."
 
-#: app/ui/ride_pause_menu.gd
-msgid "The ride is paused: the clock, the video and the trainer wait."
-msgstr "Заезд на паузе: таймер, видео и тренажёр ждут."
-
 #: core/orqwa-app/src/failure.rs
 msgid "The ride is saved, but its segment times could not be saved to %s."
 msgstr "Заезд сохранён, но его времена сегментов не удалось сохранить в %s."

@@ -20,7 +20,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.07, 0.08, 0.1, 1)
+color = Color(0.165, 0.314, 0.412, 1)
+
+[node name="TopBand" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_right = 1.0
+offset_bottom = 72.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.133, 0.271, 0.353, 1)
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1

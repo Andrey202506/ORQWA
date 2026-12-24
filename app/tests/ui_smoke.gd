@@ -30,6 +30,7 @@ func _run() -> void:
 	await _overlay()
 	_overlay_size()
 	await _clouds()
+	_reading_surfaces()
 	if not _failed:
 		print("UI SMOKE TEST PASSED")
 	quit(1 if _failed else 0)
@@ -104,8 +105,11 @@ func _ride_settings() -> void:
 	_check(dialog._back.text == "Back to ride", "settings opened while riding")
 	var back_style: StyleBoxFlat = dialog._back.get_theme_stylebox("normal") as StyleBoxFlat
 	_check(
-		back_style.bg_color == Color(UiTheme.INFO, 0.2),
-		"settings back rides on the program's blue, not on the accent of the screen (А, п. 4)"
+		back_style.bg_color == UiTheme.INFO,
+		(
+			"settings back rides on the program's blue, solid as the day's palette asks"
+			+ " (А, п. 4; 24.12, `TSVETA.md`: «синие #0196D1 с белыми словами»)"
+		)
 	)
 	dialog.free()
 
@@ -689,8 +693,9 @@ func _bins(cards: Node) -> Array[Button]:
 
 ## Whether `button` is drawn in the colour of deleting things.
 func _red(button: Button) -> bool:
-	var box: StyleBoxFlat = button.get_theme_stylebox("normal") as StyleBoxFlat
-	return box != null and Color(box.bg_color, 1.0).is_equal_approx(UiTheme.DANGER)
+	# The suit's ask is the same as it was: a bin the rider sees as destruction, told by colour,
+	# not by shape. The colour of destruction is the day's palette's (24.12, `TSVETA.md`).
+	return PaletteChecks.marks_destruction(button)
 
 
 ## A course's card shows its map under the route once it has one (#192).
@@ -916,3 +921,64 @@ func _hold(keys: Array[Key]) -> void:
 			Input.parse_input_event(event)
 		for frame: int in range(5):
 			await process_frame
+
+
+## The two surfaces of the day's palette (24.12, `TSVETA.md`, п. 3): every word of a window is
+## read against the ground it stands on - the field of the window, the plate of a card, the box
+## of a button - and must keep the contrast the reading test asks: 4,5 to 1 for the words of a
+## label, 3 to 1 for a button's name (the names are SemiBold of 14 px and up, as п. А lays them),
+## and white on the orange of the screen's one action and on the chosen blue stands as the
+## exception (the day's file says so). What rides over the road is not measured: its ground is
+## the road itself.
+func _reading_surfaces() -> void:
+	var main: Control = (load(MAIN_SCENE) as PackedScene).instantiate()
+	root.add_child(main)
+	await process_frame
+	var start: StartPage = main.get_node("StartPage")
+	var pages: Array = []
+	pages.append(["the main screen", start, (start.get_node("Background") as ColorRect).color])
+	var sheets: SettingsWindow = start.get("_settings")
+	for sheet: int in [
+		SettingsWindow.Sheet.PROGRAM,
+		SettingsWindow.Sheet.RIDER,
+		SettingsWindow.Sheet.CONNECTION,
+		SettingsWindow.Sheet.WORKOUTS,
+	]:
+		sheets.open(sheet)
+		await process_frame
+		await process_frame
+		pages.append(["sheet %d" % sheet, sheets, UiTheme.BACKGROUND])
+	sheets.release()
+	sheets.hide()
+	var menu: RidePauseMenu = RidePauseMenu.new()
+	main.add_child(menu)
+	menu.open()
+	await process_frame
+	await process_frame
+	pages.append(["the ride's menu", menu, UiTheme.BACKGROUND])
+	for entry: Array in pages:
+		var where: String = entry[0]
+		var node: Control = entry[1]
+		var field: Color = entry[2]
+		var asked: int = 0
+		for word: Node in PaletteChecks.words_of(node):
+			var ink: Color = PaletteChecks.ink_of(word)
+			if ink.a < 0.05:
+				continue
+			var ground: Color = PaletteChecks.ground_of(word, field)
+			if PaletteChecks.on_brand(ink, ground):
+				continue
+			var ratio: float = PaletteChecks.contrast(ink, ground)
+			var need: float = (
+				PaletteChecks.NAME_NEED if word is Button else PaletteChecks.LABEL_NEED
+			)
+			_check(
+				ratio >= need,
+				(
+					"%s: the word of %s reads %s on %s: %.2f to 1, need %.1f"
+					% [where, word.name, ink.to_html(true), ground.to_html(true), ratio, need]
+				)
+			)
+			asked += 1
+		_check(asked >= 6, "%s has words enough to read: %d" % [where, asked])
+	main.free()

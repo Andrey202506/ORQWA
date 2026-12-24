@@ -127,22 +127,23 @@ func _run() -> void:
 			% [app_exit.get_global_rect(), quit_way.get_global_rect()]
 		)
 	)
-	# The ride goes dark under the menu, and the pause line is a row of its own: nothing of it
-	# lies over a button (24.12, запись Claude 13:42: «строка «Заезд на паузе…» поверх кнопки»).
+	# The ride goes dark under the menu, and the card of ways carries no extra line: the title of
+	# the dialog says the ride is paused, and the line under it is taken out (24.12, запись
+	# Claude 16:20 по TSVETA: «Строку «Заезд на паузе: таймер…» убрать»). Nothing lies over a
+	# button, as the screenshot of 24.12 showed.
 	var dim: ColorRect = dock.get("_dim")
 	_check(dim.visible, "the ride is darkened under its menu")
-	var pause_line: Label = menu.get("_pause_line")
-	var line_rect: Rect2 = pause_line.get_global_rect()
 	_check(
-		not line_rect.intersects(resume.get_global_rect()),
-		(
-			"the pause line stands over the ways, not on them: %s, %s"
-			% [line_rect, resume.get_global_rect()]
-		)
+		menu.get_title() == tr("Ride paused"),
+		"the title carries the pause's word: %s" % menu.get_title()
 	)
+	_check(menu.get("_pause_line") == null, "and the extra line under the title is gone")
 	_check(
-		not line_rect.intersects(quit_way.get_global_rect()),
-		"and not on the last way either: %s, %s" % [line_rect, quit_way.get_global_rect()]
+		not menu.get_label().visible and menu.dialog_text == "",
+		(
+			'the dialog\'s own label carries no word that could lie over the ways: "%s"'
+			% menu.dialog_text
+		)
 	)
 	# The effort's two steps. This ride goes on a plan that asks the power straight (ERG), where
 	# the grade on the trainer has no part to play: the corner moves the plan's power and says

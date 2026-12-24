@@ -317,7 +317,13 @@ func _finish_and_abort_from_settings(
 	var abort_ring: StyleBoxFlat = settings._abort.get_theme_stylebox("focus") as StyleBoxFlat
 	_check(abort_ring.border_color == UiTheme.DANGER, "Abort uses a matching red focus ring")
 	var finish_ring: StyleBoxFlat = settings._finish.get_theme_stylebox("focus") as StyleBoxFlat
-	_check(finish_ring.border_color == UiTheme.SUCCESS, "Finish uses a matching green focus ring")
+	_check(
+		finish_ring.border_color == UiTheme.FIELD_EDGE,
+		(
+			"Finish is the ordinary white way of the light windows, ringed as its frame"
+			+ " (24.12, `TSVETA.md`: no green buttons; the green tells of a status)"
+		)
+	)
 	settings._finish.pressed.emit()
 	await process_frame
 	await process_frame
@@ -423,13 +429,12 @@ func _continuation(
 		"the question uses plain language with Yes and No"
 	)
 	var yes_style: StyleBoxFlat = question._save_point.get_theme_stylebox("normal")
-	var no_style: StyleBoxFlat = question._not_now.get_theme_stylebox("normal")
 	_check(
 		(
 			Color(yes_style.bg_color, 1.0).is_equal_approx(UiTheme.ACCENT)
-			and Color(no_style.bg_color, 1.0).is_equal_approx(UiTheme.DANGER)
+			and PaletteChecks.marks_destruction(question._not_now)
 		),
-		"Yes is blue and No is red"
+		"Yes rides on the accent of the screen, No is a white box with a red frame and red words"
 	)
 	_check(not start.visible and not summary.visible, "question comes before summary and home")
 	_check(orqwa.is_paused(), "question pauses the ride")

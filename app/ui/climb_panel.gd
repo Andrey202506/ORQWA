@@ -37,7 +37,7 @@ func show_climb(climb: Variant) -> void:
 	var grade: float = info["grade"]
 	var ascent_m: float = info["remaining_ascent_m"]
 	_title.text = (tr("%s  ·  climb %d of %d") % [tr(category).to_upper(), index + 1, count])
-	var color: Color = UiTheme.CLIMB_COLORS.get(category, UiTheme.MUTED)
+	var color: Color = UiTheme.CLIMB_COLORS.get(category, UiTheme.RIDE_MUTED)
 	_title.add_theme_color_override("font_color", color)
 	var ascent: String = (
 		tr("%sft ascent") % roundi(ascent_m / METERS_PER_FOOT)

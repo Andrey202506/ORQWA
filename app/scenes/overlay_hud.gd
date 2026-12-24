@@ -92,7 +92,7 @@ func tell(line: String) -> void:
 		return
 	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_title.uppercase = false
-	_title.add_theme_color_override("font_color", UiTheme.TEXT)
+	_title.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
 	_title.text = line
 	_title.tooltip_text = line
 	_told_left = MomentCard.SHOW_SECONDS
@@ -105,7 +105,7 @@ func _process(delta: float) -> void:
 	if _told_left <= 0.0:
 		_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 		_title.uppercase = true
-		_title.add_theme_color_override("font_color", UiTheme.MUTED)
+		_title.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
 		_title.text = "ORQWA"
 		_title.tooltip_text = ""
 
@@ -184,7 +184,7 @@ func _on_grip_input(event: InputEvent) -> void:
 func _draw_grip() -> void:
 	# On its own backing: over a video, bare lines would vanish.
 	_grip.draw_rect(Rect2(Vector2.ZERO, _grip.size), Color(UiTheme.PANEL, 1.0))
-	var color: Color = UiTheme.MUTED
+	var color: Color = UiTheme.RIDE_MUTED
 	for i: int in range(3):
 		var inset: float = 3.0 + i * 4.0
 		_grip.draw_line(Vector2(inset, GRIP_SIZE), Vector2(GRIP_SIZE, inset), color, 1.0, true)

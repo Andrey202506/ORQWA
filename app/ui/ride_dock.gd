@@ -231,7 +231,7 @@ func _init() -> void:
 	_effort_word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_effort_word.add_theme_font_override("font", UiTheme.font_regular())
 	_effort_word.add_theme_font_size_override("font_size", UiTheme.HINT)
-	_effort_word.add_theme_color_override("font_color", UiTheme.MUTED)
+	_effort_word.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
 	_steps.mouse_filter = Control.MOUSE_FILTER_STOP
 	_steps.hide_caption()
 	_effort_cell.add_theme_constant_override("separation", 2)
@@ -436,7 +436,7 @@ func show_microphone(shown: bool, on: bool) -> void:
 	_microphone.icon = (
 		UiIcons.texture("microphone", ICON)
 		if on
-		else UiIcons.texture("microphone_off", ICON, UiTheme.DANGER)
+		else UiIcons.texture("microphone_off", ICON, UiTheme.RIDE_TEXT)
 	)
 	_microphone.tooltip_text = (
 		tr("Turn your microphone off") if on else tr("Turn your microphone on")
@@ -511,6 +511,8 @@ func _cell(
 	button: Button, icon: String, word_text: String, tip: String, action: Callable
 ) -> VBoxContainer:
 	UiTheme.tool_button(button, icon, tip, ICON)
+	# The cells of the ride's panel stand as blue blocks with white marks (24.12, TSVETA.md).
+	UiTheme.cell_button(button)
 	button.focus_mode = Control.FOCUS_NONE
 	button.custom_minimum_size = Vector2(64, 48)
 	# The mark stands in the middle of its cell, over its word (24.12, запись Claude 15:15, п. 6).
@@ -524,7 +526,7 @@ func _cell(
 	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	word.add_theme_font_override("font", UiTheme.font_regular())
 	word.add_theme_font_size_override("font_size", UiTheme.HINT)
-	word.add_theme_color_override("font_color", UiTheme.MUTED)
+	word.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
 	var cell: VBoxContainer = VBoxContainer.new()
 	cell.add_theme_constant_override("separation", 2)
 	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE

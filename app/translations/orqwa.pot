@@ -4380,10 +4380,6 @@ msgid "The ride has started. No more friends can be added."
 msgstr ""
 
 #: app/ui/ride_pause_menu.gd
-msgid "The ride is paused: the clock, the video and the trainer wait."
-msgstr ""
-
-#: app/ui/ride_pause_menu.gd
 msgid "The ride is recorded, and its summary opens"
 msgstr ""
 

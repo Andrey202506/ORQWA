@@ -44,10 +44,6 @@ var _connection: Button = Button.new()
 ## The first button of the column, and the way the dialog's keys take: Esc, Enter, Space and a
 ## click all go back to the ride, as раздел Г asks («повторный Esc = Продолжить»).
 var _resume: Button = Button.new()
-## The pause's own line, a row above the column of ways. The dialog's built-in label stands on
-## the window and is left empty: two rows of a window's floor would lie over the ways, as the
-## screenshot of 24.12 showed («строка «Заезд на паузе…» напечатана поверх кнопки»).
-var _pause_line: Label = Label.new()
 ## The dialog's cancel, kept out of sight: the engine answers Esc through it, and the column's
 ## «Resume» is the word the rider reads (R346, п. Н: one name for one action).
 var _footer_back: Button = Button.new()
@@ -62,7 +58,10 @@ var _settings_asked: bool = false
 func _ready() -> void:
 	theme = UiTheme.build()
 	title = tr("Ride paused")
-	# The engine's label keeps no row: the pause line is the menu's own, in the same column.
+	# The title of the dialog says «Ride paused» in full, and the extra line under it is taken
+	# out (24.12, `TSVETA.md`: «Строку «Заезд на паузе: таймер…» убрать: заголовок уже говорит
+	# «Заезд на паузе»»). The engine's label keeps no row on the window's floor, so nothing can
+	# lie over the ways, as the screenshot of 24.12 showed.
 	dialog_text = ""
 	get_label().hide()
 	get_ok_button().hide()
@@ -70,7 +69,7 @@ func _ready() -> void:
 	_footer_back.hide()
 	canceled.connect(_resumed)
 	confirmed.connect(_resumed)
-	min_size = Vector2i(420, 340)
+	min_size = Vector2i(420, 300)
 	_build_actions()
 	_confirm_quit.theme = theme
 	_confirm_quit.title = tr("Quit without saving?")
@@ -84,9 +83,6 @@ func _ready() -> void:
 ## The ways of the ride, in the asked order, in the dialog's own content box: the pause line
 ## stands above them, and a column of ways as tall as Ride settings' own (R48, 22.12 раздел Г).
 func _build_actions() -> void:
-	_pause_line.text = tr("The ride is paused: the clock, the video and the trainer wait.")
-	_pause_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_pause_line.add_theme_color_override("font_color", UiTheme.MUTED)
 	_resume.text = tr("Resume")
 	_resume.tooltip_text = tr("The ride goes on, and this menu closes")
 	UiTheme.primary_button(_resume)
@@ -134,7 +130,6 @@ func _build_actions() -> void:
 	var content: VBoxContainer = VBoxContainer.new()
 	content.add_theme_constant_override("separation", UiTheme.NEAR)
 	frame.add_child(content)
-	content.add_child(_pause_line)
 	var actions: VBoxContainer = VBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
 	content.add_child(actions)
@@ -190,7 +185,7 @@ func takes_settings_back() -> bool:
 ## Opens the menu over the paused ride, with the way back to it focused.
 func open() -> void:
 	dismiss()
-	UiScale.popup(self, Vector2i(420, 340))
+	UiScale.popup(self, Vector2i(420, 300))
 	_resume.grab_focus()
 
 
