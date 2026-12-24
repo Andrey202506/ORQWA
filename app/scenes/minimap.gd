@@ -250,7 +250,7 @@ func _draw_marks() -> void:
 	# follows the rider, «Follow me» where it shows the whole route (22.12, п. 9).
 	var label: String = tr("Whole route") if _follow else tr("Follow me")
 	_marks.draw_string(
-		font, Vector2(14, size.y - 12), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiTheme.MUTED
+		font, Vector2(14, size.y - 12), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiTheme.RIDE_MUTED
 	)
 
 

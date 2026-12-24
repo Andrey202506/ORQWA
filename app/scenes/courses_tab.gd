@@ -236,6 +236,7 @@ func _init() -> void:
 	header.add_theme_constant_override("separation", 24)
 	_heading.text = tr("Your courses")
 	_heading.add_theme_font_size_override("font_size", UiTheme.SECTION)
+	_heading.add_theme_color_override("font_color", UiTheme.PAGE_TEXT)
 	# On the toolbar's first line when it wraps.
 	_heading.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_heading.custom_minimum_size.y = TOOLBAR_HEIGHT
@@ -483,6 +484,7 @@ func _build_no_match() -> void:
 	var title: Label = Label.new()
 	title.text = tr("No courses match")
 	title.add_theme_font_size_override("font_size", UiTheme.SECTION)
+	title.add_theme_color_override("font_color", UiTheme.PAGE_TEXT)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_no_match.add_child(title)
 	var hint: Label = Label.new()
@@ -637,6 +639,7 @@ func _add_group(group: Dictionary) -> void:
 			title.text = label
 			title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		title.add_theme_font_size_override("font_size", UiTheme.SECTION)
+		title.add_theme_color_override("font_color", UiTheme.PAGE_TEXT)
 		header.add_child(title)
 		var count: Label = Label.new()
 		count.text = str(courses.size())

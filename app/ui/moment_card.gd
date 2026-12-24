@@ -25,11 +25,11 @@ var _queue: Array[Array] = []
 var _live: Callable = Callable()
 ## Where the card on screen slides out to.
 var _above: float = 0.0
-var _figure: Label = UiTheme.value(36)
+var _figure: Label = UiTheme.value(36, true)
 var _line: Label = Label.new()
 var _tween: Tween
 var _burst: CPUParticles2D = CPUParticles2D.new()
-var _style: StyleBoxFlat = UiTheme.panel(0.88)
+var _style: StyleBoxFlat = RideStyle.panel(0.88)
 ## The burst's colours for the brand's accent: it and the zone colours.
 var _celebration: Gradient = Gradient.new()
 

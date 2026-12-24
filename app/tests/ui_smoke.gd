@@ -928,34 +928,14 @@ func _hold(keys: Array[Key]) -> void:
 ## of a button - and must keep the contrast the reading test asks: 4,5 to 1 for the words of a
 ## label, 3 to 1 for a button's name (the names are SemiBold of 14 px and up, as п. А lays them),
 ## and white on the orange of the screen's one action and on the chosen blue stands as the
-## exception (the day's file says so). What rides over the road is not measured: its ground is
-## the road itself.
+## exception (the day's file says so). The blocks over the road are measured against their own
+## plate, and the ride's dark taken opaque stands for what lies behind the plate: the road is a
+## moving picture, the plate is what the word rests on.
 func _reading_surfaces() -> void:
 	var main: Control = (load(MAIN_SCENE) as PackedScene).instantiate()
 	root.add_child(main)
 	await process_frame
-	var start: StartPage = main.get_node("StartPage")
-	var pages: Array = []
-	pages.append(["the main screen", start, (start.get_node("Background") as ColorRect).color])
-	var sheets: SettingsWindow = start.get("_settings")
-	for sheet: int in [
-		SettingsWindow.Sheet.PROGRAM,
-		SettingsWindow.Sheet.RIDER,
-		SettingsWindow.Sheet.CONNECTION,
-		SettingsWindow.Sheet.WORKOUTS,
-	]:
-		sheets.open(sheet)
-		await process_frame
-		await process_frame
-		pages.append(["sheet %d" % sheet, sheets, UiTheme.BACKGROUND])
-	sheets.release()
-	sheets.hide()
-	var menu: RidePauseMenu = RidePauseMenu.new()
-	main.add_child(menu)
-	menu.open()
-	await process_frame
-	await process_frame
-	pages.append(["the ride's menu", menu, UiTheme.BACKGROUND])
+	var pages: Array = await PaletteChecks.surfaces(main, main.get_tree())
 	for entry: Array in pages:
 		var where: String = entry[0]
 		var node: Control = entry[1]

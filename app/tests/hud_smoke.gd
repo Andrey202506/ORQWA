@@ -81,7 +81,10 @@ func _hud_editor() -> void:
 
 ## A large power figure has the rider's W/kg, % of FTP and zone under it; without an FTP, no
 ## percentage. The line keeps the widest width it has had, so the HUD does not jump in width.
-## A large heart rate has its % of the maximum and zone under it, in the zone's colour.
+## A large heart rate has its % of the maximum and zone under it. The word of the zone reads
+## white on the ride's block, and the zone's colour lives in the bar the panel draws under the
+## figures (24.12, запись Claude 17:35, п. 3: «красное „125 % FTP · Z6“ на сером не читается.
+## Слово сделай белым, цвет зоны покажи полоской под мощностью»).
 func _power_detail() -> void:
 	var hud: HudPanel = HudPanel.new()
 	root.add_child(hud)
@@ -91,7 +94,11 @@ func _power_detail() -> void:
 	hud.show_values(heart, 3.3, 4)
 	var moderate: Color = UiTheme.HEART_RATE_ZONES[2][1]
 	_check(detail.visible and detail.text == "80 % max · Z3 Moderate", "heart line: " + detail.text)
-	_check(detail.get_theme_color("font_color") == moderate, "in the heart-rate zone's colour")
+	_check(
+		detail.get_theme_color("font_color") == UiTheme.RIDE_TEXT,
+		"the zone's word reads white on the block"
+	)
+	_check(_detail_bar(hud) == moderate, "the zone's colour is the stripe under it")
 	hud.show_values({"heart_rate_percent_max": null, "heart_rate_zone": 3.0}, 3.3, 4)
 	_check(detail.text.is_empty(), "no heart line without a maximum: " + detail.text)
 	hud.show_layout(PackedStringArray(["power", "speed"]))
@@ -174,6 +181,18 @@ func _calories() -> void:
 	editor.place("calories", 1)
 	_expect(editor.layout(), ["power", "calories"], "calories are selectable per rider")
 	editor.free()
+
+
+## The colour of the stripe under the large figure, the zone's colour of the day's palette
+## (24.12, запись Claude 17:35, п. 3).
+func _detail_bar(hud: HudPanel) -> Color:
+	var rule: Panel = hud.get("_detail_rule")
+	if rule == null or not rule.visible:
+		return Color.TRANSPARENT
+	var box: StyleBoxFlat = rule.get_theme_stylebox("panel") as StyleBoxFlat
+	if box == null:
+		return Color.TRANSPARENT
+	return box.bg_color
 
 
 ## The colour of the bar beside the figure `id`, transparent for none or the large figure.

@@ -1,23 +1,14 @@
 class_name UiTheme
 extends RefCounted
 ## The app's one visual style (А, and the colors of 24.12, `TSVETA.md`): TWO surfaces, so that
-## white never stands on white.
-##
-## The windows, the pages and the dialogs are LIGHT: the field of #F4F4F4, cards and fields of
-## #FFFFFF, words of #171723, what is said aside of #5A5C68, the rules of #C8C9D0, the frame of a
-## field of #535461, the band of tabs of #2C2C33 with white words and the chosen tab of #535461
-## underlined by three pixels of the orange.
-##
-## What rides over the ride is DARK and translucent: blocks of #373D4C at 0.72, the bottom panel
-## at 0.90, a dark plate inside a block of #2C2C33, white figures and words, #C8C9D0 for the units
-## and the labels. The names of that set carry the prefix `RIDE_`.
-##
-## One accent for the one main action of a screen: #FA6618 with white SemiBold words. #0196D1
-## marks what is chosen and carries the panel's cells. #E72815 is what destroys, #00A848 is what
-## worked. Inter carries every word: Regular for the words, SemiBold for the names. No window
-## writes a size, a colour or a distance of its own: these are the numbers, and the windows read
-## them here. The layout, the fonts and the distances of (А) stand untouched; the palette of (А)
-## and its пп. 1 и 4 are cancelled by the day's wish (Andrey, 24.12 16:10).
+## white never stands on white. The windows, the pages and the dialogs are LIGHT (#F4F4F4 field,
+## #FFFFFF cards, #171723 words, #5A5C68 aside, #C8C9D0 rules, #535461 frames, the band of tabs
+## #2C2C33 with white words). What rides over the road is DARK and translucent (#373D4C blocks,
+## the bottom panel denser, #2C2C33 plates, white figures, #C8C9D0 labels): the names of that set
+## carry the prefix `RIDE_`. One accent for the one main action: #FA6618 with white SemiBold;
+## #0196D1 marks the chosen thing; #E72815 destroys, #00A848 worked. Inter carries every word.
+## The layout, the fonts and the distances of (А) stand; its palette and пп. 1 и 4 are cancelled
+## by the day's wish (Andrey, 24.12 16:10).
 
 ## The field every window, page and dialog stands on: #F4F4F4.
 const BACKGROUND: Color = Color("f4f4f4")
@@ -29,13 +20,12 @@ const EDGE: Color = Color("c8c9d0")
 const FIELD_EDGE: Color = Color("535461")
 ## The band of a section's name: #E0E0E4.
 const SECTION_BAR: Color = Color("e0e0e4")
-## The band of tabs, words on it white: #2C2C33.
+## The band of tabs, words on it white: #2C2C33. The tab the rider stands on: #535461, underlined
+## by the accent.
 const TAB_BAR: Color = Color("2c2c33")
-## The tab the rider stands on: #535461, underlined by the accent.
 const TAB_ACTIVE: Color = Color("535461")
-## The calm blue-grey field of the main screen, the top band darker: #2A5069.
+## The calm blue-grey field of the main screen and its deeper top band: #2A5069, #22455a.
 const MAIN_BG: Color = Color("2a5069")
-## The top band of the main screen: the field of MAIN_BG, deeper.
 const MAIN_TOP: Color = Color("22455a")
 ## The one action of a screen and the chosen thing: #FA6618.
 const ACCENT: Color = Color("fa6618")
@@ -43,16 +33,18 @@ const ACCENT: Color = Color("fa6618")
 const TEXT: Color = Color("171723")
 ## A word said aside, a hint under a name: #5A5C68.
 const MUTED: Color = Color("5a5c68")
-## The dark of a ride's block over the road: #373D4C, translucent.
+## The dark of a ride's block over the road (#373D4C, translucent), the ride's bottom panel
+## (0.90), a dark plate for a label inside a block (#2C2C33), the figures and words over the
+## ride (white), the units and labels (#C8C9D0).
 const RIDE_PANEL: Color = Color("373d4c", 0.72)
-## The ride's bottom panel, where the ride's numbers shine under it: 0.90.
 const RIDE_PANEL_DENSE: Color = Color("373d4c", 0.90)
-## A dark plate for a label inside a ride's block: #2C2C33.
 const RIDE_STRIP: Color = Color("2c2c33")
-## Figures and words over the ride: white.
 const RIDE_TEXT: Color = Color("ffffff")
-## The units and the labels over the ride: #C8C9D0.
 const RIDE_MUTED: Color = Color("c8c9d0")
+## The words standing on the main screen's field outside a white card, and the words said aside
+## there, as the day's answer of 17:35 (п. 7) names them.
+const PAGE_TEXT: Color = Color("ffffff")
+const PAGE_MUTED: Color = Color("d5dee5")
 ## The panel of a block over the road: the ride's dark, kept translucent. The windows take CARD.
 const PANEL: Color = RIDE_PANEL
 ## A surface a control rests on: the card of the window.
@@ -95,9 +87,8 @@ const SEMIBOLD: String = "res://fonts/Inter-SemiBold.ttf"
 ## counts, so the panel of the ride does not breathe with every watt.
 const FIGURES_TAG: String = "tnum"
 # i18n-begin: zone and climb names are shown translated.
-## Power zones 1–7 (Coggan): name and colour, taken from the day's palette (24.12, `TSVETA.md`):
-## the fills are these colours; words go on them only in white SemiBold, and yellow and grey are
-## never written as words on the light field.
+## Power zones 1–7 (Coggan): name and fill, of the day's palette (24.12, `TSVETA.md`); yellow
+## and grey are fills, never words on the light field.
 const POWER_ZONES: Array[Array] = [
 	["Recovery", Color("9a9ca5")],
 	["Endurance", Color("0095d1")],
@@ -150,8 +141,10 @@ static func build() -> Theme:
 	theme.default_font = font_regular()
 	theme.default_font_size = BODY
 
-	theme.set_stylebox("panel", "PanelContainer", panel())
-	theme.set_stylebox("panel", "Panel", panel())
+	# The windows' panels are white cards; the dark plate of `panel()` belongs to the ride and is
+	# asked for there by name (24.12, запись Claude 17:35, п. 6).
+	theme.set_stylebox("panel", "PanelContainer", window_panel())
+	theme.set_stylebox("panel", "Panel", window_panel())
 
 	theme.set_color("font_color", "Label", TEXT)
 
@@ -161,10 +154,10 @@ static func build() -> Theme:
 		theme.set_color("font_pressed_color", type, Color.WHITE)
 		theme.set_color("font_disabled_color", type, Color(TEXT, 0.35))
 	for type: String in ["Button", "OptionButton"]:
-		theme.set_stylebox("normal", type, _button_box(SURFACE))
-		theme.set_stylebox("hover", type, _button_box(Color(TEXT, 0.07)))
-		theme.set_stylebox("pressed", type, _button_box(Color(INFO, 0.85)))
-		theme.set_stylebox("disabled", type, _button_box(Color(TEXT, 0.04)))
+		theme.set_stylebox("normal", type, button_box(SURFACE))
+		theme.set_stylebox("hover", type, button_box(Color(TEXT, 0.07)))
+		theme.set_stylebox("pressed", type, button_box(Color(INFO, 0.85)))
+		theme.set_stylebox("disabled", type, button_box(Color(TEXT, 0.04)))
 	# The focus a keyboard or the remote moves (#228); a click shows none (the project's
 	# gui/common/show_focus_state_on_pointer_event).
 	for type: String in ["Button", "OptionButton", "CheckBox", "CheckButton"]:
@@ -180,44 +173,54 @@ static func build() -> Theme:
 	theme.set_icon("unchecked_disabled", "CheckBox", _check_icon(false, 0.35))
 	theme.set_icon("checked_disabled", "CheckBox", _check_icon(true, 0.35))
 
-	var field: StyleBoxFlat = _box(SURFACE, 10, 12, 8)
+	# A field of the light windows stands out of the white card it sits in: one pixel of
+	# `FIELD_EDGE`, corners by eight (запись 17:35, п. 11).
+	var field: StyleBoxFlat = box(SURFACE, 8, 12, 8)
+	field.set_border_width_all(1)
+	field.border_color = FIELD_EDGE
 	theme.set_stylebox("normal", "LineEdit", field)
-	theme.set_stylebox("focus", "LineEdit", _box(Color(INFO, 0.12), 10, 12, 8))
+	theme.set_stylebox("focus", "LineEdit", box(Color(INFO, 0.12), 10, 12, 8))
 	theme.set_color("font_color", "LineEdit", TEXT)
+	# The word that says what to type is a word said aside, not a smudge (п. 8).
+	theme.set_color("font_placeholder_color", "LineEdit", MUTED)
+	theme.set_color("font_placeholder_color", "TextEdit", MUTED)
+	# The arrows of the lists and counters: dark, as the windows' marks (п. 11).
+	theme.set_icon("arrow", "OptionButton", UiIcons.texture("down", 12, TEXT))
+	theme.set_icon("updown", "SpinBox", UiIcons.texture("up", 12, TEXT))
 	# Long texts to read, such as the licences, and lists to pick from beside them.
 	theme.set_stylebox("normal", "TextEdit", field)
 	theme.set_stylebox("read_only", "TextEdit", field)
 	theme.set_stylebox("focus", "TextEdit", StyleBoxEmpty.new())
 	theme.set_color("font_color", "TextEdit", TEXT)
 	theme.set_color("font_readonly_color", "TextEdit", TEXT)
-	theme.set_stylebox("panel", "ItemList", _box(SURFACE, 10, 6, 6))
+	theme.set_stylebox("panel", "ItemList", box(SURFACE, 10, 6, 6))
 	theme.set_stylebox("focus", "ItemList", StyleBoxEmpty.new())
-	theme.set_stylebox("hovered", "ItemList", _box(SURFACE, 8, 8, 4))
+	theme.set_stylebox("hovered", "ItemList", box(SURFACE, 8, 8, 4))
 	for state: String in [
 		"selected", "selected_focus", "hovered_selected", "hovered_selected_focus"
 	]:
-		theme.set_stylebox(state, "ItemList", _box(Color(INFO, 0.18), 8, 8, 4))
+		theme.set_stylebox(state, "ItemList", box(Color(INFO, 0.18), 8, 8, 4))
 	theme.set_color("font_color", "ItemList", MUTED)
 	theme.set_color("font_hovered_color", "ItemList", TEXT)
 	theme.set_color("font_selected_color", "ItemList", TEXT)
 	theme.set_constant("v_separation", "ItemList", 6)
 	theme.set_color("guide_color", "ItemList", Color(0, 0, 0, 0))
 
-	theme.set_stylebox("background", "ProgressBar", _box(Color(TEXT, 0.1), 6, 0, 4))
-	theme.set_stylebox("fill", "ProgressBar", _box(INFO, 6, 0, 4))
+	theme.set_stylebox("background", "ProgressBar", box(Color(TEXT, 0.1), 6, 0, 4))
+	theme.set_stylebox("fill", "ProgressBar", box(INFO, 6, 0, 4))
 
-	theme.set_stylebox("slider", "HSlider", _box(Color(TEXT, 0.14), 4, 0, 3))
-	theme.set_stylebox("grabber_area", "HSlider", _box(INFO, 4, 0, 3))
-	theme.set_stylebox("grabber_area_highlight", "HSlider", _box(INFO, 4, 0, 3))
+	theme.set_stylebox("slider", "HSlider", box(Color(TEXT, 0.14), 4, 0, 3))
+	theme.set_stylebox("grabber_area", "HSlider", box(INFO, 4, 0, 3))
+	theme.set_stylebox("grabber_area_highlight", "HSlider", box(INFO, 4, 0, 3))
 
 	# Dialogs are separate windows: they need the theme set on them and their own frame.
 	# Square: the frame rounds the window; rounded corners here would let the window's grey
 	# background show through. Not anti-aliased either: that fades the outermost pixels, and
 	# the grey showed through them as thin lines along the dialog's edges (#48).
-	var dialog: StyleBoxFlat = _box(BACKGROUND, 0, FAR, MIDDLE)
+	var dialog: StyleBoxFlat = box(BACKGROUND, 0, FAR, MIDDLE)
 	dialog.anti_aliasing = false
 	theme.set_stylebox("panel", "AcceptDialog", dialog)
-	var frame: StyleBoxFlat = _box(BACKGROUND, RADIUS, 0, 0)
+	var frame: StyleBoxFlat = box(BACKGROUND, RADIUS, 0, 0)
 	frame.expand_margin_top = 32
 	frame.expand_margin_left = 6
 	frame.expand_margin_right = 6
@@ -228,10 +231,10 @@ static func build() -> Theme:
 	theme.set_stylebox("embedded_unfocused_border", "Window", frame)
 	theme.set_color("title_color", "Window", TEXT)
 
-	# The sheets' tabs: a dark band of #2C2C33 with white words, and the tab the rider stands on
-	# a plate of #535461 underlined by three pixels of the orange (24.12, `TSVETA.md`).
-	var tab: StyleBoxFlat = _box(Color(0, 0, 0, 0), 0, 14, 8)
-	var current_tab: StyleBoxFlat = _box(TAB_ACTIVE, 0, 14, 8)
+	# The sheets' tabs: a dark band with white words, the chosen tab a plate underlined by
+	# three pixels of the orange (`TSVETA.md`).
+	var tab: StyleBoxFlat = box(Color(0, 0, 0, 0), 0, 14, 8)
+	var current_tab: StyleBoxFlat = box(TAB_ACTIVE, 0, 14, 8)
 	current_tab.border_color = ACCENT
 	current_tab.border_width_bottom = 3
 	theme.set_stylebox("tab_selected", "TabContainer", current_tab)
@@ -240,34 +243,34 @@ static func build() -> Theme:
 	theme.set_color("font_selected_color", "TabContainer", RIDE_TEXT)
 	theme.set_color("font_unselected_color", "TabContainer", Color(RIDE_TEXT, 0.72))
 	theme.set_color("font_hovered_color", "TabContainer", RIDE_TEXT)
-	# The main screen's page row: words, and the chosen page a white plate with dark words, on
-	# the screen's own calm band (`MAIN_TOP`, painted by the start page).
-	theme.set_stylebox("tab_selected", "TabBar", _box(CARD, 10, 14, 6))
-	theme.set_stylebox("tab_unselected", "TabBar", _box(Color(0, 0, 0, 0), 10, 14, 6))
-	theme.set_stylebox("tab_hovered", "TabBar", _box(Color(RIDE_TEXT, 0.14), 10, 14, 6))
+	# The main screen's page row: the chosen page a white plate with dark words, on the
+	# screen's own calm band (`MAIN_TOP`, painted by the start page).
+	theme.set_stylebox("tab_selected", "TabBar", box(CARD, 10, 14, 6))
+	theme.set_stylebox("tab_unselected", "TabBar", box(Color(0, 0, 0, 0), 10, 14, 6))
+	theme.set_stylebox("tab_hovered", "TabBar", box(Color(RIDE_TEXT, 0.14), 10, 14, 6))
 	theme.set_constant("h_separation", "TabBar", 4)
 	theme.set_color("font_selected_color", "TabBar", TEXT)
 	theme.set_color("font_unselected_color", "TabBar", RIDE_MUTED)
 	theme.set_color("font_hovered_color", "TabBar", RIDE_TEXT)
-	theme.set_stylebox("tabbar_background", "TabContainer", _box(TAB_BAR, 0, 0, 0))
-	var tab_panel: StyleBoxFlat = _box(Color(0, 0, 0, 0), 0, 0, 16)
+	theme.set_stylebox("tabbar_background", "TabContainer", box(TAB_BAR, 0, 0, 0))
+	var tab_panel: StyleBoxFlat = box(Color(0, 0, 0, 0), 0, 0, 16)
 	tab_panel.border_color = EDGE
 	tab_panel.border_width_top = 1
 	theme.set_stylebox("panel", "TabContainer", tab_panel)
 
 	# Scroll bars: a slim light thumb, no track.
 	for bar: String in ["VScrollBar", "HScrollBar"]:
-		theme.set_stylebox("scroll", bar, _box(Color(0, 0, 0, 0), 3, 3, 3))
-		theme.set_stylebox("grabber", bar, _box(Color(TEXT, 0.22), 3, 3, 3))
-		theme.set_stylebox("grabber_highlight", bar, _box(Color(TEXT, 0.4), 3, 3, 3))
-		theme.set_stylebox("grabber_pressed", bar, _box(Color(INFO, 0.6), 3, 3, 3))
+		theme.set_stylebox("scroll", bar, box(Color(0, 0, 0, 0), 3, 3, 3))
+		theme.set_stylebox("grabber", bar, box(Color(TEXT, 0.22), 3, 3, 3))
+		theme.set_stylebox("grabber_highlight", bar, box(Color(TEXT, 0.4), 3, 3, 3))
+		theme.set_stylebox("grabber_pressed", bar, box(Color(INFO, 0.6), 3, 3, 3))
 
-	var popup: StyleBoxFlat = _box(Color(BACKGROUND, 0.98), RADIUS_BUTTON, NEAR, NEAR)
+	var popup: StyleBoxFlat = box(Color(BACKGROUND, 0.98), RADIUS_BUTTON, NEAR, NEAR)
 	theme.set_stylebox("panel", "PopupMenu", popup)
-	theme.set_stylebox("hover", "PopupMenu", _box(Color(INFO, 0.35), 6, 8, 4))
+	theme.set_stylebox("hover", "PopupMenu", box(Color(INFO, 0.35), 6, 8, 4))
 	theme.set_color("font_color", "PopupMenu", TEXT)
 	# A panel opening under a button, e.g. the gallery's filters (R85).
-	var popover: StyleBoxFlat = _box(Color(BACKGROUND, 0.98), RADIUS_CARD, MIDDLE, MIDDLE)
+	var popover: StyleBoxFlat = box(Color(BACKGROUND, 0.98), RADIUS_CARD, MIDDLE, MIDDLE)
 	popover.border_color = Color(1, 1, 1, 0.1)
 	popover.set_border_width_all(1)
 	theme.set_stylebox("panel", "PopupPanel", popover)
@@ -281,32 +284,28 @@ static func group_color(id: int) -> Color:
 	return colors[posmod(id, colors.size())]
 
 
-## The translucent card used for HUD and setup panels; opaque with `alpha` 1, for a panel
-## over other windows rather than the 3D scene.
-static func panel(alpha: float = PANEL.a) -> StyleBoxFlat:
-	var box: StyleBoxFlat = _box(Color(PANEL, alpha), RADIUS, 16, 14)
-	box.border_color = Color(1, 1, 1, 0.07)
+## The panel of the light windows: a white card edged by the rule colour, the theme's default
+## for `PanelContainer`, so no page paints its panels in the ride's dark (запись 17:35, п. 6).
+static func window_panel() -> StyleBoxFlat:
+	var box: StyleBoxFlat = box(CARD, RADIUS, 16, 14)
+	box.border_color = EDGE
 	box.set_border_width_all(1)
-	box.shadow_color = Color(0, 0, 0, 0.22)
-	box.shadow_size = 12
 	box.anti_aliasing = true
 	return box
 
 
 ## The main action of a screen (e.g. Ride), in the accent colour.
 static func accent_button() -> StyleBoxFlat:
-	return _box(ACCENT, 12, 18, 10)
+	return box(ACCENT, 12, 18, 10)
 
 
-## Marks `button` as destroying something: a white box with a red frame and red words (24.12,
-## `TSVETA.md`: «Опасная: белая с красной рамкой и красными словами»).
+## Marks `button` as destroying something: a white box, a red frame, red words (`TSVETA.md`).
 static func danger_button(button: Button) -> void:
 	_outlined_button(button, DANGER, DANGER)
 
 
-## The ordinary way of the light windows: a white box, one pixel of #535461, dark words. The
-## day's palette leaves no green button - the green of SUCCESS tells of a status (a device
-## connected, a ride saved), not of a way to press (`TSVETA.md`, п. «Кнопки»).
+## The ordinary way of the light windows: a white box, one pixel of #535461, dark words. No
+## green button is left: SUCCESS tells of a status, not of a way to press (`TSVETA.md`).
 static func success_button(button: Button) -> void:
 	normal_button(button)
 
@@ -317,9 +316,8 @@ static func primary_button(button: Button) -> void:
 	_solid_button(button, ACCENT)
 
 
-## The ways that move between the ride's settings and the ride, and the ride's panel of cells:
-## solid #0196D1 with white words (24.12, `TSVETA.md`: «Настройки» и «Устройства» синие с белыми
-## словами», «кнопки нижней панели» INFO).
+## The ways between the ride's settings and the ride, and the panel's cells: solid #0196D1
+## with white words (`TSVETA.md`).
 static func navigation_button(button: Button) -> void:
 	info_button(button)
 
@@ -334,26 +332,35 @@ static func normal_button(button: Button) -> void:
 	_outlined_button(button, FIELD_EDGE, TEXT)
 
 
-## A cell of the ride's panel of actions: solid #0196D1 rounded by eight, the white mark in its
-## middle, the word under it white, and a white frame two pixels wide when the remote or the
-## keyboard stands on it (24.12, `TSVETA.md`: «Каждая ячейка синяя #0196D1 со скруглением 8,
-## белый значок по центру, подпись под ней белая. Фокус: белая рамка 2 px»).
-static func cell_button(button: Button) -> void:
-	var box: StyleBoxFlat = _box(INFO, RADIUS_BUTTON, 6, 4)
-	var hover: StyleBoxFlat = _box(INFO.lightened(0.12), RADIUS_BUTTON, 6, 4)
-	var pressed: StyleBoxFlat = _box(INFO.darkened(0.12), RADIUS_BUTTON, 6, 4)
-	button.add_theme_stylebox_override("normal", box)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("pressed", pressed)
-	button.add_theme_stylebox_override("hover_pressed", hover)
+## Words on the orange of the screen's one action: white SemiBold, as on «ОК» (запись 17:35,
+## п. 9).
+static func accent_words(button: Button) -> void:
+	button.add_theme_font_override("font", font_semibold())
+	for state: String in [
+		"font_color",
+		"font_hover_color",
+		"font_pressed_color",
+		"font_focus_color",
+		"font_hover_pressed_color"
+	]:
+		button.add_theme_color_override(state, ON_ACCENT)
+	button.add_theme_color_override("font_disabled_color", Color(ON_ACCENT, 0.4))
+
+
+## A flat mark of the main screen's header, on its deeper band: white mark and word, the hover
+## a light tint (запись 17:35, п. 7).
+static func header_button(button: Button) -> void:
+	button.add_theme_stylebox_override("normal", icon_button(Color(0, 0, 0, 0)))
+	button.add_theme_stylebox_override("hover", icon_button(Color(PAGE_TEXT, 0.18)))
+	button.add_theme_stylebox_override("pressed", icon_button(Color(INFO, 0.55)))
+	for state: String in [
+		"font_color", "font_hover_color", "font_pressed_color", "font_focus_color"
+	]:
+		button.add_theme_color_override(state, PAGE_TEXT)
 	for state: String in [
 		"icon_normal_color", "icon_focus_color", "icon_hover_color", "icon_pressed_color"
 	]:
-		button.add_theme_color_override(state, ON_ACCENT)
-	var ring: StyleBoxFlat = focus_ring()
-	ring.set_border_width_all(2)
-	ring.border_color = RIDE_TEXT
-	button.add_theme_stylebox_override("focus", ring)
+		button.add_theme_color_override(state, PAGE_TEXT)
 
 
 ## Separates groups of actions without competing with the buttons.
@@ -366,11 +373,10 @@ static func vertical_divider() -> VSeparator:
 	return divider
 
 
-## A white box with a coloured frame and coloured words: the ordinary way of a light window, and
-## the destructive one with the colour of DANGER (24.12, `TSVETA.md`: the translucent coloured
-## fills of the dark era are gone).
+## A white box with a coloured frame and words: the ordinary way of a light window, and the
+## destructive one in the colour of DANGER (`TSVETA.md`).
 static func _outlined_button(button: Button, edge: Color, words: Color) -> void:
-	var box: StyleBoxFlat = _button_box(CARD)
+	var box: StyleBoxFlat = button_box(CARD)
 	box.set_border_width_all(1)
 	box.border_color = edge
 	var hover: StyleBoxFlat = box.duplicate()
@@ -396,11 +402,11 @@ static func _outlined_button(button: Button, edge: Color, words: Color) -> void:
 
 ## A solid block of `color` with white words: the screen's main action and the chosen blue.
 static func _solid_button(button: Button, color: Color) -> void:
-	button.add_theme_stylebox_override("normal", _button_box(color))
-	button.add_theme_stylebox_override("hover", _button_box(color.lightened(0.12)))
-	button.add_theme_stylebox_override("pressed", _button_box(color.darkened(0.12)))
+	button.add_theme_stylebox_override("normal", button_box(color))
+	button.add_theme_stylebox_override("hover", button_box(color.lightened(0.12)))
+	button.add_theme_stylebox_override("pressed", button_box(color.darkened(0.12)))
 	var ring: StyleBoxFlat = focus_ring()
-	# The focus on a solid block is a white line, not a line of the block's own colour.
+	# The focus on a solid block: a white line, not the block's own colour.
 	ring.border_color = RIDE_TEXT
 	button.add_theme_stylebox_override("focus", ring)
 	for state: String in [
@@ -417,63 +423,35 @@ static func _solid_button(button: Button, color: Color) -> void:
 		button.add_theme_color_override(state, ON_ACCENT)
 
 
-## A button background for use over the 3D scene, as dark as the HUD panels.
-static func hud_button() -> StyleBoxFlat:
-	return _button_box(PANEL)
-
-
-## Persistent ride status over the course, with enough contrast in bright scenes.
-static func pause_banner() -> StyleBoxFlat:
-	var box: StyleBoxFlat = panel(0.97)
-	box.border_color = Color(WARNING, 0.7)
-	box.content_margin_top = 6
-	box.content_margin_bottom = 6
-	return box
-
-
-## The slim bar of icon buttons over the 3D scene (#189).
-static func bar() -> StyleBoxFlat:
-	return _box(PANEL, 12, 6, 4)
-
-
-## The box of a panel that rides over the ride's picture: the same box, denser, so the ride's
-## numbers do not shine through the words under it (24.12, запись Claude 15:15, п. 10).
-static func bar_dense() -> StyleBoxFlat:
-	var box: StyleBoxFlat = _box(PANEL, 12, 6, 4)
-	# The flat box keeps its fill in `bg_color`; the alpha is what the panel needs denser.
-	box.bg_color = Color(PANEL.r, PANEL.g, PANEL.b, 0.85)
-	return box
-
-
 ## An icon button's box: square around a 20 px icon and as tall as a text button beside it.
 ## Every state needs the same margins, or the icon shifts when the box changes on hover.
 static func icon_button(color: Color) -> StyleBoxFlat:
-	return _box(color, 10, 9, 9)
+	return box(color, 10, 9, 9)
 
 
-## Makes `button` one of the ride's icon buttons: the mark drawn at `size` pixels in the colour
-## of what rides over the road (white), a tooltip, no focus of its own, and the flat states the
-## bar's buttons have (#189, R276, 24.12 п. 10; 24.12 `TSVETA.md`, п. 2: the marks over the ride
-## are white, the marks of the windows dark).
-static func tool_button(
-	button: Button, icon: String, tooltip: String, size: int = 20, mark: Color = RIDE_TEXT
-) -> void:
-	button.icon = UiIcons.texture(icon, size, mark)
-	button.tooltip_text = tooltip
-	button.focus_mode = Control.FOCUS_NONE
-	for state: String in [
-		"icon_normal_color", "icon_focus_color", "icon_hover_color", "icon_pressed_color"
-	]:
-		button.add_theme_color_override(state, mark)
-	button.add_theme_stylebox_override("normal", icon_button(Color.TRANSPARENT))
-	button.add_theme_stylebox_override("hover", icon_button(Color(1, 1, 1, 0.13)))
-	button.add_theme_stylebox_override("pressed", icon_button(Color(INFO, 0.85)))
+## The ink of a whole subtree: a local theme of words for labels and buttons, laid over the
+## chain of themes the app carries. The windows' two surfaces ask for it where a box stands on a
+## field of another surface: the cards of the calm blue main screen keep dark words, the words of
+## the pages outside a card read white (24.12, запись Claude 17:35, пп. 6-7). Godot reads the
+## colour of a word by the type of the word, so an override of the box's own type reaches no
+## label: a theme of types is what works.
+static func ink_theme(ink: Color) -> Theme:
+	var words: Theme = Theme.new()
+	for kind: String in ["Label", "Button"]:
+		words.set_color("font_color", kind, ink)
+		words.set_color("font_hover_color", kind, ink)
+		words.set_color("font_pressed_color", kind, ink)
+		words.set_color("font_focus_color", kind, ink)
+	words.set_color("font_disabled_color", "Label", Color(ink, 0.45))
+	return words
 
 
-## A list entry that can be dragged; the highlighted one marks the HUD's large figure.
+## A list entry that can be dragged; the highlighted one marks the HUD's large figure. The
+## chosen half of a switch and a marked entry: solid blue with white words; the plain one: a
+## white box with the field's frame (запись 17:35, п. 12).
 static func chip(highlighted: bool) -> StyleBoxFlat:
-	var box: StyleBoxFlat = _box(Color(ACCENT, 0.22) if highlighted else SURFACE, 8, 12, 4)
-	box.border_color = Color(ACCENT, 0.6) if highlighted else Color(1, 1, 1, 0.06)
+	var box: StyleBoxFlat = box(INFO if highlighted else CARD, 8, 12, 4)
+	box.border_color = INFO if highlighted else FIELD_EDGE
 	box.set_border_width_all(1)
 	return box
 
@@ -490,11 +468,16 @@ static func toggle_chip(text: String) -> Button:
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_size_override("font_size", 13)
 	var hover: StyleBoxFlat = chip(false)
-	hover.bg_color = Color(1, 1, 1, 0.12)
+	hover.bg_color = Color(TEXT, 0.07)
 	button.add_theme_stylebox_override("normal", chip(false))
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", chip(true))
 	button.add_theme_stylebox_override("hover_pressed", chip(true))
+	# The words of a chip: dark on white, white on the chosen blue.
+	for state: String in ["font_color", "font_focus_color", "font_hover_color"]:
+		button.add_theme_color_override(state, TEXT)
+	for state: String in ["font_pressed_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(state, ON_ACCENT)
 	# The theme's own is larger: a chip disabled for a moment would grow and move its row.
 	button.add_theme_stylebox_override("disabled", chip(false))
 	return button
@@ -523,7 +506,7 @@ static func chip_action(text: String, icon: String) -> Button:
 
 ## A highlighted chip as large as a button, for a mark in a row of buttons (the active rider).
 static func button_chip() -> StyleBoxFlat:
-	var box: StyleBoxFlat = _button_box(Color(ACCENT, 0.22))
+	var box: StyleBoxFlat = button_box(Color(ACCENT, 0.22))
 	box.border_color = Color(ACCENT, 0.6)
 	box.set_border_width_all(1)
 	return box
@@ -534,7 +517,7 @@ static func initial(rider_name: String, size: int = 40) -> PanelContainer:
 	var badge: PanelContainer = PanelContainer.new()
 	badge.custom_minimum_size = Vector2(size, size)
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	badge.add_theme_stylebox_override("panel", _box(INFO, size / 2, 0, 0))
+	badge.add_theme_stylebox_override("panel", box(INFO, size / 2, 0, 0))
 	var label: Label = Label.new()
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	label.text = rider_name.strip_edges().left(1).to_upper()
@@ -545,8 +528,10 @@ static func initial(rider_name: String, size: int = 40) -> PanelContainer:
 	return badge
 
 
-## A caption label: small, muted, upper case; `text` follows the interface language.
-static func caption(text: String) -> Label:
+## A caption label: small, muted, upper case; `text` follows the interface language. Over the
+## ride (`on_ride`) it is the light grey of the ride's blocks, not the ink of the windows
+## (24.12, запись Claude 17:35, п. 1).
+static func caption(text: String, on_ride: bool = false) -> Label:
 	var label: Label = Label.new()
 	# Upper case only when drawn: the label looks up `text` itself, again whenever the rider's
 	# language changes, as captions are built before the rider's profile picks the language.
@@ -554,17 +539,20 @@ static func caption(text: String) -> Label:
 	label.uppercase = true
 	label.text = text
 	label.add_theme_font_size_override("font_size", 11)
-	label.add_theme_color_override("font_color", MUTED)
+	label.add_theme_color_override("font_color", RIDE_MUTED if on_ride else MUTED)
 	return label
 
 
 ## A value label in the given size: the ride's figures are tabular, so a column of digits keeps
-## its width as it counts and the block of the ride does not breathe (А, п. 3).
-static func value(size: int) -> Label:
+## its width as it counts and the block of the ride does not breathe (А, п. 3). Over the ride
+## (`on_ride`) the figures are white on the dark plate (24.12, запись Claude 17:35, п. 1).
+static func value(size: int, on_ride: bool = false) -> Label:
 	var label: Label = Label.new()
 	label.text = "--"
 	label.add_theme_font_override("font", font_figures())
 	label.add_theme_font_size_override("font_size", size)
+	if on_ride:
+		label.add_theme_color_override("font_color", RIDE_TEXT)
 	return label
 
 
@@ -666,7 +654,7 @@ static func section(caption: String) -> Control:
 	rows.add_child(label)
 	var rule: Panel = Panel.new()
 	rule.custom_minimum_size = Vector2(0, 2)
-	rule.add_theme_stylebox_override("panel", _box(EDGE, 1, 0, 0))
+	rule.add_theme_stylebox_override("panel", box(EDGE, 1, 0, 0))
 	rows.add_child(rule)
 	return rows
 
@@ -676,9 +664,13 @@ static func section(caption: String) -> Control:
 static func row(caption: String, control: Control, hint: String = "") -> Control:
 	var line: HBoxContainer = HBoxContainer.new()
 	line.add_theme_constant_override("separation", MIDDLE)
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var titles: VBoxContainer = VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 0)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# The name of a setting keeps a width of its own, so its words never fall to one letter
+	# a line: the screenshot showed «Единицы» printed in a column (запись 17:35, п. 13).
+	titles.custom_minimum_size.x = 140
 	var label: Label = Label.new()
 	label.text = caption
 	label.add_theme_font_override("font", font_semibold())
@@ -690,6 +682,15 @@ static func row(caption: String, control: Control, hint: String = "") -> Control
 	titles.add_child(label)
 	if not hint.is_empty():
 		titles.add_child(hint_label(hint))
+	if control.get_combined_minimum_size().x > 200:
+		# A switch wider than the room beside the name takes its place under it (п. 13).
+		var stack: VBoxContainer = VBoxContainer.new()
+		stack.add_theme_constant_override("separation", NEAR)
+		stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		stack.add_child(titles)
+		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		stack.add_child(control)
+		return stack
 	line.add_child(titles)
 	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -718,18 +719,20 @@ static func hint_label(hint: String) -> Label:
 ## `content` is the box of rows it holds.
 static func card(content: Control) -> PanelContainer:
 	var box_panel: PanelContainer = PanelContainer.new()
-	var box: StyleBoxFlat = _box(CARD, RADIUS_CARD, MIDDLE, MIDDLE)
+	var box: StyleBoxFlat = box(CARD, RADIUS_CARD, MIDDLE, MIDDLE)
+	# The card takes the width of the window it stands in, so a page of cards never leaves an
+	# empty strip at the right (24.12, запись Claude 17:35, п. 14).
+	box_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.border_color = EDGE
 	box.set_border_width_all(1)
 	box.shadow_color = Color(0, 0, 0, 0.22)
 	box.shadow_size = 8
 	box.anti_aliasing = true
 	box_panel.add_theme_stylebox_override("panel", box)
-	# The words of a card read on the white of the card, whatever the page's field is (24.12,
-	# `TSVETA.md`: the field of the main screen is the calm blue-grey, the cards stay white with
-	# dark words).
-	box_panel.add_theme_color_override("font_color", TEXT)
-	box_panel.add_theme_color_override("font_hover_color", TEXT)
+	# The words of a card read on the white of the card, whatever the page's field is
+	# (`TSVETA.md`; запись 17:35, п. 6-7). The ink is set for the types of words: an override
+	# of the box's own type is read by no label.
+	box_panel.theme = ink_theme(TEXT)
 	box_panel.add_child(content)
 	return box_panel
 
@@ -777,15 +780,15 @@ static func paint_primary(button: Button) -> Button:
 	]:
 		button.add_theme_color_override(name, ON_ACCENT)
 	button.add_theme_color_override("font_disabled_color", Color(ON_ACCENT, 0.4))
-	button.add_theme_stylebox_override("normal", _box(ACCENT, RADIUS_BUTTON, MIDDLE, NEAR))
+	button.add_theme_stylebox_override("normal", box(ACCENT, RADIUS_BUTTON, MIDDLE, NEAR))
 	button.add_theme_stylebox_override(
-		"hover", _box(ACCENT.lightened(0.12), RADIUS_BUTTON, MIDDLE, NEAR)
+		"hover", box(ACCENT.lightened(0.12), RADIUS_BUTTON, MIDDLE, NEAR)
 	)
 	button.add_theme_stylebox_override(
-		"pressed", _box(ACCENT.darkened(0.15), RADIUS_BUTTON, MIDDLE, NEAR)
+		"pressed", box(ACCENT.darkened(0.15), RADIUS_BUTTON, MIDDLE, NEAR)
 	)
 	button.add_theme_stylebox_override(
-		"disabled", _box(Color(ACCENT, 0.35), RADIUS_BUTTON, MIDDLE, NEAR)
+		"disabled", box(Color(ACCENT, 0.35), RADIUS_BUTTON, MIDDLE, NEAR)
 	)
 	button.add_theme_stylebox_override("focus", focus_ring(RADIUS_BUTTON))
 	button.custom_minimum_size.y = BUTTON_HEIGHT
@@ -796,9 +799,9 @@ static func paint_primary(button: Button) -> Button:
 static func paint_secondary(button: Button) -> Button:
 	button.add_theme_font_override("font", font_semibold())
 	button.add_theme_font_size_override("font_size", BODY)
-	button.add_theme_stylebox_override("normal", _button_box(CARD))
-	button.add_theme_stylebox_override("hover", _button_box(Color(CARD, 1.0).lightened(0.08)))
-	button.add_theme_stylebox_override("pressed", _button_box(Color(CARD, 1.0).lightened(0.16)))
+	button.add_theme_stylebox_override("normal", button_box(CARD))
+	button.add_theme_stylebox_override("hover", button_box(Color(CARD, 1.0).lightened(0.08)))
+	button.add_theme_stylebox_override("pressed", button_box(Color(CARD, 1.0).lightened(0.16)))
 	button.add_theme_stylebox_override("focus", focus_ring(RADIUS_BUTTON))
 	button.custom_minimum_size.y = BUTTON_HEIGHT
 	return button
@@ -813,7 +816,7 @@ static func sheet_body(content: Control) -> ScrollContainer:
 	return scroll
 
 
-static func _box(color: Color, radius: int, horizontal: int, vertical: int) -> StyleBoxFlat:
+static func box(color: Color, radius: int, horizontal: int, vertical: int) -> StyleBoxFlat:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
 	box.bg_color = color
 	box.set_corner_radius_all(radius)
@@ -838,8 +841,8 @@ static func focus_ring(radius: int = 10, outside: int = 3) -> StyleBoxFlat:
 	return ring
 
 
-static func _button_box(color: Color) -> StyleBoxFlat:
-	return _box(color, RADIUS_BUTTON, MIDDLE, NEAR)
+static func button_box(color: Color) -> StyleBoxFlat:
+	return box(color, RADIUS_BUTTON, MIDDLE, NEAR)
 
 
 ## A time as m:ss, or h:mm:ss from an hour.

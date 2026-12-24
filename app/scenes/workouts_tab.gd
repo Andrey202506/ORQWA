@@ -280,7 +280,11 @@ func _init() -> void:
 	_start_button.add_to_group(RemoteNavigation.FIRST)
 	_start_button.custom_minimum_size = Vector2(0, 56)
 	_start_button.add_theme_font_size_override("font_size", UiTheme.SECTION)
+	_start_button.add_theme_color_override("font_color", UiTheme.PAGE_TEXT)
 	_start_button.add_theme_stylebox_override("normal", UiTheme.accent_button())
+	# The word of the screen's one action is white SemiBold on the orange (24.12, запись Claude
+	# 17:35, п. 9).
+	UiTheme.accent_words(_start_button)
 	_start_button.pressed.connect(_on_start_pressed)
 	# The bike the workout runs on, above Start as on the course page (R343): the same choice,
 	# the same place to change it.

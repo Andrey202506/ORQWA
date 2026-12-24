@@ -191,13 +191,13 @@ func begin(options: Dictionary) -> void:
 
 
 func _ready() -> void:
-	_pause_banner.add_theme_stylebox_override("panel", UiTheme.pause_banner())
+	_pause_banner.add_theme_stylebox_override("panel", RideStyle.pause_banner())
 	(%PauseStatus as Label).add_theme_color_override("font_color", UiTheme.WARNING)
 	add_child(_sound)
 	# The map panel clips the map to its rounded shape; it must be opaque, as the clip mask
 	# also takes its transparency.
 	var map_panel: Panel = _minimap.get_parent() as Panel
-	var opaque: StyleBoxFlat = UiTheme.panel()
+	var opaque: StyleBoxFlat = RideStyle.panel()
 	opaque.bg_color = Color(0.1, 0.11, 0.12)
 	map_panel.add_theme_stylebox_override("panel", opaque)
 	_charts.build(self)

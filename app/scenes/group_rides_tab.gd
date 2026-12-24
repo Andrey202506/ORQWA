@@ -185,6 +185,9 @@ func _build_setup() -> void:
 	)
 	create.custom_minimum_size.y = 48
 	create.add_theme_stylebox_override("normal", UiTheme.accent_button())
+	# The word of the screen's one action is white SemiBold on the orange (24.12, запись Claude
+	# 17:35, п. 9).
+	UiTheme.accent_words(create)
 	_card(_setup).add_child(_join)
 	_join.invitation_entered.connect(_join_ride)
 
@@ -267,6 +270,7 @@ func _build_organizer() -> void:
 		card, tr("Accept organizer duties"), func() -> void: _orqwa.group_handover_answer(true)
 	)
 	_organizer_accept.add_theme_stylebox_override("normal", UiTheme.accent_button())
+	UiTheme.accent_words(_organizer_accept)
 	_organizer_decline = _button(
 		card, tr("Decline"), func() -> void: _orqwa.group_handover_answer(false)
 	)

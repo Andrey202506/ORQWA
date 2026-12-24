@@ -7,8 +7,8 @@ const KM_PER_MILE: float = 1.609344
 const METERS_PER_FOOT: float = 0.3048
 
 var imperial: bool = false
-var _title: Label = UiTheme.caption("")
-var _left: Label = UiTheme.value(14)
+var _title: Label = UiTheme.caption("", true)
+var _left: Label = UiTheme.value(14, true)
 
 
 func _init() -> void:
@@ -16,7 +16,7 @@ func _init() -> void:
 	rows.add_theme_constant_override("separation", 2)
 	rows.add_child(_title)
 	rows.add_child(_left)
-	var style: StyleBoxFlat = UiTheme.panel()
+	var style: StyleBoxFlat = RideStyle.panel()
 	style.content_margin_top = 10
 	style.content_margin_bottom = 10
 	add_theme_stylebox_override("panel", style)

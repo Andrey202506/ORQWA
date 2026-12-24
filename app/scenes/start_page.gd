@@ -171,32 +171,26 @@ func _ready() -> void:
 	_tab_bar.clip_tabs = true
 	(%Header as HBoxContainer).add_child(_tab_bar)
 	# The way to the devices, before the way out and the settings, which end the row (R345).
-	_connection_button.icon = UiIcons.texture("link")
+	_connection_button.icon = UiIcons.texture("link", 20, UiTheme.PAGE_TEXT)
 	_connection_button.text = tr("Connection")
 	_connection_button.tooltip_text = tr(
 		"The trainer, the heart-rate strap, the sensors: pair them here"
 	)
 	_connection_button.focus_mode = Control.FOCUS_NONE
 	_connection_button.size_flags_vertical = Control.SIZE_SHRINK_END
-	_connection_button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color.TRANSPARENT))
-	_connection_button.add_theme_stylebox_override("hover", UiTheme.icon_button(UiTheme.SURFACE))
-	_connection_button.add_theme_stylebox_override(
-		"pressed", UiTheme.icon_button(Color(UiTheme.INFO, 0.18))
-	)
+	# The header stands on the deeper band of the main screen: its word and mark are white
+	# (24.12, запись Claude 17:35, п. 7).
+	UiTheme.header_button(_connection_button)
 	_connection_button.pressed.connect(
 		func() -> void: _settings.open(SettingsWindow.Sheet.CONNECTION)
 	)
 	(%Header as HBoxContainer).add_child(_connection_button)
 	# Same icon-button style as the cog, one step left of it: the header ends with settings.
-	_exit_button.icon = UiIcons.texture("cross")
+	_exit_button.icon = UiIcons.texture("cross", 20, UiTheme.PAGE_TEXT)
 	_exit_button.tooltip_text = tr("Quit the application")
 	_exit_button.focus_mode = Control.FOCUS_NONE
 	_exit_button.size_flags_vertical = Control.SIZE_SHRINK_END
-	_exit_button.add_theme_stylebox_override("normal", UiTheme.icon_button(Color.TRANSPARENT))
-	_exit_button.add_theme_stylebox_override("hover", UiTheme.icon_button(UiTheme.SURFACE))
-	_exit_button.add_theme_stylebox_override(
-		"pressed", UiTheme.icon_button(Color(UiTheme.INFO, 0.18))
-	)
+	UiTheme.header_button(_exit_button)
 	_exit_button.pressed.connect(func() -> void: quit_requested.emit())
 	(%Header as HBoxContainer).add_child(_exit_button)
 	_settings_button.tooltip_text = tr("Settings")
@@ -242,16 +236,11 @@ func _ready() -> void:
 		node.name = title
 		_tabs.add_child(node)
 		_tab_bar.add_tab(tr(title))
-	# The main screen's field is the calm blue-grey of the day's palette, and the pages stand on
-	# it: the words that are not in a white card read light, as over the ride, while the cards
-	# keep their dark words (24.12, `TSVETA.md`: «Фон спокойный сине-серый #2A5069 … карточки
-	# белые»). The cards made by the theme's card factory carry their own ink, so they are not
-	# touched.
-	_tabs.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
-	_tabs.add_theme_color_override("font_hover_color", UiTheme.RIDE_TEXT)
-	_tabs.add_theme_color_override("font_pressed_color", UiTheme.RIDE_TEXT)
-	_tabs.add_theme_color_override("font_focus_color", UiTheme.RIDE_TEXT)
-	_tabs.add_theme_color_override("font_disabled_color", Color(UiTheme.RIDE_TEXT, 0.45))
+	# The main screen's field is the calm blue-grey of the day's palette (24.12, `TSVETA.md`).
+	# The words standing on the field itself - the pages' headings - are white, and each page
+	# asks that ink for its own captions (запись Claude 17:35, п. 7: PAGE_TEXT). The ink is not
+	# laid on the pages' container: a theme there reaches into every card of the page, and the
+	# cards are white with dark words (п. 6).
 	# The riders' page and the devices' page are the window's sheets now (R345): kept as they
 	# were, not shown; the devices' page is left unbound so one owner asks the core for a device.
 	# In the tree and hidden, so the app's own checks and the screenshot tool reach them.

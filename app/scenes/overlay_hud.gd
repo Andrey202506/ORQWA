@@ -34,7 +34,7 @@ func _init() -> void:
 	# Over the 3D scene their translucency only tints the view, but over another window its
 	# text and icons showed through the figures.
 	var opaque: Theme = Theme.new()
-	opaque.set_stylebox("panel", "PanelContainer", UiTheme.panel(1.0))
+	opaque.set_stylebox("panel", "PanelContainer", RideStyle.panel(1.0))
 	theme = opaque
 	_box.add_theme_constant_override("separation", 6)
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -162,7 +162,7 @@ func _bar_button(text: String, tooltip: String) -> Button:
 	button.tooltip_text = tooltip
 	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_font_size_override("font_size", UiTheme.HINT)
-	button.add_theme_stylebox_override("normal", UiTheme.hud_button())
+	button.add_theme_stylebox_override("normal", RideStyle.hud_button())
 	return button
 
 

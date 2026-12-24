@@ -34,6 +34,10 @@ var _tiles: Dictionary[String, Control] = {}
 var _cells: Dictionary[String, _Cell] = {}
 ## The line under a large power or heart-rate figure.
 var _detail: Label = Label.new()
+## The zone's stripe under that line: the colour of the zone, not of the word (24.12, запись
+## Claude 17:35, п. 3: «красное „125 % FTP · Z6“ на сером не читается. Слово сделай белым, цвет
+## зоны покажи полоской под мощностью, как в Zwift»).
+var _detail_rule: Panel = Panel.new()
 
 
 func _init() -> void:
@@ -45,6 +49,10 @@ func _init() -> void:
 	_detail.hide()
 	_detail.add_theme_font_size_override("font_size", UiTheme.HINT)
 	add_child(_detail)
+	_detail_rule.custom_minimum_size = Vector2(0, 3)
+	_detail_rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_detail_rule.hide()
+	add_child(_detail_rule)
 
 
 ## Rebuilds the figures for `layout`; values show "--" until `show_values` or `show_samples`.
@@ -55,24 +63,28 @@ func show_layout(layout: PackedStringArray) -> void:
 	_cells.clear()
 	# The W/kg line moves to the new large figure rather than being freed with the old one.
 	_detail.get_parent().remove_child(_detail)
+	_detail_rule.get_parent().remove_child(_detail_rule)
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
 	_detail.text = ""
 	_detail.custom_minimum_size.x = 0.0
+	_detail_rule.hide()
 	if layout.is_empty():
 		_detail.hide()
 		add_child(_detail)
+		add_child(_detail_rule)
 		return
 	var main_id: String = layout[0]
 	var main: _Cell = _Cell.new(self, main_id, 0, false)
 	_tiles[main_id] = main
-	main.add_child(UiTheme.caption(_caption(main_id)))
+	main.add_child(UiTheme.caption(_caption(main_id), true))
 	main.add_child(_value_row(main_id, UiTheme.RIDE_MAIN))
 	# Power figures get the rider's W/kg, % of FTP and zone underneath; heart rate its % of the
 	# maximum and zone.
 	_detail.visible = main_id in POWER_METRICS or main_id == HEART_RATE_METRIC
 	main.add_child(_detail)
+	main.add_child(_detail_rule)
 	add_child(main)
 	if layout.size() == 1:
 		return
@@ -92,7 +104,7 @@ func show_layout(layout: PackedStringArray) -> void:
 		_tiles[id] = cell
 		cell.custom_minimum_size = Vector2(98, 0)
 		_cells[id] = cell
-		cell.add_child(UiTheme.caption(_caption(id)))
+		cell.add_child(UiTheme.caption(_caption(id), true))
 		cell.add_child(_value_row(id, UiTheme.RIDE_SIDE))
 		grid.add_child(cell)
 	add_child(grid)
@@ -200,7 +212,7 @@ func _caption(id: String) -> String:
 func _value_row(id: String, size: int) -> HBoxContainer:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", UiTheme.NEAR)
-	var value: Label = UiTheme.value(size)
+	var value: Label = UiTheme.value(size, true)
 	row.add_child(value)
 	var unit: String = _unit(catalogue[id])
 	if not unit.is_empty():
@@ -252,11 +264,14 @@ func _format(metric: Dictionary, value: Variant) -> String:
 	return "%.*f" % [decimals, number]
 
 
-## "3.6 W/kg · 98 % FTP · Z4 Threshold", coloured by zone; empty without power, and without
-## the percentage for a rider without an FTP.
+## "3.6 W/kg · 98 % FTP · Z4 Threshold"; empty without power, and without the percentage for a
+## rider without an FTP. The word reads white on the block: the zone's colour lives in the bar
+## the panel draws under the figures, as the market's screens show it (24.12, запись Claude
+## 17:35, п. 3: «красное „125 % FTP · Z6“ на сером не читается»).
 func _show_power_detail(watts_per_kg: Variant, percent_ftp: Variant, zone: Variant) -> void:
 	if watts_per_kg == null or zone == null:
 		_detail.text = ""
+		_detail_rule.hide()
 		return
 	var ratio: float = watts_per_kg
 	var zone_number: int = zone
@@ -271,11 +286,12 @@ func _show_power_detail(watts_per_kg: Variant, percent_ftp: Variant, zone: Varia
 	_show_detail(" · ".join(parts), color)
 
 
-## "80 % max · Z3 Moderate", coloured by zone (#432); empty without a heart rate, or for a
-## rider without the maximum the zones are set on.
+## "80 % max · Z3 Moderate" (#432); empty without a heart rate, or for a rider without the
+## maximum the zones are set on. The zone's colour is the bar, not the word (п. 3 above).
 func _show_heart_rate_detail(percent_max: Variant, zone: Variant) -> void:
 	if percent_max == null or zone == null:
 		_detail.text = ""
+		_detail_rule.hide()
 		return
 	var percent: float = percent_max
 	var zone_value: float = zone
@@ -291,7 +307,14 @@ func _show_heart_rate_detail(percent_max: Variant, zone: Variant) -> void:
 
 func _show_detail(text: String, color: Color) -> void:
 	_detail.text = text
-	_detail.add_theme_color_override("font_color", color)
+	_detail.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
+	# The zone's colour lives in a stripe under the figures, not in the word: a coloured word
+	# on the ride's grey plate does not read (24.12, запись Claude 17:35, п. 3).
+	var stripe: StyleBoxFlat = StyleBoxFlat.new()
+	stripe.bg_color = color
+	stripe.anti_aliasing = false
+	_detail_rule.add_theme_stylebox_override("panel", stripe)
+	_detail_rule.visible = _detail.visible and not text.is_empty()
 	# Zone 7's line is wider than the HUD's grid. Keeping the widest width so far stops the HUD
 	# from jumping in width each time a sprint crosses between zones 6 and 7.
 	var width: float = _detail.get_minimum_size().x
@@ -343,7 +366,7 @@ class _Cell:
 	func _get_drag_data(_at: Vector2) -> Variant:
 		if not _panel.editable:
 			return null
-		var preview: Label = UiTheme.caption(_id)
+		var preview: Label = UiTheme.caption(_id, true)
 		preview.text = (get_child(0) as Label).text
 		set_drag_preview(preview)
 		return {HudPanel.DRAG_KEY: _id}

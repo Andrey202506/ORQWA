@@ -94,10 +94,10 @@ func _tile(title_text: String, meaning: String, headphones: bool) -> Button:
 	var tile: Button = Button.new()
 	tile.custom_minimum_size = Vector2(280, 128)
 	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var normal: StyleBoxFlat = UiTheme.panel()
+	var normal: StyleBoxFlat = RideStyle.panel()
 	if headphones:
 		normal.border_color = Color(UiTheme.INFO, 0.6)
-	var hover: StyleBoxFlat = UiTheme.panel()
+	var hover: StyleBoxFlat = RideStyle.panel()
 	hover.border_color = UiTheme.INFO
 	hover.bg_color = Color(UiTheme.INFO, 0.08)
 	tile.add_theme_stylebox_override("normal", normal)

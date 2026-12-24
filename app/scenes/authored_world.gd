@@ -127,7 +127,7 @@ static func show_credits(label: Label, orqwa: OrqwaApp, shown: bool) -> void:
 ## for EVERY line of the license text - the line may not be cut and may not be taken away.
 static func place_credits(label: Label) -> void:
 	label.add_theme_font_size_override("font_size", 11)
-	label.add_theme_color_override("font_color", UiTheme.MUTED)
+	label.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
 
 
 ## Whether a world file's world is shown.

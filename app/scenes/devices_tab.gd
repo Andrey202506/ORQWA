@@ -159,6 +159,7 @@ func _init() -> void:
 	var heading: Label = Label.new()
 	heading.text = tr("Devices")
 	heading.add_theme_font_size_override("font_size", UiTheme.SECTION)
+	heading.add_theme_color_override("font_color", UiTheme.PAGE_TEXT)
 	add_child(heading)
 	var note: Label = Label.new()
 	note.text = tr(

@@ -27,7 +27,7 @@ func _init() -> void:
 	# Measured before their first layout, the wrapped lines stand a word to a line; an
 	# anchored panel grows to that and would never shrink back by itself.
 	minimum_size_changed.connect(_fit)
-	var style: StyleBoxFlat = UiTheme.panel(0.94)
+	var style: StyleBoxFlat = RideStyle.panel(0.94)
 	style.border_color = Color(UiTheme.INFO, 0.7)
 	style.set_border_width_all(0)
 	style.border_width_top = 3

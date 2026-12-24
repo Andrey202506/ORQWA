@@ -133,7 +133,7 @@ func _show_ride(ride: Dictionary) -> void:
 ## The panel offering a figure the ride found (R345): a trophy, the words, and the button that
 ## keeps them. Refused, the rider's own figures stand.
 func _build_offer() -> void:
-	var box: StyleBoxFlat = UiTheme.panel(0.97)
+	var box: StyleBoxFlat = RideStyle.panel(0.97)
 	box.border_color = Color(UiTheme.GHOST_COLOR, 0.8)
 	box.set_border_width_all(2)
 	_offer.add_theme_stylebox_override("panel", box)

@@ -83,6 +83,57 @@ static func marks_destruction(button: Button) -> bool:
 	)
 
 
+## The windows to read, one by one: every page of the main screen, every sheet of the settings,
+## the ride's menu and the ride's own blocks (24.12, запись Claude 17:35: «проверку проведи по
+## всем страницам, листам настроек и экрану заезда»). Each entry is `[where, node, field]`: the
+## name for the verdict, the control to walk, the colour of the ground behind its plates.
+## The suite stands at the lint's thousand lines, so the building of the set lives here.
+static func surfaces(main: Control, tree: SceneTree) -> Array:
+	var pages: Array = []
+	var start: StartPage = main.get_node("StartPage")
+	var field: Color = (start.get_node("Background") as ColorRect).color
+	var tabs: TabBar = start.get("_tab_bar")
+	for tab: int in range(tabs.get_tab_count()):
+		tabs.current_tab = tab
+		await tree.process_frame
+		await tree.process_frame
+		pages.append(["page «%s»" % tabs.get_tab_title(tab), start, field])
+	var sheets: SettingsWindow = start.get("_settings")
+	for sheet: int in [
+		SettingsWindow.Sheet.PROGRAM,
+		SettingsWindow.Sheet.RIDER,
+		SettingsWindow.Sheet.CONNECTION,
+		SettingsWindow.Sheet.WORKOUTS,
+	]:
+		sheets.open(sheet)
+		await tree.process_frame
+		await tree.process_frame
+		pages.append(["sheet %d" % sheet, sheets, UiTheme.BACKGROUND])
+	sheets.release()
+	sheets.hide()
+	var menu: RidePauseMenu = RidePauseMenu.new()
+	main.add_child(menu)
+	menu.open()
+	await tree.process_frame
+	await tree.process_frame
+	pages.append(["the ride's menu", menu, UiTheme.BACKGROUND])
+	# The blocks over the road: the plate a word rests on is measured over the ride's dark taken
+	# opaque, for the road itself is a moving picture.
+	var ground: Color = Color(UiTheme.RIDE_PANEL, 1.0)
+	var dock: RideDock = RideDock.new()
+	main.add_child(dock)
+	dock.folded = false
+	dock.set_mode(false, false, true)
+	var hud: HudPanel = HudPanel.new()
+	main.add_child(hud)
+	hud.show_samples()
+	await tree.process_frame
+	await tree.process_frame
+	pages.append(["the ride's panel", dock, ground])
+	pages.append(["the ride's figures", hud, ground])
+	return pages
+
+
 ## The WCAG ratio of two colours.
 static func contrast(one: Color, other: Color) -> float:
 	var first: float = _luminance(over(one, Color.WHITE))

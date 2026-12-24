@@ -65,7 +65,7 @@ var folded: bool = true:
 		_panel.visible = not value
 		# The arrow points up to call the panel out, and down to put it away (24.12, запись
 		# Claude 15:15, п. 5).
-		_arrow.icon = UiIcons.texture("up" if value else "down", 22)
+		_arrow.icon = UiIcons.texture("up" if value else "down", 22, UiTheme.RIDE_TEXT)
 		_arrow.tooltip_text = (
 			tr("Open the ride's controls") if value else tr("Hide the ride's controls")
 		)
@@ -145,12 +145,14 @@ func _init() -> void:
 	_stack.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(_stack)
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	_panel.add_theme_stylebox_override("panel", UiTheme.bar_dense())
+	_panel.add_theme_stylebox_override("panel", RideStyle.bar_dense())
 	_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	# The speeds of a ride simulated without a trainer stand in their own row above the panel,
 	# and only with a fake trainer (#53, #189; 24.12, запись Claude 13:42, п. 3).
 	_sim_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	_sim_panel.add_theme_stylebox_override("panel", UiTheme.bar_dense())
+	# The row of speeds stands on a dark plate of its own, as the day's palette lays the plate
+	# out (24.12, запись Claude 17:35, п. 5).
+	_sim_panel.add_theme_stylebox_override("panel", RideStyle.strip())
 	_sim_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_sim_panel.visible = false
 	_stack.add_child(_sim_panel)
@@ -263,7 +265,7 @@ func _init() -> void:
 	_simulation.add_theme_constant_override("separation", 4)
 	_simulation.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sim_panel.add_child(_simulation)
-	var speeds: Label = UiTheme.caption(tr("Simulation"))
+	var speeds: Label = UiTheme.caption(tr("Simulation"), true)
 	speeds.mouse_filter = Control.MOUSE_FILTER_STOP
 	speeds.tooltip_text = tr(
 		"Click the map or profile to jump · + / − speed · C: free camera, Shift + arrows or mouse to look"
@@ -279,6 +281,7 @@ func _init() -> void:
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.tooltip_text = tr("Simulation speed")
 		button.pressed.connect(speed_chosen.emit.bind(scale))
+		RideStyle.ride_chip(button)
 		_simulation.add_child(button)
 		_speed_buttons.append(button)
 	# The arrow that calls the panel up, and puts it away again.
@@ -460,7 +463,7 @@ func show_pause(shown: bool) -> void:
 
 ## Shows the ride as paused (play to go on) or as going (pause).
 func show_paused(paused: bool) -> void:
-	_pause.icon = UiIcons.texture("play" if paused else "pause", ICON)
+	_pause.icon = UiIcons.texture("play" if paused else "pause", ICON, UiTheme.RIDE_TEXT)
 	_pause.tooltip_text = (
 		tr("Resume the ride and close its menu (Esc or P)")
 		if paused
@@ -499,7 +502,7 @@ func show_edges(at_floor: bool, at_ceiling: bool) -> void:
 func _show_fullscreen() -> void:
 	var on: bool = FullScreen.is_on(get_window())
 	_fullscreen_on = on
-	_fullscreen.icon = UiIcons.texture("windowed" if on else "fullscreen", ICON)
+	_fullscreen.icon = UiIcons.texture("windowed" if on else "fullscreen", ICON, UiTheme.RIDE_TEXT)
 	_fullscreen.tooltip_text = (
 		tr("Exit full screen (Esc or F11)") if on else tr("Full screen (F11)")
 	)
@@ -510,9 +513,9 @@ func _show_fullscreen() -> void:
 func _cell(
 	button: Button, icon: String, word_text: String, tip: String, action: Callable
 ) -> VBoxContainer:
-	UiTheme.tool_button(button, icon, tip, ICON)
+	RideStyle.tool_button(button, icon, tip, ICON)
 	# The cells of the ride's panel stand as blue blocks with white marks (24.12, TSVETA.md).
-	UiTheme.cell_button(button)
+	RideStyle.cell_button(button)
 	button.focus_mode = Control.FOCUS_NONE
 	button.custom_minimum_size = Vector2(64, 48)
 	# The mark stands in the middle of its cell, over its word (24.12, запись Claude 15:15, п. 6).
@@ -538,7 +541,7 @@ func _cell(
 
 func _camera_mark(icon: String, tooltip: String, action: Callable) -> void:
 	var button: Button = Button.new()
-	UiTheme.tool_button(button, icon, tooltip, CAMERA_ICON)
+	RideStyle.tool_button(button, icon, tooltip, CAMERA_ICON)
 	# The marks of turning and distance are struck on the move: the press area is not smaller
 	# than a thumb (24.12, запись Claude 15:15, п. 7).
 	button.custom_minimum_size = Vector2(44, 44)

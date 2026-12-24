@@ -52,6 +52,7 @@ func _init() -> void:
 	var heading: Label = Label.new()
 	heading.text = tr("Riders")
 	heading.add_theme_font_size_override("font_size", UiTheme.SECTION)
+	heading.add_theme_color_override("font_color", UiTheme.PAGE_TEXT)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(heading)
 	_add_button.icon = UiIcons.texture("plus")
@@ -93,7 +94,7 @@ func _show_riders(riders: Array, active_id: String) -> void:
 func _card(rider: Dictionary, active: bool, deletable: bool) -> PanelContainer:
 	var id: String = rider.get("id", "")
 	var card: PanelContainer = PanelContainer.new()
-	var box: StyleBoxFlat = UiTheme.panel()
+	var box: StyleBoxFlat = RideStyle.panel()
 	if active:
 		box.border_color = Color(UiTheme.INFO, 0.8)
 		box.set_border_width_all(2)
@@ -114,6 +115,7 @@ func _card(rider: Dictionary, active: bool, deletable: bool) -> PanelContainer:
 	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	name_label.text = rider_name
 	name_label.add_theme_font_size_override("font_size", UiTheme.SECTION)
+	name_label.add_theme_color_override("font_color", UiTheme.PAGE_TEXT)
 	titles.add_child(name_label)
 	var figures: Label = Label.new()
 	figures.text = _key_figures(rider)

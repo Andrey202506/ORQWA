@@ -35,7 +35,7 @@ func _init() -> void:
 	alignment = BoxContainer.ALIGNMENT_END
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override("separation", 8)
-	var box: StyleBoxFlat = UiTheme.panel(1.0)
+	var box: StyleBoxFlat = RideStyle.panel(1.0)
 	box.content_margin_left = 16
 	box.content_margin_right = 16
 	box.content_margin_top = 12
@@ -91,7 +91,7 @@ func _build_card() -> void:
 ## The card's look on its own, or bare buttons that leave the room beside them to the page.
 func _show_card() -> void:
 	if standalone:
-		var box: StyleBoxFlat = UiTheme.panel(1.0)
+		var box: StyleBoxFlat = RideStyle.panel(1.0)
 		box.border_color = UiTheme.DANGER
 		box.set_border_width_all(0)
 		box.border_width_left = STRIPE

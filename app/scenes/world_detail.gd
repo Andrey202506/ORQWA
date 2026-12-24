@@ -91,7 +91,7 @@ func _init() -> void:
 	)
 	header.add_child(delete)
 	page.add_child(header)
-	_locked_panel.add_theme_stylebox_override("panel", UiTheme.pause_banner())
+	_locked_panel.add_theme_stylebox_override("panel", RideStyle.pause_banner())
 	_locked_panel.add_child(_locked_box)
 	_locked_box.key_changed.connect(_on_key_changed)
 	_locked_panel.hide()
@@ -217,7 +217,7 @@ func focus_route() -> void:
 
 func _route_list(routes: Array, imperial: bool) -> PanelContainer:
 	var panel: PanelContainer = PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiTheme.panel())
+	panel.add_theme_stylebox_override("panel", RideStyle.panel())
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	panel.mouse_exited.connect(_rest)

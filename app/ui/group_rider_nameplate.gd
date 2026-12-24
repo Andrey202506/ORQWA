@@ -31,7 +31,7 @@ func _ready() -> void:
 		_theme = UiTheme.build()
 	theme = _theme
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style: StyleBoxFlat = UiTheme.panel(0.94)
+	var style: StyleBoxFlat = RideStyle.panel(0.94)
 	style.set_corner_radius_all(7)
 	style.set_content_margin_all(4.0)
 	style.content_margin_left = 10.0

@@ -21,7 +21,7 @@ func _ready() -> void:
 	_rows.add_theme_constant_override("h_separation", 8)
 	_rows.add_theme_constant_override("v_separation", 8)
 	content.add_child(_rows)
-	var style: StyleBoxFlat = UiTheme.panel()
+	var style: StyleBoxFlat = RideStyle.panel()
 	style.content_margin_top = 12
 	style.content_margin_bottom = 12
 	add_theme_stylebox_override("panel", style)

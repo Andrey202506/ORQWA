@@ -15,7 +15,7 @@ var _band: HBoxContainer
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size.x = 216.0
-	var style: StyleBoxFlat = UiTheme.bar()
+	var style: StyleBoxFlat = RideStyle.bar()
 	style.content_margin_left = 12.0
 	style.content_margin_right = 12.0
 	style.content_margin_top = 8.0

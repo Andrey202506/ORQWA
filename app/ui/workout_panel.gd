@@ -5,8 +5,8 @@ extends PanelContainer
 ## workout the step under way, the next one and its messages. Shown in the ride screen and in
 ## the overlay (R55).
 
-var _title: Label = UiTheme.caption("")
-var _target: Label = UiTheme.value(28)
+var _title: Label = UiTheme.caption("", true)
+var _target: Label = UiTheme.value(28, true)
 var _heart: Label = Label.new()
 var _step: Label = Label.new()
 var _cue: Label = Label.new()

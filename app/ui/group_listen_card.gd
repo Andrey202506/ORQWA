@@ -19,7 +19,7 @@ var _question: Label = Label.new()
 func _init() -> void:
 	hide()
 	minimum_size_changed.connect(_fit)
-	var style: StyleBoxFlat = UiTheme.panel(0.94)
+	var style: StyleBoxFlat = RideStyle.panel(0.94)
 	style.border_color = Color(UiTheme.INFO, 0.7)
 	style.set_border_width_all(0)
 	style.border_width_top = 3

@@ -10,8 +10,8 @@ extends PanelContainer
 const GAP_FROM: float = 0.1
 
 var imperial: bool = false
-var _title: Label = UiTheme.caption("")
-var _progress: Label = UiTheme.value(14)
+var _title: Label = UiTheme.caption("", true)
+var _progress: Label = UiTheme.value(14, true)
 var _best: Label = Label.new()
 
 
@@ -25,7 +25,7 @@ func _init() -> void:
 	_best.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_best.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
 	rows.add_child(_best)
-	var style: StyleBoxFlat = UiTheme.panel()
+	var style: StyleBoxFlat = RideStyle.panel()
 	style.content_margin_top = 10
 	style.content_margin_bottom = 10
 	add_theme_stylebox_override("panel", style)

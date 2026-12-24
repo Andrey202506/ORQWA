@@ -151,7 +151,7 @@ func _selected(key: String, on: bool) -> void:
 
 func _update_choice() -> void:
 	for key: String in _panels:
-		var style: StyleBoxFlat = UiTheme.panel()
+		var style: StyleBoxFlat = RideStyle.panel()
 		if key == _mode:
 			style.border_color = UiTheme.INFO
 			style.bg_color = Color(UiTheme.INFO, 0.08)

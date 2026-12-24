@@ -34,7 +34,7 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
-	var box: StyleBoxFlat = UiTheme.panel()
+	var box: StyleBoxFlat = RideStyle.panel()
 	box.content_margin_left = 10
 	box.content_margin_right = 10
 	box.content_margin_top = 6
