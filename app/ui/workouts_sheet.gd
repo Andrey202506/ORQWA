@@ -143,6 +143,10 @@ func attach() -> void:
 	_tab.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tab.show()
+	# Borrowed into the light sheet, the page's top words go dark; on the start page's field
+	# they are white (24.12, запись Claude 19:30, п. 2: «эта же страница стоит и листом в
+	# настройках на светлом: там слова должны остаться тёмными»).
+	_tab.set_on_page(false)
 	refresh()
 
 
@@ -153,6 +157,7 @@ func detach() -> void:
 	if _tab.get_parent() == self:
 		remove_child(_tab)
 	_home.add_child(_tab)
+	_tab.set_on_page(true)
 	if _home_index >= 0:
 		_home.move_child(_tab, _home_index)
 	_home = null

@@ -52,7 +52,9 @@ func _ready() -> void:
 	_font.variation_embolden = 0.65
 	_label.add_theme_font_override("font", _font)
 	_label.add_theme_font_size_override("font_size", FONT_SIZE)
-	_label.add_theme_color_override("font_color", UiTheme.TEXT)
+	# The plate rides over the road, on its dark panel: the name is white, as the ride's blocks
+	# (24.12, запись Claude 17:35, п. 1; the CI's render asks white pixels in the plate).
+	_label.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
 	_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.use_parent_material = true

@@ -96,3 +96,29 @@ func tick(delta: float) -> bool:
 func show_legend(heart_rate: PackedVector2Array, cadence: PackedVector2Array) -> void:
 	legend["heart_rate"].visible = not heart_rate.is_empty()
 	legend["cadence"].visible = not cadence.is_empty()
+
+
+## A structured workout's steps over the chart, its time axis as long as the workout. Moved
+## out of the ride's screen on 24.12 (section В) with the rest of the chart's own work.
+func show_plan(workout: Dictionary, ftp: float) -> void:
+	var plan: Dictionary = workout.get("plan", {})
+	plan_chart.visible = not plan.is_empty()
+	chart.min_duration = CHART_MIN_S
+	chart.power_range = Vector2.ZERO
+	if plan.is_empty():
+		return
+	var steps: Array = plan["steps"]
+	plan_chart.set_steps(steps, ftp)
+	var duration: float = plan["duration_s"]
+	chart.min_duration = duration
+	chart.power_range = Vector2(0.0, plan_chart.top_w())
+
+
+## Time into a structured workout: ahead of the ride's once steps were skipped (#139).
+static func elapsed_of(state: Dictionary) -> float:
+	var workout: Variant = state["workout"]
+	if workout is Dictionary:
+		var progress: Variant = workout["progress"]
+		if progress is Dictionary:
+			return progress["elapsed_s"]
+	return state["elapsed_s"]

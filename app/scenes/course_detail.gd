@@ -236,7 +236,9 @@ func _init() -> void:
 	back.pressed.connect(func() -> void: back_requested.emit())
 	_title.add_leading(back)
 	_title.edit_requested.connect(_open_editor)
-	_delete_button.icon = UiIcons.texture("bin")
+	# The bin is red as the destructive action of the day's palette (24.12, запись
+	# Claude 19:32: «корзина должна быть DANGER»).
+	_delete_button.icon = UiIcons.texture("bin", 20, UiTheme.DANGER)
 	_delete_button.tooltip_text = tr("Delete course")
 	_delete_button.focus_mode = Control.FOCUS_NONE
 	_delete_button.pressed.connect(_confirm_delete.popup_centered)

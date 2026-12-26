@@ -30,7 +30,9 @@ func _run() -> void:
 	await _overlay()
 	_overlay_size()
 	await _clouds()
-	_reading_surfaces()
+	# A coroutine: the suite must wait for it, or the test passes before the first word is
+	# read (24.12, запись Claude 19:30, п. 1.1).
+	await _reading_surfaces()
 	if not _failed:
 		print("UI SMOKE TEST PASSED")
 	quit(1 if _failed else 0)
@@ -935,30 +937,37 @@ func _reading_surfaces() -> void:
 	var main: Control = (load(MAIN_SCENE) as PackedScene).instantiate()
 	root.add_child(main)
 	await process_frame
-	var pages: Array = await PaletteChecks.surfaces(main, main.get_tree())
-	for entry: Array in pages:
-		var where: String = entry[0]
-		var node: Control = entry[1]
-		var field: Color = entry[2]
-		var asked: int = 0
-		for word: Node in PaletteChecks.words_of(node):
-			var ink: Color = PaletteChecks.ink_of(word)
-			if ink.a < 0.05:
-				continue
-			var ground: Color = PaletteChecks.ground_of(word, field)
-			if PaletteChecks.on_brand(ink, ground):
-				continue
-			var ratio: float = PaletteChecks.contrast(ink, ground)
-			var need: float = (
-				PaletteChecks.NAME_NEED if word is Button else PaletteChecks.LABEL_NEED
-			)
-			_check(
-				ratio >= need,
-				(
-					"%s: the word of %s reads %s on %s: %.2f to 1, need %.1f"
-					% [where, word.name, ink.to_html(true), ground.to_html(true), ratio, need]
-				)
-			)
-			asked += 1
-		_check(asked >= 6, "%s has words enough to read: %d" % [where, asked])
+	# The reading goes surface by surface, and the words are counted while the surface is open:
+	# a list gathered first and read later sees only the last page and the hidden sheets
+	# (24.12, запись Claude 19:30, п. 1: «слова читаются потом, когда открыта только
+	# последняя»). The ride's blocks come from the real ride's screen: the white plate of the
+	# metrics belongs to the scene's node, a separate `HudPanel` would not see it.
+	await PaletteChecks.scan(main, main.get_tree(), _reading_check)
 	main.free()
+
+
+## One surface, read at once: every visible word of `node` against the ground it stands on.
+## `node` is any node with words under it: the settings' sheets are a window (an
+## `AcceptDialog`), not a Control.
+func _reading_check(where: String, node: Node, field: Color) -> void:
+	var asked: int = 0
+	for word: Node in PaletteChecks.words_of(node):
+		var ink: Color = PaletteChecks.ink_of(word)
+		if ink.a < 0.05:
+			continue
+		var ground: Color = PaletteChecks.ground_of(word, field)
+		if PaletteChecks.on_brand(ink, ground):
+			continue
+		var ratio: float = PaletteChecks.contrast(ink, ground)
+		var need: float = PaletteChecks.NAME_NEED if word is Button else PaletteChecks.LABEL_NEED
+		_check(
+			ratio >= need,
+			(
+				"%s: the word of %s reads %s on %s: %.2f to 1, need %.1f"
+				% [where, word.name, ink.to_html(true), ground.to_html(true), ratio, need]
+			)
+		)
+		asked += 1
+	# The point is that the surface was open and words were read; an empty profile's Analysis
+	# honestly has four of them (запись Claude 20:20, п. 6).
+	_check(asked >= 3, "%s has words enough to read: %d" % [where, asked])

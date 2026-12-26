@@ -91,7 +91,7 @@ msgstr ""
 msgid "%s agreed to stand in as fallback organizer."
 msgstr ""
 
-#: app/scenes/ride_screen.gd app/ui/group_riders_panel.gd
+#: app/ui/group_riders_panel.gd app/ui/ride_ghost.gd
 msgid "%s ahead"
 msgstr ""
 
@@ -111,7 +111,7 @@ msgstr ""
 msgid "%s asks you to stand in as organizer"
 msgstr ""
 
-#: app/scenes/ride_screen.gd app/ui/group_riders_panel.gd
+#: app/ui/group_riders_panel.gd app/ui/ride_ghost.gd
 msgid "%s behind"
 msgstr ""
 
@@ -695,7 +695,7 @@ msgstr ""
 msgid "Being prepared…"
 msgstr ""
 
-#: app/scenes/ride_screen.gd
+#: app/ui/ride_pace.gd
 msgid "Below 60 fps: a lower graphics quality (Settings → Graphics) runs smoother."
 msgstr ""
 
@@ -1919,7 +1919,7 @@ msgstr ""
 msgid "Finish and save"
 msgstr ""
 
-#: app/scenes/ride_screen.gd
+#: app/ui/ride_ghost.gd
 msgid "Finished"
 msgstr ""
 
@@ -4011,7 +4011,7 @@ msgstr ""
 msgid "Simulation speed"
 msgstr ""
 
-#: app/scenes/ride_screen.gd
+#: app/ui/ride_pace.gd
 msgid "Simulation: %d×"
 msgstr ""
 

@@ -13,8 +13,11 @@ const SLACK: float = 1.15
 ## The numbers change slower than the graph, to stay readable.
 const RATE_EVERY_US: int = 250_000
 const MEMORY_EVERY_US: int = 500_000
-## From the screen's right and bottom: above the ride's map credits.
-const MARGIN: Vector2 = Vector2(24.0, 32.0)
+## From the screen's right and bottom: above the ride's map credits, the whole band of
+## them - the credits took room of their own in the day's palette, and the plate of
+## frames overlapped them (24.12, запись Claude 19:32: «at the right, above the
+## credits»).
+const MARGIN: Vector2 = Vector2(12.0, 126.0)
 ## Room kept free above it: the ride's right column ends there.
 const GAP: float = 8.0
 

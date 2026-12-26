@@ -154,7 +154,10 @@ static func build() -> Theme:
 		theme.set_color("font_pressed_color", type, Color.WHITE)
 		theme.set_color("font_disabled_color", type, Color(TEXT, 0.35))
 	for type: String in ["Button", "OptionButton"]:
-		theme.set_stylebox("normal", type, button_box(SURFACE))
+		# A plain button on a white card is a field of the card: one pixel of `FIELD_EDGE`,
+		# the same as the input boxes, so it is seen as a place to press, not as a word
+		# (24.12, запись Claude 19:30, п. 2: «Среднее», «Поиск», «Искать все устройства»).
+		theme.set_stylebox("normal", type, button_box(SURFACE, true))
 		theme.set_stylebox("hover", type, button_box(Color(TEXT, 0.07)))
 		theme.set_stylebox("pressed", type, button_box(Color(INFO, 0.85)))
 		theme.set_stylebox("disabled", type, button_box(Color(TEXT, 0.04)))
@@ -186,7 +189,39 @@ static func build() -> Theme:
 	theme.set_color("font_placeholder_color", "TextEdit", MUTED)
 	# The arrows of the lists and counters: dark, as the windows' marks (п. 11).
 	theme.set_icon("arrow", "OptionButton", UiIcons.texture("down", 12, TEXT))
-	theme.set_icon("updown", "SpinBox", UiIcons.texture("up", 12, TEXT))
+	# The counter's two arrows, each in its state, so both are seen and pressed (24.12, запись
+	# Claude 19:30, п. 2: «видна одна стрелка вверх, потому что updown это один значок»).
+	for state: String in [
+		"up",
+		"down",
+		"up_hover",
+		"down_hover",
+		"up_pressed",
+		"down_pressed",
+		"up_disabled",
+		"down_disabled",
+	]:
+		var ink: Color = TEXT if not state.ends_with("_disabled") else Color(TEXT, 0.35)
+		theme.set_icon(
+			state, "SpinBox", UiIcons.texture("up" if state.begins_with("up") else "down", 12, ink)
+		)
+	# The switch of two choices (units, drivetrain): the chosen one is the solid info plate with
+	# a white word, the rest are the card's white with the field's frame (24.12, запись Claude
+	# 19:30, п. 2: «выбранное сейчас бледно-серое»).
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		theme.set_stylebox(state, "CheckButton", chip(false))
+	for state: String in ["checked", "checked_hover", "checked_pressed", "checked_hover_pressed"]:
+		theme.set_stylebox(state, "CheckButton", chip(true))
+	for state: String in ["font_color", "font_hover_color", "font_focus_color"]:
+		theme.set_color(state, "CheckButton", TEXT)
+	for state: String in [
+		"font_checked_color",
+		"font_checked_hover_color",
+		"font_checked_pressed_color",
+		"font_pressed_color",
+		"font_hover_pressed_color"
+	]:
+		theme.set_color(state, "CheckButton", Color.WHITE)
 	# Long texts to read, such as the licences, and lists to pick from beside them.
 	theme.set_stylebox("normal", "TextEdit", field)
 	theme.set_stylebox("read_only", "TextEdit", field)
@@ -230,6 +265,12 @@ static func build() -> Theme:
 	theme.set_stylebox("embedded_border", "Window", frame)
 	theme.set_stylebox("embedded_unfocused_border", "Window", frame)
 	theme.set_color("title_color", "Window", TEXT)
+	# The cross the app's own windows draw in their corner (the settings' window, the ride's
+	# menu): the windows' ink, not white on the light title strip (24.12, запись Claude 19:30,
+	# п. 2: «крестик закрытия у „Настройки“ и „Заезд на паузе“ белый на светлом»).
+	theme.set_icon("close", "Window", UiIcons.texture("cross", 16, TEXT))
+	theme.set_icon("close_hover", "Window", UiIcons.texture("cross", 16, TEXT))
+	theme.set_icon("close_pressed", "Window", UiIcons.texture("cross", 16, Color(TEXT, 0.6)))
 
 	# The sheets' tabs: a dark band with white words, the chosen tab a plate underlined by
 	# three pixels of the orange (`TSVETA.md`).
@@ -528,10 +569,18 @@ static func initial(rider_name: String, size: int = 40) -> PanelContainer:
 	return badge
 
 
+## The ink of a chart series' word on a white card: the series colour itself is too light to
+## read there, so the word takes a darkened kin of it (24.12, запись Claude 19:30, п. 2:
+## «Fitness/Fatigue/Form», «Last 6 weeks» на белой карточке).
+static func series_ink(series: Color) -> Color:
+	return series.darkened(0.5)
+
+
 ## A caption label: small, muted, upper case; `text` follows the interface language. Over the
 ## ride (`on_ride`) it is the light grey of the ride's blocks, not the ink of the windows
-## (24.12, запись Claude 17:35, п. 1).
-static func caption(text: String, on_ride: bool = false) -> Label:
+## (24.12, запись Claude 17:35, п. 1). Words said aside on the page's own field (`on_page`) take
+## the light grey of the field (24.12, запись Claude 19:30, п. 2: «пояснения PAGE_MUTED»).
+static func caption(text: String, on_ride: bool = false, on_page: bool = false) -> Label:
 	var label: Label = Label.new()
 	# Upper case only when drawn: the label looks up `text` itself, again whenever the rider's
 	# language changes, as captions are built before the rider's profile picks the language.
@@ -539,7 +588,12 @@ static func caption(text: String, on_ride: bool = false) -> Label:
 	label.uppercase = true
 	label.text = text
 	label.add_theme_font_size_override("font_size", 11)
-	label.add_theme_color_override("font_color", RIDE_MUTED if on_ride else MUTED)
+	var ink: Color = MUTED
+	if on_ride:
+		ink = RIDE_MUTED
+	elif on_page:
+		ink = PAGE_MUTED
+	label.add_theme_color_override("font_color", ink)
 	return label
 
 
@@ -642,19 +696,24 @@ static func font_figures() -> Font:
 	return _figures
 
 
-## A section's name: the word above a block of rows, with a rule under it (А, п. 3).
-static func section(caption: String) -> Control:
+## A section's name: the word above a block of rows, with a rule under it (А, п. 3). Standing on
+## the page's calm field (`on_page`) the name reads white with a light rule (24.12, запись
+## Claude 19:30, п. 2: «заголовки PAGE_TEXT»; «Недели» в белой карточке остаётся тёмным).
+static func section(caption: String, on_page: bool = false) -> Control:
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", NEAR)
 	var label: Label = Label.new()
 	label.text = caption
 	label.add_theme_font_override("font", font_semibold())
 	label.add_theme_font_size_override("font_size", SECTION)
-	label.add_theme_color_override("font_color", TEXT)
+	label.add_theme_color_override("font_color", PAGE_TEXT if on_page else TEXT)
 	rows.add_child(label)
 	var rule: Panel = Panel.new()
 	rule.custom_minimum_size = Vector2(0, 2)
-	rule.add_theme_stylebox_override("panel", box(EDGE, 1, 0, 0))
+	# On the page's field the rule is a light line of the field, not the dark edge of the windows.
+	rule.add_theme_stylebox_override(
+		"panel", box(Color(PAGE_TEXT, 0.35) if on_page else EDGE, 1, 0, 0)
+	)
 	rows.add_child(rule)
 	return rows
 
@@ -799,9 +858,12 @@ static func paint_primary(button: Button) -> Button:
 static func paint_secondary(button: Button) -> Button:
 	button.add_theme_font_override("font", font_semibold())
 	button.add_theme_font_size_override("font_size", BODY)
-	button.add_theme_stylebox_override("normal", button_box(CARD))
-	button.add_theme_stylebox_override("hover", button_box(Color(CARD, 1.0).lightened(0.08)))
-	button.add_theme_stylebox_override("pressed", button_box(Color(CARD, 1.0).lightened(0.16)))
+	# A plain button on the white card is a field of the card: one pixel of `FIELD_EDGE` around
+	# it, so it does not read as bare text; `lightened` from white shows nothing, so the hover is
+	# a faint dark wash over the white (запись Claude 20:20, п. 3).
+	button.add_theme_stylebox_override("normal", button_box(CARD, true))
+	button.add_theme_stylebox_override("hover", button_box(Color(TEXT, 0.07).blend(CARD), true))
+	button.add_theme_stylebox_override("pressed", button_box(Color(TEXT, 0.12).blend(CARD), true))
 	button.add_theme_stylebox_override("focus", focus_ring(RADIUS_BUTTON))
 	button.custom_minimum_size.y = BUTTON_HEIGHT
 	return button
@@ -841,8 +903,14 @@ static func focus_ring(radius: int = 10, outside: int = 3) -> StyleBoxFlat:
 	return ring
 
 
-static func button_box(color: Color) -> StyleBoxFlat:
-	return box(color, RADIUS_BUTTON, MIDDLE, NEAR)
+## The plate of a button: `framed` gives it the field's one-pixel edge, so a plain button on a
+## white card is seen as a place to press (24.12, запись Claude 19:30, п. 2).
+static func button_box(color: Color, framed: bool = false) -> StyleBoxFlat:
+	var plate: StyleBoxFlat = box(color, RADIUS_BUTTON, MIDDLE, NEAR)
+	if framed:
+		plate.set_border_width_all(1)
+		plate.border_color = FIELD_EDGE
+	return plate
 
 
 ## A time as m:ss, or h:mm:ss from an hour.

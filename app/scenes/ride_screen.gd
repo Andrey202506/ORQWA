@@ -25,10 +25,6 @@ const MUSIC_KEYS: Dictionary[Key, Array] = {
 }
 # i18n-end
 const TOAST_SECONDS: float = 4.0
-## The frame-time budget of every preset (R43): 60 fps, with some slack; held below it this
-## long, a lower preset is suggested once per ride.
-const FRAME_BUDGET_S: float = 1.0 / 60.0 * PerformanceMeter.SLACK
-const SLOW_FOR_S: float = 10.0
 const METERS_PER_FOOT: float = 0.3048
 
 var _orqwa: OrqwaApp
@@ -41,9 +37,6 @@ var _sound: RideSound = RideSound.new()
 var _imperial: bool = false
 var _climb_panel: ClimbPanel = ClimbPanel.new()
 var _segment_panel: SegmentPanel = SegmentPanel.new()
-var _ghost_panel: PanelContainer = PanelContainer.new()
-var _ghost_name: Label = UiTheme.caption("")
-var _ghost_gap: Label = UiTheme.value(20)
 var _group_riders: GroupRidersPanel = GroupRidersPanel.new()
 var _assistance: GroupAssistance = GroupAssistance.new()
 var _finished: bool = false
@@ -59,6 +52,11 @@ var _dock: RideDock = RideDock.new()
 ## The single orange word in the bottom left corner, the ride's way into its menu: the pause and
 ## the menu are one action (R342, R346). The panel holds everything else (22.12, п. 10).
 var _menu_button: RideMenuButton = RideMenuButton.new()
+## The ghost's card and its marks on the map and profile, and the pace with the frame-time
+## budget: self-contained blocks, moved out of this file on 24.12 (section В) so the screen
+## keeps room for its new layout.
+var _ghost: RideGhost = RideGhost.new()
+var _pace: RidePace = RidePace.new()
 ## The devices, opened from the ride's menu in the settings' own window (R346).
 var _connection_window: SettingsWindow = null
 var _cameras: RideCameraControls = RideCameraControls.new()
@@ -80,12 +78,8 @@ var _menu: RidePauseMenu = RidePauseMenu.new()
 var _leaving: bool = false
 ## The frame rate and memory (R323), only while this computer shows them.
 var _performance: PerformanceMeter = null
-var _time_scale: float = 1.0
 ## The virtual gear shown last (R9), to tell the rider of a shift; 0 before the first.
 var _gear: int = 0
-var _frame_time: float = 0.0
-var _slow_for: float = 0.0
-var _budget_noted: bool = false
 var _layout_pending: bool = false
 
 @onready var _hud: HudPanel = %Metrics
@@ -114,6 +108,7 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_orqwa.failed.connect(_on_failed)
 	_orqwa.control_requested.connect(_on_control_requested)
 	_cards.bind(orqwa)
+	_pace.bind(orqwa, _dock)
 
 
 ## Prepares the screen for a new ride on the loaded route with `options` in effect.
@@ -156,7 +151,7 @@ func begin(options: Dictionary) -> void:
 	var rider: Dictionary = _orqwa.profile()
 	var ftp: float = rider.get("ftp_w", 200.0)
 	_settings_dialog.configure_workout(_orqwa.heart_rate_zones(), ftp, _orqwa.workouts())
-	_show_plan(ftp)
+	_charts.show_plan(_workout, ftp)
 	_minimap.set_track(_orqwa.track(2000))
 	_minimap.set_map(_orqwa.minimap_mesh())
 	_profile.gradient_colours = rider.get("gradient_colours", false)
@@ -169,7 +164,7 @@ func begin(options: Dictionary) -> void:
 	_minimap.set_segments(segments)
 	_climb_panel.hide()
 	_segment_panel.hide()
-	_ghost_panel.hide()
+	_ghost.hide_card()
 	var units: String = rider.get("units", "metric")
 	_set_imperial(units == "imperial")
 	_hud.show_layout(_orqwa.hud_layout(not _workout.is_empty()))
@@ -182,15 +177,32 @@ func begin(options: Dictionary) -> void:
 	_dock.set_mode(_orqwa.riding_along_video(), not _workout.is_empty(), simulating)
 	_minimap.jumpable = simulating
 	_profile.jumpable = simulating
-	_set_time_scale(1.0)
-	_frame_time = 0.0
-	_slow_for = 0.0
-	_budget_noted = false
+	_pace.reset()
 	_performance = PerformanceMeter.shown(self, _performance, _orqwa.shows_performance())
 	_request_navigation_layout()
 
 
 func _ready() -> void:
+	# The ride's blocks are dark plates over the road and their words white: one small theme on
+	# the screen's root gives every plain panel (the metrics, the profile, the workout, the
+	# toast) the ride's plate and the ride's ink. Windows and the ride's menu keep their own
+	# theme (`UiTheme.build`), the start page is not under this node (24.12, запись Claude
+	# 19:30, п. 2: «блок мощности белый с белыми цифрами, профиль высот белый»).
+	var ride_theme: Theme = Theme.new()
+	ride_theme.set_stylebox("panel", "PanelContainer", RideStyle.panel())
+	ride_theme.set_stylebox("panel", "Panel", RideStyle.panel())
+	ride_theme.set_color("font_color", "Label", UiTheme.RIDE_TEXT)
+	# The ride's own buttons (the chart's keys, the plate's marks) read white on the dark plates
+	# too; the windows under the ride keep their own themes (запись Claude 19:30, п. 2).
+	for kind: String in [
+		"font_color", "font_hover_color", "font_pressed_color", "font_focus_color"
+	]:
+		ride_theme.set_color(kind, "Button", UiTheme.RIDE_TEXT)
+	ride_theme.set_color("font_disabled_color", "Button", Color(UiTheme.RIDE_TEXT, 0.45))
+	# The hint over the road is dark too: its plate comes from the ride's strip, so the white
+	# words of the theme above read on it (запись Claude 20:20, п. 1).
+	ride_theme.set_stylebox("panel", "TooltipPanel", RideStyle.strip())
+	theme = ride_theme
 	_pause_banner.add_theme_stylebox_override("panel", RideStyle.pause_banner())
 	(%PauseStatus as Label).add_theme_color_override("font_color", UiTheme.WARNING)
 	add_child(_sound)
@@ -206,7 +218,7 @@ func _ready() -> void:
 	(%RightColumn as VBoxContainer).add_child(_climb_panel)
 	(%RightColumn as VBoxContainer).add_child(_segment_panel)
 	(%RightColumn as VBoxContainer).add_child(_group_riders)
-	_build_ghost_panel()
+	_ghost.build(%RightColumn as VBoxContainer)
 	resized.connect(_request_navigation_layout)
 	(%RightColumn as VBoxContainer).minimum_size_changed.connect(_request_navigation_layout)
 	($HudColumn as VBoxContainer).minimum_size_changed.connect(_request_navigation_layout)
@@ -227,7 +239,7 @@ func _ready() -> void:
 	_dock.overlay_requested.connect(func() -> void: overlay_requested.emit(true))
 	_dock.fullscreen_requested.connect(fullscreen_requested.emit)
 	_dock.back_requested.connect(closed.emit)
-	_dock.speed_chosen.connect(_set_time_scale)
+	_dock.speed_chosen.connect(_pace.set_scale)
 	_dock.folded_changed.connect(func(folded: bool) -> void: _orqwa.set_ride_bar_folded(folded))
 	_dock.difficulty_stepped.connect(_step_difficulty)
 	_dock.pause_requested.connect(_pause_menu)
@@ -301,9 +313,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key.keycode == KEY_N:
 		_skip_step()
 	elif _simulating and key.keycode in [KEY_EQUAL, KEY_PLUS, KEY_KP_ADD]:
-		_step_time_scale(1)
+		_pace.step(1, _show_toast)
 	elif _simulating and key.keycode in [KEY_MINUS, KEY_KP_SUBTRACT]:
-		_step_time_scale(-1)
+		_pace.step(-1, _show_toast)
 	elif MUSIC_KEYS.has(key.keycode):
 		_control_music(MUSIC_KEYS[key.keycode])
 	else:
@@ -323,7 +335,17 @@ func _process(delta: float) -> void:
 		_assistance.hide()
 		return
 	_jumps.update()
-	_watch_frame_time(delta)
+	# The frame budget watches the road behind the panels: the video and the workout's
+	# backdrop stand for the same, as the moved-out block asks.
+	(
+		_pace
+		. watch(
+			delta,
+			_simulating,
+			_orqwa.riding_along_video() or _charts.backdrop.visible,
+			_show_toast,
+		)
+	)
 	var state: Dictionary = _orqwa.ride_state()
 	_show_assistance(state)
 	if state.is_empty():
@@ -345,7 +367,7 @@ func _process(delta: float) -> void:
 		state["workout"], state["heart_rate"]
 	)
 	if _charts.tick(delta):
-		_charts.plan_chart.progress_s = _workout_elapsed(state)
+		_charts.plan_chart.progress_s = RideCharts.elapsed_of(state)
 		var chart: Dictionary = _orqwa.ride_chart(600)
 		var power: PackedVector2Array = chart["power"]
 		var heart_rate: PackedVector2Array = chart["heart_rate"]
@@ -367,7 +389,7 @@ func _process(delta: float) -> void:
 	_minimap.set_rider(Vector2(x_m, y_m), heading)
 	_climb_panel.show_climb(state["climb"])
 	_segment_panel.show_segment(state["segment"])
-	_show_ghost(state["ghost"])
+	_ghost.show_ghost(state["ghost"], _minimap, _profile)
 	_profile.set_rider_distance(distance_m)
 
 
@@ -510,32 +532,7 @@ func _on_workout_changed(workout: Dictionary) -> void:
 	# A plan turned on, off, or to another shape: the corner says again which effort it moves.
 	_sync_effort()
 	var ftp: float = _orqwa.profile().get("ftp_w", 200.0)
-	_show_plan(ftp)
-
-
-## A structured workout's steps over the chart, its time axis as long as the workout.
-func _show_plan(ftp: float) -> void:
-	var plan: Dictionary = _workout.get("plan", {})
-	_charts.plan_chart.visible = not plan.is_empty()
-	_charts.chart.min_duration = RideCharts.CHART_MIN_S
-	_charts.chart.power_range = Vector2.ZERO
-	if plan.is_empty():
-		return
-	var steps: Array = plan["steps"]
-	_charts.plan_chart.set_steps(steps, ftp)
-	var duration: float = plan["duration_s"]
-	_charts.chart.min_duration = duration
-	_charts.chart.power_range = Vector2(0.0, _charts.plan_chart.top_w())
-
-
-## Time into a structured workout: ahead of the ride's once steps were skipped (#139).
-func _workout_elapsed(state: Dictionary) -> float:
-	var workout: Variant = state["workout"]
-	if workout is Dictionary:
-		var progress: Variant = workout["progress"]
-		if progress is Dictionary:
-			return progress["elapsed_s"]
-	return state["elapsed_s"]
+	_charts.show_plan(_workout, ftp)
 
 
 func _on_hud_changed(layout: PackedStringArray) -> void:
@@ -573,7 +570,7 @@ func _on_profile_changed(profile: Dictionary) -> void:
 		for plan: Dictionary in plans:
 			if plan["id"] == _workout.get("id", ""):
 				_workout["plan"] = plan
-	_show_plan(ftp)
+	_charts.show_plan(_workout, ftp)
 
 
 func _on_finish_requested() -> void:
@@ -607,47 +604,6 @@ func _place_workout_panel(on_its_own: bool) -> void:
 	if _workout_panel.get_parent() != column:
 		_workout_panel.reparent(column, false)
 	column.move_child(_workout_panel, 0 if on_its_own else 1)
-
-
-func _build_ghost_panel() -> void:
-	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 2)
-	_ghost_name.add_theme_color_override("font_color", UiTheme.GHOST_COLOR)
-	rows.add_child(_ghost_name)
-	rows.add_child(_ghost_gap)
-	_ghost_panel.add_child(rows)
-	_ghost_panel.hide()
-	(%RightColumn as VBoxContainer).add_child(_ghost_panel)
-
-
-## The ghost (`ride_state()["ghost"]`) on the map and profile, and the time gap to it.
-func _show_ghost(ghost: Variant) -> void:
-	if ghost == null:
-		_ghost_panel.hide()
-		_minimap.set_ghost(Vector2.ZERO, false)
-		_profile.set_ghost_distance(-1.0)
-		return
-	var info: Dictionary = ghost
-	var x_m: float = info["x"]
-	var y_m: float = info["y"]
-	var distance_m: float = info["distance_m"]
-	var ghost_name: String = info["name"]
-	_minimap.set_ghost(Vector2(x_m, y_m), true)
-	_profile.set_ghost_distance(distance_m)
-	_ghost_name.text = ghost_name.to_upper()
-	if info["gap_s"] == null:
-		_ghost_gap.text = tr("Finished")
-		_ghost_gap.remove_theme_color_override("font_color")
-	else:
-		var gap: float = info["gap_s"]
-		var behind: bool = gap > 0.0
-		_ghost_gap.text = (
-			(tr("%s behind") if behind else tr("%s ahead")) % UiTheme.duration(absf(gap))
-		)
-		_ghost_gap.add_theme_color_override(
-			"font_color", UiTheme.HEART_RATE_COLOR if behind else UiTheme.CLIMB_COLORS["Cat 4"]
-		)
-	_ghost_panel.show()
 
 
 ## Metric or imperial figures everywhere on the ride's screen.
@@ -738,31 +694,6 @@ func _tell(
 		_cards.play_chime()
 	elif visible and not _finished:
 		_moment_card.tell(figure, line, accent, heads_up, live)
-
-
-## Suggests a lower graphics preset when the ride stays below 60 fps (R43). Simulated rides
-## are left alone: they are for trying courses out.
-func _watch_frame_time(delta: float) -> void:
-	if _budget_noted or _simulating or _orqwa.riding_along_video() or _charts.backdrop.visible:
-		return
-	_frame_time = lerpf(_frame_time if _frame_time > 0.0 else delta, delta, 0.05)
-	_slow_for = _slow_for + delta if _frame_time > FRAME_BUDGET_S else 0.0
-	if _slow_for > SLOW_FOR_S and _orqwa.graphics_quality() != "low":
-		_budget_noted = true
-		_show_toast(
-			tr("Below 60 fps: a lower graphics quality (Settings → Graphics) runs smoother.")
-		)
-
-
-func _set_time_scale(scale: float) -> void:
-	_time_scale = _orqwa.set_time_scale(scale) if _orqwa != null else 1.0
-	_dock.show_speed(_time_scale)
-
-
-func _step_time_scale(step: int) -> void:
-	var index: int = RideDock.TIME_SCALES.find(_time_scale)
-	_set_time_scale(RideDock.TIME_SCALES[clampi(index + step, 0, RideDock.TIME_SCALES.size() - 1)])
-	_show_toast(tr("Simulation: %d×") % roundi(_time_scale))
 
 
 func _on_control_requested(control: String) -> void:

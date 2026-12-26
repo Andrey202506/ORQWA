@@ -280,7 +280,7 @@ func _init() -> void:
 	_active.hide()
 	add_child(_active)
 	_empty.text = tr("No courses yet. Import a GPX route or a video to prepare your first course.")
-	_empty.add_theme_color_override("font_color", UiTheme.MUTED)
+	_empty.add_theme_color_override("font_color", UiTheme.PAGE_MUTED)
 	add_child(_empty)
 	_build_no_match()
 	add_child(_no_match)
@@ -473,7 +473,9 @@ func _remove_filter(kind: String, choice: String) -> void:
 func _toolbar_label(text: String) -> Label:
 	var label: Label = Label.new()
 	label.text = text
-	label.add_theme_color_override("font_color", UiTheme.MUTED)
+	# The toolbar's word stands on the page's field: it takes the field's grey
+	# (24.12, запись Claude 19:30, п. 2).
+	label.add_theme_color_override("font_color", UiTheme.PAGE_MUTED)
 	return label
 
 
@@ -489,7 +491,7 @@ func _build_no_match() -> void:
 	_no_match.add_child(title)
 	var hint: Label = Label.new()
 	hint.text = tr("Nothing in your library matches this search and these filters.")
-	hint.add_theme_color_override("font_color", UiTheme.MUTED)
+	hint.add_theme_color_override("font_color", UiTheme.PAGE_MUTED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_no_match.add_child(hint)
 	var clear: Button = Button.new()
@@ -644,7 +646,7 @@ func _add_group(group: Dictionary) -> void:
 		var count: Label = Label.new()
 		count.text = str(courses.size())
 		count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		count.add_theme_color_override("font_color", UiTheme.MUTED)
+		count.add_theme_color_override("font_color", UiTheme.PAGE_MUTED)
 		count.size_flags_vertical = Control.SIZE_SHRINK_END
 		header.add_child(count)
 		_gallery.add_child(header)

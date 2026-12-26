@@ -69,8 +69,11 @@ func is_shown(name: String) -> bool:
 
 
 ## A legend key in the series' colour that hides its line from this chart and shows it again;
-## a hidden one is dimmed (R73).
-func legend_key(series: String, key_name: String, key_color: Color) -> Button:
+## a hidden one is dimmed (R73). On a light card (`on_light`) the word takes a darkened kin of
+## the series colour, which the series itself is not on white (24.12, запись Claude 19:30, п. 2).
+func legend_key(
+	series: String, key_name: String, key_color: Color, on_light: bool = false
+) -> Button:
 	var key: Button = Button.new()
 	key.toggle_mode = true
 	key.button_pressed = is_shown(series)
@@ -84,17 +87,23 @@ func legend_key(series: String, key_name: String, key_color: Color) -> Button:
 	key.text = tr(key_name).to_upper()
 	key.tooltip_text = tr("Show or hide in the chart")
 	key.add_theme_font_size_override("font_size", 11)
-	_color_key(key, key_color)
+	_color_key(key, key_color, on_light)
 	key.toggled.connect(
 		func(shown: bool) -> void:
 			set_shown(series, shown)
-			_color_key(key, key_color)
+			_color_key(key, key_color, on_light)
 	)
 	return key
 
 
-func _color_key(key: Button, key_color: Color) -> void:
-	var color: Color = key_color if key.button_pressed else Color(UiTheme.MUTED, 0.4)
+func _color_key(key: Button, key_color: Color, on_light: bool) -> void:
+	# On the dark plates of the ride the series' colour itself reads; on a white card the word
+	# takes its darkened kin, and a dim key keeps the windows' grey.
+	var color: Color = (
+		key_color if key.button_pressed else (UiTheme.MUTED if on_light else UiTheme.RIDE_MUTED)
+	)
+	if on_light:
+		color = UiTheme.series_ink(color)
 	for state: String in [
 		"font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"
 	]:

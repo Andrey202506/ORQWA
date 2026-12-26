@@ -9,18 +9,27 @@ const METERS_PER_FOOT: float = 0.3048
 var imperial: bool = false
 var _title: Label = UiTheme.caption("", true)
 var _left: Label = UiTheme.value(14, true)
+## The climb's category lives in this small square, not in the coloured word: green on the
+## ride's dark plate read badly (запись Claude 20:20, п. 5).
+var _mark: Panel = Panel.new()
 
 
 func _init() -> void:
+	var line: HBoxContainer = HBoxContainer.new()
+	line.add_theme_constant_override("separation", UiTheme.NEAR)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 2)
 	rows.add_child(_title)
 	rows.add_child(_left)
+	_mark.custom_minimum_size = Vector2(8, 8)
+	_mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(_mark)
+	line.add_child(rows)
 	var style: StyleBoxFlat = RideStyle.panel()
 	style.content_margin_top = 10
 	style.content_margin_bottom = 10
 	add_theme_stylebox_override("panel", style)
-	add_child(rows)
+	add_child(line)
 	hide()
 
 
@@ -38,7 +47,13 @@ func show_climb(climb: Variant) -> void:
 	var ascent_m: float = info["remaining_ascent_m"]
 	_title.text = (tr("%s  ·  climb %d of %d") % [tr(category).to_upper(), index + 1, count])
 	var color: Color = UiTheme.CLIMB_COLORS.get(category, UiTheme.RIDE_MUTED)
-	_title.add_theme_color_override("font_color", color)
+	# The words stay the ride's muted ink; the colour of the category is the square (п. 5).
+	_title.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
+	_left.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
+	var mark: StyleBoxFlat = StyleBoxFlat.new()
+	mark.bg_color = color
+	mark.anti_aliasing = false
+	_mark.add_theme_stylebox_override("panel", mark)
 	var ascent: String = (
 		tr("%sft ascent") % roundi(ascent_m / METERS_PER_FOOT)
 		if imperial

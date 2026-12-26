@@ -129,7 +129,7 @@ func _init() -> void:
 		"No rides with power yet: your best efforts show here once you ride with power."
 	)
 	_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_empty.add_theme_color_override("font_color", UiTheme.MUTED)
+	_empty.add_theme_color_override("font_color", UiTheme.PAGE_MUTED)
 	_empty.hide()
 	page.add_child(_empty)
 
@@ -235,7 +235,9 @@ func _fitness_card() -> PanelContainer:
 		var key_name: String = entry[0]
 		var key: Label = UiTheme.caption(key_name)
 		var color: Color = entry[1]
-		key.add_theme_color_override("font_color", color)
+		# The series' colour itself is too light for a word on the white card; the key
+		# takes a darkened kin of it (24.12, запись Claude 19:30, п. 2).
+		key.add_theme_color_override("font_color", UiTheme.series_ink(color))
 		legend.add_child(key)
 	rows.add_child(legend)
 	_fitness.custom_minimum_size = Vector2(0, 320)
@@ -284,7 +286,9 @@ func _progress_card() -> PanelContainer:
 		var key_name: String = entry[1]
 		var key: Label = UiTheme.caption(key_name)
 		var color: Color = entry[2]
-		key.add_theme_color_override("font_color", color)
+		# The series colour as a word on the white card is too light: the key takes its
+		# darkened kin (24.12, запись Claude 19:30, п. 2: «1/5/20 мин», «Тест FTP»).
+		key.add_theme_color_override("font_color", UiTheme.series_ink(color))
 		legend.add_child(key)
 	rows.add_child(legend)
 	_trend.custom_minimum_size = Vector2(0, 260)
@@ -329,7 +333,9 @@ func _fill_legend(period_name: String, compare_name: String) -> void:
 			continue
 		var key: Label = UiTheme.caption(entry_name)
 		var color: Color = entry[1]
-		key.add_theme_color_override("font_color", color)
+		# The series' colour itself is too light for a word on the white card; the key
+		# takes a darkened kin of it (24.12, запись Claude 19:30, п. 2).
+		key.add_theme_color_override("font_color", UiTheme.series_ink(color))
 		_legend.add_child(key)
 
 

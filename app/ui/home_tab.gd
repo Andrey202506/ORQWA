@@ -34,7 +34,7 @@ var _imperial: bool = false
 func _init() -> void:
 	add_theme_constant_override("separation", UiTheme.MIDDLE)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	add_child(UiTheme.section(tr("This week")))
+	add_child(UiTheme.section(tr("This week"), true))
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", UiTheme.NEAR)
 	_goal.add_theme_font_override("font", UiTheme.font_semibold())
@@ -51,11 +51,11 @@ func _init() -> void:
 	_bars.tooltip_text = tr("Hours ridden in each week")
 	weeks.add_child(_bars)
 	add_child(UiTheme.card(weeks))
-	add_child(UiTheme.section(tr("You")))
+	add_child(UiTheme.section(tr("You"), true))
 	_me.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_me.add_theme_font_size_override("font_size", UiTheme.BODY)
 	add_child(UiTheme.card(_me))
-	add_child(UiTheme.section(tr("For you")))
+	add_child(UiTheme.section(tr("For you"), true))
 	# The three ways of riding stand side by side on a wide window, and one under another when it
 	# is narrow: the grid of cards the mock shows (R347).
 	var ways: ReflowGrid = ReflowGrid.new()
@@ -80,14 +80,14 @@ func _init() -> void:
 	_rides.add_theme_constant_override("separation", UiTheme.NEAR)
 	var recent: VBoxContainer = VBoxContainer.new()
 	recent.add_theme_constant_override("separation", UiTheme.NEAR)
-	recent.add_child(UiTheme.section(tr("Recent rides")))
+	recent.add_child(UiTheme.section(tr("Recent rides"), true))
 	recent.add_child(_rides)
 	recent.custom_minimum_size = Vector2(320, 0)
 	_courses_caption.text = tr("My courses")
 	_courses.add_theme_constant_override("separation", UiTheme.NEAR)
 	var kept: VBoxContainer = VBoxContainer.new()
 	kept.add_theme_constant_override("separation", UiTheme.NEAR)
-	kept.add_child(UiTheme.section(_courses_caption.text))
+	kept.add_child(UiTheme.section(_courses_caption.text, true))
 	kept.add_child(_courses)
 	kept.custom_minimum_size = Vector2(320, 0)
 	lists.add_child(recent)

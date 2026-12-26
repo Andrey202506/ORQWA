@@ -49,8 +49,10 @@ func _init() -> void:
 	_detail.hide()
 	_detail.add_theme_font_size_override("font_size", UiTheme.HINT)
 	add_child(_detail)
-	_detail_rule.custom_minimum_size = Vector2(0, 3)
-	_detail_rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	# The zone's stripe spans the panel: shrinking to the centre left it with no width at all,
+	# so nothing of the colour showed (запись Claude 20:20, п. 4).
+	_detail_rule.custom_minimum_size = Vector2(0, 4)
+	_detail_rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail_rule.hide()
 	add_child(_detail_rule)
 

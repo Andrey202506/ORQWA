@@ -68,6 +68,9 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_detail.bind(orqwa)
 	_world_detail.bind(orqwa)
 	_workouts.bind(orqwa)
+	# The workouts page stands on the start page's field: its top words go white.
+	# The settings' sheet of the same page keeps them dark (24.12, п. 2).
+	_workouts.set_on_page(true)
 	_home.bind(orqwa, _workouts)
 	_history.bind(orqwa)
 	_analysis.bind(orqwa)

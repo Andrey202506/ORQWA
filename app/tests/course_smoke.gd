@@ -50,9 +50,17 @@ func _course_page() -> void:
 		bin.get_parent() == page_title and bin.icon != null and bin.tooltip_text != "",
 		"a bin beside the pencil, with a tooltip"
 	)
+	# The destructive button of the day's palette: the card's white, the danger's frame
+	# and words (24.12, запись Claude 17:35; the check follows the design the same day,
+	# 19:32).
 	var box: StyleBoxFlat = bin.get_theme_stylebox("normal") as StyleBoxFlat
 	_check(
-		box != null and Color(box.bg_color, 1.0).is_equal_approx(UiTheme.DANGER), "the bin is red"
+		(
+			box != null
+			and box.border_color.is_equal_approx(UiTheme.DANGER)
+			and Color(bin.get_theme_color("font_color"), 1.0).is_equal_approx(UiTheme.DANGER)
+		),
+		"the bin is red"
 	)
 	_check(_button_with_text(page, "Delete course") == null, "no Delete course button")
 	var dialog: CourseEditDialog = page.get("_edit_dialog")

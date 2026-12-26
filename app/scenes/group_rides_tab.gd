@@ -96,7 +96,7 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 18)
 	if not compact:
 		var header: HBoxContainer = HBoxContainer.new()
-		_label(header, tr("Ride with friends"), 26)
+		_label(header, tr("Ride with friends"), 26, UiTheme.PAGE_TEXT)
 		_leave = _button(header, tr("Leave group"), func() -> void: _orqwa.group_leave())
 		_leave.custom_minimum_size.x = 150
 		_leave.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -423,10 +423,13 @@ func reach_warning(reach: String, hosting: bool) -> String:
 	return hosts.get(reach, "") if hosting else organizers.get(reach, "")
 
 
-func _label(parent: Node, text: String, font_size: int = 15) -> Label:
+## A word of the page: `ink` is the page's ink when the label stands on the field (24.12,
+## запись Claude 19:30, п. 2), the window's ink by default.
+func _label(parent: Node, text: String, font_size: int = 15, ink: Color = UiTheme.TEXT) -> Label:
 	var label: Label = Label.new()
 	label.text = text
 	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", ink)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(label)

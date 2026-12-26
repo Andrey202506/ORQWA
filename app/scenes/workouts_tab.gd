@@ -50,6 +50,19 @@ var _preparing_scene: bool = false
 var _planned_panel: PanelContainer = PanelContainer.new()
 var _planned_rows: VBoxContainer = VBoxContainer.new()
 var _planned_note: Label = Label.new()
+## The top words of the page, inked by `set_on_page`.
+var _page_heading: Label = null
+var _page_intro: Label = null
+
+
+## Inks the page's own words for the field they stand on: the start page's field is the calm
+## blue-grey and wants white names, the settings' sheet is light and wants dark ones (24.12,
+## запись Claude 19:30, п. 2). The host calls this once, before adding the page.
+func set_on_page(on: bool) -> void:
+	if _page_heading == null:
+		return
+	_page_heading.add_theme_color_override("font_color", UiTheme.PAGE_TEXT if on else UiTheme.TEXT)
+	_page_intro.add_theme_color_override("font_color", UiTheme.PAGE_MUTED if on else UiTheme.MUTED)
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -193,6 +206,11 @@ func _init() -> void:
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro.add_theme_color_override("font_color", UiTheme.MUTED)
 	left.add_child(intro)
+	# The words of the page's top, kept so `set_on_page` can ink them for the field the page
+	# stands on (24.12, запись Claude 19:30, п. 2: on the dark field white, in the light sheet
+	# of the settings dark).
+	_page_heading = heading
+	_page_intro = intro
 	var options_panel: PanelContainer = PanelContainer.new()
 	var options_rows: VBoxContainer = VBoxContainer.new()
 	options_rows.add_theme_constant_override("separation", 12)

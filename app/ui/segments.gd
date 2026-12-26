@@ -24,16 +24,18 @@ func setup(options: PackedStringArray, tooltip: String = "") -> void:
 		button.add_theme_font_size_override("font_size", UiTheme.HINT)
 		button.add_theme_stylebox_override("normal", _segment(false))
 		button.add_theme_stylebox_override("hover", _segment(true))
-		button.add_theme_stylebox_override("pressed", _segment(true))
-		button.add_theme_stylebox_override("toggled", _chosen_box())
-		button.add_theme_stylebox_override("toggled_hover", _chosen_box())
+		# Godot's Button has no `toggled` stylebox and no `font_toggled_color`: a toggle button
+		# that is on shows `pressed` and `hover_pressed`. Those are where the accent goes
+		# (запись Claude 20:20, п. 2: «выбранный отрезок серый»).
+		button.add_theme_stylebox_override("pressed", _chosen_box())
+		button.add_theme_stylebox_override("hover_pressed", _chosen_box())
 		button.add_theme_stylebox_override("focus", UiTheme.focus_ring(UiTheme.RADIUS_BUTTON, 2))
 		for state: String in ["font_color", "font_hover_color", "font_focus_color"]:
 			button.add_theme_color_override(state, UiTheme.TEXT)
-		button.add_theme_color_override("font_pressed_color", UiTheme.TEXT)
 		# The chosen segment carries the accent of the row, and the window's own dark words on it,
 		# as the main action of a screen does (А, п. 4).
-		button.add_theme_color_override("font_toggled_color", UiTheme.ON_ACCENT)
+		button.add_theme_color_override("font_pressed_color", UiTheme.ON_ACCENT)
+		button.add_theme_color_override("font_hover_pressed_color", UiTheme.ON_ACCENT)
 		button.pressed.connect(_on_pressed.bind(index))
 		_row.add_child(button)
 		_buttons.append(button)

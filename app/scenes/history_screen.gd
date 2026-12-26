@@ -149,7 +149,8 @@ func _ready() -> void:
 	var heading: Label = Label.new()
 	heading.text = tr("Your rides")
 	heading.add_theme_font_size_override("font_size", UiTheme.SECTION)
-	heading.add_theme_color_override("font_color", UiTheme.PAGE_TEXT)
+	# The name stands on a white card, not on the field: it keeps the window's ink
+	# (24.12, запись Claude 19:30, п. 2: «Ваши заезды наоборот белая на белой карточке»).
 	header.add_child(heading)
 	left_rows.add_child(header)
 	var scroll: ScrollContainer = ScrollContainer.new()
@@ -267,7 +268,7 @@ func _ready() -> void:
 		var key_name: String = entry[1]
 		var key_color: Color = entry[2]
 		# The choice holds for the other rides until the screen closes.
-		var key: Button = _chart.legend_key(series, key_name, key_color)
+		var key: Button = _chart.legend_key(series, key_name, key_color, true)
 		_legend[series] = key
 		legend.add_child(key)
 	_detail.add_child(legend)
@@ -511,7 +512,11 @@ func _time_row(what: String, seconds: float, power: Variant, record: bool) -> HB
 	if record:
 		var badge: Label = Label.new()
 		badge.text = tr("★ Personal record")
-		badge.add_theme_color_override("font_color", UiTheme.CLIMB_COLORS["Cat 3"])
+		# The record's gold is a series colour: on the white card its word takes the darkened
+		# kin, the reading test asks 4,5 to 1 (24.12, запись Claude 19:30, п. 2).
+		badge.add_theme_color_override(
+			"font_color", UiTheme.series_ink(UiTheme.CLIMB_COLORS["Cat 3"])
+		)
 		row.add_child(badge)
 	return row
 

@@ -87,6 +87,10 @@ static func cell_button(button: Button) -> void:
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", pressed)
 	button.add_theme_stylebox_override("hover_pressed", hover)
+	# The mark stands in the middle of the cell, the word under it (24.12, запись Claude
+	# 19:30, п. 2: «значок „Пауза“ и другие прижаты в клетке влево»).
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for state: String in [
 		"icon_normal_color", "icon_focus_color", "icon_hover_color", "icon_pressed_color"
 	]:

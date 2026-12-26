@@ -83,21 +83,23 @@ static func marks_destruction(button: Button) -> bool:
 	)
 
 
-## The windows to read, one by one: every page of the main screen, every sheet of the settings,
-## the ride's menu and the ride's own blocks (24.12, запись Claude 17:35: «проверку проведи по
-## всем страницам, листам настроек и экрану заезда»). Each entry is `[where, node, field]`: the
-## name for the verdict, the control to walk, the colour of the ground behind its plates.
-## The suite stands at the lint's thousand lines, so the building of the set lives here.
-static func surfaces(main: Control, tree: SceneTree) -> Array:
-	var pages: Array = []
+## The windows to read, one by one, and `check` called on each while it is open: every page of
+## the main screen, every sheet of the settings, the real ride's screen with its blocks (24.12,
+## запись Claude 17:35: «проверку проведи по всем страницам, листам настроек и экрану
+## заезда»; запись 19:30, п. 1: «слова читаются потом, когда открыта только последняя» -
+## теперь сразу; п. 4: «блоки заезда бери из настоящего RideScreen»). Each call is
+## `(where, node, field)`: the name for the verdict, the control to walk, the colour of the
+## ground behind its plates. The suite stands at the lint's thousand lines, so the walking
+## of the windows lives here.
+static func scan(main: Control, tree: SceneTree, check: Callable) -> void:
 	var start: StartPage = main.get_node("StartPage")
 	var field: Color = (start.get_node("Background") as ColorRect).color
 	var tabs: TabBar = start.get("_tab_bar")
 	for tab: int in range(tabs.get_tab_count()):
 		tabs.current_tab = tab
-		await tree.process_frame
-		await tree.process_frame
-		pages.append(["page «%s»" % tabs.get_tab_title(tab), start, field])
+		# The page settles: the cards of the courses and the week's figures come on timers.
+		await tree.create_timer(0.4).timeout
+		check.call(tabs.get_tab_title(tab), start, field)
 	var sheets: SettingsWindow = start.get("_settings")
 	for sheet: int in [
 		SettingsWindow.Sheet.PROGRAM,
@@ -106,32 +108,33 @@ static func surfaces(main: Control, tree: SceneTree) -> Array:
 		SettingsWindow.Sheet.WORKOUTS,
 	]:
 		sheets.open(sheet)
-		await tree.process_frame
-		await tree.process_frame
-		pages.append(["sheet %d" % sheet, sheets, UiTheme.BACKGROUND])
+		await tree.create_timer(0.4).timeout
+		check.call("sheet %d" % sheet, sheets, UiTheme.BACKGROUND)
 	sheets.release()
 	sheets.hide()
-	var menu: RidePauseMenu = RidePauseMenu.new()
-	main.add_child(menu)
-	menu.open()
-	await tree.process_frame
-	await tree.process_frame
-	pages.append(["the ride's menu", menu, UiTheme.BACKGROUND])
-	# The blocks over the road: the plate a word rests on is measured over the ride's dark taken
-	# opaque, for the road itself is a moving picture.
-	var ground: Color = Color(UiTheme.RIDE_PANEL, 1.0)
-	var dock: RideDock = RideDock.new()
-	main.add_child(dock)
-	dock.folded = false
-	dock.set_mode(false, false, true)
-	var hud: HudPanel = HudPanel.new()
-	main.add_child(hud)
-	hud.show_samples()
-	await tree.process_frame
-	await tree.process_frame
-	pages.append(["the ride's panel", dock, ground])
-	pages.append(["the ride's figures", hud, ground])
-	return pages
+	# The ride's own screen, at work: the fake trainer, a plain power workout, the panel open.
+	# The blocks of the metrics, the profile, the workout and the toast are the scene's nodes:
+	# their plates and their inks are exactly what the rider sees (запись 19:30, п. 4).
+	var orqwa: OrqwaApp = main.get_node("Orqwa")
+	orqwa.connect_fake_trainer(250.0, 90.0)
+	await tree.create_timer(0.5).timeout
+	orqwa.start_workout({"kind": "power", "power_w": 180.0}, false, false)
+	start.ride_started.emit({"workout": {"kind": "power", "power_w": 180.0}})
+	await tree.create_timer(3.0).timeout
+	var ride: Control = main.get_node("RideScreen")
+	var dock: Object = ride.get("_dock")
+	dock.call("open")
+	for panel: String in [
+		"HudColumn/MetricsPanel",
+		"RightColumnScroll/RightColumn/ProfilePanel",
+		"RideNotices/Toast",
+	]:
+		(ride.get_node(panel) as Control).show()
+	(ride.get_node("RightColumnScroll") as Control).show()
+	await tree.create_timer(0.3).timeout
+	# The plate a word rests on is measured over the ride's dark taken opaque: the road itself
+	# is a moving picture.
+	check.call("the ride", ride, Color(UiTheme.RIDE_PANEL, 1.0))
 
 
 ## The WCAG ratio of two colours.
@@ -154,17 +157,23 @@ static func over(front: Color, back: Color) -> Color:
 	)
 
 
-## The colour a control paints for the words it carries.
+## The colour a control paints for the words it carries. Only the types that paint a ground
+## answer - the panels, the tab strip, the button's box, a painted rectangle - and only when
+## the stylebox really paints its centre: an ordinary box or label answers Godot's spare
+## rose `#FF5D5D`, and words were measured against that (24.12, запись Claude 19:30, п. 1.3).
 static func _plate_of(control: Control) -> Color:
 	var rect: ColorRect = control as ColorRect
 	if rect != null:
 		return rect.color
-	var box: StyleBoxFlat = control.get_theme_stylebox("panel") as StyleBoxFlat
-	if box == null:
-		var button: Button = control as Button
-		if button != null:
-			box = button.get_theme_stylebox("normal") as StyleBoxFlat
-	if box == null:
+	var name: String = ""
+	if control is PanelContainer or control is Panel or control is TabContainer:
+		name = "panel"
+	elif control is Button:
+		name = "normal"
+	if name.is_empty():
+		return Color.TRANSPARENT
+	var box: StyleBoxFlat = control.get_theme_stylebox(name) as StyleBoxFlat
+	if box == null or not box.draw_center:
 		return Color.TRANSPARENT
 	return box.bg_color
 
