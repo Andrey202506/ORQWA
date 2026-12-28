@@ -52,6 +52,7 @@ func show_status(status: Dictionary) -> void:
 		"Stand in as organizer if the organizer's connection is lost during a ride? Your agreement lasts while you stay in this group. Accepting allows ORQWA to share connection addresses with everyone in this group when preparing the fallback, using your connection settings."
 	)
 	ok_button_text = tr("Stand in as organizer")
+	UiTheme.paint_primary(get_ok_button())
 	cancel_button_text = tr("Decline")
 	if not visible:
 		UiScale.popup(self, Vector2i(560, 240))

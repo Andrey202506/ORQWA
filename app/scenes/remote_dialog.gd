@@ -71,6 +71,7 @@ func refresh() -> void:
 func _init() -> void:
 	title = tr("Remote")
 	ok_button_text = tr("Done")
+	UiTheme.paint_primary(get_ok_button())
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 12)
 	var note: Label = Label.new()

@@ -77,6 +77,7 @@ func open(rider: String, account: Dictionary, why: String = "") -> void:
 
 func _init() -> void:
 	ok_button_text = tr("Connect")
+	UiTheme.paint_primary(get_ok_button())
 	# Stays open until the platform has said yes, to show what went wrong otherwise.
 	dialog_hide_on_ok = false
 	min_size = Vector2i(520, 0)

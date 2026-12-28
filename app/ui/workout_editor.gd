@@ -118,6 +118,7 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	title = tr("Workout editor")
 	ok_button_text = tr("Save")
+	UiTheme.paint_primary(get_ok_button())
 	min_size = Vector2i(980, 560)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 12)

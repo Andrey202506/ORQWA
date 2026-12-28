@@ -27,6 +27,7 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	title = tr("Rider settings")
 	ok_button_text = tr("Save")
+	UiTheme.paint_primary(get_ok_button())
 	min_size = Vector2i(720, 460)
 	var tabs: TabContainer = TabContainer.new()
 	# The rider as a heading, an initial in a badge beside the name, then the figures in a

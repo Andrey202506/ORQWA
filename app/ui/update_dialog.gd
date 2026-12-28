@@ -66,6 +66,7 @@ func _show_offer() -> void:
 	)
 	if _installable:
 		ok_button_text = tr("Update now")
+		UiTheme.paint_primary(get_ok_button())
 		# Names the button as translated, so the text always matches it.
 		var how: String = tr("“%s” downloads and installs the new version, then restarts the app.")
 		if Engine.has_singleton(ANDROID):

@@ -103,6 +103,7 @@ func valid() -> bool:
 func _init() -> void:
 	title = tr("Align video with route")
 	ok_button_text = tr("Align")
+	UiTheme.paint_primary(get_ok_button())
 	# The window wears the app's theme: without it the engine's grey showed white words on a
 	# white field (MENYU.md, этап 0, п. 9).
 	theme = UiTheme.build()

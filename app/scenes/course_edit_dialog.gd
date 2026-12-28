@@ -55,6 +55,7 @@ func edit(orqwa: OrqwaApp, course_name: String, video: Dictionary, with_video: b
 func _init() -> void:
 	title = tr("Edit course")
 	ok_button_text = tr("Save")
+	UiTheme.paint_primary(get_ok_button())
 	min_size = Vector2i(560, 0)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 8)

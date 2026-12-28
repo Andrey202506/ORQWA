@@ -44,6 +44,7 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	title = tr("Add a region")
 	ok_button_text = tr("Download")
+	UiTheme.paint_primary(get_ok_button())
 	_search.placeholder_text = tr("Search")
 
 

@@ -13,6 +13,7 @@ var _hint: Label = Label.new()
 func _ready() -> void:
 	theme = UiTheme.build()
 	ok_button_text = tr("Close")
+	UiTheme.paint_primary(get_ok_button())
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 14)
 	_code.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
