@@ -43,7 +43,7 @@ msgstr ""
 msgid "%d s"
 msgstr ""
 
-#: app/ui/home_tab.gd app/ui/workouts_sheet.gd
+#: app/ui/home_tab.gd
 msgid "%d steps"
 msgstr ""
 
@@ -237,10 +237,6 @@ msgstr ""
 
 #: app/scenes/course_detail.gd
 msgid "(best %s)"
-msgstr ""
-
-#: app/ui/workouts_sheet.gd
-msgid "+ %d more steps"
 msgstr ""
 
 #: app/ui/workout_editor.gd
@@ -459,7 +455,7 @@ msgstr ""
 msgid "All details as the preset"
 msgstr ""
 
-#: app/ui/workout_effort_chart.gd app/ui/workout_panel.gd app/ui/workouts_sheet.gd
+#: app/ui/workout_effort_chart.gd app/ui/workout_panel.gd
 msgid "All out"
 msgstr ""
 
@@ -2011,7 +2007,7 @@ msgstr ""
 msgid "Frame rate limit"
 msgstr ""
 
-#: app/scenes/world.gd app/ui/workout_effort_chart.gd app/ui/workouts_sheet.gd
+#: app/scenes/world.gd app/ui/workout_effort_chart.gd
 msgid "Free"
 msgstr ""
 
@@ -4159,7 +4155,7 @@ msgstr ""
 msgid "Starts in %s"
 msgstr ""
 
-#: app/ui/workout_editor.gd app/ui/workouts_sheet.gd
+#: app/ui/workout_editor.gd
 msgid "Steady"
 msgstr ""
 
@@ -4185,10 +4181,6 @@ msgstr ""
 
 #: app/ui/moment_lines.gd
 msgid "Step completed on target."
-msgstr ""
-
-#: app/ui/workouts_sheet.gd
-msgid "Steps (%d)"
 msgstr ""
 
 #: app/ui/course_settings.gd
@@ -5103,7 +5095,7 @@ msgstr ""
 msgid "Workout: skip step"
 msgstr ""
 
-#: app/scenes/start_page.gd app/scenes/workouts_tab.gd app/ui/home_tab.gd app/ui/settings_window.gd app/ui/workouts_sheet.gd
+#: app/scenes/start_page.gd app/scenes/workouts_tab.gd app/ui/home_tab.gd
 msgid "Workouts"
 msgstr ""
 

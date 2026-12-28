@@ -3769,10 +3769,6 @@ msgstr "Roll- und Luftwiderstand deiner Wahl; Schotter auf einem Fatbike nach ei
 msgid "%d steps"
 msgstr "%d Schritte"
 
-#: app/ui/workouts_sheet.gd
-msgid "+ %d more steps"
-msgstr "+ %d weitere Schritte"
-
 #: app/scenes/ride_summary_dialog.gd
 msgid "A ride's FTP: %d W"
 msgstr "FTP aus der Fahrt: %d W"
@@ -3912,10 +3908,6 @@ msgstr "Schalten"
 #: app/ui/workout_effort_chart.gd
 msgid "Step %d"
 msgstr "Schritt %d"
-
-#: app/ui/workouts_sheet.gd
-msgid "Steps (%d)"
-msgstr "Schritte (%d)"
 
 #: app/ui/program_sheet.gd
 msgid "The HUD's numbers"

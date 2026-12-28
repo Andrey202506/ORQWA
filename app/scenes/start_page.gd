@@ -81,8 +81,6 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_orqwa.group_started.connect(_group_started, CONNECT_DEFERRED)
 	_orqwa.failed.connect(func(_message: String) -> void: _cancel_preparation())
 	_settings.bind(orqwa)
-	# One Workouts page: the window hosts this tab while it is open and gives it back as it closes.
-	_settings.host_workouts(_workouts)
 	_settings.riders_changed.connect(_refresh_courses)
 	# The Home page fills its cards from the app's own records, and nothing asked it to before
 	# a ride: the app opened with an empty Home (MENYU.md, этап 0, п. 1).
@@ -91,10 +89,6 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 
 ## Back from a ride: records, history, courses and the rider's profile (R98) may have changed.
 func refresh() -> void:
-	# The workouts page needs its tab back, which the settings window borrows while it is open
-	# (R345): take it home when the window is not on screen, and leave it where the rider looks.
-	if not _settings.visible:
-		_settings.release()
 	_show_avatar()
 	_home.refresh()
 	_refresh_courses()

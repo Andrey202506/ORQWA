@@ -716,7 +716,7 @@ func _settings_screens(start: StartPage, out_dir: String) -> void:
 	await _keep_a_world(orqwa)
 	var detail: bool = orqwa.map_detail()
 	await _detail_on(orqwa)
-	# The window of four sheets (R345), one picture each, by title so a new sheet needs no edit.
+	# The window of three sheets (R345), one picture each, by title so a new sheet needs no edit.
 	var window: SettingsWindow = start.get("_settings")
 	var window_tabs: TabContainer = window.get("_tabs")
 	var cog: Button = start.get("_settings_button")
@@ -726,7 +726,6 @@ func _settings_screens(start: StartPage, out_dir: String) -> void:
 		await create_timer(0.5).timeout
 		var sheet: String = "settings-%s" % window_tabs.get_tab_title(index).to_lower()
 		root.get_texture().get_image().save_png(out_dir.path_join(sheet + ".png"))
-	window.release()
 	window.hide()
 	# What the window keeps out of sight (R345), on the page the cog opened before.
 	var legacy: SettingsDialog = SettingsDialog.new()

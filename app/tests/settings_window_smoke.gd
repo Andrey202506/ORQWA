@@ -1,10 +1,8 @@
 extends SceneTree
-## Headless checks of the settings window of four sheets (R345): the language applies as it is
+## Headless checks of the settings window of three sheets (R345): the language applies as it is
 ## chosen, the units and the screen follow the app, the rider's sheet writes its own fields over
-## the profile and leaves the rest alone, the shifting's teeth appear only for virtual gears, the
-## connection sheet pairs what a scan lists and reports how each device is doing, the workouts
-## sheet hosts the start page's tab and gives it back, and the effort line of a plan's chart
-## moves the watts of every step.
+## the profile and leaves the rest alone, the shifting's teeth appear only for virtual gears, and
+## the connection sheet pairs what a scan lists and reports how each device is doing.
 ## Every sheet is asked to show what it holds: the page, its cards and its controls must each
 ## keep a room of their own on the screen, so a sheet that draws nothing fails here - the window
 ## paints its frame, its tabs and the paper of its panel by itself, and existed checks that only
@@ -15,9 +13,8 @@ const MAIN_SCENE: String = "res://scenes/main.tscn"
 ## The smallest window the layouts are made for (R94), in interface units.
 const SMALL: Vector2i = Vector2i(1024, 640)
 ## The fewest controls a sheet must draw in room, by the sheet's number, for it to read as the
-## sheet it is: the program's fields, the rider's figures, the five slots and their scan, the
-## workouts the window borrows from the page.
-const SHOWN_FLOOR: Array[int] = [12, 12, 8, 3]
+## sheet it is: the program's fields, the rider's figures, the five slots and their scan.
+const SHOWN_FLOOR: Array[int] = [12, 12, 8]
 
 var _failed: bool = false
 
@@ -40,7 +37,6 @@ func _run() -> void:
 	await _program(window, orqwa)
 	await _rider(window, orqwa, before)
 	await _connection(window)
-	await _workouts(window, start)
 	await _small(window)
 	_restore(orqwa, before)
 	window.hide()
@@ -293,107 +289,13 @@ func _connection(window: SettingsWindow) -> void:
 	)
 
 
-## The workouts sheet hosts the start page's tab and lists the plan's steps, folded by default.
-func _workouts(window: SettingsWindow, start: StartPage) -> void:
-	var workouts: WorkoutsTab = start.get("_workouts")
-	# The window built alone in this check is left WITHOUT the start page's tab on purpose: the
-	# app hands the tab over only where the start page builds the window (`start_page.gd:80`),
-	# and the sheet's own list - the fold and the plan's steps - is what this suite measures
-	# (R345, R346). Handing the tab over here turns the sheet into the borrowed page and the
-	# fold's checks then measure a page that has no fold of its own; the borrowed state is asked
-	# in `settings_smoke` and in the app's own wiring. The room of sheet 3 keeps the window's
-	# client area for the same reason (24.12, запись Claude 13:32, п. 5).
-	_check(
-		workouts.get_parent() != _host_of(window, "_workouts"),
-		"the tab is the page's own by default"
-	)
-	window.open(SettingsWindow.Sheet.WORKOUTS)
-	await process_frame
-	await _settle()
-	_room(window, SettingsWindow.Sheet.WORKOUTS)
-	_check(
-		workouts.get_parent() == _host_of(window, "_workouts"),
-		"the sheet hosts the workouts of the start page"
-	)
-	var sheet: WorkoutsSheet = window.get("_workouts")
-	var fold: Button = sheet.get("_fold")
-	var steps: VBoxContainer = sheet.get("_steps")
-	_check(fold.text.begins_with("Steps ("), "the steps are counted in the fold: %s" % fold.text)
-	_check(not steps.visible, "the steps are folded away until the rider asks (R345)")
-	fold.pressed.emit()
-	_check(steps.get_child_count() > 0, "the steps of the plan stand under the fold")
-	var first: Control = steps.get_child(0)
-	_check(first.get_child_count() == 4, "a step row names it, its watts and its length")
-	# The effort line: every step's watts follow it (R345).
-	var chart: WorkoutEffortChart = workouts.get("_plan_chart")
-	_check(chart.effort() == 1.0, "the plan asks what the plan says at first")
-	var plain: Dictionary = workouts.workout()["plan"]
-	var plain_watts: Array = []
-	for step: Dictionary in plain.get("steps", []):
-		plain_watts.append(step["from_w"])
-	chart.set_effort(1.2)
-	chart.effort_changed.emit(1.2)
-	var scaled: Dictionary = workouts.workout()["plan"]
-	var raised: bool = true
-	# The steps of the scaled plan are read into a word of their own: `size()` of a `Variant` is a
-	# method of a Variant, and the project's settings name that a parse error (22.12).
-	var scaled_steps: Array = scaled.get("steps", [])
-	for index: int in range(scaled_steps.size()):
-		var step: Dictionary = scaled["steps"][index]
-		if step["from_w"] != null:
-			var base: Variant = plain_watts[index]
-			var shown_watts: float = step["from_w"]
-			# The plan's own words are called `plain` above; this is one step's watts of it, and
-			# the two names must not meet in one scope (4.7 answers «already declared» and the
-			# whole check then fails to load).
-			var plain_watt: float = base
-			if base != null and absf(shown_watts - plain_watt * 1.2) > 0.51:
-				raised = false
-	_check(raised, "the effort moves every step's watts by the same share")
-	# The script cannot hide the window's own way of giving the tab back: the page asks first.
-	window.release()
-	window.hide()
-	await process_frame
-	_check(
-		workouts.get_parent() == _host_of(start, "_tabs"),
-		"the sheet gives the tab back to the page: %s" % workouts.get_parent()
-	)
-	_check(workouts.get_index() == StartPage.Tab.WORKOUTS, "and at the place it stood")
-	# The bar's click is the way a rider reaches this sheet, so turning to it must borrow the
-	# page as opening the window on the sheet does, and give it back on the window's close (R345).
-	window.open()
-	await _settle()
-	_check(
-		workouts.get_parent() == _host_of(start, "_tabs"),
-		(
-			"the window opened on its first sheet leaves the workouts on the page: %s"
-			% workouts.get_parent()
-		)
-	)
-	var tabs: TabContainer = window.get("_tabs")
-	tabs.get_tab_bar().set_current_tab(SettingsWindow.Sheet.WORKOUTS)
-	await _settle()
-	_check(
-		workouts.get_parent() == _host_of(window, "_workouts"),
-		"a click on the sheet's tab borrows the page: %s" % workouts.get_parent()
-	)
-	_room(window, SettingsWindow.Sheet.WORKOUTS)
-	window.release()
-	window.hide()
-	await process_frame
-	_check(
-		workouts.get_parent() == _host_of(start, "_tabs"),
-		"and the close gives it back: %s" % workouts.get_parent()
-	)
-
-
 ## Each sheet fits the smallest window the layouts are made for, in both languages (R94).
 func _small(window: SettingsWindow) -> void:
 	for locale: String in ["en", "de"]:
 		TranslationServer.set_locale(locale)
 		await process_frame
 		root.size = SMALL
-		for sheet: int in range(SettingsWindow.Sheet.WORKOUTS + 1):
+		for sheet: int in range(SettingsWindow.Sheet.size()):
 			window.open(sheet)
 			await _settle()
 			_room(window, sheet)
@@ -404,7 +306,6 @@ func _small(window: SettingsWindow) -> void:
 				need.x <= float(SMALL.x) and need.y <= float(SMALL.y),
 				"%s sheet %d fits %s: needs %s" % [locale, sheet, SMALL, need]
 			)
-		window.release()
 		window.hide()
 		await process_frame
 	root.size = Vector2i(1600, 900)
@@ -446,12 +347,6 @@ func _room(window: SettingsWindow, sheet: int) -> void:
 	# a `Window` is no `Control` - it has no global rect of its own, while the sheet fills the
 	# window's client area and speaks in the same coordinates as the controls under it (24.12).
 	var frame: Rect2 = bounds
-	if sheet == SettingsWindow.Sheet.WORKOUTS:
-		# The workouts sheet is the start page's tab, borrowed whole: the window hands the page
-		# its client area (the tab bar gives way to it, R345), so the room its controls have to
-		# keep is the window's own, not the sheet's box under a tab bar (24.12, запись Claude
-		# 13:32 на вопрос «лист не разложен»: лист разложен - он заполняет окно).
-		frame = Rect2(Vector2.ZERO, Vector2(window.size))
 	var shown: int = 0
 	var seen: int = 0
 	var cards: int = 0
@@ -558,13 +453,6 @@ func _shows(node: Node, text: String) -> bool:
 			if control.get("text") == text and (control as Control).is_visible_in_tree():
 				return true
 	return false
-
-
-## The host under an owner's name, read into a word of its own type: `get()` hands over a
-## `Variant`, and a comparison of a `Node` with a `Variant` is no answer for `_check()` (24.12).
-func _host_of(owner: Object, name: String) -> Node:
-	var host: Node = owner.get(name)
-	return host
 
 
 ## The row of a settings control: UiTheme.row wraps its line in a plate with the bottom rule

@@ -5007,10 +5007,6 @@ msgstr "Сопротивление качению и сопротивление 
 msgid "%d steps"
 msgstr "%d шагов"
 
-#: app/ui/workouts_sheet.gd
-msgid "+ %d more steps"
-msgstr "+ ещё %d шагов"
-
 #: app/scenes/ride_summary_dialog.gd
 msgid "A ride's FTP: %d W"
 msgstr "FTP по заезду: %d Вт"
@@ -5150,10 +5146,6 @@ msgstr "Переключения"
 #: app/ui/workout_effort_chart.gd
 msgid "Step %d"
 msgstr "Шаг %d"
-
-#: app/ui/workouts_sheet.gd
-msgid "Steps (%d)"
-msgstr "Шаги (%d)"
 
 #: app/ui/program_sheet.gd
 msgid "The HUD's numbers"

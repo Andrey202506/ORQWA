@@ -105,12 +105,10 @@ static func scan(main: Control, tree: SceneTree, check: Callable) -> void:
 		SettingsWindow.Sheet.PROGRAM,
 		SettingsWindow.Sheet.RIDER,
 		SettingsWindow.Sheet.CONNECTION,
-		SettingsWindow.Sheet.WORKOUTS,
 	]:
 		sheets.open(sheet)
 		await tree.create_timer(0.4).timeout
 		check.call("sheet %d" % sheet, sheets, UiTheme.BACKGROUND)
-	sheets.release()
 	sheets.hide()
 	# The ride's own screen, at work: the fake trainer, a plain power workout, the panel open.
 	# The blocks of the metrics, the profile, the workout and the toast are the scene's nodes:

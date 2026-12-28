@@ -532,14 +532,12 @@ func _on_settings_closed() -> void:
 
 
 ## The devices, in the settings' own window: the ride's menu asks, and the rider's trainer and
-## sensors are paired without leaving the ride (R346). The workouts are the start page's, so
-## that sheet stays out of the window here.
+## sensors are paired without leaving the ride (R346).
 func _open_connection() -> void:
 	if _connection_window == null:
 		_connection_window = SettingsWindow.new()
 		add_child(_connection_window)
 		_connection_window.bind(_orqwa)
-		_connection_window.show_workouts(false)
 	_connection_window.open(SettingsWindow.Sheet.CONNECTION)
 
 

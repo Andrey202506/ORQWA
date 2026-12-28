@@ -178,7 +178,7 @@ func _run() -> void:
 	)
 	# The turning of the view is asked in `camera_smoke`, where the ride has a world to look at:
 	# the panel's camera row is a 3D thing, and this ride is a workout on its own (22.12, п. 10).
-	# The devices, in the settings' own window, with the workouts left out (R345, R346).
+	# The devices, in the settings' own window (R345).
 	var pair: Button = menu.get("_connection")
 	pair.pressed.emit()
 	await create_timer(0.4).timeout
@@ -189,9 +189,6 @@ func _run() -> void:
 		tabs.current_tab == SettingsWindow.Sheet.CONNECTION,
 		"on the devices' sheet: %s" % tabs.current_tab
 	)
-	var sheet: Control = tabs.get_tab_control(SettingsWindow.Sheet.WORKOUTS)
-	_check(not sheet.visible, "and no workouts sheet here")
-	window.release()
 	window.hide()
 	# The ride's own settings, which the bar's cog has always opened.
 	var cog: Button = menu.get("_settings")

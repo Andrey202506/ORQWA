@@ -84,7 +84,6 @@ func _run() -> void:
 	await process_frame
 	var window: SettingsWindow = start.get("_settings")
 	_check(window.visible, "and it opens the window of sheets")
-	window.release()
 	window.hide()
 	await process_frame
 	_check(not window.visible, "and closes again")
