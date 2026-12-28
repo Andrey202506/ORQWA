@@ -10,7 +10,7 @@ func _ready() -> void:
 	title = tr("Discard ride?")
 	dialog_text = tr("The ride ends and nothing is saved.")
 	ok_button_text = tr("Cancel")
-	UiTheme.danger_button(add_button(tr("Discard ride"), true, "discard"))
+	UiTheme.danger_button(add_button(tr("Discard ride"), false, "discard"))
 	custom_action.connect(func(_action: StringName) -> void: discard_requested.emit())
 
 

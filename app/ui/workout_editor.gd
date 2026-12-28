@@ -188,7 +188,7 @@ func _ready() -> void:
 	rows.add_child(_total)
 	add_child(rows)
 
-	_delete_button = add_button(tr("Delete"), true, "delete")
+	_delete_button = add_button(tr("Delete"), false, "delete")
 	UiTheme.danger_button(_delete_button)
 	custom_action.connect(_on_action)
 	confirmed.connect(_save)
