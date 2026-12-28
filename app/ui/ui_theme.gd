@@ -731,6 +731,8 @@ static func row(caption: String, control: Control, hint: String = "") -> Control
 	var line: HBoxContainer = HBoxContainer.new()
 	line.add_theme_constant_override("separation", MIDDLE)
 	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# A row is 64 tall with its hint, 56 without (MENYU.md, этап 2, п. 1).
+	line.custom_minimum_size.y = 56.0 if hint.is_empty() else 64.0
 	var titles: VBoxContainer = VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 0)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -748,17 +750,11 @@ static func row(caption: String, control: Control, hint: String = "") -> Control
 	titles.add_child(label)
 	if not hint.is_empty():
 		titles.add_child(hint_label(hint))
-	if control.get_combined_minimum_size().x > 200:
-		# A switch wider than the room beside the name takes its place under it (п. 13).
-		var stack: VBoxContainer = VBoxContainer.new()
-		stack.add_theme_constant_override("separation", NEAR)
-		stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		stack.add_child(titles)
-		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		stack.add_child(control)
-		return stack
 	line.add_child(titles)
-	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# The element stands at the right, the same 320 wide in every row (MENYU.md, этап 2, п. 2):
+	# no branch puts it under the name any more.
+	control.custom_minimum_size.x = 320.0
+	control.size_flags_horizontal = Control.SIZE_SHRINK_END
 	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(control)
 	return line
