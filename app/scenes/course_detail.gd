@@ -248,7 +248,7 @@ func _init() -> void:
 	_delete_button.icon = UiIcons.texture("bin", 20, UiTheme.DANGER)
 	_delete_button.tooltip_text = tr("Delete course")
 	_delete_button.focus_mode = Control.FOCUS_NONE
-	_delete_button.pressed.connect(_confirm_delete.popup_centered)
+	_delete_button.pressed.connect(_ask_delete)
 	UiTheme.danger_button(_delete_button)
 	# Beside the pencil, as on a ride in the history (#190).
 	_title.add_action(_delete_button)
@@ -387,9 +387,6 @@ func _init() -> void:
 	panel.add_child(panel_content)
 	add_child(panel)
 
-	_confirm_delete.title = tr("Delete course?")
-	_confirm_delete.dialog_text = tr("Its file is deleted; your rides on it are kept.")
-	_confirm_delete.ok_button_text = tr("Delete")
 	UiTheme.danger_button(_confirm_delete.get_ok_button())
 	_confirm_delete.confirmed.connect(_delete)
 	add_child(_confirm_delete)
@@ -549,6 +546,18 @@ func _rename(new_name: String) -> void:
 	_course["name"] = new_name
 	_title.text = new_name
 	course_changed.emit()
+
+
+func _ask_delete() -> void:
+	(
+		DeleteConfirm
+		. ask(
+			_confirm_delete,
+			tr("Delete course?"),
+			tr("Its file is deleted; your rides on it are kept."),
+		)
+	)
+	_confirm_delete.popup_centered()
 
 
 func _delete() -> void:

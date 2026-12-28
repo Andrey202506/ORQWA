@@ -63,6 +63,24 @@ func _course_page() -> void:
 		"the bin is red"
 	)
 	_check(_button_with_text(page, "Delete course") == null, "no Delete course button")
+	bin.pressed.emit()
+	var confirm: ConfirmationDialog = page.get("_confirm_delete")
+	_check(
+		(
+			confirm.visible
+			and confirm.dialog_text.begins_with("Delete course?")
+			and confirm.title.is_empty()
+		),
+		"the course's delete question is a line: %s" % confirm.dialog_text
+	)
+	_check(
+		(
+			confirm.get_label().horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT
+			and confirm.get_label().get_theme_font_size("font_size") == UiTheme.BODY
+		),
+		"at the left in 16 px"
+	)
+	confirm.hide()
 	var dialog: CourseEditDialog = page.get("_edit_dialog")
 	var add_on_page: Button = _button_with_text(page, "Add video…")
 	_check(dialog.is_ancestor_of(add_on_page), "videos are added in the dialog, not on the page")

@@ -69,8 +69,6 @@ func _init() -> void:
 	add_child(_dialog)
 	_dialog.profile_confirmed.connect(_on_profile_confirmed)
 	add_child(_account_dialog)
-	_confirm_delete.title = tr("Delete rider?")
-	_confirm_delete.ok_button_text = tr("Delete")
 	UiTheme.danger_button(_confirm_delete.get_ok_button())
 	# The text holds the rider's name, which is never translated.
 	_confirm_delete.get_label().auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -469,7 +467,14 @@ func _edit(id: String) -> void:
 
 func _ask_delete(id: String, rider_name: String) -> void:
 	_deleting = id
-	_confirm_delete.dialog_text = tr("“%s” and all their rides are deleted.") % rider_name
+	(
+		DeleteConfirm
+		. ask(
+			_confirm_delete,
+			tr("Delete rider?"),
+			tr("“%s” and all their rides are deleted.") % rider_name,
+		)
+	)
 	_confirm_delete.popup_centered()
 
 

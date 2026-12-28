@@ -839,7 +839,7 @@ msgstr ""
 msgid "Camera: the next view (C), and the row of turning and distance - only in the 3D world"
 msgstr ""
 
-#: app/scenes/courses_tab.gd app/scenes/main.gd app/scenes/world_detail.gd app/ui/graphics_benchmark.gd app/ui/group_connection_dialog.gd app/ui/group_joining_card.gd app/ui/group_next_step.gd app/ui/group_voice_dialog.gd app/ui/ride_discard_dialog.gd app/ui/segment_list.gd app/ui/workout_editor.gd
+#: app/scenes/courses_tab.gd app/scenes/main.gd app/scenes/world_detail.gd app/ui/delete_confirm.gd app/ui/graphics_benchmark.gd app/ui/group_connection_dialog.gd app/ui/group_joining_card.gd app/ui/group_next_step.gd app/ui/group_voice_dialog.gd app/ui/ride_discard_dialog.gd app/ui/segment_list.gd app/ui/workout_editor.gd
 msgid "Cancel"
 msgstr ""
 
@@ -1475,7 +1475,7 @@ msgstr ""
 msgid "Default speakers"
 msgstr ""
 
-#: app/scenes/course_detail.gd app/scenes/history_screen.gd app/scenes/profile_tab.gd app/scenes/world_detail.gd app/ui/course_settings.gd app/ui/workout_editor.gd
+#: app/scenes/world_detail.gd app/ui/course_settings.gd app/ui/delete_confirm.gd app/ui/workout_editor.gd
 msgid "Delete"
 msgstr ""
 

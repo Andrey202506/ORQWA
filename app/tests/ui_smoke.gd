@@ -674,11 +674,27 @@ func _profile_icons() -> void:
 	_check(_red(bins[0]), "the bin is red")
 	bins[0].pressed.emit()
 	var confirm: ConfirmationDialog = tab.get("_confirm_delete")
+	var question: String = confirm.dialog_text
 	_check(
-		confirm.visible and "Ann" in confirm.dialog_text,
-		"deleting a rider asks first: %s" % confirm.dialog_text
+		confirm.visible and "Delete rider?" in question and "Ann" in question,
+		"deleting a rider asks first with the name and what is lost: %s" % question
+	)
+	_check(confirm.title.is_empty(), "the question is a line, not the window's title")
+	var question_label: Label = confirm.get_label()
+	_check(
+		(
+			question_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT
+			and question_label.get_theme_font_size("font_size") == UiTheme.BODY
+		),
+		(
+			"the question stands at the left in 16 px: %s %d"
+			% [question_label.horizontal_alignment, question_label.get_theme_font_size("font_size")]
+		)
 	)
 	_check(_red(confirm.get_ok_button()), "the confirming Delete is red")
+	_check(
+		UiTheme.cancel_button(confirm).text == "Cancel", "the cancel stays beside the red Delete"
+	)
 	confirm.hide()
 	tab.call("_show_riders", [bob], "bob")
 	bins = _bins(cards)
