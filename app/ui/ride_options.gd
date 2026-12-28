@@ -56,12 +56,23 @@ var _world_rows: Array[Control] = []
 var _condition_rows: Array[Control] = []
 var _video_rows: Array[Control] = []
 var _trainer_rows: Array[Control] = []
+## The rows of the settings window (MENYU.md, этап 2): one column of UiTheme rows, the same
+## fields and the same logic as the grid of the course page.
+var _rows_style: bool = false
+## The sound rows, kept for the Ride sheet: the sounds live on the Sound tab (ZADANIE.md, Д).
+var _sound_rows: Array[Control] = []
 
 
-func _init() -> void:
-	columns = 3
-	add_theme_constant_override("h_separation", 24)
-	add_theme_constant_override("v_separation", 8)
+func _init(rows_style: bool = false) -> void:
+	_rows_style = rows_style
+	if _rows_style:
+		columns = 1
+		add_theme_constant_override("h_separation", 0)
+		add_theme_constant_override("v_separation", 0)
+	else:
+		columns = 3
+		add_theme_constant_override("h_separation", 24)
+		add_theme_constant_override("v_separation", 8)
 	for camera_name: String in RideWorld.camera_names():
 		_camera.add_item(camera_name)
 	for angle_name: String in RideCamera.ANGLES:
@@ -83,7 +94,7 @@ func _init() -> void:
 	_difficulty.tooltip_text = tr(
 		"Share of the gradient the trainer asks for: 100 % whole, 50 % half, 150 % climbs up to +20 %"
 	)
-	_flat_descents.text = tr("Ride descents like flat roads")
+	_flat_descents.text = "" if _rows_style else tr("Ride descents like flat roads")
 	# Wrapped rather than widening the options past a small window (R94).
 	_flat_descents.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for time: String in RideWorld.TIMES.keys():
@@ -116,14 +127,16 @@ func _init() -> void:
 	_row("Time of day", _time, null, true)
 	_row("Weather", _weather, null, true)
 	_row("Season", _season, null, true)
-	_condition_rows = _world_rows.slice(_world_rows.size() - 9)
+	_condition_rows = _world_rows.slice(_world_rows.size() - (3 if _rows_style else 9))
 	_row("Wind sound", _wind_volume, _wind_label, true)
 	_row("Bicycle sound", _bike_volume, _bike_label, true)
 	_row("Voice chat", _voice_volume, _voice_label)
 	_row("Sound", _video_sound, null, false, true)
 	# i18n-end
-	_voice_row.assign(get_children().slice(-6, -3))
-	_direction_row.assign(get_children().slice(0, 3))
+	_voice_row.assign(get_children().slice(-2, -1) if _rows_style else get_children().slice(-6, -3))
+	_direction_row.assign(get_children().slice(0, 1) if _rows_style else get_children().slice(0, 3))
+	if _rows_style:
+		_sound_rows.assign(get_children().slice(-4))
 	show_direction(false)
 	# The wind of the forecast, or no wind at all: «по прогнозу» is the default (24.12, 1).
 	(
@@ -158,7 +171,7 @@ func _init() -> void:
 		option.item_selected.connect(func(_index: int) -> void: _changed())
 	_difficulty.value_changed.connect(func(_value: float) -> void: _changed())
 	_flat_descents.toggled.connect(func(_on: bool) -> void: _changed())
-	_video_sound.text = tr("Play the video's sound")
+	_video_sound.text = "" if _rows_style else tr("Play the video's sound")
 	_video_sound.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_video_sound.button_pressed = true
 	_video_sound.toggled.connect(func(_on: bool) -> void: _changed())
@@ -289,6 +302,13 @@ func show_voice(shown: bool, volume: float) -> void:
 	_update_labels()
 
 
+## Shows the sound rows or hides them: on the Ride sheet of the settings window the sounds
+## have their own tab (ZADANIE.md, Д: «Звук»).
+func show_sound(shown: bool) -> void:
+	for control: Control in _sound_rows:
+		control.visible = shown
+
+
 ## Shows the options of the 3D world and those of a video course (sound), each or not, and
 ## trainer difficulty unless riding a workout.
 func show_option_groups(world: bool, video: bool, trainer: bool = true) -> void:
@@ -337,6 +357,26 @@ func _row(
 	video: bool = false,
 	trainer: bool = false
 ) -> void:
+	if _rows_style:
+		var element: Control = field
+		if extra != null:
+			var box: HBoxContainer = HBoxContainer.new()
+			box.add_theme_constant_override("separation", UiTheme.NEAR)
+			field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			box.add_child(field)
+			extra.custom_minimum_size.x = 48.0
+			extra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			box.add_child(extra)
+			element = box
+		var row: Control = UiTheme.row(caption, element)
+		add_child(row)
+		if world:
+			_world_rows.append(row)
+		if video:
+			_video_rows.append(row)
+		if trainer:
+			_trainer_rows.append(row)
+		return
 	var label: Label = Label.new()
 	label.text = caption
 	label.custom_minimum_size = Vector2(CAPTION_WIDTH, 0)

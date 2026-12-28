@@ -1,6 +1,7 @@
 extends SceneTree
 ## Headless checks of the settings (R83, R345): the cog at the top right of the start page opens
-## the window of sheets — Rider, Bike, Devices, Interface, Video, Sound, More — and the header
+## the window of sheets — Rider, Bike, Devices, Ride, Interface, Video, Sound, More — and the
+## header
 ## keeps no tab of its own for the riders and the devices. What the rider asked to keep out of
 ## that window is still checked here, on the settings page it replaced: this computer's graphics,
 ## its courses' kept worlds (R101), the app's sounds (R125, #619) and About: the version, the commit
@@ -96,9 +97,9 @@ func _cog(start: StartPage) -> void:
 ## Workouts page the start page's own while the window opens and closes (R345, MENYU.md этап 2).
 func _sheets(window: SettingsWindow, start: StartPage) -> void:
 	var tabs: TabContainer = window.get("_tabs")
-	_check(tabs.get_tab_count() == 7, "seven sheets: %d" % tabs.get_tab_count())
+	_check(tabs.get_tab_count() == 8, "eight sheets: %d" % tabs.get_tab_count())
 	var titles: Array = range(tabs.get_tab_count()).map(tabs.get_tab_title)
-	var wanted: Array = ["Rider", "Bike", "Devices", "Interface", "Video", "Sound", "More"]
+	var wanted: Array = ["Rider", "Bike", "Devices", "Ride", "Interface", "Video", "Sound", "More"]
 	_check(titles == wanted, "titled: %s" % [titles])
 	_check(tabs.current_tab == SettingsWindow.Sheet.RIDER, "opening on the rider's sheet")
 	for index: int in range(tabs.get_tab_count()):

@@ -12,14 +12,17 @@ extends AcceptDialog
 
 ## The rider's figures changed: the start page refreshes its courses and the bike's line.
 signal riders_changed
+## The ride's options changed: a ride applies them at once, the start page keeps the defaults.
+signal options_changed(options: Dictionary)
 
 ## The sheets, in the order their tabs stand.
-enum Sheet { RIDER, BIKE, CONNECTION, INTERFACE, VIDEO, SOUND, MORE }
+enum Sheet { RIDER, BIKE, CONNECTION, RIDE, INTERFACE, VIDEO, SOUND, MORE }
 
 var _tabs: TabContainer = TabContainer.new()
 var _rider: RiderSheet = RiderSheet.new()
 var _bike: BikeSheet = BikeSheet.new()
 var _connection: ConnectionSheet = ConnectionSheet.new()
+var _ride: RideSheet = RideSheet.new()
 var _interface: InterfaceSheet = InterfaceSheet.new()
 var _video: VideoSheet = VideoSheet.new()
 var _sound: SoundSheet = SoundSheet.new()
@@ -47,11 +50,28 @@ func _ready() -> void:
 		var title: String = page[1]
 		sheet.name = title
 		_tabs.add_child(sheet)
+	# The ride's tab is named with its own context: "Заезд" is not the "Поехали" of the button.
+	_ride.name = "Ride"
+	_tabs.add_child(_ride)
+	_tabs.move_child(_ride, Sheet.RIDE)
 	add_child(_tabs)
 	UiTheme.paint_primary(get_ok_button())
 	# The sheets take their content when the rider turns to them, not only when the window is
 	# opened on one (R345).
 	_tabs.tab_changed.connect(_on_tab_changed)
+	_translate_tabs()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_translate_tabs()
+
+
+## The tab of the ride is "Заезд" in the rider's language, not the "Поехали" of the Ride
+## button: the same word carries its own context (RideSettingsDialog did it the same way).
+func _translate_tabs() -> void:
+	if is_instance_valid(_ride) and _ride.get_parent() == _tabs:
+		_tabs.set_tab_title(_ride.get_index(), tr("Ride", "ride_tab"))
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -59,12 +79,14 @@ func bind(orqwa: OrqwaApp) -> void:
 	_rider.bind(orqwa)
 	_bike.bind(orqwa)
 	_connection.bind(orqwa)
+	_ride.bind(orqwa)
 	_interface.bind(orqwa)
 	_video.bind(orqwa)
 	_sound.bind(orqwa)
 	_more.bind(orqwa)
 	_rider.changed.connect(func() -> void: riders_changed.emit())
 	_bike.changed.connect(func() -> void: riders_changed.emit())
+	_ride.changed.connect(func(options: Dictionary) -> void: options_changed.emit(options))
 
 
 ## Opens on `sheet`, showing everything as the app has it now. Each sheet is one screen: the
@@ -74,6 +96,7 @@ func open(sheet: int = Sheet.RIDER) -> void:
 	_rider.refresh()
 	_bike.refresh()
 	_connection.refresh()
+	_ride.refresh()
 	_interface.refresh()
 	_video.refresh()
 	_sound.refresh()
@@ -106,6 +129,8 @@ func _on_tab_changed(index: int) -> void:
 		_bike.refresh()
 	elif index == Sheet.CONNECTION:
 		_connection.refresh()
+	elif index == Sheet.RIDE:
+		_ride.refresh()
 	elif index == Sheet.INTERFACE:
 		_interface.refresh()
 	elif index == Sheet.VIDEO:

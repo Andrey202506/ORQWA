@@ -105,6 +105,7 @@ static func scan(main: Control, tree: SceneTree, check: Callable) -> void:
 		SettingsWindow.Sheet.RIDER,
 		SettingsWindow.Sheet.BIKE,
 		SettingsWindow.Sheet.CONNECTION,
+		SettingsWindow.Sheet.RIDE,
 		SettingsWindow.Sheet.INTERFACE,
 		SettingsWindow.Sheet.VIDEO,
 		SettingsWindow.Sheet.SOUND,

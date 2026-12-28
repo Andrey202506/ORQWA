@@ -5509,7 +5509,7 @@ msgctxt "ride_action"
 msgid "Ride"
 msgstr ""
 
-#: app/scenes/ride_settings_dialog.gd
+#: app/scenes/ride_settings_dialog.gd app/ui/settings_window.gd
 msgctxt "ride_tab"
 msgid "Ride"
 msgstr ""

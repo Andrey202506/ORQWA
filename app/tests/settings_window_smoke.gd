@@ -14,7 +14,7 @@ const MAIN_SCENE: String = "res://scenes/main.tscn"
 const SMALL: Vector2i = Vector2i(1024, 640)
 ## The fewest controls a sheet must draw in room, by the sheet's number, for it to read as the
 ## sheet it is: the program's fields, the rider's figures, the five slots and their scan.
-const SHOWN_FLOOR: Array[int] = [12, 12, 8, 12, 9, 12, 3]
+const SHOWN_FLOOR: Array[int] = [12, 12, 8, 9, 12, 9, 12, 3]
 
 var _failed: bool = false
 
@@ -180,6 +180,17 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	if about_window != null:
 		_check(_shows(about_window, "Licences"), "the licence notices are shown")
 		about_window.hide()
+	window.open(SettingsWindow.Sheet.RIDE)
+	await _settle()
+	_room(window, SettingsWindow.Sheet.RIDE)
+	var ride_sheet: RideSheet = window.get("_ride")
+	var ride_options: RideOptions = ride_sheet.get("_options")
+	var difficulty: HSlider = ride_options.get("_difficulty")
+	var before_difficulty: float = orqwa.profile().get("default_difficulty_pct", 100.0)
+	difficulty.value = 120.0
+	var kept_difficulty: int = orqwa.profile().get("default_difficulty_pct", 0)
+	_check(kept_difficulty == 120, "the trainer's difficulty is kept as the rider's default")
+	difficulty.value = before_difficulty
 
 
 ## The rider and the bike (ZADANIE.md, раздел Д): each change is written at once, so OK and Esc
