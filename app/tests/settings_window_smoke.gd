@@ -258,7 +258,7 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 		"the shifting says which way is which: %s" % [captions]
 	)
 	var drivetrain: String = before.get("drivetrain", "")
-	var cassette: bool = drivetrain == "cassette"
+	var original_index: int = maxi(ProfileForm.DRIVETRAINS.find(drivetrain), 0)
 	shifting.select(1)
 	shifting.chosen.emit(1)
 	# The box of the teeth is a Control of its own word: `get_parent()` answers a `Node`, and
@@ -268,10 +268,12 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 		teeth.has(teeth_box) and teeth_box.visible,
 		"virtual gears ask for the teeth of the drivetrain (R9)"
 	)
-	shifting.select(0 if cassette else 1)
-	shifting.chosen.emit(0 if cassette else 1)
+	shifting.select(0)
+	shifting.chosen.emit(0)
 	var cog_box: Control = _row_of(cog, teeth)
 	_check(not cog_box.visible, "a cassette has no teeth for the rider to set")
+	shifting.select(original_index)
+	shifting.chosen.emit(original_index)
 	# A bike's change is written at once too.
 	var surface_field: OptionButton = bike.get("_surface")
 	var own_surface: String = before.get("surface", "")
@@ -289,7 +291,7 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	var kept_surface: String = saved_bike.get("surface", "")
 	_check(kept_surface == own_surface, "the surface comes back to where it was")
 	var kept_drive: String = saved_bike.get("drivetrain", "")
-	_check(kept_drive == drivetrain, "and the drivetrain too")
+	_check(kept_drive == ProfileForm.DRIVETRAINS[original_index], "and the drivetrain too")
 	var locale_before: String = TranslationServer.get_locale()
 	TranslationServer.set_locale("ru")
 	window.open(SettingsWindow.Sheet.RIDER)
