@@ -261,7 +261,7 @@ static func build() -> Theme:
 	dialog.anti_aliasing = false
 	theme.set_stylebox("panel", "AcceptDialog", dialog)
 	var frame: StyleBoxFlat = box(BACKGROUND, RADIUS, 0, 0)
-	frame.expand_margin_top = 32
+	frame.expand_margin_top = 56
 	frame.expand_margin_left = 6
 	frame.expand_margin_right = 6
 	frame.expand_margin_bottom = 6
@@ -270,12 +270,7 @@ static func build() -> Theme:
 	theme.set_stylebox("embedded_border", "Window", frame)
 	theme.set_stylebox("embedded_unfocused_border", "Window", frame)
 	theme.set_color("title_color", "Window", TEXT)
-	# The cross the app's own windows draw in their corner (the settings' window, the ride's
-	# menu): the windows' ink, not white on the light title strip (24.12, запись Claude 19:30,
-	# п. 2: «крестик закрытия у „Настройки“ и „Заезд на паузе“ белый на светлом»).
-	theme.set_icon("close", "Window", UiIcons.texture("cross", 16, TEXT))
-	theme.set_icon("close_hover", "Window", UiIcons.texture("cross", 16, TEXT))
-	theme.set_icon("close_pressed", "Window", UiIcons.texture("cross", 16, Color(TEXT, 0.6)))
+	WindowChrome.paint_theme(theme)
 
 	# The sheets' tabs: a dark band with white words, the chosen tab a plate underlined by
 	# three pixels of the orange (`TSVETA.md`).

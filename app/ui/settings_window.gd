@@ -76,7 +76,7 @@ func open(sheet: int = Sheet.PROGRAM) -> void:
 	if sheet == Sheet.WORKOUTS:
 		# The page's workouts live in this sheet while the window is open (R345).
 		_workouts.attach()
-	UiScale.popup(self, Vector2i(1120, 660))
+	UiScale.popup(self, Vector2i(1040, 760))
 
 
 ## The Workouts tab of the start page, shown in this window's sheet and taken back when the
