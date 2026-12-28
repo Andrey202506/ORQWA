@@ -47,7 +47,7 @@ func open(rider: String, account: Dictionary, why: String = "") -> void:
 	for field: Dictionary in fields:
 		var key: String = field.get("key", "")
 		var label: String = field.get("label", "")
-		_fields.add_child(UiTheme.caption(tr(label)))
+		_fields.add_child(UiTheme.field_caption(tr(label)))
 		var secret: bool = field.get("secret", false)
 		var edit: LineEdit = LineEdit.new()
 		edit.secret = secret

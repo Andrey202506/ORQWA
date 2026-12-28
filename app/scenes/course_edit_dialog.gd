@@ -58,7 +58,7 @@ func _init() -> void:
 	min_size = Vector2i(560, 0)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 8)
-	rows.add_child(UiTheme.caption(tr("Name")))
+	rows.add_child(UiTheme.field_caption(tr("Name")))
 	_name_edit.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_name_edit.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	rows.add_child(_name_edit)

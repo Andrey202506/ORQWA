@@ -253,10 +253,8 @@ static func build() -> Theme:
 	theme.set_stylebox("grabber_area_highlight", "HSlider", box(INFO, 4, 0, 3))
 	SliderStyle.paint(theme)
 
-	# Dialogs are separate windows: they need the theme set on them and their own frame.
-	# Square: the frame rounds the window; rounded corners here would let the window's grey
-	# background show through. Not anti-aliased either: that fades the outermost pixels, and
-	# the grey showed through them as thin lines along the dialog's edges (#48).
+	# Dialogs are separate windows: their theme needs their own frame. Square and not
+	# anti-aliased: rounded, faded corners let the grey show through (#48).
 	var dialog: StyleBoxFlat = box(BACKGROUND, 0, FAR, MIDDLE)
 	dialog.anti_aliasing = false
 	theme.set_stylebox("panel", "AcceptDialog", dialog)
@@ -584,8 +582,7 @@ static func series_ink(series: Color) -> Color:
 ## the light grey of the field (24.12, запись Claude 19:30, п. 2: «пояснения PAGE_MUTED»).
 static func caption(text: String, on_ride: bool = false, on_page: bool = false) -> Label:
 	var label: Label = Label.new()
-	# Upper case only when drawn: the label looks up `text` itself, again whenever the rider's
-	# language changes, as captions are built before the rider's profile picks the language.
+	# Upper case only when drawn: the label looks up `text` itself (captions are built early).
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 	label.uppercase = true
 	label.text = text
@@ -596,6 +593,14 @@ static func caption(text: String, on_ride: bool = false, on_page: bool = false) 
 	elif on_page:
 		ink = PAGE_MUTED
 	label.add_theme_color_override("font_color", ink)
+	return label
+
+
+## A field's caption: 13 px, the window's ink, not in capitals (MENYU.md, этап 1, п. 6).
+static func field_caption(text: String) -> Label:
+	var label: Label = caption(text)
+	label.uppercase = false
+	label.add_theme_font_size_override("font_size", HINT)
 	return label
 
 

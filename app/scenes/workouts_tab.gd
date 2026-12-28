@@ -270,7 +270,7 @@ func _init() -> void:
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var right: VBoxContainer = VBoxContainer.new()
 	right.add_theme_constant_override("separation", 14)
-	right.add_child(UiTheme.caption(tr("Where")))
+	right.add_child(UiTheme.field_caption(tr("Where")))
 	# Course names are never translated.
 	_where.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	UiTheme.narrowable(_where)

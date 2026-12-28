@@ -357,7 +357,7 @@ class _Step:
 		var captions: Array[String] = ["Step", "Duration", "Power", "Ramp to", "Cadence", "Message"]
 		# i18n-end
 		for i: int in range(captions.size()):
-			var label: Label = UiTheme.caption(captions[i])
+			var label: Label = UiTheme.field_caption(captions[i])
 			label.custom_minimum_size.x = WIDTHS[i]
 			row.add_child(label)
 		return row

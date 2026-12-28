@@ -156,8 +156,8 @@ func _slot(role: String) -> Control:
 	rows.add_theme_constant_override("separation", UiTheme.NEAR)
 	var label: Label = Label.new()
 	label.text = tr(CAPTIONS[role])
-	label.uppercase = true
-	label.add_theme_font_override("font", UiTheme.font_semibold())
+	# The caption over the field: 13 px, the window's ink, not in capitals (MENYU.md, этап 1,
+	# п. 6).
 	label.add_theme_font_size_override("font_size", UiTheme.HINT)
 	label.add_theme_color_override("font_color", UiTheme.MUTED)
 	rows.add_child(label)
