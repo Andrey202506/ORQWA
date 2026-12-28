@@ -62,20 +62,12 @@ var _orqwa: OrqwaApp
 
 func _init() -> void:
 	add_theme_constant_override("separation", UiTheme.NEAR)
-	var columns: ReflowGrid = ReflowGrid.new()
-	columns.max_columns = 2
-	columns.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
+	var columns: VBoxContainer = VBoxContainer.new()
 	columns.add_theme_constant_override("v_separation", UiTheme.MIDDLE)
-	# Each section stands in a card of its own, as the mock draws the sheets, and the card names
-	# the cell it needs: wide enough to read, and narrow enough - with the card's own margins -
-	# for two of them in the smallest window the layouts are made for (R94). Were the floor set at
-	# the section's width alone, the card's room would push the pair past that window and the
-	# grid would fall to a single column, taller than the window is.
+	# The settings are one column of rows, not cards in two columns (MENYU.md, этап 2).
 	var sections: Array[Control] = [_interface_section(), _screen_section(), _sound_section()]
 	for cell: Control in sections:
-		var box: PanelContainer = UiTheme.card(cell)
-		box.custom_minimum_size = Vector2(300, 150)
-		columns.add_child(box)
+		columns.add_child(cell)
 	# The body fills the sheet: a scroll that reserves its bar asks for no height of its own, and
 	# a sheet of rows would hand it none, clipping the sheet away (R345).
 	add_child(UiTheme.sheet_body(columns))
