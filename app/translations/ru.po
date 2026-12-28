@@ -5456,3 +5456,7 @@ msgstr "Кассета"
 
 msgid "Virtual"
 msgstr "Виртуальные"
+
+
+msgid "Chime sound"
+msgstr "Звук сигнала"

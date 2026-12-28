@@ -230,9 +230,8 @@ func _sound_section() -> Control:
 		)
 	)
 	_chime_preview.text = tr("Play the chime")
-	_chime_preview.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_chime_preview.pressed.connect(_chime_sound.play)
-	block.add_child(_chime_preview)
+	block.add_child(UiTheme.row(tr("Chime sound"), _chime_preview))
 	return block
 
 

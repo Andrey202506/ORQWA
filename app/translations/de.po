@@ -4218,3 +4218,7 @@ msgstr "Kassette"
 
 msgid "Virtual"
 msgstr "Virtuell"
+
+
+msgid "Chime sound"
+msgstr "Signalton"

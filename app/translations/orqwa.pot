@@ -928,6 +928,10 @@ msgid "Checking…"
 msgstr ""
 
 #: app/ui/program_sheet.gd
+msgid "Chime sound"
+msgstr ""
+
+#: app/ui/program_sheet.gd
 msgid "Chime with the ride's moments"
 msgstr ""
 
@@ -2083,7 +2087,7 @@ msgstr ""
 msgid "Full screen"
 msgstr ""
 
-#: app/ui/graphics_settings.gd app/ui/program_sheet.gd app/ui/ride_dock.gd
+#: app/ui/graphics_settings.gd app/ui/ride_dock.gd
 msgid "Full screen (F11)"
 msgstr ""
 
@@ -3371,7 +3375,7 @@ msgstr ""
 msgid "Play the chime"
 msgstr ""
 
-#: app/ui/program_sheet.gd app/ui/ride_options.gd
+#: app/ui/ride_options.gd
 msgid "Play the video's sound"
 msgstr ""
 
