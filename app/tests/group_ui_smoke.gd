@@ -886,10 +886,7 @@ func _ride_dock() -> void:
 	_check(not microphone_cell.visible, "no microphone button outside voice")
 	bar.show_microphone(true, false)
 	_check(
-		(
-			microphone_cell.visible
-			and microphone.tooltip_text == tr("Turn your microphone on")
-		),
+		microphone_cell.visible and microphone.tooltip_text == tr("Turn your microphone on"),
 		"in voice, the bar switches the microphone"
 	)
 	var switched: Array[bool] = []

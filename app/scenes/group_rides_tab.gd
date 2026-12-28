@@ -178,8 +178,13 @@ func _change_rules(_on: bool) -> void:
 func _build_setup() -> void:
 	_setup.add_theme_constant_override("separation", 24)
 	add_child(_setup)
+	# Two cards of one shape: the name, the place for what the card asks, the button at the
+	# bottom — the two buttons on one line (MENYU.md, этап 5, п. 5).
 	var host: VBoxContainer = _card(_setup)
-	_label(host, tr("Start a group ride"), 22)
+	_label(host, tr("Start a group ride"), UiTheme.SECTION)
+	var host_fill: Control = Control.new()
+	host_fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	host.add_child(host_fill)
 	var create: Button = _button(
 		host, tr("Create a ride"), func() -> void: _connection.ask_create()
 	)

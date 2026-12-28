@@ -13,13 +13,11 @@ var _error: Label = Label.new()
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 10)
+	add_theme_constant_override("separation", 14)
 	var title: Label = Label.new()
 	title.text = tr("Join friends")
 	title.add_theme_font_size_override("font_size", UiTheme.SECTION)
 	add_child(title)
-	var row: HBoxContainer = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
 	_field.placeholder_text = tr("Paste the invitation you received")
 	_field.max_length = 2048
 	_field.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -31,17 +29,21 @@ func _ready() -> void:
 			_error.hide()
 	)
 	_field.text_submitted.connect(func(_text: String) -> void: _submit())
-	row.add_child(_field)
-	_join.text = tr("Join")
-	_join.custom_minimum_size = Vector2(110, 48)
-	_join.disabled = true
-	_join.pressed.connect(_submit)
-	row.add_child(_join)
-	add_child(row)
+	add_child(_field)
 	_error.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_error.add_theme_color_override("font_color", UiTheme.DANGER)
 	_error.hide()
 	add_child(_error)
+	# The Join of the card's bottom: on one line with the other card's button (MENYU.md,
+	# этап 5, п. 5).
+	var fill: Control = Control.new()
+	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	add_child(fill)
+	_join.text = tr("Join")
+	_join.custom_minimum_size = Vector2(0, 48)
+	_join.disabled = true
+	_join.pressed.connect(_submit)
+	add_child(_join)
 
 
 ## Empties the field once joining has started.

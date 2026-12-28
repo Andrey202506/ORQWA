@@ -2261,7 +2261,7 @@ msgstr "Войти снова"
 
 #: app/ui/group_join_card.gd
 msgid "Join friends"
-msgstr "Присоединить друзей"
+msgstr "Присоединиться к друзьям"
 
 #: app/ui/group_next_step.gd
 msgid "Join near the organizer at the current workout step. Your recording starts now."
