@@ -158,9 +158,7 @@ static func build() -> Theme:
 		theme.set_color("font_focus_color", type, TEXT)
 		theme.set_color("font_hover_pressed_color", type, TEXT)
 	for type: String in ["Button", "OptionButton"]:
-		# A plain button on a white card is a field of the card: one pixel of `FIELD_EDGE`,
-		# the same as the input boxes, so it is seen as a place to press, not as a word
-		# (24.12, запись Claude 19:30, п. 2: «Среднее», «Поиск», «Искать все устройства»).
+		# A button on a white card is a field of the card: a `FIELD_EDGE` frame like the input boxes.
 		theme.set_stylebox("normal", type, button_box(SURFACE, true))
 		theme.set_stylebox("hover", type, button_box(Color(TEXT, 0.07)))
 		theme.set_stylebox("pressed", type, button_box(Color(INFO, 0.85)))
@@ -209,9 +207,7 @@ static func build() -> Theme:
 		theme.set_icon(
 			state, "SpinBox", UiIcons.texture("up" if state.begins_with("up") else "down", 12, ink)
 		)
-	# The switch of two choices (units, drivetrain): the chosen one is the solid info plate with
-	# a white word, the rest are the card's white with the field's frame (24.12, запись Claude
-	# 19:30, п. 2: «выбранное сейчас бледно-серое»).
+	# The switch of two choices: chosen an info plate, the rest the white card (24.12, 19:30, п. 2).
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		theme.set_stylebox(state, "CheckButton", chip(false))
 	for state: String in ["checked", "checked_hover", "checked_pressed", "checked_hover_pressed"]:
@@ -687,15 +683,11 @@ static func font_semibold() -> Font:
 static func font_figures() -> Font:
 	if _figures != null:
 		return _figures
-	# The features ride on a variation of the program's own face (4.7, FontVariation.base_font and
-	# FontVariation.opentype_features): an exported package carries the font imported, and reading
-	# the file's bytes there answers «Can't open file from path 'res://fonts/Inter-SemiBold.ttf'»
-	# and leaves the program an error line in its log, with the plain face as the answer.
+	# The figures ride on a variation of the program's own face: an exported package answers its
+	# font by -1 and logs an error (4.7, FontVariation).
 	var variation: FontVariation = FontVariation.new()
 	variation.base_font = font_semibold()
-	# The features are keyed by the number of the tag, which is how the text server reads them: a
-	# tag written out as a word turns into 0 there, and the digits go on jumping (4.7,
-	# TextServer.name_to_tag).
+	# The features are keyed by the tag's number: a word becomes 0 and the digits jump (4.7).
 	variation.opentype_features = {
 		TextServerManager.get_primary_interface().name_to_tag(FIGURES_TAG): 1
 	}
@@ -757,7 +749,18 @@ static func row(caption: String, control: Control, hint: String = "") -> Control
 	control.size_flags_horizontal = Control.SIZE_SHRINK_END
 	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(control)
-	return line
+	# The 1 px rule between rows and the 24 px at their sides (MENYU.md, этап 2, п. 1).
+	var plate: PanelContainer = PanelContainer.new()
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = Color(0, 0, 0, 0)
+	box.border_color = EDGE
+	box.border_width_bottom = 1
+	box.content_margin_left = 24.0
+	box.content_margin_right = 24.0
+	plate.add_theme_stylebox_override("panel", box)
+	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plate.add_child(line)
+	return plate
 
 
 ## A row that fills the page, for a card or a chart wider than the rows.
