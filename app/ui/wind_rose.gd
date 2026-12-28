@@ -30,6 +30,9 @@ var from_deg: float = 0.0
 var heading_deg: float = 0.0
 var known: bool = false
 var failed: bool = false
+## Whether the rider keeps the rose shown, held in memory: read once at the ride's start and after
+## a change in the settings, never per frame (Claude 16:30, п. 5).
+var shown: bool = false
 
 var _face: _Face = _Face.new()
 var _figures: Label = Label.new()
@@ -81,13 +84,18 @@ func show_state(wind: Dictionary, heading: float, dt: float) -> void:
 	_face.queue_redraw()
 
 
-## Whether the extension knows the wind and the rider keeps the rose shown. The extension is
-## built apart from the scripts: an older one simply has no wind.
-static func allowed(orqwa: OrqwaApp) -> bool:
+## Reads the rider's choice from the core once: at the ride's start. The extension is built apart
+## from the scripts: an older one simply has no wind.
+static func read_allowed(orqwa: OrqwaApp) -> bool:
 	if not orqwa.has_method("wind_rose_shown"):
 		return false
 	var shown: bool = orqwa.call("wind_rose_shown")
 	return shown
+
+
+## Keeps the choice in memory after it was changed in the settings.
+func set_shown(on: bool) -> void:
+	shown = on
 
 
 ## One frame from the ride's state: hides the rose without the rider's «Show» (`allowed`) or

@@ -21,6 +21,8 @@ signal hud_changed
 ## The Sound tab changed the volumes or the video's sound: a running ride applies them at once.
 signal ride_volumes_changed(wind: float, bike: float, voices: float)
 signal ride_video_sound_changed(on: bool)
+## The wind rose's switch changed: a ride keeps the new answer in memory.
+signal wind_rose_changed(shown: bool)
 
 ## The sheets, in the order their tabs stand.
 enum Sheet { RIDER, BIKE, CONNECTION, RIDE, INTERFACE, VIDEO, SOUND, MORE }
@@ -115,6 +117,7 @@ func bind(orqwa: OrqwaApp) -> void:
 	_ride.changed.connect(func(options: Dictionary) -> void: options_changed.emit(options))
 	_ride.workout_changed.connect(func(workout: Dictionary) -> void: workout_changed.emit(workout))
 	_interface.hud_saved.connect(func() -> void: hud_changed.emit())
+	_interface.wind_rose_changed.connect(func(shown: bool) -> void: wind_rose_changed.emit(shown))
 	_sound.volumes_changed.connect(_on_sound_volumes)
 	_sound.video_sound_changed.connect(_on_sound_video)
 

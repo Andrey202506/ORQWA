@@ -114,6 +114,7 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 func begin(options: Dictionary) -> void:
 	_options = options
 	_sync_ride_options()
+	_wind_rose.set_shown(WindRose.read_allowed(_orqwa))
 	($RightColumnScroll as ScrollContainer).scroll_vertical = 0
 	_apply_sound_options(options)
 	_finished = false
@@ -405,7 +406,7 @@ func _process(delta: float) -> void:
 
 ## The wind rose under the power block, turned by the wind (VETER-I-SINHRONIZACIYA.md, 24.12).
 func _show_wind(state: Dictionary, heading: float, dt: float) -> void:
-	if _wind_rose.follow(state, heading, dt, WindRose.allowed(_orqwa)):
+	if _wind_rose.follow(state, heading, dt, _wind_rose.shown):
 		_show_toast(tr("Forecast not received, riding without wind"))
 
 
@@ -524,6 +525,9 @@ func _ensure_settings_window() -> SettingsWindow:
 		_settings_window.workout_changed.connect(_on_workout_changed)
 		_settings_window.hud_changed.connect(_on_hud_changed)
 		_settings_window.riders_changed.connect(_on_settings_profile_changed)
+		_settings_window.wind_rose_changed.connect(
+			func(shown: bool) -> void: _wind_rose.set_shown(shown)
+		)
 		_settings_window.visibility_changed.connect(_on_settings_closed)
 	return _settings_window
 

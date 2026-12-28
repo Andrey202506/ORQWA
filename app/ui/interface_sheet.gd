@@ -9,6 +9,8 @@ extends VBoxContainer
 
 ## The HUD layouts were saved: a ride shows the new figures at once.
 signal hud_saved
+## The wind rose's switch was changed: a ride keeps the new answer in memory.
+signal wind_rose_changed(shown: bool)
 
 var _language: OptionButton = OptionButton.new()
 var _units: Segments = Segments.new()
@@ -104,6 +106,7 @@ func _apply_wind_rose(index: int) -> void:
 	if _orqwa == null or not _orqwa.has_method("set_wind_rose_shown"):
 		return
 	_orqwa.call("set_wind_rose_shown", index == 0)
+	wind_rose_changed.emit(index == 0)
 
 
 ## The editor of the numbers the ride's screen shows (R51, R207), in a window of its own, dark

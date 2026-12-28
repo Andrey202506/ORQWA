@@ -267,6 +267,20 @@ func _run() -> void:
 	await create_timer(0.2).timeout
 	wind_slider.value = wind_before
 	await create_timer(0.2).timeout
+	# Claude 16:30, п. 5: the wind rose's switch is kept in memory, not read from disk each frame.
+	if orqwa.has_method("set_wind_rose_shown"):
+		tabs.current_tab = SettingsWindow.Sheet.INTERFACE
+		await create_timer(0.4).timeout
+		var interface_sheet: InterfaceSheet = window.get("_interface")
+		var rose_choice: Segments = interface_sheet.get("_wind_rose")
+		rose_choice.select(1)
+		rose_choice.chosen.emit(1)
+		await create_timer(0.2).timeout
+		_check(not ride._wind_rose.shown, "the wind rose's switch reaches the ride at once")
+		rose_choice.select(0)
+		rose_choice.chosen.emit(0)
+		await create_timer(0.2).timeout
+		_check(ride._wind_rose.shown, "and the ride keeps the cached answer")
 	# The dock's steps change the ride's options too: opening the window again shows the new
 	# value, not the profile's default.
 	window.hide()
