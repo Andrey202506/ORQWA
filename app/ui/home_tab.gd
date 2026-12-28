@@ -125,7 +125,7 @@ func refresh() -> void:
 	_goal.text = MomentLines.line(moment, voice, _imperial)
 	# A week with nothing planned and nothing ridden has no card of its own: say the plain fact.
 	if _goal.text.is_empty() or (rides == 0 and planned == 0):
-		_goal.text = tr("Rides this week: %d") % rides
+		_goal.text = tr("%s this week") % Units.rides(rides)
 	_figures.text = _week_figures(distance, seconds, climbing)
 	_fill_weeks(bias)
 	_me.text = _me_line(profile)

@@ -16,10 +16,6 @@ msgstr "макс. %d %%"
 msgid "%d W"
 msgstr "%d Вт"
 
-#: app/scenes/profile_tab.gd
-msgid "%d W  ·  %.1f W/kg"
-msgstr "%d Вт  ·  %.1f Вт/кг"
-
 #: app/scenes/devices_tab.gd app/scenes/profile_tab.gd
 msgid "%d bpm"
 msgstr "%d уд/мин"
@@ -5304,9 +5300,6 @@ msgstr "На сегодня плана нет: выберите трениров
 msgid "No ride recorded yet"
 msgstr "Заездов ещё не записано"
 
-msgid "Rides this week: %d"
-msgstr "Заездов на неделе: %d"
-
 msgid "This week"
 msgstr "Эта неделя"
 
@@ -5454,3 +5447,7 @@ msgstr "Роза ветров"
 
 msgid "m/s"
 msgstr "м/с"
+
+
+msgid "%s this week"
+msgstr "%s на неделе"

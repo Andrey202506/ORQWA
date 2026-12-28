@@ -21,6 +21,7 @@ func _run() -> void:
 	_top_line()
 	_top_line_duplicates()
 	_wind_rose()
+	_declensions()
 	_ghost_card()
 	_rider_layouts()
 	await _session_layouts()
@@ -443,6 +444,19 @@ func _pointer_scroll(dialog: Window, point: Vector2, pan_gesture: bool) -> void:
 		wheel = wheel.duplicate()
 		wheel.pressed = false
 		dialog.push_input(wheel)
+
+
+## The count of rides in the rider's language: «1 заезд, 2 заезда, 5 заездов», "1 ride, 2 rides"
+## (MENYU.md, этап 1, п. 8).
+func _declensions() -> void:
+	_check(Units.rides(1) == "1 ride" and Units.rides(2) == "2 rides", "the count in English")
+	var locale: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("ru")
+	_check(Units.rides(1) == "1 заезд", "one: %s" % Units.rides(1))
+	_check(Units.rides(2) == "2 заезда", "two: %s" % Units.rides(2))
+	_check(Units.rides(5) == "5 заездов", "five: %s" % Units.rides(5))
+	_check(Units.rides(11) == "11 заездов" and Units.rides(21) == "21 заезд", "eleven, twenty-one")
+	TranslationServer.set_locale(locale)
 
 
 func _expect(actual: PackedStringArray, expected: Array, what: String) -> void:

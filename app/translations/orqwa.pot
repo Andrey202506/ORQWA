@@ -15,11 +15,7 @@ msgstr ""
 msgid "%d W"
 msgstr ""
 
-#: app/scenes/profile_tab.gd
-msgid "%d W  ·  %.1f W/kg"
-msgstr ""
-
-#: app/scenes/devices_tab.gd app/scenes/profile_tab.gd
+#: app/scenes/devices_tab.gd
 msgid "%d bpm"
 msgstr ""
 
@@ -197,6 +193,10 @@ msgstr ""
 
 #: core/orqwa-app/src/failure.rs
 msgid "%s opens only with your licence key. Enter it on the world's page."
+msgstr ""
+
+#: app/ui/home_tab.gd
+msgid "%s this week"
 msgstr ""
 
 #: core/orqwa-app/src/failure.rs
@@ -3747,10 +3747,6 @@ msgstr ""
 msgid "Rides planned per week"
 msgstr ""
 
-#: app/ui/home_tab.gd
-msgid "Rides this week: %d"
-msgstr ""
-
 #: app/scenes/profile_tab.gd
 msgid "Rides you keep with Done on their summary go up by themselves"
 msgstr ""
@@ -4919,7 +4915,7 @@ msgstr ""
 msgid "W"
 msgstr ""
 
-#: core/orqwa-app/src/hud.rs
+#: app/scenes/profile_tab.gd core/orqwa-app/src/hud.rs
 msgid "W/kg"
 msgstr ""
 

@@ -41,3 +41,23 @@ static func elevation(imperial: bool) -> String:
 ## How fast the road climbs.
 static func ascent_rate(imperial: bool) -> String:
 	return word("ft/h") if imperial else word("m/h")
+
+
+## The count of rides with its word: «1 заезд», «2 заезда», «5 заездов»; "1 ride", "2 rides"
+## (MENYU.md, этап 1, п. 8). Russian knows three forms: one (ends in 1, not 11), few (2–4, not
+## 12–14) and many (the rest).
+static func rides(count: int) -> String:
+	var locale: String = TranslationServer.get_locale().get_slice("-", 0)
+	if locale == "ru":
+		return "%d %s" % [count, _ru_count(count, "заезд", "заезда", "заездов")]
+	return "%d %s" % [count, "ride" if count == 1 else "rides"]
+
+
+static func _ru_count(count: int, one: String, few: String, many: String) -> String:
+	var tens: int = count % 100
+	var units: int = count % 10
+	if units == 1 and tens != 11:
+		return one
+	if units >= 2 and units <= 4 and (tens < 12 or tens > 14):
+		return few
+	return many
