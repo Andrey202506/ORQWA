@@ -283,7 +283,7 @@ msgstr ""
 msgid "A GPX track of the stretch, such as a segment exported elsewhere"
 msgstr ""
 
-#: app/ui/graphics_settings.gd app/ui/program_sheet.gd
+#: app/ui/graphics_settings.gd app/ui/video_sheet.gd
 msgid "A balance of visual quality and performance."
 msgstr ""
 
@@ -327,7 +327,7 @@ msgstr ""
 msgid "A short chime as a card tells of a climb topped, a milestone or a record."
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/sound_sheet.gd
 msgid "A short chime as a card tells of a climb topped, a record, a mile"
 msgstr ""
 
@@ -343,8 +343,12 @@ msgstr ""
 msgid "Abort without saving"
 msgstr ""
 
-#: app/scenes/settings_dialog.gd
+#: app/scenes/settings_dialog.gd app/ui/extra_sheet.gd
 msgid "About"
+msgstr ""
+
+#: app/ui/extra_sheet.gd
+msgid "About ORQWA"
 msgstr ""
 
 #: app/scenes/group_rides_tab.gd app/ui/group_offer_card.gd
@@ -519,11 +523,11 @@ msgstr ""
 msgid "Applied %s (%d fps). Details are Auto. Applies from the next ride."
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "Applies at once"
 msgstr ""
 
-#: app/ui/graphics_settings.gd app/ui/program_sheet.gd
+#: app/ui/graphics_settings.gd app/ui/video_sheet.gd
 msgid "Applies from the next ride."
 msgstr ""
 
@@ -703,7 +707,7 @@ msgstr ""
 msgid "Best {duration} power: {power}."
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/sound_sheet.gd
 msgid "Bicycle"
 msgstr ""
 
@@ -875,7 +879,7 @@ msgstr ""
 msgid "Centimetres; 0 is not set"
 msgstr ""
 
-#: app/ui/program_sheet.gd app/ui/ride_options.gd app/ui/sound_settings.gd
+#: app/ui/ride_options.gd app/ui/sound_settings.gd app/ui/sound_sheet.gd
 msgid "Chain, freewheel and gear shift volume; 0 mutes them"
 msgstr ""
 
@@ -923,11 +927,11 @@ msgstr ""
 msgid "Checking…"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/sound_sheet.gd
 msgid "Chime sound"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/sound_sheet.gd
 msgid "Chime with the ride's moments"
 msgstr ""
 
@@ -1127,7 +1131,7 @@ msgstr ""
 msgid "Connecting…"
 msgstr ""
 
-#: app/scenes/start_page.gd app/ui/settings_window.gd
+#: app/scenes/start_page.gd
 msgid "Connection"
 msgstr ""
 
@@ -1531,7 +1535,7 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: app/scenes/devices_tab.gd app/scenes/ride_settings_dialog.gd app/ui/ride_pause_menu.gd
+#: app/scenes/devices_tab.gd app/scenes/ride_settings_dialog.gd app/ui/ride_pause_menu.gd app/ui/settings_window.gd
 msgid "Devices"
 msgstr ""
 
@@ -1563,7 +1567,7 @@ msgstr ""
 msgid "Distance"
 msgstr ""
 
-#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd app/ui/program_sheet.gd app/ui/ride_group_cards.gd
+#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd app/ui/interface_sheet.gd app/ui/ride_group_cards.gd
 msgid "Done"
 msgstr ""
 
@@ -1775,7 +1779,7 @@ msgstr ""
 msgid "Every ride you planned this week is done, all {planned} of them!"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/sound_sheet.gd
 msgid "Every video ride starts with this"
 msgstr ""
 
@@ -1963,15 +1967,15 @@ msgstr ""
 msgid "For more detailed 3D worlds, download the regions you ride in, then open a course to save that map detail in its .oqc file. Share the file, and the other rider can use the detail offline without downloading the region."
 msgstr ""
 
-#: app/ui/graphics_settings.gd app/ui/program_sheet.gd
+#: app/ui/graphics_settings.gd app/ui/video_sheet.gd
 msgid "For powerful GPUs: the sharpest shadows, the most grass and the farthest view."
 msgstr ""
 
-#: app/ui/graphics_settings.gd app/ui/program_sheet.gd
+#: app/ui/graphics_settings.gd app/ui/video_sheet.gd
 msgid "For stronger GPUs: softer shadows, reflections on water, more grass and distance."
 msgstr ""
 
-#: app/ui/graphics_settings.gd app/ui/program_sheet.gd
+#: app/ui/graphics_settings.gd app/ui/video_sheet.gd
 msgid "For weaker computers: shorter view, simpler shadows, no grass."
 msgstr ""
 
@@ -2039,7 +2043,7 @@ msgstr ""
 msgid "Friends with IPv6 internet can reach you; others may not. If someone cannot join, let a friend at another home create the ride."
 msgstr ""
 
-#: app/ui/program_sheet.gd app/ui/sound_settings.gd
+#: app/ui/sound_settings.gd app/ui/sound_sheet.gd
 msgid "Friends' voices"
 msgstr ""
 
@@ -2063,7 +2067,7 @@ msgstr ""
 msgid "From start"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/video_sheet.gd
 msgid "From the next ride"
 msgstr ""
 
@@ -2079,7 +2083,7 @@ msgstr ""
 msgid "Front right"
 msgstr ""
 
-#: app/ui/program_sheet.gd app/ui/ride_dock.gd
+#: app/ui/ride_dock.gd app/ui/video_sheet.gd
 msgid "Full screen"
 msgstr ""
 
@@ -2291,7 +2295,7 @@ msgstr ""
 msgid "Helps friends in other homes reach you. Contacts public address lookup services; your ride data and voice are not sent to them. Turn this off only if you know you can connect without it."
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "Hide"
 msgstr ""
 
@@ -2299,7 +2303,7 @@ msgstr ""
 msgid "Hide the ride's controls"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "Hides only the indicator: the wind still bears on the effort and the speed"
 msgstr ""
 
@@ -2351,7 +2355,7 @@ msgstr ""
 msgid "How are you listening?"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "How distances, weights and speeds are shown"
 msgstr ""
 
@@ -2375,7 +2379,7 @@ msgstr ""
 msgid "If Advanced Protection is on, turn it off in Android's settings."
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "Imperial"
 msgstr ""
 
@@ -2415,7 +2419,7 @@ msgstr ""
 msgid "Intensity"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/settings_window.gd
 msgid "Interface"
 msgstr ""
 
@@ -2543,7 +2547,7 @@ msgstr ""
 msgid "Kept worlds"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd app/ui/program_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/interface_sheet.gd app/ui/profile_form.gd
 msgid "Language"
 msgstr ""
 
@@ -2747,7 +2751,7 @@ msgstr ""
 msgid "Message at the start of the step"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "Metric"
 msgstr ""
 
@@ -2793,6 +2797,10 @@ msgstr ""
 
 #: app/ui/ui_theme.gd
 msgid "Mon"
+msgstr ""
+
+#: app/ui/settings_window.gd
+msgid "More"
 msgstr ""
 
 #: app/ui/group_connection_dialog.gd
@@ -3091,7 +3099,7 @@ msgstr ""
 msgid "Nov"
 msgstr ""
 
-#: app/scenes/remote_dialog.gd app/ui/settings_window.gd
+#: app/scenes/remote_dialog.gd app/ui/extra_sheet.gd app/ui/settings_window.gd
 msgid "OK"
 msgstr ""
 
@@ -3367,7 +3375,7 @@ msgstr ""
 msgid "Play test sound"
 msgstr ""
 
-#: app/ui/program_sheet.gd app/ui/sound_settings.gd
+#: app/ui/sound_settings.gd app/ui/sound_sheet.gd
 msgid "Play the chime"
 msgstr ""
 
@@ -3475,7 +3483,7 @@ msgstr ""
 msgid "Progress"
 msgstr ""
 
-#: app/ui/graphics_settings.gd app/ui/program_sheet.gd
+#: app/ui/graphics_settings.gd app/ui/video_sheet.gd
 msgid "Quality"
 msgstr ""
 
@@ -3655,7 +3663,7 @@ msgstr ""
 msgid "Reverse"
 msgstr ""
 
-#: app/scenes/profile_dialog.gd app/scenes/profile_tab.gd app/scenes/ride_settings_dialog.gd app/ui/program_sheet.gd
+#: app/scenes/profile_dialog.gd app/scenes/profile_tab.gd app/scenes/ride_settings_dialog.gd app/ui/interface_sheet.gd
 msgid "Ride HUD"
 msgstr ""
 
@@ -3691,7 +3699,7 @@ msgstr ""
 msgid "Ride paused"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "Ride screen"
 msgstr ""
 
@@ -3927,7 +3935,7 @@ msgstr ""
 msgid "Screen"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/video_sheet.gd
 msgid "Screen size"
 msgstr ""
 
@@ -4031,7 +4039,7 @@ msgstr ""
 msgid "Shifting"
 msgstr ""
 
-#: app/ui/hud_editor.gd app/ui/program_sheet.gd
+#: app/ui/hud_editor.gd app/ui/interface_sheet.gd
 msgid "Show"
 msgstr ""
 
@@ -4095,7 +4103,7 @@ msgstr ""
 msgid "Sort"
 msgstr ""
 
-#: app/scenes/settings_dialog.gd app/ui/program_sheet.gd app/ui/ride_options.gd
+#: app/scenes/settings_dialog.gd app/ui/ride_options.gd app/ui/settings_window.gd
 msgid "Sound"
 msgstr ""
 
@@ -4327,7 +4335,7 @@ msgstr ""
 msgid "That's {rides} rides this week, keep it up!"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "The HUD's numbers"
 msgstr ""
 
@@ -4359,19 +4367,19 @@ msgstr ""
 msgid "The fastest your heart goes; a ride offers a higher figure when it sees one"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "The figures on the ride's screen, and where they stand"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "The language of the app's own words; it changes as you choose it"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "The numbers to show"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "The numbers to show…"
 msgstr ""
 
@@ -4475,7 +4483,7 @@ msgstr ""
 msgid "The services that find your internet address. Leave this empty for the public ones shown, or enter up to four of your own as name:port, separated by commas. With two or more, ORQWA can tell whether friends can reach you."
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/sound_sheet.gd
 msgid "The sound of a video course, when it has one"
 msgstr ""
 
@@ -4495,6 +4503,10 @@ msgstr ""
 msgid "The tyres and bars you ride: they set the rolling resistance and the air drag"
 msgstr ""
 
+#: app/ui/extra_sheet.gd
+msgid "The version, the licence and the licence notices of its parts"
+msgstr ""
+
 #: core/orqwa-app/src/failure.rs
 msgid "The video and the route do not match."
 msgstr ""
@@ -4503,7 +4515,7 @@ msgstr ""
 msgid "The wind of the forecast for the middle of the course, or no wind at all"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/video_sheet.gd
 msgid "The window's size; full screen fills the display"
 msgstr ""
 
@@ -4719,7 +4731,7 @@ msgstr ""
 msgid "Ultra"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd app/ui/program_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/interface_sheet.gd app/ui/profile_form.gd
 msgid "Units"
 msgstr ""
 
@@ -4819,7 +4831,7 @@ msgstr ""
 msgid "Very light"
 msgstr ""
 
-#: app/scenes/course_edit_dialog.gd app/scenes/courses_tab.gd app/ui/course_card.gd app/ui/program_sheet.gd
+#: app/scenes/course_edit_dialog.gd app/scenes/courses_tab.gd app/ui/course_card.gd app/ui/settings_window.gd app/ui/sound_sheet.gd
 msgid "Video"
 msgstr ""
 
@@ -4833,10 +4845,6 @@ msgstr ""
 
 #: app/scenes/course_detail.gd
 msgid "Video aligned with the route."
-msgstr ""
-
-#: app/ui/program_sheet.gd
-msgid "Video and graphics"
 msgstr ""
 
 #: app/scenes/course_detail.gd
@@ -4903,7 +4911,7 @@ msgstr ""
 msgid "Voice volume"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/sound_sheet.gd
 msgid "Voices in a group ride"
 msgstr ""
 
@@ -5019,11 +5027,11 @@ msgstr ""
 msgid "Whole route"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/sound_sheet.gd
 msgid "Wind and rain"
 msgstr ""
 
-#: app/ui/program_sheet.gd app/ui/ride_options.gd app/ui/sound_settings.gd
+#: app/ui/ride_options.gd app/ui/sound_settings.gd app/ui/sound_sheet.gd
 msgid "Wind and rain volume; 0 mutes them"
 msgstr ""
 
@@ -5031,7 +5039,7 @@ msgstr ""
 msgid "Wind now"
 msgstr ""
 
-#: app/ui/program_sheet.gd
+#: app/ui/interface_sheet.gd
 msgid "Wind rose"
 msgstr ""
 
@@ -5055,7 +5063,7 @@ msgstr ""
 msgid "Workout"
 msgstr ""
 
-#: app/scenes/profile_dialog.gd app/scenes/profile_tab.gd app/scenes/ride_settings_dialog.gd app/ui/program_sheet.gd
+#: app/scenes/profile_dialog.gd app/scenes/profile_tab.gd app/scenes/ride_settings_dialog.gd app/ui/interface_sheet.gd
 msgid "Workout HUD"
 msgstr ""
 

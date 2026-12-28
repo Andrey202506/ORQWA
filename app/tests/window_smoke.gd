@@ -67,7 +67,11 @@ func _fullscreen() -> void:
 
 	await _escape(main, headless)
 
-	var box: CheckBox = _button_with_text(main, "Full screen (F11)")
+	# The full screen box is the Video sheet's own (MENYU.md, этап 2: no second text on the box).
+	var page: StartPage = main.get_node("StartPage")
+	var settings: SettingsWindow = page.get("_settings")
+	var video: VideoSheet = settings.get("_video")
+	var box: CheckBox = video.get("_fullscreen")
 	_check(box != null, "a check box in the settings")
 	if box != null:
 		box.button_pressed = true

@@ -5203,10 +5203,6 @@ msgstr "Размер окна; полный экран — на весь дис�
 msgid "Trainer · resistance"
 msgstr "Тренажёр · сопротивление"
 
-#: app/ui/program_sheet.gd
-msgid "Video and graphics"
-msgstr "Видео и графика"
-
 #: app/translations/extra-msgids.txt
 msgid "Virtual: a single cog, 24 gears the app shifts with ↑ and ↓."
 msgstr "Виртуальные: одна звезда, 24 передачи включает приложение клавишами ↑ и ↓."
@@ -5452,3 +5448,13 @@ msgstr "Виртуальные"
 
 msgid "Chime sound"
 msgstr "Звук сигнала"
+
+
+msgid "About ORQWA"
+msgstr "О программе"
+
+msgid "The version, the licence and the licence notices of its parts"
+msgstr "Версия, лицензия и уведомления о лицензиях частей"
+
+msgid "More"
+msgstr "Дополнительно"

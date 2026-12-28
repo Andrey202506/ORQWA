@@ -102,9 +102,12 @@ static func scan(main: Control, tree: SceneTree, check: Callable) -> void:
 		check.call(tabs.get_tab_title(tab), start, field)
 	var sheets: SettingsWindow = start.get("_settings")
 	for sheet: int in [
-		SettingsWindow.Sheet.PROGRAM,
 		SettingsWindow.Sheet.RIDER,
 		SettingsWindow.Sheet.CONNECTION,
+		SettingsWindow.Sheet.INTERFACE,
+		SettingsWindow.Sheet.VIDEO,
+		SettingsWindow.Sheet.SOUND,
+		SettingsWindow.Sheet.MORE,
 	]:
 		sheets.open(sheet)
 		await tree.create_timer(0.4).timeout

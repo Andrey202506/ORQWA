@@ -14,7 +14,7 @@ const MAIN_SCENE: String = "res://scenes/main.tscn"
 const SMALL: Vector2i = Vector2i(1024, 640)
 ## The fewest controls a sheet must draw in room, by the sheet's number, for it to read as the
 ## sheet it is: the program's fields, the rider's figures, the five slots and their scan.
-const SHOWN_FLOOR: Array[int] = [12, 12, 8]
+const SHOWN_FLOOR: Array[int] = [12, 8, 12, 9, 12, 3]
 
 var _failed: bool = false
 
@@ -68,16 +68,17 @@ func _header(start: StartPage, window: SettingsWindow) -> void:
 	await process_frame
 
 
-## The program sheet: the language changes the interface at once, the units and the screen follow
-## the app, and the sound keeps what the rider sets.
+## The settings apart from the rider and the devices: the language changes the interface at once,
+## the units follow, the quality and the screen follow the app, and the sound keeps what the rider
+## sets (MENYU.md, этап 2; ZADANIE.md, раздел Д).
 func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
-	window.open()
+	window.open(SettingsWindow.Sheet.INTERFACE)
 	await _settle()
-	_room(window, SettingsWindow.Sheet.PROGRAM)
-	var sheet: ProgramSheet = window.get("_program")
-	var language: OptionButton = sheet.get("_language")
+	_room(window, SettingsWindow.Sheet.INTERFACE)
+	var interface_sheet: InterfaceSheet = window.get("_interface")
+	var language: OptionButton = interface_sheet.get("_language")
 	_check(language.get_item_text(0) == "System language", "the system's own language first")
-	var units: Segments = sheet.get("_units")
+	var units: Segments = interface_sheet.get("_units")
 	_check(units.selected() == 0, "metric by default")
 	language.select(2)
 	language.item_selected.emit(2)
@@ -91,23 +92,27 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	language.item_selected.emit(1)
 	await process_frame
 	_check(TranslationServer.get_locale() == "en", "and back to English")
-	var segments: Segments = sheet.get("_units")
+	var segments: Segments = interface_sheet.get("_units")
 	segments.select(1)
 	segments.chosen.emit(1)
 	var kept_units: String = orqwa.profile().get("units", "")
 	_check(kept_units == "imperial", "the units follow the segments")
 	segments.select(0)
 	segments.chosen.emit(0)
-	var quality: OptionButton = sheet.get("_quality")
+	window.open(SettingsWindow.Sheet.VIDEO)
+	await _settle()
+	_room(window, SettingsWindow.Sheet.VIDEO)
+	var video_sheet: VideoSheet = window.get("_video")
+	var quality: OptionButton = video_sheet.get("_quality")
 	_check(quality.item_count == 4, "four presets: %d" % quality.item_count)
 	quality.select(2)
 	quality.item_selected.emit(2)
 	_check(orqwa.graphics_quality() == "high", "the preset is kept for this computer")
 	_check(
-		not _shows(sheet, "Benchmark graphics") and not _shows(sheet, "Details"),
+		not _shows(video_sheet, "Benchmark graphics") and not _shows(video_sheet, "Details"),
 		"the benchmark and the details stay out of the window (R345)"
 	)
-	var resolution: OptionButton = sheet.get("_resolution")
+	var resolution: OptionButton = video_sheet.get("_resolution")
 	_check(resolution.item_count > 0, "the window sizes to offer: %d" % resolution.item_count)
 	resolution.select(2)
 	resolution.item_selected.emit(2)
@@ -121,27 +126,31 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	var cleared: Dictionary = orqwa.window_size()
 	var cleared_width: int = cleared.get("width", 0)
 	_check(cleared_width == 0, "and can be given back to the system: %s" % [cleared])
-	var fullscreen: CheckBox = sheet.get("_fullscreen")
+	var fullscreen: CheckBox = video_sheet.get("_fullscreen")
 	orqwa.set_fullscreen(false)
 	fullscreen.button_pressed = true
 	_check(orqwa.fullscreen(), "the box fills the screen, also next time")
 	fullscreen.button_pressed = false
 	_check(not orqwa.fullscreen(), "and puts the window back")
-	var video: CheckBox = sheet.get("_video_sound")
+	window.open(SettingsWindow.Sheet.SOUND)
+	await _settle()
+	_room(window, SettingsWindow.Sheet.SOUND)
+	var sound_sheet: SoundSheet = window.get("_sound")
+	var video: CheckBox = sound_sheet.get("_video_sound")
 	_check(
 		video.button_pressed == orqwa.video_sound_default(), "the video's sound shows its setting"
 	)
 	video.button_pressed = not video.button_pressed
 	_check(orqwa.video_sound_default() == video.button_pressed, "and keeps the change")
 	orqwa.set_video_sound_default(true)
-	var chime: CheckBox = sheet.get("_chime")
+	var chime: CheckBox = sound_sheet.get("_chime")
 	chime.button_pressed = false
 	_check(not orqwa.sounds(), "the chime follows the box")
 	chime.button_pressed = true
 	_check(orqwa.sounds(), "and can come back")
-	var wind: HSlider = sheet.get("_wind")
-	var bike: HSlider = sheet.get("_bike")
-	var voices: HSlider = sheet.get("_voices")
+	var wind: HSlider = sound_sheet.get("_wind")
+	var bike: HSlider = sound_sheet.get("_bike")
+	var voices: HSlider = sound_sheet.get("_voices")
 	wind.value = 40.0
 	bike.value = 30.0
 	voices.value = 20.0
@@ -153,9 +162,24 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 		kept_wind == 40.0 and kept_bike == 30.0 and kept_voices == 20.0,
 		"the three volumes are kept for every ride: %s" % [volumes]
 	)
-	_check(_shows(sheet, "Play the chime"), "the chime can be heard before it rides")
-	sheet.refresh()
+	_check(_shows(sound_sheet, "Play the chime"), "the chime can be heard before it rides")
+	sound_sheet.refresh()
 	_check(wind.value == 40.0, "the sliders show what the app kept")
+	window.open(SettingsWindow.Sheet.MORE)
+	await _settle()
+	_room(window, SettingsWindow.Sheet.MORE)
+	var more: ExtraSheet = window.get("_more")
+	var about: Button = more.get("_about_button")
+	_check(about.text == "About ORQWA", "the About row is back (ZADANIE.md, раздел Д)")
+	about.pressed.emit()
+	await process_frame
+	var about_window: AcceptDialog = more.get("_about_window")
+	_check(
+		about_window != null and about_window.visible, "and opens the About page with the licences"
+	)
+	if about_window != null:
+		_check(_shows(about_window, "Licences"), "the licence notices are shown")
+		about_window.hide()
 
 
 ## The rider's sheet: its fields, and the profile it writes.
@@ -352,7 +376,7 @@ func _room(window: SettingsWindow, sheet: int) -> void:
 	var cards: int = 0
 	for node: Node in page.find_children("*", "Control", true, false):
 		var control: Control = node as Control
-		if not control.visible:
+		if not control.is_visible_in_tree():
 			continue
 		var place: Rect2 = control.get_global_rect()
 		if control.get_parent() is ReflowGrid:

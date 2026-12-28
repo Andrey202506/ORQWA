@@ -1,11 +1,10 @@
 class_name SettingsWindow
 extends AcceptDialog
 ## The settings in one window, as the riders know it from the market's leading app (R345): the
-## sheets switched by the tabs along the top — **Settings** (the interface, the video and
-## graphics, the sound), **Rider** (the rider, then the bike, then the road) and **Connection**
-## (the five device slots and a scan). The Workouts page lives in the start page's own top row
-## (MENYU.md, этап 2, п. 5), not here. Drawn by `UiTheme`: a dark frame, a light page, blue
-## segments, an orange action.
+## sheets switched by the tabs along the top — **Rider**, **Bike**, **Devices**, **Ride**,
+## **Interface**, **Video**, **Sound** and **More** (MENYU.md, этап 2; ZADANIE.md, раздел Д).
+## The Workouts page lives in the start page's own top row, not here. Drawn by `UiTheme`: a dark
+## frame, a light page, blue segments, an orange action.
 ##
 ## The cog at the top right of the start page opens it (R83), and so does a ride's menu. The
 ## settings the rider asked to keep out of the window are not built here at all: they stay in the
@@ -15,12 +14,15 @@ extends AcceptDialog
 signal riders_changed
 
 ## The sheets, in the order their tabs stand.
-enum Sheet { PROGRAM, RIDER, CONNECTION }
+enum Sheet { RIDER, CONNECTION, INTERFACE, VIDEO, SOUND, MORE }
 
 var _tabs: TabContainer = TabContainer.new()
-var _program: ProgramSheet = ProgramSheet.new()
 var _rider: RiderSheet = RiderSheet.new()
 var _connection: ConnectionSheet = ConnectionSheet.new()
+var _interface: InterfaceSheet = InterfaceSheet.new()
+var _video: VideoSheet = VideoSheet.new()
+var _sound: SoundSheet = SoundSheet.new()
+var _more: ExtraSheet = ExtraSheet.new()
 var _orqwa: OrqwaApp
 
 
@@ -31,9 +33,12 @@ func _ready() -> void:
 	min_size = Vector2i(760, 480)
 	# i18n-begin
 	for page: Array in [
-		[_program, "Settings"],
 		[_rider, "Rider"],
-		[_connection, "Connection"],
+		[_connection, "Devices"],
+		[_interface, "Interface"],
+		[_video, "Video"],
+		[_sound, "Sound"],
+		[_more, "More"],
 	]:
 		# i18n-end
 		var sheet: Control = page[0]
@@ -50,18 +55,23 @@ func _ready() -> void:
 
 func bind(orqwa: OrqwaApp) -> void:
 	_orqwa = orqwa
-	_program.bind(orqwa)
 	_rider.bind(orqwa)
 	_connection.bind(orqwa)
+	_interface.bind(orqwa)
+	_video.bind(orqwa)
+	_sound.bind(orqwa)
+	_more.bind(orqwa)
 
 
 ## Opens on `sheet`, showing everything as the app has it now. Each sheet is one screen: the
 ## window is the size the sheets are laid out for, and a smaller window reflows them (R94).
-func open(sheet: int = Sheet.PROGRAM) -> void:
-	_tabs.current_tab = clampi(sheet, 0, Sheet.CONNECTION)
-	_program.refresh()
+func open(sheet: int = Sheet.RIDER) -> void:
+	_tabs.current_tab = clampi(sheet, 0, Sheet.size() - 1)
 	_rider.refresh()
 	_connection.refresh()
+	_interface.refresh()
+	_video.refresh()
+	_sound.refresh()
 	# The window keeps its size whatever the sheet: only the middle scrolls (MENYU.md, этап 1,
 	# п. 3). Without this the bounds grow the window to the sheet's content.
 	WindowBounds.attach(self).fit_contents = false
@@ -90,9 +100,13 @@ func _save() -> void:
 
 ## A sheet turned to by the bar's click: its children take their content once more.
 func _on_tab_changed(index: int) -> void:
-	if index == Sheet.PROGRAM:
-		_program.refresh()
-	elif index == Sheet.RIDER:
+	if index == Sheet.RIDER:
 		_rider.refresh()
 	elif index == Sheet.CONNECTION:
 		_connection.refresh()
+	elif index == Sheet.INTERFACE:
+		_interface.refresh()
+	elif index == Sheet.VIDEO:
+		_video.refresh()
+	elif index == Sheet.SOUND:
+		_sound.refresh()

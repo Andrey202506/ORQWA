@@ -3965,10 +3965,6 @@ msgstr "Die Größe des Fensters; Vollbild füllt den Bildschirm"
 msgid "Trainer · resistance"
 msgstr "Trainer · Widerstand"
 
-#: app/ui/program_sheet.gd
-msgid "Video and graphics"
-msgstr "Video und Grafik"
-
 #: app/translations/extra-msgids.txt
 msgid "Virtual: a single cog, 24 gears the app shifts with ↑ and ↓."
 msgstr "Virtuell: ein Ritzel, 24 Gänge schaltet die App mit ↑ und ↓."
@@ -4214,3 +4210,13 @@ msgstr "Virtuell"
 
 msgid "Chime sound"
 msgstr "Signalton"
+
+
+msgid "About ORQWA"
+msgstr "Über ORQWA"
+
+msgid "The version, the licence and the licence notices of its parts"
+msgstr "Die Version, die Lizenz und die Lizenzhinweise seiner Teile"
+
+msgid "More"
+msgstr "Mehr"
