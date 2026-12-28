@@ -46,20 +46,23 @@ func _run() -> void:
 	quit(1 if _failed else 0)
 
 
-## The header keeps the cog last (R83) and adds the way to the devices (R345).
+## The header's three words at the right (MENYU.md, этап 4, п. 1): Devices, Settings, Exit.
 func _header(start: StartPage, window: SettingsWindow) -> void:
 	var header: HBoxContainer = start.get_node("%Header")
 	var cog: Button = start.get("_settings_button")
 	var connection: Button = start.get("_connection_button")
-	_check(cog.get_index() == header.get_child_count() - 1, "the cog ends the header's row")
+	var way_out: Button = start.get("_exit_button")
+	_check(way_out.get_index() == header.get_child_count() - 1, "Exit ends the header's row")
 	_check(
-		connection.get_index() == cog.get_index() - 2,
+		connection.get_index() == cog.get_index() - 1,
 		(
-			"the connection button sits before the way out: %d of %d"
+			"the devices stand before the settings: %d of %d"
 			% [connection.get_index(), cog.get_index()]
 		)
 	)
-	_check(connection.text == "Connection", "it is named for what it opens: %s" % connection.text)
+	_check(connection.text == "Devices", "devices are named: %s" % connection.text)
+	_check(cog.text == "Settings", "settings are named: %s" % cog.text)
+	_check(way_out.text == "Exit", "the way out is named: %s" % way_out.text)
 	connection.pressed.emit()
 	await process_frame
 	var tabs: TabContainer = window.get("_tabs")

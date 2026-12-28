@@ -384,12 +384,12 @@ static func accent_words(button: Button) -> void:
 	button.add_theme_color_override("font_disabled_color", Color(ON_ACCENT, 0.4))
 
 
-## A flat mark of the main screen's header, on its deeper band: white mark and word, the hover
-## a light tint (запись 17:35, п. 7).
+## A flat mark of the main screen's header, white mark and word, on the tabs' baseline
+## (MENYU.md, этап 4, п. 1): 6 px above and below the text as a tab's box keeps.
 static func header_button(button: Button) -> void:
-	button.add_theme_stylebox_override("normal", icon_button(Color(0, 0, 0, 0)))
-	button.add_theme_stylebox_override("hover", icon_button(Color(PAGE_TEXT, 0.18)))
-	button.add_theme_stylebox_override("pressed", icon_button(Color(INFO, 0.55)))
+	button.add_theme_stylebox_override("normal", box(Color(0, 0, 0, 0), 10, 9, 6))
+	button.add_theme_stylebox_override("hover", box(Color(PAGE_TEXT, 0.18), 10, 9, 6))
+	button.add_theme_stylebox_override("pressed", box(Color(INFO, 0.55), 10, 9, 6))
 	for state: String in [
 		"font_color", "font_hover_color", "font_pressed_color", "font_focus_color"
 	]:

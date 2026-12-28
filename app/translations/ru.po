@@ -5047,10 +5047,6 @@ msgstr "Сантиметры; 0 — не задано"
 msgid "Chime with the ride's moments"
 msgstr "Сигнал вместе с карточками заезда"
 
-#: app/scenes/start_page.gd app/ui/settings_window.gd
-msgid "Connection"
-msgstr "Устройства"
-
 #: app/ui/connection_sheet.gd
 msgid "Control"
 msgstr "Управление"
@@ -5460,3 +5456,7 @@ msgstr "см"
 
 msgid "kg"
 msgstr "кг"
+
+
+msgid "Exit"
+msgstr "Выход"

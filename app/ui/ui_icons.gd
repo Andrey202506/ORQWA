@@ -52,6 +52,8 @@ const PATHS: Dictionary[String, String] = {
 	"up": '<path d="M6 15l6-6 6 6"/>',
 	"pause": '<path d="M8 5v14"/><path d="M16 5v14"/>',
 	"play": '<path d="M7 4l12 8-12 8z" fill="COLOR" stroke="none"/>',
+	# A filled disc for a state, e.g. the devices' point in the header (MENYU.md, этап 4, п. 1).
+	"dot": '<circle cx="12" cy="12" r="10" fill="COLOR" stroke="none"/>',
 	"pencil": '<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/>',
 	"bin": '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>',
 	"download": '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',

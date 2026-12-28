@@ -3809,10 +3809,6 @@ msgstr "Zentimeter; 0 heisst nicht angegeben"
 msgid "Chime with the ride's moments"
 msgstr "Klang bei den Momenten der Fahrt"
 
-#: app/scenes/start_page.gd app/ui/settings_window.gd
-msgid "Connection"
-msgstr "Verbindung"
-
 #: app/ui/connection_sheet.gd
 msgid "Control"
 msgstr "Schalthebel"
@@ -4222,3 +4218,7 @@ msgstr "cm"
 
 msgid "kg"
 msgstr "kg"
+
+
+msgid "Exit"
+msgstr "Beenden"

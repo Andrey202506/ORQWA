@@ -62,19 +62,28 @@ func _legacy(orqwa: OrqwaApp, main: Control) -> void:
 	dialog.free()
 
 
-## The cog closes the header's row, right of the tabs, and opens the settings window on its first
-## sheet; the header keeps no tab of its own for the riders and the devices (R345).
+## The header's words at the right (MENYU.md, этап 4, п. 1): Devices, Settings, Exit; Settings
+## opens the window on its first sheet; the header keeps no tab of its own for the riders and
+## the devices (R345).
 func _cog(start: StartPage) -> void:
 	var header: HBoxContainer = start.get_node("%Header")
 	var cog: Button = start.get("_settings_button")
+	var way_out: Button = start.get("_exit_button")
+	var devices: Button = start.get("_connection_button")
 	var tab_bar: TabBar = start.get("_tab_bar")
 	_check(cog.get_parent() == header, "the cog is in the header")
-	_check(cog.get_index() == header.get_child_count() - 1, "at its end")
+	_check(way_out.get_index() == header.get_child_count() - 1, "the way out ends the row")
 	_check(
-		absf(cog.get_global_rect().end.x - header.get_global_rect().end.x) < 1.0,
-		"at the top right: %s of %s" % [cog.get_global_rect(), header.get_global_rect()]
+		absf(way_out.get_global_rect().end.x - header.get_global_rect().end.x) < 1.0,
+		"at the top right: %s of %s" % [way_out.get_global_rect(), header.get_global_rect()]
 	)
-	_check(cog.get_global_rect().position.x >= tab_bar.get_global_rect().end.x, "beside the tabs")
+	_check(
+		devices.get_global_rect().position.x >= tab_bar.get_global_rect().end.x, "beside the tabs"
+	)
+	_check(
+		devices.text == "Devices" and cog.text == "Settings" and way_out.text == "Exit",
+		"the three words at the right: %s, %s, %s" % [devices.text, cog.text, way_out.text]
+	)
 	_check(cog.tooltip_text == "Settings", "it says what it opens")
 	# Six pages, the riders' page and the devices' page gone: the window is the one way in (R345);
 	# the analysis page joined the line after that (24.12, запись Claude 13:32).
@@ -108,10 +117,7 @@ func _sheets(window: SettingsWindow, start: StartPage) -> void:
 	await process_frame
 	var ok: Button = window.get_ok_button()
 	var bar: Control = ok.get_parent() as Control
-	_check(
-		ok.size.x >= 320.0 and ok.size.y >= 56.0,
-		"one big OK under the sheet: %s" % ok.size
-	)
+	_check(ok.size.x >= 320.0 and ok.size.y >= 56.0, "one big OK under the sheet: %s" % ok.size)
 	_check(
 		absf(ok.get_global_rect().get_center().x - bar.get_global_rect().get_center().x) <= 1.0,
 		"the OK stands in the middle: %s in %s" % [ok.get_global_rect(), bar.get_global_rect()]

@@ -79,6 +79,12 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_profile.bind(orqwa)
 	_group.bind(orqwa)
 	_orqwa.group_started.connect(_group_started, CONNECT_DEFERRED)
+	# The devices' point in the header follows what is connected (MENYU.md, этап 4, п. 1).
+	_orqwa.device_connected.connect(func(_device_name: String) -> void: _show_devices_dot())
+	_orqwa.device_disconnected.connect(func(_device_name: String) -> void: _show_devices_dot())
+	_orqwa.device_failed.connect(
+		func(_device_name: String, _reason: String) -> void: _show_devices_dot()
+	)
 	_orqwa.failed.connect(func(_message: String) -> void: _cancel_preparation())
 	_settings.bind(orqwa)
 	_settings.riders_changed.connect(_refresh_courses)
@@ -89,7 +95,7 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 
 ## Back from a ride: records, history, courses and the rider's profile (R98) may have changed.
 func refresh() -> void:
-	_show_avatar()
+	_show_devices_dot()
 	_home.refresh()
 	_refresh_courses()
 	_workouts.refresh()
@@ -121,29 +127,17 @@ func _seek_course(name: String) -> void:
 	_courses.search(name)
 
 
-## The header's entry into the settings, drawn as the market's round avatar: the rider's own
-## initial on the blue that asks to be clicked (R347). The cog's tooltip stays the word the
-## rider reads, and the button stays the last of the header's row (R83).
-func _show_avatar() -> void:
-	var written: String = ""
+## The point before "Devices": green while a device is connected, grey for none (MENYU.md,
+## этап 4, п. 1).
+func _show_devices_dot() -> void:
+	var connected: bool = false
 	if _orqwa != null:
-		var profile: Dictionary = _orqwa.profile()
-		written = profile.get("name", "")
-	var initial: String = written.strip_edges()
-	_settings_button.icon = null
-	_settings_button.text = initial.left(1).to_upper() if not initial.is_empty() else "R"
-
-
-## A round chip in the blue of a choice (R345): the header's settings entry (R347).
-func _avatar_style() -> StyleBoxFlat:
-	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = UiTheme.INFO
-	box.set_corner_radius_all(17)
-	box.content_margin_left = 6.0
-	box.content_margin_right = 6.0
-	box.content_margin_top = 4.0
-	box.content_margin_bottom = 4.0
-	return box
+		for device: Dictionary in _orqwa.devices():
+			if device.get("state", "") == "connected":
+				connected = true
+				break
+	var ink: Color = UiTheme.SUCCESS if connected else UiTheme.PAGE_MUTED
+	_connection_button.icon = UiIcons.texture("dot", 10, ink)
 
 
 ## Open the connected group again after an activity ends.
@@ -172,9 +166,9 @@ func _ready() -> void:
 	# other: the same page measures a different room for the two riders of a group ride (R342).
 	_tab_bar.clip_tabs = true
 	(%Header as HBoxContainer).add_child(_tab_bar)
-	# The way to the devices, before the way out and the settings, which end the row (R345).
-	_connection_button.icon = UiIcons.texture("link", 20, UiTheme.PAGE_TEXT)
-	_connection_button.text = tr("Connection")
+	# The header's three words at the right: Devices with its point, Settings, Exit
+	# (MENYU.md, этап 4, п. 1).
+	_connection_button.text = tr("Devices")
 	_connection_button.tooltip_text = tr(
 		"The trainer, the heart-rate strap, the sensors: pair them here"
 	)
@@ -187,32 +181,21 @@ func _ready() -> void:
 		func() -> void: _settings.open(SettingsWindow.Sheet.CONNECTION)
 	)
 	(%Header as HBoxContainer).add_child(_connection_button)
-	# Same icon-button style as the cog, one step left of it: the header ends with settings.
-	_exit_button.icon = UiIcons.texture("cross", 20, UiTheme.PAGE_TEXT)
+	_settings_button.text = tr("Settings")
+	_settings_button.tooltip_text = tr("Settings")
+	_settings_button.focus_mode = Control.FOCUS_NONE
+	_settings_button.size_flags_vertical = Control.SIZE_SHRINK_END
+	UiTheme.header_button(_settings_button)
+	_settings_button.pressed.connect(_settings.open)
+	(%Header as HBoxContainer).add_child(_settings_button)
+	_exit_button.text = tr("Exit")
 	_exit_button.tooltip_text = tr("Quit the application")
 	_exit_button.focus_mode = Control.FOCUS_NONE
 	_exit_button.size_flags_vertical = Control.SIZE_SHRINK_END
 	UiTheme.header_button(_exit_button)
 	_exit_button.pressed.connect(func() -> void: quit_requested.emit())
 	(%Header as HBoxContainer).add_child(_exit_button)
-	_settings_button.tooltip_text = tr("Settings")
-	_settings_button.add_theme_stylebox_override("normal", _avatar_style())
-	_settings_button.add_theme_stylebox_override("hover", _avatar_style())
-	_settings_button.add_theme_stylebox_override("pressed", _avatar_style())
-	_settings_button.add_theme_color_override("font_color", Color(1, 1, 1))
-	_settings_button.add_theme_color_override("font_hover_color", Color(1, 1, 1))
-	_settings_button.add_theme_color_override("font_pressed_color", Color(1, 1, 1))
-	_settings_button.add_theme_font_override("font", UiTheme.font_semibold())
-	_settings_button.add_theme_font_size_override("font_size", UiTheme.BODY)
-	_settings_button.custom_minimum_size = Vector2(34, 34)
-	_settings_button.focus_mode = Control.FOCUS_NONE
-	_settings_button.size_flags_vertical = Control.SIZE_SHRINK_END
-	_settings_button.pressed.connect(_settings.open)
-	(%Header as HBoxContainer).add_child(_settings_button)
-	# The entry is drawn as an avatar from the first frame: the rider's letter, not the cog
-	# (R347). `refresh` says it again when the rider changes, and a start that has no rider yet
-	# shows the letter the program falls back to.
-	_show_avatar()
+	_show_devices_dot()
 	add_child(_settings)
 	# The home opens the pages (R347): a scrollable page of its own, in the window's face.
 	_home_page.name = "Home"
