@@ -81,13 +81,24 @@ func _table(
 	for i: int in range(zones.size()):
 		var zone_name: String = zones[i][0]
 		var color: Color = zones[i][1]
+		# The zone's colour lives in a small square, the word stays the window's ink: the
+		# coloured words (yellow, green) were unreadable on the white card (MENYU.md, этап 0,
+		# п. 10).
+		var cell: HBoxContainer = HBoxContainer.new()
+		cell.add_theme_constant_override("separation", 8)
+		var chip: ColorRect = ColorRect.new()
+		chip.color = color
+		chip.custom_minimum_size = Vector2(10, 10)
+		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		cell.add_child(chip)
 		var caption: Label = Label.new()
 		caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		_zone_captions[caption] = [i + 1, zone_name]
 		_name_zone(caption)
-		caption.add_theme_color_override("font_color", color)
-		caption.custom_minimum_size = Vector2(170, 0)
-		grid.add_child(caption)
+		caption.add_theme_color_override("font_color", UiTheme.TEXT)
+		caption.custom_minimum_size = Vector2(160, 0)
+		cell.add_child(caption)
+		grid.add_child(cell)
 		if i < defaults.size():
 			var spin: SpinBox = SpinBox.new()
 			spin.min_value = 1.0

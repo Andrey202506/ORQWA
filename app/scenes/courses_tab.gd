@@ -554,6 +554,9 @@ static func _kept(chosen: PackedStringArray, offered: PackedStringArray) -> Pack
 
 func _add_chips(caption: String, kind: String, names: PackedStringArray) -> void:
 	var label: Label = _toolbar_label(caption)
+	# The chips live in a window of their own, on the window's light field: the page's pale ink
+	# was invisible here (MENYU.md, этап 0, п. 7).
+	label.add_theme_color_override("font_color", UiTheme.MUTED)
 	label.add_theme_font_size_override("font_size", UiTheme.HINT)
 	label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

@@ -308,9 +308,13 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
 		_trainer.set_item_text(0, tr("Fake trainer (200 W, for testing)"))
 		_heart_rate.set_item_text(0, tr("None"))
-		_power_meter.set_item_text(0, tr("None (the trainer measures)"))
+		# The lists are as wide as the field, so the choice is a short word and the reason for
+		# it rides in the tooltip (MENYU.md, этап 0: «выбор обрезан в списке»).
+		_power_meter.set_item_text(0, tr("None"))
+		_power_meter.set_item_tooltip(0, tr("None (the trainer measures)"))
 		_label_cadence_sources()
-		_shifter.set_item_text(0, tr("None (keyboard: ↑ / ↓)"))
+		_shifter.set_item_text(0, tr("None"))
+		_shifter.set_item_tooltip(0, tr("None (keyboard: ↑ / ↓)"))
 		_edit_button.tooltip_text = tr("What the buttons do")
 		for role: String in _states:
 			_render_state(role)
@@ -897,7 +901,8 @@ func _reset_options() -> void:
 	_heart_rate.add_item(tr("None"))
 	_heart_rate.set_item_metadata(0, NO_HEART_RATE)
 	_power_meter.clear()
-	_power_meter.add_item(tr("None (the trainer measures)"))
+	_power_meter.add_item(tr("None"))
+	_power_meter.set_item_tooltip(0, tr("None (the trainer measures)"))
 	_power_meter.set_item_metadata(0, NO_POWER_METER)
 	_cadence.clear()
 	for key: int in CADENCE_SOURCES:
@@ -906,7 +911,8 @@ func _reset_options() -> void:
 	_label_cadence_sources()
 	_select_cadence_source()
 	_shifter.clear()
-	_shifter.add_item(tr("None (keyboard: ↑ / ↓)"))
+	_shifter.add_item(tr("None"))
+	_shifter.set_item_tooltip(0, tr("None (keyboard: ↑ / ↓)"))
 	_shifter.set_item_metadata(0, NO_SHIFTER)
 	_shifter_models.clear()
 	_names.clear()

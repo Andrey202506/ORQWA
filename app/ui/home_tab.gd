@@ -223,7 +223,9 @@ func _fill_rides() -> void:
 	if rides.is_empty():
 		_rides.add_child(UiTheme.hint_label(tr("No ride recorded yet")))
 		return
-	for index: int in range(1, mini(rides.size(), SHOWN_RIDES)):
+	# The first ride counts: starting at 1 left the list empty when the rider had one
+	# (MENYU.md, этап 0, п. 2).
+	for index: int in range(0, mini(rides.size(), SHOWN_RIDES)):
 		var ride: Dictionary = rides[index]
 		var name: String = ride.get("name", "")
 		var distance: float = ride.get("distance_m", 0.0)

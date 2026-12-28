@@ -87,8 +87,10 @@ func refresh() -> void:
 			color = UiTheme.SUCCESS
 		elif state_name == "connecting" and failure.is_empty():
 			color = UiTheme.WARNING
-		state.add_theme_color_override("font_color", color)
-		_rows.add_child(state)
+		# The state's colour lives in the dot at the left; the words stay the window's ink, and
+		# the word itself says which state it is (MENYU.md, этап 0, п. 10).
+		state.add_theme_color_override("font_color", UiTheme.TEXT)
+		_rows.add_child(WindowNotes.mark(state, "dot", color))
 	if devices.is_empty():
 		_note.text = tr("No devices connected yet: connect them under Devices on the start page.")
 	elif all_connected:

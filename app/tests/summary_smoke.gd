@@ -106,10 +106,10 @@ func _run() -> void:
 	record_ride["segments"] = []
 	summary.call("_show_ride", record_ride)
 	_check(not segments.visible and not summary._assisted.visible, "no segments, no label")
-	var five_seconds: Label = records.get_child(0)
-	var one_minute: Label = records.get_child(1)
+	var five_seconds: Label = (records.get_child(0) as HBoxContainer).get_child(1)
+	var one_minute: Label = (records.get_child(1) as HBoxContainer).get_child(1)
 	_check(
-		five_seconds.text == "★ Best 5 s: 790 W" and one_minute.text == "★ Best 1 min: 321 W",
+		five_seconds.text == "Best 5 s: 790 W" and one_minute.text == "Best 1 min: 321 W",
 		"power PR durations and watts: %s, %s" % [five_seconds.text, one_minute.text]
 	)
 	record_ride["power_records"] = PackedFloat64Array()

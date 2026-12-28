@@ -29,6 +29,9 @@ func _init() -> void:
 	var frame: PanelContainer = PanelContainer.new()
 	frame.custom_minimum_size = Vector2(280, 0)
 	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	# The sample of the ride's block is dark and opaque, as it is over the road: on the white
+	# card its own white words were white on white (MENYU.md, этап 0, п. 6).
+	frame.add_theme_stylebox_override("panel", RideStyle.panel(1.0))
 	_preview.editable = true
 	_preview.drop_requested.connect(place)
 	frame.add_child(_preview)
@@ -151,6 +154,15 @@ class _Chip:
 		tooltip_text = tr(description)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(label)
+		if id in HudPanel.TOP_LINE_METRICS:
+			# The row at the top centre of the ride's screen shows these on a course, so the
+			# block at the left leaves them out there (запись Claude 26.12, 19:10, п. 2).
+			var note: Label = Label.new()
+			note.text = tr("Shown on top on a course")
+			note.add_theme_font_size_override("font_size", UiTheme.HINT)
+			note.add_theme_color_override("font_color", UiTheme.MUTED)
+			note.size_flags_vertical = Control.SIZE_SHRINK_END
+			row.add_child(note)
 		var button: Button = Button.new()
 		button.text = "+"
 		button.flat = true

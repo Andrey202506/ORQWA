@@ -103,6 +103,9 @@ func valid() -> bool:
 func _init() -> void:
 	title = tr("Align video with route")
 	ok_button_text = tr("Align")
+	# The window wears the app's theme: without it the engine's grey showed white words on a
+	# white field (MENYU.md, этап 0, п. 9).
+	theme = UiTheme.build()
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 14)
 	var hint: Label = _hint
@@ -121,7 +124,7 @@ func _init() -> void:
 	columns.add_child(_build_editor())
 	rows.add_child(columns)
 	_problem.text = tr("Points must follow each other on the route and in the video.")
-	_problem.add_theme_color_override("font_color", Color(1, 0.55, 0.45))
+	_problem.add_theme_color_override("font_color", UiTheme.DANGER)
 	_problem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(_problem)
 	add_child(rows)

@@ -207,10 +207,6 @@ msgstr ""
 msgid "%s · %s to go"
 msgstr ""
 
-#: app/ui/climb_panel.gd
-msgid "%s · %s · %.1f%% to go"
-msgstr ""
-
 #: app/ui/bike_line.gd
 msgid "%s · %s · %s · %s"
 msgstr ""
@@ -235,16 +231,8 @@ msgstr ""
 msgid "%sft"
 msgstr ""
 
-#: app/ui/climb_panel.gd
-msgid "%sft ascent"
-msgstr ""
-
 #: app/ui/group_riders_panel.gd
 msgid "%sm"
-msgstr ""
-
-#: app/ui/climb_panel.gd
-msgid "%sm ascent"
 msgstr ""
 
 #: app/scenes/course_detail.gd
@@ -709,6 +697,10 @@ msgstr ""
 
 #: app/ui/segment_panel.gd
 msgid "Best %s"
+msgstr ""
+
+#: app/ui/power_record_badges.gd
+msgid "Best %s: %d W"
 msgstr ""
 
 #: app/ui/moment_lines.gd
@@ -2535,6 +2527,10 @@ msgstr ""
 msgid "Last ridden"
 msgstr ""
 
+#: app/ui/ride_ghost.gd
+msgid "Last ride"
+msgstr ""
+
 #: app/scenes/world_detail.gd app/ui/update_dialog.gd
 msgid "Later"
 msgstr ""
@@ -2553,6 +2549,10 @@ msgstr ""
 
 #: app/scenes/button_dialog.gd
 msgid "Left (left pod)"
+msgstr ""
+
+#: app/ui/ride_top_line.gd
+msgid "Left: %s · %s"
 msgstr ""
 
 #: app/scenes/courses_tab.gd app/ui/course_card.gd
@@ -3735,6 +3735,10 @@ msgstr ""
 msgid "Right (left pod)"
 msgstr ""
 
+#: app/ui/ride_ghost.gd
+msgid "Rival"
+msgstr ""
+
 #: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
 msgid "Road bike"
 msgstr ""
@@ -3997,6 +4001,10 @@ msgstr ""
 
 #: app/scenes/ride_chart.gd
 msgid "Show or hide in the chart"
+msgstr ""
+
+#: app/ui/hud_editor.gd
+msgid "Shown on top on a course"
 msgstr ""
 
 #: app/scenes/ride_summary_dialog.gd
@@ -4567,6 +4575,10 @@ msgstr ""
 msgid "To go"
 msgstr ""
 
+#: app/ui/climb_panel.gd
+msgid "To go: %s · %s · %s"
+msgstr ""
+
 #: core/orqwa-app/src/failure.rs
 msgid "To ride %s with the group, import its world first: every rider rides their own copy."
 msgstr ""
@@ -4853,6 +4865,10 @@ msgstr ""
 
 #: app/ui/group_voice_controls.gd app/ui/group_voice_dialog.gd
 msgid "Volume"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "W"
 msgstr ""
 
 #: core/orqwa-app/src/hud.rs
@@ -5244,6 +5260,10 @@ msgid "best %s"
 msgstr ""
 
 #: app/translations/extra-msgids.txt
+msgid "bpm"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
 msgid "chunks"
 msgstr ""
 
@@ -5275,12 +5295,48 @@ msgstr ""
 msgid "from %s"
 msgstr ""
 
+#: app/translations/extra-msgids.txt
+msgid "ft"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "ft/h"
+msgstr ""
+
 #: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
 msgid "kJ"
 msgstr ""
 
+#: app/translations/extra-msgids.txt
+msgid "kcal"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "km"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "km/h"
+msgstr ""
+
 #: app/scenes/devices_tab.gd
 msgid "left %d %%"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "m"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "m/h"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "mi"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "mph"
 msgstr ""
 
 #: app/translations/extra-msgids.txt
@@ -5293,6 +5349,10 @@ msgstr ""
 
 #: app/scenes/devices_tab.gd
 msgid "right %d %%"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "rpm"
 msgstr ""
 
 #: core/orqwa-devices/src/handle.rs
@@ -5373,10 +5433,6 @@ msgstr ""
 
 #: app/ui/update_dialog.gd
 msgid "“%s” downloads and installs the new version. Open the app again when it's done."
-msgstr ""
-
-#: app/ui/power_record_badges.gd
-msgid "★ Best %s: %d W"
 msgstr ""
 
 #: app/scenes/history_screen.gd

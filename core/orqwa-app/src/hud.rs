@@ -215,16 +215,10 @@ pub const METRICS: &[Metric] = &[
 
 // i18n-end
 
-/// The layout before a rider customises it: the first metric is shown large.
-pub const DEFAULT_LAYOUT: &[&str] = &[
-    "power",
-    "speed",
-    "grade",
-    "heart_rate",
-    "cadence",
-    "distance",
-    "elapsed",
-];
+/// The layout before a rider customises it: the first metric is shown large. The way and its
+/// figures — the speed, the distance, the climb, the time — live in the row at the top centre of
+/// the ride's screen (раздел В), so the block at the left keeps the power and a grid of four.
+pub const DEFAULT_LAYOUT: &[&str] = &["power", "cadence", "heart_rate", "avg_power", "gear"];
 
 /// Most metrics a layout may hold; more would cover the road.
 pub const MAX_METRICS: usize = 13;

@@ -2283,6 +2283,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "orqwa-weather"
+version = "0.7.2"
+dependencies = [
+ "reqwest",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "orqwa-workouts"
 version = "0.7.2"
 dependencies = [

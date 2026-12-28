@@ -261,7 +261,9 @@ func _ready() -> void:
 		["power", "Power", UiTheme.POWER_COLOR],
 		["heart_rate", "Heart rate", UiTheme.HEART_RATE_COLOR],
 		["cadence", "Cadence", UiTheme.CADENCE_COLOR],
-		["elevation", "Elevation", Color(1, 1, 1, 0.35)],
+		# The elevation line is pale on the dark chart; its key needs the window's ink, the
+		# pale white was invisible on the white card (MENYU.md, этап 0, п. 10).
+		["elevation", "Elevation", UiTheme.MUTED],
 	]:
 		# i18n-end
 		var series: String = entry[0]
@@ -427,7 +429,9 @@ func _show_ftp(ride: Dictionary) -> void:
 		tr("FTP test: your FTP is about %d W (now %d W).") % [roundi(estimate_w), roundi(current_w)]
 	)
 	_ftp_button.text = tr("Use %d W") % roundi(estimate_w)
-	_ftp_button.visible = roundi(estimate_w) != roundi(current_w)
+	# Only a higher figure is offered: a ride never lowers the FTP a rider trained to (Андрей,
+	# 26.12: «они должны обновляться только на повышение»; в настройках руками можно любое).
+	_ftp_button.visible = roundi(estimate_w) > roundi(current_w)
 	_ftp_button.set_meta("watts", estimate_w)
 
 

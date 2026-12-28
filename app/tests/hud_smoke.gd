@@ -18,6 +18,9 @@ func _run() -> void:
 	_zone_bars()
 	_calories()
 	_vam()
+	_top_line()
+	_top_line_duplicates()
+	_ghost_card()
 	_rider_layouts()
 	await _session_layouts()
 	await _rider_hud_scrolling()
@@ -483,6 +486,140 @@ func _minimap() -> void:
 	_check(drawn[0] == first + 1, "the whole route is drawn once more, at its own scale")
 	_check(_map_where_viewed(map), "over the whole route, the map lies where the view puts it")
 	map.free()
+
+
+## The row at the top centre of the ride's screen (раздел В): its figures, their units in the
+## rider's language and digits, and the strip of the way gone under them.
+func _top_line() -> void:
+	var line: RideTopLine = RideTopLine.new()
+	root.add_child(line)
+	var metrics: Dictionary = {
+		"speed": 31.4,
+		"distance": 12.4,
+		"elevation_gain": 284.0,
+		"elapsed": 1543.0,
+		"remaining": 7.0,
+		"time_remaining": 1351.0,
+	}
+	line.show_values(metrics, 12400.0, 7000.0)
+	_check(
+		line._figures["speed"].text == "31.4", "the row's speed: %s" % line._figures["speed"].text
+	)
+	_check(
+		line._units["speed"].text == "km/h", "the row's speed unit: %s" % line._units["speed"].text
+	)
+	_check(
+		line._figures["distance"].text == "12.4",
+		"the row's distance: %s" % line._figures["distance"].text
+	)
+	_check(
+		line._units["distance"].text == "km",
+		"the row's distance unit: %s" % line._units["distance"].text
+	)
+	_check(
+		line._figures["elevation_gain"].text == "284",
+		"the row's climb: %s" % line._figures["elevation_gain"].text
+	)
+	_check(line._units["elevation_gain"].text == "m", "the row's climb unit")
+	_check(
+		line._figures["elapsed"].text == "25:43",
+		"the row's time: %s" % line._figures["elapsed"].text
+	)
+	_check(
+		absf(float(line._strip.value) - 12400.0 / 19400.0) < 0.002,
+		"the strip of the way gone: %.3f" % line._strip.value
+	)
+	_check("7.0 km" in line._left.text, "what is left of the way: %s" % line._left.text)
+	line.imperial = true
+	_check(line._units["speed"].text == "mph", "the row in miles: %s" % line._units["speed"].text)
+	_check(
+		line._figures["distance"].text == "7.7",
+		"the distance in miles: %s" % line._figures["distance"].text
+	)
+	var locale: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("ru")
+	line.imperial = false
+	_check(
+		line._units["speed"].text == "км/ч", "the row in Russian: %s" % line._units["speed"].text
+	)
+	_check(
+		line._figures["distance"].text == "12,4",
+		"the Russian comma: %s" % line._figures["distance"].text
+	)
+	_check(line._units["distance"].text == "км", "the Russian distance unit")
+	TranslationServer.set_locale(locale)
+	line.free()
+
+
+## The block at the left leaves out the figures the row at the top centre shows on a course, and
+## draws them all again without a route; the saved layout is untouched (запись Claude 26.12,
+## 19:10, п. 2: «цифры двоятся»).
+func _top_line_duplicates() -> void:
+	var nine: PackedStringArray = PackedStringArray(
+		[
+			"power",
+			"speed",
+			"grade",
+			"heart_rate",
+			"cadence",
+			"distance",
+			"elapsed",
+			"calories",
+			"power_zone",
+		]
+	)
+	var hud: HudPanel = HudPanel.new()
+	root.add_child(hud)
+	hud.show_layout(nine, true)
+	_check(
+		hud._layout.size() == 6,
+		"on a course the block keeps the power and five figures: %s" % hud._layout
+	)
+	for id: String in RideTopLine.FIGURES:
+		_check(not id in hud._layout, "the row shows %s, the block does not draw it" % id)
+	hud.show_layout(nine, false)
+	_check(hud._layout.size() == 9, "without a route the block draws all nine: %s" % hud._layout)
+	# A layout that begins with one of the four gives the large place to the next figure.
+	hud.show_layout(PackedStringArray(["speed", "power", "cadence"]), true)
+	_check(hud._layout[0] == "power", "the next figure becomes the large one: %s" % hud._layout)
+	hud.free()
+
+
+## The card of the ghost a rider races (раздел В): a ride of their own is named by the day the
+## app wrote into its file; a ride with no day is a rival, never the stem of a file.
+func _ghost_card() -> void:
+	var column: Control = Control.new()
+	root.add_child(column)
+	var card: RideGhost = RideGhost.new()
+	card.build(column)
+	var map: Minimap = Minimap.new()
+	var profile: ElevationProfile = ElevationProfile.new()
+	root.add_child(map)
+	root.add_child(profile)
+	var base: Dictionary = {"x": 10.0, "y": 20.0, "distance_m": 1200.0, "gap_s": 42.0}
+	var own: Dictionary = base.duplicate()
+	own["name"] = "orqwa-20261224-143056"
+	own["from_ride"] = true
+	own["ride_day"] = "24.12.2026"
+	card.show_ghost(own, map, profile)
+	_check("24.12.2026" in card._name.text, "the past ride shows its day: %s" % card._name.text)
+	var imported: Dictionary = base.duplicate()
+	imported["name"] = "ACTIVITY_1234567890"
+	imported["from_ride"] = true
+	imported["ride_day"] = null
+	card.show_ghost(imported, map, profile)
+	_check(card._name.text == tr("Rival"), "a ride without a day is a rival: %s" % card._name.text)
+	_check(not "1234567890" in card._name.text, "the stem of a file is not a word to show")
+	var pacer: Dictionary = base.duplicate()
+	pacer["name"] = "Pacer 250 W"
+	pacer["from_ride"] = false
+	pacer["ride_day"] = null
+	card.show_ghost(pacer, map, profile)
+	_check("PACER 250 W" in card._name.text, "a pacer keeps its name: %s" % card._name.text)
+	card.hide_card()
+	map.free()
+	profile.free()
+	column.free()
 
 
 ## Whether the minimap's drawn map, placed by its layer, matches its view, and the layer only

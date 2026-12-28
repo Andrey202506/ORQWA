@@ -204,10 +204,6 @@ msgstr "%s не найден. В нём уклоны маршрута: поло�
 msgid "%s · %s to go"
 msgstr "%s · осталось %s"
 
-#: app/ui/climb_panel.gd
-msgid "%s · %s · %.1f%% to go"
-msgstr "%s · %s · осталось %.1f%%"
-
 #: app/ui/group_activity_picker.gd
 msgid "%s · power based on your FTP"
 msgstr "%s · мощность по вашему FTP"
@@ -228,17 +224,9 @@ msgstr "%s: размер неизвестен."
 msgid "%sft"
 msgstr "%s футов"
 
-#: app/ui/climb_panel.gd
-msgid "%sft ascent"
-msgstr "подъём %s футов"
-
 #: app/ui/group_riders_panel.gd
 msgid "%sm"
 msgstr "%s м"
-
-#: app/ui/climb_panel.gd
-msgid "%sm ascent"
-msgstr "подъём %s м"
 
 #: app/scenes/course_detail.gd
 msgid "(best %s)"
@@ -4996,10 +4984,6 @@ msgstr "«%s» скачает и установит новую версию, з�
 msgid "“%s” downloads and installs the new version. Open the app again when it's done."
 msgstr "«%s» скачает и установит новую версию. Снова откройте приложение после установки."
 
-#: app/ui/power_record_badges.gd
-msgid "★ Best %s: %d W"
-msgstr "★ Лучшее %s: %d Вт"
-
 #: app/scenes/history_screen.gd
 msgid "★ Personal record"
 msgstr "★ Личный рекорд"
@@ -5369,3 +5353,60 @@ msgstr "Заезд продолжается, и это меню закрывае
 
 msgid "The ride is recorded, and its summary opens"
 msgstr "Заезд записан, и откроются его итоги"
+
+msgid "km/h"
+msgstr "км/ч"
+
+msgid "mph"
+msgstr "мили/ч"
+
+msgid "km"
+msgstr "км"
+
+msgid "mi"
+msgstr "мили"
+
+msgid "m"
+msgstr "м"
+
+msgid "ft"
+msgstr "фт"
+
+msgid "m/h"
+msgstr "м/ч"
+
+msgid "ft/h"
+msgstr "фт/ч"
+
+msgid "W"
+msgstr "Вт"
+
+msgid "rpm"
+msgstr "об/мин"
+
+msgid "bpm"
+msgstr "уд/мин"
+
+msgid "kcal"
+msgstr "ккал"
+
+msgid "Left: %s · %s"
+msgstr "осталось %s · %s"
+
+
+msgid "To go: %s · %s · %s"
+msgstr "осталось %s · %s · %s"
+
+msgid "Last ride"
+msgstr "Прошлый заезд"
+
+msgid "Rival"
+msgstr "Соперник"
+
+
+msgid "Shown on top on a course"
+msgstr "на маршруте видно сверху"
+
+msgid "Best %s: %d W"
+msgstr "Лучшее %s: %d Вт"
+

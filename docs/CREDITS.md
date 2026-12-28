@@ -218,3 +218,11 @@ under other licences; each is listed here with its own.
   [“Le petit Menglonnais”](https://cycling.vangestel.online/indoor/videos/france/le-petit-menglonnais/) by **Fred Van Gestel**,
   **CC BY-NC-SA 4.0** ([licence](https://creativecommons.org/licenses/by-nc-sa/4.0/)). The
   screenshot is under the same licence.
+
+## Weather of the ride
+
+The real wind a ride meets comes from [Open-Meteo](https://open-meteo.com/), asked without a key for
+non-commercial use; its forecast data carry the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+licence, and the app names the service where its wind words show. The call sends only the middle of the
+course rounded to a tenth of a degree and asks for the wind of 10 m in metres per second: nothing
+of the rider travels.

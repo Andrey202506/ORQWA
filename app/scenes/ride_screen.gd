@@ -37,6 +37,10 @@ var _sound: RideSound = RideSound.new()
 var _imperial: bool = false
 var _climb_panel: ClimbPanel = ClimbPanel.new()
 var _segment_panel: SegmentPanel = SegmentPanel.new()
+## The row of the ride's figures at the top centre, with the strip of the way gone (раздел В).
+var _top_line: RideTopLine = RideTopLine.new()
+## The grade of the road, in the corner of the map (раздел В).
+var _map_grade: Label = Label.new()
 var _group_riders: GroupRidersPanel = GroupRidersPanel.new()
 var _assistance: GroupAssistance = GroupAssistance.new()
 var _finished: bool = false
@@ -167,7 +171,7 @@ func begin(options: Dictionary) -> void:
 	_ghost.hide_card()
 	var units: String = rider.get("units", "metric")
 	_set_imperial(units == "imperial")
-	_hud.show_layout(_orqwa.hud_layout(not _workout.is_empty()))
+	_apply_hud_layout()
 	if not _orqwa.trainer_connected():
 		_show_toast(tr("Waiting for the trainer…"))
 	# Workouts are not sped up: a simulated heart beats in real time.
@@ -212,9 +216,25 @@ func _ready() -> void:
 	var opaque: StyleBoxFlat = RideStyle.panel()
 	opaque.bg_color = Color(0.1, 0.11, 0.12)
 	map_panel.add_theme_stylebox_override("panel", opaque)
+	# The grade of the road in the corner of the map (раздел В: «карта, в её углу уклон»). The
+	# word rides on its own dark plate: on the route's line it was unreadable (запись Claude
+	# 26.12, 19:10, п. 3).
+	_map_grade.add_theme_font_size_override("font_size", UiTheme.HINT)
+	_map_grade.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
+	_map_grade.add_theme_stylebox_override("normal", RideStyle.strip())
+	_map_grade.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	map_panel.add_child(_map_grade)
+	_map_grade.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_map_grade.offset_left = -96.0
+	_map_grade.offset_top = 8.0
+	_map_grade.offset_right = -8.0
+	_map_grade.offset_bottom = 26.0
 	_charts.build(self)
 	_workout_panel.hide()
 	($HudColumn as VBoxContainer).add_child(_workout_panel)
+	# The row of figures rides at the top centre, over the road (раздел В).
+	add_child(_top_line)
+	_top_line.hide()
 	(%RightColumn as VBoxContainer).add_child(_climb_panel)
 	(%RightColumn as VBoxContainer).add_child(_segment_panel)
 	(%RightColumn as VBoxContainer).add_child(_group_riders)
@@ -363,6 +383,16 @@ func _process(delta: float) -> void:
 	_hud.show_values(metrics, state["watts_per_kg"], state["power_zone"], details)
 	var zones: Dictionary = state["metric_zones"]
 	_hud.show_zones(zones)
+	# The top row shows on a course, where the way gone and the way left are known (раздел В).
+	# Coming and going, it changes what the left block draws: the four figures are not shown
+	# twice (запись Claude 26.12, 19:10, п. 2).
+	var on_course: bool = state.has("x")
+	if _top_line.visible != on_course:
+		_top_line.visible = on_course
+		_apply_hud_layout()
+	if _top_line.visible:
+		var remaining_m: float = state.get("remaining_m", 0.0)
+		_top_line.show_values(metrics, _position_m, remaining_m)
 	_charts.chart.heart_rate_target = _workout_panel.show_state(
 		state["workout"], state["heart_rate"]
 	)
@@ -382,10 +412,10 @@ func _process(delta: float) -> void:
 	var x_m: float = state["x"]
 	var y_m: float = state["y"]
 	var heading: float = state["heading"]
-	if _imperial:
-		_profile_info.text = "%d ft  ·  %+.1f %%" % [roundi(elevation / METERS_PER_FOOT), grade]
-	else:
-		_profile_info.text = "%d m  ·  %+.1f %%" % [roundi(elevation), grade]
+	var high: float = elevation / (METERS_PER_FOOT if _imperial else 1.0)
+	var signed: String = ("+%s" if grade >= 0.0 else "-%s") % RideUnits.number(absf(grade), 1)
+	_profile_info.text = "%d %s  ·  %s %%" % [roundi(high), RideUnits.elevation(_imperial), signed]
+	_map_grade.text = "%s %%" % signed
 	_minimap.set_rider(Vector2(x_m, y_m), heading)
 	_climb_panel.show_climb(state["climb"])
 	_segment_panel.show_segment(state["segment"])
@@ -538,7 +568,7 @@ func _on_workout_changed(workout: Dictionary) -> void:
 func _on_hud_changed(layout: PackedStringArray) -> void:
 	var saved: PackedStringArray = _orqwa.set_hud_layout(layout, not _workout.is_empty())
 	if not saved.is_empty():
-		_hud.show_layout(saved)
+		_apply_hud_layout()
 
 
 ## The rider changed their profile in the ride settings (R98): it is saved, the core's ride
@@ -553,7 +583,7 @@ func _on_profile_changed(profile: Dictionary) -> void:
 	ProfileTab.apply_language(language)
 	var units: String = profile.get("units", "metric")
 	_set_imperial(units == "imperial")
-	_hud.show_layout(_orqwa.hud_layout(not _workout.is_empty()))
+	_apply_hud_layout()
 	if profile.get("map_style") != before.get("map_style"):
 		_minimap.set_map(_orqwa.minimap_mesh())
 	_profile.gradient_colours = profile.get("gradient_colours", false)
@@ -612,6 +642,14 @@ func _set_imperial(imperial: bool) -> void:
 	_hud.imperial = imperial
 	_climb_panel.imperial = imperial
 	_segment_panel.imperial = imperial
+	_top_line.imperial = imperial
+
+
+## The left block for the layout the rider chose, without the figures the row at the top centre
+## shows on a course (запись Claude 26.12, 19:10, п. 2: «когда верхняя строка видна, левый блок
+## не рисует скорость, дистанцию, набор и время»; сохранённый набор в профиле не менять).
+func _apply_hud_layout() -> void:
+	_hud.show_layout(_orqwa.hud_layout(not _workout.is_empty()), _top_line.visible)
 
 
 func _request_navigation_layout() -> void:
@@ -629,6 +667,14 @@ func _fit_navigation() -> void:
 	)
 	_hud.fit_height(maxf(size.y - 110.0 - hud_reserved, 160.0))
 	hud_column.size.x = maxf(260.0, hud_column.get_combined_minimum_size().x)
+	# The row of figures sits at the top centre, clear of the blocks at the edges, and the
+	# chart's panel begins under it (раздел В: «сверху по центру в одну строку», «центр свободен»).
+	var top: Vector2 = _top_line.get_combined_minimum_size()
+	_top_line.size = Vector2(minf(top.x, size.x - 24.0), top.y)
+	_top_line.position = Vector2((size.x - _top_line.size.x) / 2.0, 16.0)
+	_charts.panel.offset_top = (
+		24.0 if not _top_line.visible else _top_line.position.y + top.y + 12.0
+	)
 	_charts.panel.offset_left = hud_column.position.x + hud_column.size.x + 24.0
 	_charts.panel.offset_right = -($RightColumnScroll as Control).size.x - 48.0
 	var column: VBoxContainer = %RightColumn

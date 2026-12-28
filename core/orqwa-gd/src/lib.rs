@@ -3803,6 +3803,12 @@ impl OrqwaApp {
                         "curvature" => at.curvature,
                         "grade" => at.grade.0,
                         "gap_s" => &optional(g.gap),
+                        "from_ride" => g.from_ride,
+                        // The day of the ride this ghost replays, when it has one (раздел В).
+                        "ride_day" => &g
+                            .ride_day
+                            .as_deref()
+                            .map_or_else(Variant::nil, |day| day.to_variant()),
                     }
                     .to_variant()
                 }),

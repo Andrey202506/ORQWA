@@ -2135,9 +2135,6 @@ msgstr "© OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors (OD
 msgid "“%s” and all their rides are deleted."
 msgstr "Das Fahrerprofil \"%s\" und alle zugehörigen Aktivitäten werden gelöscht."
 
-msgid "★ Best %s: %d W"
-msgstr "★ Bestleistung %s: %d W"
-
 msgid "★ Personal record"
 msgstr "★ Persönliche Bestzeit"
 
@@ -3451,20 +3448,11 @@ msgstr "Zeit für Hin- und Rückweg zwischen dir und dem Organisator. Niedriger 
 msgid "Round-trip time from this friend to the organizer. Lower is better."
 msgstr "Zeit für Hin- und Rückweg zwischen diesem Freund und dem Organisator. Niedriger ist besser."
 
-msgid "%s · %s · %.1f%% to go"
-msgstr "%s · %s · %.1f%% verbleibend"
-
 msgid "%sft"
 msgstr "%sft"
 
-msgid "%sft ascent"
-msgstr "%sft Anstieg"
-
 msgid "%sm"
 msgstr "%sm"
-
-msgid "%sm ascent"
-msgstr "%sm Anstieg"
 
 msgctxt "In-ride group panel"
 msgid "Riders"
@@ -4126,3 +4114,59 @@ msgstr "Fahrt geht weiter, dieses Menü schließt sich"
 
 msgid "The ride is recorded, and its summary opens"
 msgstr "Fahrt wird gespeichert, die Übersicht öffnet sich"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "mph"
+msgstr "mph"
+
+msgid "km"
+msgstr "km"
+
+msgid "mi"
+msgstr "mi"
+
+msgid "m"
+msgstr "m"
+
+msgid "ft"
+msgstr "ft"
+
+msgid "m/h"
+msgstr "m/h"
+
+msgid "ft/h"
+msgstr "ft/h"
+
+msgid "W"
+msgstr "W"
+
+msgid "rpm"
+msgstr "U/min"
+
+msgid "bpm"
+msgstr "bpm"
+
+msgid "kcal"
+msgstr "kcal"
+
+msgid "Left: %s · %s"
+msgstr "%s · %s verbleibend"
+
+
+msgid "To go: %s · %s · %s"
+msgstr "noch %s · %s · %s"
+
+msgid "Last ride"
+msgstr "Letzte Fahrt"
+
+msgid "Rival"
+msgstr "Konkurrent"
+
+
+msgid "Shown on top on a course"
+msgstr "Auf einer Route oben sichtbar"
+
+msgid "Best %s: %d W"
+msgstr "Bestleistung %s: %d W"

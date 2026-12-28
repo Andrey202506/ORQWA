@@ -94,7 +94,9 @@ static func _segment(hovered: bool) -> StyleBoxFlat:
 
 
 static func _chosen_box() -> StyleBoxFlat:
-	return _segment_box(UiTheme.ACCENT)
+	# The chosen segment is the blue of a chosen thing, not the orange of the screen's main
+	# action (запись Claude 26.12, 18:30, п. 3).
+	return _segment_box(UiTheme.INFO)
 
 
 static func _segment_box(color: Color) -> StyleBoxFlat:

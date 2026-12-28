@@ -157,6 +157,11 @@ pub enum GhostChoice {
 pub struct GhostState {
     /// What the ghost is.
     pub name: String,
+    /// Whether it replays a ride the rider recorded, and not a pacer (раздел В).
+    pub from_ride: bool,
+    /// The day of that ride, "24.12.2026", when its file name carries one; the screen shows
+    /// «Прошлый заезд · 24.12.2026», and «Соперник» without a day.
+    pub ride_day: Option<String>,
     /// Its distance from the route start.
     pub distance: Meters,
     /// Seconds the rider is behind it (negative: ahead); `None` once it is out of reach.
@@ -4556,6 +4561,8 @@ impl App {
         let state = active.ride.state();
         Some(GhostState {
             name: ghost.name.clone(),
+            from_ride: ghost.from_ride,
+            ride_day: ghost.ride_day.clone(),
             distance: ghost.distance_at(state.elapsed),
             gap: ghost.gap(state.distance, state.elapsed),
         })
@@ -4604,7 +4611,7 @@ impl App {
                 let name = path
                     .file_stem()
                     .map_or_else(|| "Ghost".to_owned(), |s| s.to_string_lossy().into_owned());
-                Some(Ghost::from_activity(&name, route, &points).ok_or_else(|| {
+                let ghost = Ghost::from_activity(&name, route, &points).ok_or_else(|| {
                     AppError::Reported(
                         Failure::new(
                             Kind::GhostRoute,
@@ -4612,7 +4619,10 @@ impl App {
                         )
                         .arg(path.display()),
                     )
-                })?)
+                })?;
+                // A ride the app recorded carries its day in the file name: the screen says
+                // which past ride this is (раздел В).
+                Some(ghost.from_recorded_ride(ride_day(&name)))
             }
         };
         Ok(ghost)
@@ -4673,12 +4683,13 @@ impl App {
             return (None, None);
         };
         let profile = &self.profile.profile;
-        // A figure within a few watts or beats of the rider's own is the same rider, not a
-        // finding: it would only move the zones by noise.
-        let ftp = ride_ftp(&samples)
-            .filter(|estimate| (f64::from(*estimate) - profile.ftp.0).abs() >= 3.0);
+        // Only a figure above the rider's own is a finding, and by at least a few watts or
+        // beats: a ride does not lower the FTP a rider trained to, and a figure near their own
+        // is the same rider, not a discovery (Андрей, 26.12: «они должны обновляться только на
+        // повышение»; в настройках руками можно любое).
+        let ftp = ride_ftp(&samples).filter(|estimate| raises(f64::from(*estimate), profile.ftp.0));
         let heart = ride_max_heart_rate(&samples)
-            .filter(|peak| f64::from(*peak) - profile.max_heart_rate.0 >= 3.0);
+            .filter(|peak| raises(f64::from(*peak), profile.max_heart_rate.0));
         (ftp, heart)
     }
 
@@ -5560,6 +5571,26 @@ fn best_climb_time(records: &[&RideRecord], climb: &ClimbTime) -> Option<Duratio
         .min()
 }
 
+/// Whether an estimate of the FTP or the maximum heart rate is worth offering the rider: only a
+/// figure above their own, and by at least a few watts or beats. A ride lowers neither the FTP a
+/// rider trained to nor the heart rate they were given, and a figure near their own is the same
+/// rider, not a discovery (Андрей, 26.12: «они должны обновляться только на повышение»; в
+/// настройках руками можно любое значение).
+fn raises(estimate: f64, current: f64) -> bool {
+    estimate - current >= 3.0
+}
+
+/// The day a recorded ride carries in the name the app gave its file: "orqwa-20261224-143056"
+/// → "24.12.2026". An activity imported from a device has no day in its name (`ACTIVITY_9726…`),
+/// and then the screen calls the ghost a rival instead of a dated ride (раздел В).
+fn ride_day(stem: &str) -> Option<String> {
+    let stamp = stem.strip_prefix("orqwa-")?.get(..8)?;
+    if !stamp.bytes().all(|byte| byte.is_ascii_digit()) {
+        return None;
+    }
+    Some(format!("{}.{}.{}", &stamp[6..8], &stamp[4..6], &stamp[..4]))
+}
+
 /// The timed positions of a recorded activity: a GPX file with times, or a FIT file.
 fn activity_points(path: &Path) -> Result<Vec<orqwa_routes::TimedPoint>, Failure> {
     let extension = path
@@ -5772,6 +5803,38 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    /// A ghost that replays one of the rider's rides is named after its day, and the day is the
+    /// one the app wrote into the file's name (раздел В: «Прошлый заезд и дата, а если даты нет
+    /// — „Соперник“»).
+    #[test]
+    fn ride_day_is_the_day_the_app_wrote_into_the_name() {
+        assert_eq!(
+            ride_day("orqwa-20261224-143056").as_deref(),
+            Some("24.12.2026")
+        );
+        // An activity imported from a device carries no day, and so has no date to show.
+        assert_eq!(ride_day("ACTIVITY_1234567890"), None);
+        assert_eq!(ride_day("orqwa-2026-12-24"), None);
+        assert_eq!(ride_day("tour-of-flanders"), None);
+    }
+
+    /// A ride raises the FTP and the maximum heart rate it offers, it never lowers them; the
+    /// rider sets a lower figure by hand in the settings (Андрей, 26.12, 19:30).
+    #[test]
+    fn an_estimate_is_offered_only_when_it_is_higher_by_a_few() {
+        assert!(raises(260.0, 250.0), "a stronger ride raises the FTP");
+        assert!(
+            raises(190.0, 182.0),
+            "and a faster ride the maximum heart rate"
+        );
+        assert!(!raises(240.0, 250.0), "an easier ride proposes nothing");
+        assert!(
+            !raises(251.0, 250.0),
+            "a watt above is noise, not a finding"
+        );
+        assert!(!raises(250.0, 250.0), "the same rider is not a discovery");
     }
 
     /// A flat 400 m route with elevations, so no terrain download is needed.

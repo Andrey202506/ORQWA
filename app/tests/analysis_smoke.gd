@@ -204,8 +204,15 @@ func _analysis_tab() -> void:
 	var records: PowerRecordBadges = history.get("_power_records")
 	records.show_ride(ride)
 	var badges: Array[Node] = records.get_children()
+	var box: HBoxContainer = null
+	if badges.size() == 1:
+		box = badges[0] as HBoxContainer
 	_check(
-		badges.size() == 1 and (badges[0] as Label).text == "★ Best 5 min: 312 W",
+		(
+			box != null
+			and (box.get_child(0) as Label).text == "★"
+			and (box.get_child(1) as Label).text == "Best 5 min: 312 W"
+		),
 		"a ★ per power record"
 	)
 	main.free()

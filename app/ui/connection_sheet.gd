@@ -78,6 +78,7 @@ var _scan_note: Label = Label.new()
 var _options: Dictionary[String, OptionButton] = {}
 var _states: Dictionary[String, String] = {}
 var _state_labels: Dictionary[String, Label] = {}
+var _state_dots: Dictionary[String, Panel] = {}
 var _expected: Dictionary[String, String] = {}
 var _names: Dictionary[int, String] = {}
 var _searching: String = ""
@@ -182,8 +183,27 @@ func _slot(role: String) -> Control:
 	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_state_labels[role] = state
 	_states[role] = ""
-	rows.add_child(state)
-	return UiTheme.card(rows)
+	# The state's colour lives in the point at the left of its words; the words stay the window's
+	# ink (MENYU.md, этап 0, п. 10: «Connected» was green on white).
+	state.add_theme_color_override("font_color", UiTheme.TEXT)
+	# The word takes the rest of the row after the point: without this it was squeezed to a
+	# letter a line (MENYU.md, этап 0: «слова столбиком по букве»).
+	state.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var point: Panel = WindowNotes.dot(UiTheme.MUTED)
+	_state_dots[role] = point
+	var seen: HBoxContainer = HBoxContainer.new()
+	seen.add_theme_constant_override("separation", 8)
+	seen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	seen.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	seen.add_child(point)
+	seen.add_child(state)
+	rows.add_child(seen)
+	var card: PanelContainer = UiTheme.card(rows)
+	# The slot's card takes the column's room: squeezed to its content, the state's word fell to
+	# one letter a line (MENYU.md, этап 0: «слова столбиком по букве»).
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_stretch_ratio = 1.0
+	return card
 
 
 func _scan_slot() -> Control:
@@ -215,9 +235,15 @@ func _reset() -> void:
 	# i18n-begin
 	var none: Dictionary[String, String] = {
 		TRAINER: "No trainer",
-		POWER_METER: "None (the trainer measures)",
+		POWER_METER: "None",
 		CADENCE: "Automatic",
 		HEART_RATE: "None",
+		CONTROLLER: "None",
+	}
+	# The lists are as wide as the field: the choice is a short word, and what it means rides in
+	# the tooltip (MENYU.md, этап 0: «выбор обрезан в списке»).
+	var hint: Dictionary[String, String] = {
+		POWER_METER: "None (the trainer measures)",
 		CONTROLLER: "None (keyboard: ↑ / ↓)",
 	}
 	# i18n-end
@@ -225,6 +251,8 @@ func _reset() -> void:
 		var option: OptionButton = _options[role]
 		option.clear()
 		option.add_item(tr(none[role]))
+		if hint.has(role):
+			option.set_item_tooltip(0, tr(hint[role]))
 		option.set_item_metadata(0, NONE)
 		if role == CADENCE:
 			for source: int in [-2, -3]:
@@ -500,7 +528,8 @@ func _show_state(role: String, state: String, reason: String = "") -> void:
 	if not reason.is_empty():
 		text += ": " + tr(reason)
 	label.text = text
-	label.add_theme_color_override("font_color", _state_color(state))
+	if _state_dots.has(role):
+		WindowNotes.recolour(_state_dots[role], _state_color(state))
 
 
 ## Green when it worked, amber on its way, red when the device is not there (R76).

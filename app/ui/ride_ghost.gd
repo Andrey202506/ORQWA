@@ -40,7 +40,15 @@ func show_ghost(ghost: Variant, minimap: Minimap, profile: ElevationProfile) -> 
 	var ghost_name: String = info["name"]
 	minimap.set_ghost(Vector2(x_m, y_m), true)
 	profile.set_ghost_distance(distance_m)
-	_name.text = ghost_name.to_upper()
+	# The card's word: a ghost that replays one of the rider's own rides is their past ride, with
+	# the day its file carries. Without a day it is a rival, and never the stem of a file
+	# ("ACTIVITY_1234567890" is not a word a rider reads); a pacer keeps its own name (раздел В).
+	var recorded: bool = info.get("from_ride", false)
+	if recorded:
+		var day: String = _day_of(info)
+		_name.text = tr("Rival") if day.is_empty() else "%s · %s" % [tr("Last ride"), day]
+	else:
+		_name.text = ghost_name.to_upper()
 	if info["gap_s"] == null:
 		_gap.text = tr("Finished")
 		_gap.remove_theme_color_override("font_color")
@@ -52,3 +60,13 @@ func show_ghost(ghost: Variant, minimap: Minimap, profile: ElevationProfile) -> 
 			"font_color", UiTheme.HEART_RATE_COLOR if behind else UiTheme.CLIMB_COLORS["Cat 4"]
 		)
 	panel.show()
+
+
+## The day of the ride a ghost replays, as the core read it from the file's name; empty when the
+## name carries none (раздел В).
+static func _day_of(info: Dictionary) -> String:
+	var value: Variant = info.get("ride_day")
+	if value == null:
+		return ""
+	var day: String = value
+	return day

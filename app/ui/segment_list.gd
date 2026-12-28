@@ -109,10 +109,16 @@ func _init() -> void:
 	_rows.add_theme_constant_override("separation", 4)
 	add_child(_rows)
 	_actions.add_theme_constant_override("separation", 12)
-	var add: Button = UiTheme.chip_action(tr("Add segment"), "plus")
+	# The list's actions are plain secondary buttons of the card, not chips (MENYU.md, этап 0,
+	# п. 3).
+	var add: Button = UiTheme.paint_secondary(Button.new())
+	add.text = tr("Add segment")
+	add.icon = UiIcons.texture("plus")
 	add.pressed.connect(func() -> void: _open_form("", "", 0.0, minf(1000.0, _length_m)))
 	_actions.add_child(add)
-	var gpx: Button = UiTheme.chip_action(tr("From GPX…"), "plus")
+	var gpx: Button = UiTheme.paint_secondary(Button.new())
+	gpx.text = tr("From GPX…")
+	gpx.icon = UiIcons.texture("plus")
 	gpx.tooltip_text = tr("A GPX track of the stretch, such as a segment exported elsewhere")
 	gpx.pressed.connect(_file_dialog.popup_centered)
 	_actions.add_child(gpx)

@@ -151,10 +151,12 @@ func _selected(key: String, on: bool) -> void:
 
 func _update_choice() -> void:
 	for key: String in _panels:
-		var style: StyleBoxFlat = RideStyle.panel()
+		# The cards are white, like the window's surface, and the chosen one carries the blue
+		# frame: the ride's dark plate made the dark words unreadable here (MENYU.md, этап 0,
+		# п. 8).
+		var style: StyleBoxFlat = UiTheme.window_panel()
 		if key == _mode:
 			style.border_color = UiTheme.INFO
-			style.bg_color = Color(UiTheme.INFO, 0.08)
 		_panels[key].add_theme_stylebox_override("panel", style)
 	get_ok_button().disabled = _mode.is_empty()
 	_more.visible = _mode in ["internet", "mixed"]

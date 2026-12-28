@@ -54,17 +54,32 @@ func show_climb(climb: Variant) -> void:
 	mark.bg_color = color
 	mark.anti_aliasing = false
 	_mark.add_theme_stylebox_override("panel", mark)
-	var ascent: String = (
-		tr("%sft ascent") % roundi(ascent_m / METERS_PER_FOOT)
-		if imperial
-		else tr("%sm ascent") % roundi(ascent_m)
+	# What is left of the climb in one honest line: the ascent, the distance, the grade, in the
+	# rider's units, digits and words (раздел В: «осталось 124 м · 2,0 км · 7,0 %»).
+	var left_ascent: String = (
+		"%d %s"
+		% [
+			roundi(ascent_m / (METERS_PER_FOOT if imperial else 1.0)),
+			RideUnits.elevation(imperial),
+		]
 	)
-	_left.text = tr("%s · %s · %.1f%% to go") % [ascent, short_distance(left_m, imperial), grade]
+	var left_grade: String = "%s %%" % RideUnits.number(grade, 1)
+	_left.text = (
+		tr("To go: %s · %s · %s")
+		% [
+			left_ascent,
+			short_distance(left_m, imperial),
+			left_grade,
+		]
+	)
 	show()
 
 
-## A distance left on the road as the panels show it: "1.2km", "350m" or "0.75mi".
+## A distance left on the road as the panels show it: "1.2 km", "350 m", "0.75 mi", in the
+## rider's language and with its digits (раздел В: «2,0 км»).
 static func short_distance(meters: float, in_miles: bool) -> String:
 	if in_miles:
-		return "%.2fmi" % (meters / 1000.0 / KM_PER_MILE)
-	return "%.1fkm" % (meters / 1000.0) if meters >= 1000.0 else "%dm" % roundi(meters)
+		return "%s %s" % [RideUnits.number(meters / 1000.0 / KM_PER_MILE, 2), RideUnits.word("mi")]
+	if meters >= 1000.0:
+		return "%s %s" % [RideUnits.number(meters / 1000.0, 1), RideUnits.word("km")]
+	return "%d %s" % [roundi(meters), RideUnits.word("m")]

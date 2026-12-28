@@ -140,6 +140,11 @@ pub struct Ride {
     workout: Option<WorkoutControl>,
     config: RideConfig,
     motion: Motion,
+    /// The head wind of the last moments, in m/s, against the rider positive: the app gives it
+    /// from the forecast of the middle of the course, eased over three seconds. `0` is no wind:
+    /// a group ride, a ride without a forecast, and the rider's own choice of none
+    /// (VETER-I-SINHRONIZACIYA.md, 1).
+    wind: MetersPerSecond,
     group_effect: GroupEffect,
     distance: Meters,
     entry_distance: Meters,
@@ -187,6 +192,7 @@ impl Ride {
             workout,
             config,
             motion: Motion::default(),
+            wind: MetersPerSecond(0.0),
             group_effect: GroupEffect::default(),
             distance: Meters(0.0),
             entry_distance: Meters(0.0),
@@ -259,6 +265,18 @@ impl Ride {
         self.telemetry.heart_rate = None;
     }
 
+    /// The wind the rider meets now, in m/s against them; `0` for no wind. A group ride keeps
+    /// none: every peer rides their own ride there (VETER-I-SINHRONIZACIYA.md, 1).
+    pub fn set_wind(&mut self, wind: MetersPerSecond) {
+        self.wind = wind;
+    }
+
+    /// The wind of the last tick, in m/s against the rider.
+    #[must_use]
+    pub fn wind(&self) -> MetersPerSecond {
+        self.wind
+    }
+
     /// Advances the ride by `dt`. Returns a control for the trainer when the simulated gradient
     /// or the workout's power should change.
     pub fn tick(&mut self, dt: Duration) -> Option<TrainerControl> {
@@ -282,9 +300,7 @@ impl Ride {
         let grade = self.group_effect.grade(self.road_grade());
         let setup = self.group_effect.setup(self.config.setup);
         let power = self.telemetry.power.unwrap_or(Watts(0.0));
-        let covered = self
-            .motion
-            .step(&setup, power, grade, MetersPerSecond(0.0), dt);
+        let covered = self.motion.step(&setup, power, grade, self.wind, dt);
         self.distance = Meters(self.distance.0 + covered.0);
         if let Some(route) = &self.route {
             self.distance = Meters(self.distance.0.min(route.length().0));

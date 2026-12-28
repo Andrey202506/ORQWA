@@ -343,13 +343,18 @@ impl VirtualGears {
         LOWEST_RATIO * (HIGHEST_RATIO / LOWEST_RATIO).powf(index / steps)
     }
 
-    /// The road as the trainer must simulate it in `gear`, for the rider to feel that gear.
+    /// The road as the trainer must simulate it in `gear`, for the rider to feel that gear. The
+    /// wind goes with the rest, divided by `r`: the flywheel turns `r` times as fast as the road
+    /// passes under the wheel, so the road's wind of `w` is a wind of `w / r` at the flywheel.
+    /// With the coefficient scaled by `r³` the force is the same one the rider would meet on the
+    /// road: `cw·r³·(v + w/r)² = cw·r·(r·v + w)²` at the flywheel's speed `r·v` (VETER-I-
+    /// SINHRONIZACIYA.md, 1: «в `VirtualGears::in_gear` ветер делить на `r`»).
     #[must_use]
     pub fn in_gear(&self, road: SimulationParameters, gear: usize) -> SimulationParameters {
         let r = self.ratio(gear) / self.real_ratio;
         SimulationParameters {
             grade: GradePercent(road.grade.0 * r),
-            wind_speed: road.wind_speed,
+            wind_speed: MetersPerSecond(road.wind_speed.0 / r),
             crr: (road.crr * r).min(MAX_CRR),
             cw: KilogramsPerMeter((road.cw.0 * r.powi(3)).min(MAX_CW)),
         }
@@ -789,6 +794,52 @@ mod tests {
             );
         }
         assert!(motion.speed().as_kilometers_per_hour() < still - 5.0);
+    }
+
+    /// A virtual gear divides the wind by its ratio, so the force the trainer's flywheel meets
+    /// is the force of the road in that gear: `cw·r³·(v + w/r)² = r·cw·(r·v + w)²` (VETER-I-
+    /// SINHRONIZACIYA.md, 1: «в `VirtualGears::in_gear` ветер делить на `r`… тест обязателен»).
+    #[test]
+    fn a_virtual_gear_divides_the_wind_by_its_ratio() {
+        let gears = VirtualGears::new(50, 11);
+        let road = SimulationParameters {
+            grade: GradePercent(0.0),
+            wind_speed: MetersPerSecond(4.0),
+            crr: 0.005,
+            cw: KilogramsPerMeter(0.3),
+        };
+        let v = 12.0;
+        for gear in [0, gears.neutral(), GEARS - 1] {
+            let r = gears.ratio(gear) / gears.real_ratio;
+            let in_gear = gears.in_gear(road, gear);
+            assert!(
+                (in_gear.wind_speed.0 - road.wind_speed.0 / r).abs() < 1e-9,
+                "gear {gear}: the wind at the flywheel is w / r, got {}",
+                in_gear.wind_speed.0
+            );
+            let flywheel = in_gear.cw.0 * (v + in_gear.wind_speed.0).powi(2);
+            let on_the_road = r * road.cw.0 * (r * v + road.wind_speed.0).powi(2);
+            assert!(
+                (flywheel - on_the_road).abs() < 1e-9 * on_the_road.max(1.0),
+                "gear {gear}: the trainer meets the road's force: {flywheel} {on_the_road}"
+            );
+        }
+        // The wind's sign travels with it: a head wind stays one, a following one stays behind.
+        let against = gears.in_gear(road, 9).wind_speed.0;
+        let following = gears
+            .in_gear(
+                SimulationParameters {
+                    wind_speed: MetersPerSecond(-4.0),
+                    ..road
+                },
+                9,
+            )
+            .wind_speed
+            .0;
+        assert!(
+            against > 0.0 && following < 0.0,
+            "the wind keeps its face in a gear: {against} {following}"
+        );
     }
 
     #[test]

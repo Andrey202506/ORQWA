@@ -147,12 +147,16 @@ static func build() -> Theme:
 	theme.set_stylebox("panel", "Panel", window_panel())
 
 	theme.set_color("font_color", "Label", TEXT)
+	theme.set_color("font_disabled_color", "Label", MUTED)  # a greyed word stays a word (этап 0)
 
 	for type: String in ["Button", "OptionButton", "CheckBox"]:
 		theme.set_color("font_color", type, TEXT)
 		theme.set_color("font_hover_color", type, TEXT)
 		theme.set_color("font_pressed_color", type, Color.WHITE)
 		theme.set_color("font_disabled_color", type, Color(TEXT, 0.35))
+		# A focused button keeps its dark words: the engine's focus ink is white (этап 0, п. 4).
+		theme.set_color("font_focus_color", type, TEXT)
+		theme.set_color("font_hover_pressed_color", type, TEXT)
 	for type: String in ["Button", "OptionButton"]:
 		# A plain button on a white card is a field of the card: one pixel of `FIELD_EDGE`,
 		# the same as the input boxes, so it is seen as a place to press, not as a word
@@ -247,6 +251,7 @@ static func build() -> Theme:
 	theme.set_stylebox("slider", "HSlider", box(Color(TEXT, 0.14), 4, 0, 3))
 	theme.set_stylebox("grabber_area", "HSlider", box(INFO, 4, 0, 3))
 	theme.set_stylebox("grabber_area_highlight", "HSlider", box(INFO, 4, 0, 3))
+	SliderStyle.paint(theme)
 
 	# Dialogs are separate windows: they need the theme set on them and their own frame.
 	# Square: the frame rounds the window; rounded corners here would let the window's grey
@@ -310,6 +315,8 @@ static func build() -> Theme:
 	theme.set_stylebox("panel", "PopupMenu", popup)
 	theme.set_stylebox("hover", "PopupMenu", box(Color(INFO, 0.35), 6, 8, 4))
 	theme.set_color("font_color", "PopupMenu", TEXT)
+	# The hovered line keeps its dark words on the pale blue bar (этап 0, п. 5).
+	theme.set_color("font_hover_color", "PopupMenu", TEXT)
 	# A panel opening under a button, e.g. the gallery's filters (R85).
 	var popover: StyleBoxFlat = box(Color(BACKGROUND, 0.98), RADIUS_CARD, MIDDLE, MIDDLE)
 	popover.border_color = Color(1, 1, 1, 0.1)
@@ -858,9 +865,7 @@ static func paint_primary(button: Button) -> Button:
 static func paint_secondary(button: Button) -> Button:
 	button.add_theme_font_override("font", font_semibold())
 	button.add_theme_font_size_override("font_size", BODY)
-	# A plain button on the white card is a field of the card: one pixel of `FIELD_EDGE` around
-	# it, so it does not read as bare text; `lightened` from white shows nothing, so the hover is
-	# a faint dark wash over the white (запись Claude 20:20, п. 3).
+	# A frame like a field's, and a dark wash for hover: `lightened` from white shows nothing.
 	button.add_theme_stylebox_override("normal", button_box(CARD, true))
 	button.add_theme_stylebox_override("hover", button_box(Color(TEXT, 0.07).blend(CARD), true))
 	button.add_theme_stylebox_override("pressed", button_box(Color(TEXT, 0.12).blend(CARD), true))

@@ -26,6 +26,13 @@ const SMOOTHING_S: f64 = 5.0;
 pub struct Ghost {
     /// What it is, for display: e.g. "Your best" or "Pacer 250 W".
     pub name: String,
+    /// Whether this ghost replays a ride the rider recorded, and not a pacer: the screen then
+    /// calls it the rider's past ride, with the day when the name carries one (раздел В:
+    /// «Прошлый заезд и дата, а если даты нет — „Соперник“»).
+    pub from_ride: bool,
+    /// The day of that ride, as the app wrote it into the file ("24.12.2026"); `None` for a
+    /// ride imported from a device, whose name carries no day.
+    pub ride_day: Option<String>,
     /// `(distance m, time s)`, both increasing.
     trace: Vec<(f64, f64)>,
 }
@@ -69,6 +76,8 @@ impl Ghost {
         }
         Self {
             name: name.to_owned(),
+            from_ride: false,
+            ride_day: None,
             trace,
         }
     }
@@ -131,8 +140,19 @@ impl Ghost {
         }
         (trace.len() >= 2).then(|| Self {
             name: name.to_owned(),
+            from_ride: false,
+            ride_day: None,
             trace,
         })
+    }
+
+    /// Says that this ghost replays one of the rider's own rides, on `day` when its file name
+    /// carries one (see [`Ghost::from_ride`] and [`Ghost::ride_day`]).
+    #[must_use]
+    pub fn from_recorded_ride(mut self, day: Option<String>) -> Self {
+        self.from_ride = true;
+        self.ride_day = day;
+        self
     }
 
     /// Starts this race where the rider continues a course, retaining absolute positions.

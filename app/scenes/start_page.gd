@@ -82,6 +82,9 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	# One Workouts page: the window hosts this tab while it is open and gives it back as it closes.
 	_settings.host_workouts(_workouts)
 	_settings.riders_changed.connect(_refresh_courses)
+	# The Home page fills its cards from the app's own records, and nothing asked it to before
+	# a ride: the app opened with an empty Home (MENYU.md, этап 0, п. 1).
+	_home.refresh()
 
 
 ## Back from a ride: records, history, courses and the rider's profile (R98) may have changed.
@@ -433,6 +436,9 @@ func _on_tab_changed(tab: int) -> void:
 	elif tab == Tab.WORKOUTS:
 		# Courses and riders change on the other tabs.
 		_workouts.refresh()
+	elif tab == Tab.HOME:
+		# Coming back to Home, its week and its rides are as they are now (этап 0, п. 1).
+		_home.refresh()
 
 
 ## Riding needs a trainer: without one, the window's Connection sheet says what to do (R41).

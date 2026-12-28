@@ -280,9 +280,12 @@ func _init() -> void:
 	_path_card.segment_hovered.connect(_highlight_segment)
 	left.add_child(_segments)
 	var left_scroll: ScrollContainer = UiTheme.scrolling(left)
-	left_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left_scroll.size_flags_stretch_ratio = COURSE_SHARE
-	add_child(left_scroll)
+	# The left part of the page stands on a white card, as the right one does: its dark words
+	# were dark on the page's blue field (MENYU.md, этап 0, п. 3).
+	var left_card: PanelContainer = UiTheme.card(left_scroll)
+	left_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_card.size_flags_stretch_ratio = COURSE_SHARE
+	add_child(left_card)
 
 	var panel: PanelContainer = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL

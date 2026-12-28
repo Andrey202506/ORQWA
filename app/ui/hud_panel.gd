@@ -12,6 +12,11 @@ const METERS_PER_FOOT: float = 0.3048
 const POWER_METRICS: Array[String] = ["power", "power_3s", "power_10s"]
 ## A large heart rate gets its % of the maximum and zone underneath, as power gets its own.
 const HEART_RATE_METRIC: String = "heart_rate"
+## The figures the row at the top centre of the ride's screen shows on a course (раздел В). When
+## that row is seen, the block at the left does not draw them again — the rider's saved layout
+## stays as it is, this is only how the block draws (запись Claude 26.12, 19:10, п. 2: «цифры
+## двоятся»).
+const TOP_LINE_METRICS: Array[String] = ["speed", "distance", "elevation_gain", "elapsed"]
 ## Drag data carries the metric id under this key.
 const DRAG_KEY: String = "hud_metric"
 
@@ -58,8 +63,16 @@ func _init() -> void:
 
 
 ## Rebuilds the figures for `layout`; values show "--" until `show_values` or `show_samples`.
-func show_layout(layout: PackedStringArray) -> void:
+## With `under_top_line` the row at the top centre is seen: the four figures it shows are left
+## out here, and the next one becomes the large figure when the layout began with one of them.
+func show_layout(layout: PackedStringArray, under_top_line: bool = false) -> void:
 	_layout = layout
+	if under_top_line:
+		var shown: PackedStringArray = PackedStringArray()
+		for id: String in layout:
+			if not id in TOP_LINE_METRICS:
+				shown.append(id)
+		_layout = shown
 	_values.clear()
 	_tiles.clear()
 	_cells.clear()
@@ -228,23 +241,26 @@ func _value_row(id: String, size: int) -> HBoxContainer:
 	return row
 
 
-## The unit shown next to a metric, in the rider's unit system.
+## The unit shown next to a metric, in the rider's unit system and language (раздел В: «км/ч, км,
+## м, Вт, уд/мин, об/мин, ккал»).
 func _unit(metric: Dictionary) -> String:
 	match metric["kind"]:
 		"speed":
-			return "mph" if imperial else "km/h"
+			return RideUnits.speed(imperial)
 		"distance":
-			return "mi" if imperial else "km"
+			return RideUnits.distance(imperial)
 		"elevation":
-			return "ft" if imperial else "m"
+			return RideUnits.elevation(imperial)
 		"ascent_rate":
-			return "ft/h" if imperial else "m/h"
+			return RideUnits.ascent_rate(imperial)
 		"grade":
 			return "%"
-	return metric["unit"]
+	var unit: String = metric["unit"]
+	return RideUnits.word(unit)
 
 
-## A metric's value (km/h, km, m, m/h or s from `ride_state()["metrics"]`) as display text.
+## A metric's value (km/h, km, m, m/h or s from `ride_state()["metrics"]`) as display text, with
+## the digits the rider's language writes.
 func _format(metric: Dictionary, value: Variant) -> String:
 	if value == null:
 		return "--"
@@ -260,10 +276,11 @@ func _format(metric: Dictionary, value: Variant) -> String:
 		"duration":
 			return UiTheme.duration(number)
 		"grade":
-			return "%+.1f" % number
+			var grade: String = RideUnits.number(absf(number), 1)
+			return ("+%s" % grade) if number >= 0.0 else ("-%s" % grade)
 		"zone":
 			return "Z%d" % roundi(number)
-	return "%.*f" % [decimals, number]
+	return RideUnits.number(number, decimals)
 
 
 ## "3.6 W/kg · 98 % FTP · Z4 Threshold"; empty without power, and without the percentage for a
@@ -280,7 +297,9 @@ func _show_power_detail(watts_per_kg: Variant, percent_ftp: Variant, zone: Varia
 	var index: int = clampi(zone_number - 1, 0, UiTheme.POWER_ZONES.size() - 1)
 	var zone_name: String = UiTheme.POWER_ZONES[index][0]
 	var color: Color = UiTheme.POWER_ZONES[index][1]
-	var parts: PackedStringArray = PackedStringArray(["%.1f W/kg" % ratio])
+	var parts: PackedStringArray = PackedStringArray(
+		["%s %s" % [RideUnits.number(ratio, 1), RideUnits.word("W/kg")]]
+	)
 	if percent_ftp != null:
 		var percent: float = percent_ftp
 		parts.append("%d %% FTP" % roundi(percent))
