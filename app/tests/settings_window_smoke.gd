@@ -72,6 +72,14 @@ func _header(start: StartPage, window: SettingsWindow) -> void:
 ## the units follow, the quality and the screen follow the app, and the sound keeps what the rider
 ## sets (MENYU.md, этап 2; ZADANIE.md, раздел Д).
 func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
+	var probe: Control = UiTheme.row("Probe", Control.new(), "hint")
+	var probe_line: HBoxContainer = probe.get_child(0) as HBoxContainer
+	var probe_titles: VBoxContainer = probe_line.get_child(0) as VBoxContainer
+	_check(
+		probe_titles.size_flags_vertical == Control.SIZE_SHRINK_CENTER,
+		"the name and its hint stand centred in the row"
+	)
+	probe.free()
 	window.open(SettingsWindow.Sheet.INTERFACE)
 	await _settle()
 	_room(window, SettingsWindow.Sheet.INTERFACE)
@@ -311,6 +319,29 @@ func _connection(window: SettingsWindow) -> void:
 	_check(options.size() == 5, "five device slots: %d" % options.size())
 	for role: String in ConnectionSheet.ROLES:
 		_check(options.has(role), "the slot %s" % role)
+	var row_plate: PanelContainer = null
+	var at: Node = options[ConnectionSheet.TRAINER]
+	while at != null:
+		if at is PanelContainer:
+			row_plate = at as PanelContainer
+			break
+		at = at.get_parent()
+	var row_box: StyleBoxFlat = row_plate.get_theme_stylebox("panel") as StyleBoxFlat
+	_check(
+		(
+			row_box != null
+			and row_box.content_margin_left == 24.0
+			and row_box.border_width_bottom == 1
+		),
+		"a device row keeps the settings' 24 px sides and the 1 px rule"
+	)
+	var dots: Dictionary = sheet.get("_state_dots")
+	var labels: Dictionary = sheet.get("_state_labels")
+	for role: String in ConnectionSheet.ROLES:
+		var dot: Control = dots[role]
+		var state_label: Label = labels[role]
+		var wanted_visible: bool = not state_label.text.is_empty()
+		_check(dot.visible == wanted_visible, "a state point shows only with a word: %s" % role)
 	_check(
 		not _shows(sheet, "Fake trainer (200 W, for testing)"),
 		"the fake trainer stays out of the window (R345)"

@@ -728,6 +728,7 @@ static func row(caption: String, control: Control, hint: String = "") -> Control
 	var titles: VBoxContainer = VBoxContainer.new()
 	titles.add_theme_constant_override("separation", 0)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	# The name of a setting keeps a width of its own, so its words never fall to one letter
 	# a line: the screenshot showed «Единицы» printed in a column (запись 17:35, п. 13).
 	titles.custom_minimum_size.x = 140

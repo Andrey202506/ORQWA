@@ -149,6 +149,7 @@ func _slot(role: String) -> Control:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", UiTheme.MIDDLE)
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.custom_minimum_size.y = 64.0
 	var titles: VBoxContainer = VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.custom_minimum_size.x = 140.0
@@ -195,7 +196,19 @@ func _slot(role: String) -> Control:
 	line.add_child(option)
 	line.add_child(search)
 	row.add_child(line)
-	return row
+	# The same frame as the settings' other rows: 24 px at the sides and the 1 px rule below
+	# (Claude 16:30, п. 12).
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = Color(0, 0, 0, 0)
+	box.border_color = UiTheme.EDGE
+	box.border_width_bottom = 1
+	box.content_margin_left = 24.0
+	box.content_margin_right = 24.0
+	var plate: PanelContainer = PanelContainer.new()
+	plate.add_theme_stylebox_override("panel", box)
+	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plate.add_child(row)
+	return plate
 
 
 func _scan_slot() -> Control:
@@ -522,6 +535,8 @@ func _show_state(role: String, state: String, reason: String = "") -> void:
 	label.text = text
 	if _state_dots.has(role):
 		WindowNotes.recolour(_state_dots[role], _state_color(state))
+		# A point without a word under the name says nothing: hide it (Claude 16:30, п. 12).
+		_state_dots[role].visible = not text.is_empty()
 
 
 ## Green when it worked, amber on its way, red when the device is not there (R76).
