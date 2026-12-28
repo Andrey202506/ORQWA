@@ -1,8 +1,9 @@
 extends SceneTree
-## Headless checks of the start page's home (R347): it opens the pages the app lands on, tells
-## the week in figures and the rider in their own numbers, leads by its cards to the plan, the
-## history and the group, lists the courses kept, and the header's entry into the settings is a
-## round avatar with the rider's letter - still the last of the row, still named "Settings" (R83).
+## Headless checks of the start page's home (R347; MENYU.md, этап 4, п. 2): the route the rider
+## continues or rode last in a big card taking two thirds of the row with its picture and the
+## orange Ride, the week in the card beside it and the row of the rider's route cards with
+## pictures — and no chart, "You" or "For you". A card opens what it draws; Ride without a
+## trainer opens the devices' window over the home, with one the ride starts by itself.
 ## Run: godot --headless --path app -s res://tests/home_smoke.gd
 
 const MAIN_SCENE: String = "res://scenes/main.tscn"
@@ -20,8 +21,8 @@ func _run() -> void:
 	var main: Control = (load(MAIN_SCENE) as PackedScene).instantiate()
 	root.add_child(main)
 	await process_frame
-	var start: StartPage = main.get_node("StartPage")
 	var orqwa: OrqwaApp = main.get_node("Orqwa")
+	var start: StartPage = main.get_node("StartPage")
 	var tabs: TabContainer = start.get("_tabs")
 	_check(tabs.get_tab_count() == 6, "the pages, home first: %d" % tabs.get_tab_count())
 	_check(tabs.get_tab_control(StartPage.Tab.HOME).name == "Home", "the home is a page of its own")
@@ -40,47 +41,6 @@ func _run() -> void:
 		"the page's muted grey reads on the blue"
 	)
 	empty_note.free()
-	home.refresh()
-	var goal: Label = home.get("_goal")
-	_check(not goal.text.is_empty(), "the week is told: %s" % goal.text)
-	var figures: Label = home.get("_figures")
-	_check(figures.text.contains(" · "), "its load in figures: %s" % figures.text)
-	var me: Label = home.get("_me")
-	_check(me.text.contains("FTP"), "the rider's own figures: %s" % me.text)
-	_check(
-		me.text.contains("kg") or me.text.contains("lb"),
-		"a mass in the units the rider rides in: %s" % me.text
-	)
-	var plan: Button = home.get("_plan")
-	_check(not plan.text.is_empty(), "the plan for today: %s" % plan.text)
-	var last: Button = home.get("_last")
-	# A smoke job shares its data dir: an earlier smoke may have left a ride of its own.
-	_check(not last.text.is_empty(), "the last ride is told: %s" % last.text)
-	var rides: VBoxContainer = home.get("_rides")
-	_check(
-		rides.get_child_count() >= 1,
-		"the list of rides says something: %d" % rides.get_child_count()
-	)
-	var group: Button = home.get("_group")
-	_check(not group.text.is_empty(), "the group's state: %s" % group.text)
-	plan.pressed.emit()
-	await process_frame
-	_check(tabs.current_tab == StartPage.Tab.WORKOUTS, "the plan's card leads to the workouts")
-	group.pressed.emit()
-	await process_frame
-	_check(tabs.current_tab == StartPage.Tab.GROUP_RIDES, "the group's card leads to the group")
-	last.pressed.emit()
-	await process_frame
-	_check(tabs.current_tab == StartPage.Tab.HISTORY, "the last ride's card leads to History")
-	var caption: Label = home.get("_courses_caption")
-	_check(caption.text.begins_with("My courses"), "the courses kept: %s" % caption.text)
-	var listed: VBoxContainer = home.get("_courses")
-	var kept: int = mini(orqwa.courses().size(), HomeTab.SHOWN_COURSES)
-	# The list names the courses it shows, and adds the way to the rest when more are kept.
-	_check(
-		listed.get_child_count() == kept + (1 if orqwa.courses().size() > kept else 0),
-		"so many courses listed, and the way to the rest: %d" % listed.get_child_count()
-	)
 	# The header's three words at the right (MENYU.md, этап 4, п. 1): Devices with its point,
 	# Settings, Exit, on one baseline with the tabs.
 	var header: HBoxContainer = start.get_node("%Header")
@@ -102,10 +62,7 @@ func _run() -> void:
 			and entry.get_index() + 1 == way_out.get_index()
 			and way_out.get_index() == header.get_child_count() - 1
 		),
-		(
-			"the three words stand in order at the right end: %d, %d, %d"
-			% [devices.get_index(), entry.get_index(), way_out.get_index()]
-		)
+		"the three words stand in order at the right end"
 	)
 	var tab_bar: TabBar = start.get("_tab_bar")
 	var tab_font: Font = tab_bar.get_theme_font("font")
@@ -126,31 +83,230 @@ func _run() -> void:
 			absf(baseline - tab_baseline) <= 1.0,
 			"%s sits on the tabs' baseline: %.1f vs %.1f" % [button.text, baseline, tab_baseline]
 		)
-	# A connected device turns the point green; the core says when it is there.
+	home.refresh()
+	await _settle()
+	var goal: Label = home.get("_goal")
+	var figures: Label = home.get("_figures")
+	_check(not goal.text.is_empty(), "the week is told: %s" % goal.text)
+	_check(figures.text.contains(" · "), "its load in figures: %s" % figures.text)
+	var top: HBoxContainer = home.get("_top")
+	_check(top.get_child_count() == 2, "a row of two cards: the big route and the week")
+	var week: Control = top.get_child(1)
+	_check(
+		week.is_ancestor_of(goal) and week.is_ancestor_of(figures),
+		"the week's words stand in the card at the right"
+	)
+	var hero: RouteCard = home.get("_hero")
+	_check(hero != null, "the big card of a route")
+	var cards: Array = _cards(orqwa)
+	var total: float = hero.size.x + week.size.x + float(top.get_theme_constant("separation"))
+	_check(
+		absf(hero.size.x / total - 2.0 / 3.0) <= 0.02,
+		"the big card takes two thirds of the row: %.1f of %.1f" % [hero.size.x, total]
+	)
+	var picture: PathCard = hero.find_children("*", "PathCard", true, false)[0]
+	_check(
+		picture != null and picture.size.x > 100.0 and picture.size.y > 100.0,
+		"the big card has a picture: %s" % [picture.size if picture != null else Vector2.ZERO]
+	)
+	var hero_ride: Button = hero.find_children("*", "Button", true, false)[0]
+	_check(hero_ride.text == tr("Ride", "ride_action"), "its button says Ride: %s" % hero_ride.text)
+	var ride_box: StyleBoxFlat = hero_ride.get_theme_stylebox("normal") as StyleBoxFlat
+	_check(
+		ride_box != null and ride_box.bg_color.is_equal_approx(UiTheme.ACCENT),
+		"the Ride is the orange main button"
+	)
+	_check(hero_ride.size.y >= 56.0 - 0.5, "the Ride is the big button: %s" % hero_ride.size)
+	var wanted: String = _spotlight_name(orqwa)
+	var written: Array = []
+	for label: Node in hero.find_children("*", "Label", true, false):
+		written.append((label as Label).text)
+	_check(
+		written.has(wanted),
+		"the big card shows the route continued or ridden last: %s of %s" % [wanted, written]
+	)
+	_check(
+		(
+			hero.find_children("*", "WeeklyBars", true, false).is_empty()
+			and _labels(home).find("You") < 0
+			and _labels(home).find("For you") < 0
+			and _labels(home).find("Weeks") < 0
+		),
+		"no chart, no You, no For you on the home"
+	)
+	_check(_labels(home).has("My courses"), "the row of routes is named: %s" % [_labels(home)])
+	var row: HBoxContainer = home.get("_row")
+	var scroll: ScrollContainer = home.get("_scroll")
+	_check(
+		scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_AUTO,
+		"the row of routes scrolls sideways"
+	)
+	_check(
+		row.get_child_count() == cards.size(),
+		"every kept route has its card: %d of %d" % [row.get_child_count(), cards.size()]
+	)
+	var first_size: Vector2 = Vector2.ZERO
+	var equal: bool = true
+	for index: int in range(row.get_child_count()):
+		var tile: RouteCard = row.get_child(index) as RouteCard
+		_check(tile != null, "a route card of the row")
+		if index == 0:
+			first_size = tile.size
+		if not tile.size.is_equal_approx(first_size):
+			equal = false
+		var texts: Array[String] = []
+		for label: Node in tile.find_children("*", "Label", true, false):
+			texts.append((label as Label).text)
+		var card: Dictionary = cards[index]
+		_check(texts.has(card.get("name", "")), "the card names its route: %s" % [texts])
+		var parts: int = 1
+		if card.get("estimated_s", null) != null:
+			parts += 1
+		if card.get("elevation_gain_m", null) != null:
+			parts += 1
+		_check(
+			texts.size() >= 2 and texts[1].split(" · ").size() == parts,
+			"time, distance, climbing in a line: %s (want %d parts)" % [texts, parts]
+		)
+		var tile_picture: PathCard = tile.find_children("*", "PathCard", true, false)[0]
+		_check(tile_picture != null, "the small card has its picture")
+		var name_label: Label = null
+		for label: Node in tile.find_children("*", "Label", true, false):
+			if (label as Label).text == card.get("name", ""):
+				name_label = label as Label
+				break
+		if tile_picture != null and name_label != null:
+			_check(
+				(
+					tile_picture.get_global_rect().end.y
+					<= name_label.get_global_rect().position.y + 1.0
+				),
+				"the picture stands above the name on the card"
+			)
+	_check(equal, "the route cards are equal: %s" % first_size)
+	# The cards open what they draw: a route's page; Back returns to the gallery.
+	var detail: CourseDetail = start.get("_detail")
+	var first_tile: RouteCard = row.get_child(0) as RouteCard
+	first_tile.pressed.emit()
+	await _settle()
+	_check(
+		tabs.current_tab == StartPage.Tab.COURSES and detail.visible,
+		"a route card opens the route's page"
+	)
+	start.go_back()
+	await _settle()
+	_check(not detail.visible, "Back leaves the route's page")
+	tabs.current_tab = StartPage.Tab.HOME
+	await _settle()
+	home = start.get("_home")
+	hero = home.get("_hero")
+	hero.pressed.emit()
+	await _settle()
+	_check(
+		tabs.current_tab == StartPage.Tab.COURSES and detail.visible,
+		"the big card opens its route's page"
+	)
+	start.go_back()
+	await _settle()
+	tabs.current_tab = StartPage.Tab.HOME
+	await _settle()
+	# Ride without a trainer: the devices' window over the home, nothing else moves.
+	home = start.get("_home")
+	hero = home.get("_hero")
+	var settings: SettingsWindow = start.get("_settings")
+	var ride: Button = hero.find_children("*", "Button", true, false)[0]
+	_check(not orqwa.trainer_connected(), "no trainer yet")
+	ride.pressed.emit()
+	await _settle()
+	var sheets: TabContainer = settings.get("_tabs")
+	_check(
+		settings.visible and sheets.current_tab == SettingsWindow.Sheet.CONNECTION,
+		"without a trainer the devices' window opens"
+	)
+	_check(tabs.current_tab == StartPage.Tab.HOME and not detail.visible, "the home stays under it")
+	settings.hide()
+	await _settle()
+	# A connected trainer: the ride starts without another press.
 	_check(orqwa.connect_fake_trainer(150.0, 85.0), "the fake trainer connects")
 	var until: int = Time.get_ticks_msec() + 5000
-	while Time.get_ticks_msec() < until:
-		if devices.icon == UiIcons.texture("dot", 10, UiTheme.SUCCESS):
-			break
+	while not orqwa.trainer_connected() and Time.get_ticks_msec() < until:
 		await process_frame
+	_check(orqwa.trainer_connected(), "the trainer says it is connected")
 	_check(
 		devices.icon == UiIcons.texture("dot", 10, UiTheme.SUCCESS),
 		"a connected device turns the devices' point green"
 	)
-	entry.pressed.emit()
-	await process_frame
-	var window: SettingsWindow = start.get("_settings")
-	_check(window.visible, "and it opens the window of sheets")
-	window.hide()
-	await process_frame
-	_check(not window.visible, "and closes again")
+	home = start.get("_home")
+	hero = home.get("_hero")
+	ride = hero.find_children("*", "Button", true, false)[0]
+	var began: int = Time.get_ticks_msec()
+	ride.pressed.emit()
+	await _settle()
+	_check(
+		detail.visible and tabs.current_tab == StartPage.Tab.COURSES,
+		"Ride opens its route and asks to ride"
+	)
+	var screen: Control = main.get_node("RideScreen")
+	until = Time.get_ticks_msec() + 90000
+	while not screen.visible and Time.get_ticks_msec() < until:
+		await process_frame
+	_check(
+		screen.visible, "the ride starts by itself: waited %d ms" % (Time.get_ticks_msec() - began)
+	)
+	if screen.visible:
+		orqwa.finish_ride()
 	main.free()
 	if not _failed:
 		print("HOME SMOKE TEST PASSED")
 	quit(1 if _failed else 0)
 
 
+func _cards(orqwa: OrqwaApp) -> Array:
+	var library: Dictionary = orqwa.course_library({})
+	var cards: Array = []
+	var groups: Array = library.get("groups", [])
+	for group: Dictionary in groups:
+		var listed: Array = group.get("courses", [])
+		for card: Dictionary in listed:
+			cards.append(card)
+	return cards
+
+
+## The route the home's big card should hold: continued first, else ridden last, else the first.
+func _spotlight_name(orqwa: OrqwaApp) -> String:
+	var best: String = ""
+	var best_rank: float = -2.0
+	for card: Dictionary in _cards(orqwa):
+		var routes: Array = card.get("routes", [])
+		var pool: Array = routes if not routes.is_empty() else [card]
+		for course: Dictionary in pool:
+			var ridden: Variant = course.get("last_ridden_unix_s", null)
+			var stamp: float = -1.0
+			if ridden != null:
+				var when: float = ridden
+				stamp = when
+			var rank: float = stamp
+			if course.get("in_progress", false):
+				rank = 1.0e12 + stamp
+			if rank > best_rank:
+				best_rank = rank
+				best = course.get("name", "")
+	return best
+
+
+func _labels(node: Node) -> Array[String]:
+	var texts: Array[String] = []
+	for label: Node in node.find_children("*", "Label", true, false):
+		texts.append((label as Label).text)
+	return texts
+
+
+func _settle() -> void:
+	for i: int in range(8):
+		await process_frame
+
+
 func _check(condition: bool, what: String) -> void:
 	if not condition:
 		_failed = true
-		push_error("FAILED: " + what)
+		push_error("HOME SMOKE TEST FAILED: " + what)

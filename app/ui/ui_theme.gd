@@ -783,8 +783,8 @@ static func hint_label(hint: String) -> Label:
 
 ## A card: the window's surface, an edge, a soft shadow (А, п. 4-5). A control the theme draws;
 ## `content` is the box of rows it holds.
-static func card(content: Control) -> PanelContainer:
-	var box_panel: PanelContainer = PanelContainer.new()
+static func card(content: Control, panel: PanelContainer = null) -> PanelContainer:
+	var box_panel: PanelContainer = panel if panel != null else PanelContainer.new()
 	var box: StyleBoxFlat = box(CARD, RADIUS_CARD, MIDDLE, MIDDLE)
 	# The card takes the width of the window it stands in, so a page of cards never leaves an
 	# empty strip at the right (24.12, запись Claude 17:35, п. 14).

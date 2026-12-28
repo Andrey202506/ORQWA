@@ -3765,10 +3765,6 @@ msgstr "%s · %s · %s · %s"
 msgid "Rolling resistance and air drag of your choice; gravel on a fat bike is field-calibrated"
 msgstr "Roll- und Luftwiderstand deiner Wahl; Schotter auf einem Fatbike nach einer echten Ausfahrt kalibriert"
 
-#: app/ui/workouts_sheet.gd
-msgid "%d steps"
-msgstr "%d Schritte"
-
 #: app/scenes/ride_summary_dialog.gd
 msgid "A ride's FTP: %d W"
 msgstr "FTP aus der Fahrt: %d W"
@@ -3993,53 +3989,17 @@ msgstr "Trainer und Sensoren: fünf Plätze und ein Scan"
 msgid "Camera, difficulty, weather, HUD"
 msgstr "Kamera, Trainer-Schwierigkeit, Wetter, HUD"
 
-msgid "A ride"
-msgstr "Eine Fahrt"
-
-msgid "All courses"
-msgstr "Alle Routen"
-
-msgid "FTP %d W"
-msgstr "FTP %d W"
-
-msgid "For you"
-msgstr "Für dich"
-
-msgid "Group ride: looking for friends"
-msgstr "Gruppenfahrt: Freunde werden gesucht"
-
-msgid "Group ride: you are in it"
-msgstr "Gruppenfahrt: du bist dabei"
-
-msgid "Group rides: friends, one workout, voice"
-msgstr "Gruppenfahrten: Freunde, ein Workout, Stimme"
-
 msgid "Home"
 msgstr "Start"
 
 msgid "My courses"
 msgstr "Meine Routen"
 
-msgid "No plan for today: choose a workout"
-msgstr "Heute kein Plan: wähle ein Workout"
-
-msgid "No ride recorded yet"
-msgstr "Noch keine Fahrt aufgezeichnet"
-
 msgid "This week"
 msgstr "Diese Woche"
 
 msgid "climbing"
 msgstr "Höhenmeter"
-
-msgid "Recent rides"
-msgstr "Letzte Fahrten"
-
-msgid "Hours ridden in each week"
-msgstr "Stunden pro Woche"
-
-msgid "Weeks"
-msgstr "Wochen"
 
 msgid "Camera: the next view (C), and the row of turning and distance - only in the 3D world"
 msgstr "Kamera: die nächste Ansicht (C) sowie die Reihe für Drehung und Abstand – nur in 3D"

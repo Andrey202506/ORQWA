@@ -43,10 +43,6 @@ msgstr ""
 msgid "%d s"
 msgstr ""
 
-#: app/ui/home_tab.gd
-msgid "%d steps"
-msgstr ""
-
 #: app/ui/workout_editor.gd
 msgid "%d steps  ·  %s"
 msgstr ""
@@ -307,10 +303,6 @@ msgstr ""
 msgid "A recorded activity…"
 msgstr ""
 
-#: app/ui/home_tab.gd
-msgid "A ride"
-msgstr ""
-
 #: app/scenes/ride_summary_dialog.gd
 msgid "A ride's FTP: %d W"
 msgstr ""
@@ -449,10 +441,6 @@ msgstr ""
 
 #: app/scenes/course_edit_dialog.gd
 msgid "Align video…"
-msgstr ""
-
-#: app/ui/home_tab.gd
-msgid "All courses"
 msgstr ""
 
 #: app/ui/graphics_settings.gd
@@ -1403,7 +1391,7 @@ msgstr ""
 msgid "Course preview"
 msgstr ""
 
-#: app/scenes/settings_dialog.gd app/scenes/start_page.gd
+#: app/scenes/settings_dialog.gd app/scenes/start_page.gd app/ui/home_tab.gd
 msgid "Courses"
 msgstr ""
 
@@ -1827,10 +1815,6 @@ msgstr ""
 msgid "FTP"
 msgstr ""
 
-#: app/ui/home_tab.gd
-msgid "FTP %d W"
-msgstr ""
-
 #: app/scenes/analysis_tab.gd app/ui/workout_options.gd app/ui/workout_panel.gd
 msgid "FTP test"
 msgstr ""
@@ -1981,10 +1965,6 @@ msgstr ""
 
 #: app/ui/graphics_settings.gd app/ui/video_sheet.gd
 msgid "For weaker computers: shorter view, simpler shadows, no grass."
-msgstr ""
-
-#: app/ui/home_tab.gd
-msgid "For you"
 msgstr ""
 
 #: app/scenes/ride_screen.gd
@@ -2183,18 +2163,6 @@ msgstr ""
 msgid "Group ride"
 msgstr ""
 
-#: app/ui/home_tab.gd
-msgid "Group ride: looking for friends"
-msgstr ""
-
-#: app/ui/home_tab.gd
-msgid "Group ride: you are in it"
-msgstr ""
-
-#: app/ui/home_tab.gd
-msgid "Group rides: friends, one workout, voice"
-msgstr ""
-
 #: app/scenes/group_rides_tab.gd
 msgid "Group workout"
 msgstr ""
@@ -2347,10 +2315,6 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: app/ui/home_tab.gd
-msgid "Hours ridden in each week"
-msgstr ""
-
 #: app/ui/profile_form.gd
 msgid "How ORQWA tells you of climbs topped, milestones and records during the ride"
 msgstr ""
@@ -2407,7 +2371,7 @@ msgstr ""
 msgid "In between, the video follows your distance evenly."
 msgstr ""
 
-#: app/scenes/courses_tab.gd app/scenes/world_detail.gd app/ui/course_card.gd app/ui/home_tab.gd
+#: app/scenes/courses_tab.gd app/scenes/world_detail.gd app/ui/course_card.gd
 msgid "In progress"
 msgstr ""
 
@@ -2951,7 +2915,7 @@ msgstr ""
 msgid "No courses match"
 msgstr ""
 
-#: app/scenes/courses_tab.gd
+#: app/scenes/courses_tab.gd app/ui/home_tab.gd
 msgid "No courses yet. Import a GPX route or a video to prepare your first course."
 msgstr ""
 
@@ -2973,14 +2937,6 @@ msgstr ""
 
 #: core/orqwa-app/src/failure.rs
 msgid "No music player responded."
-msgstr ""
-
-#: app/ui/home_tab.gd
-msgid "No plan for today: choose a workout"
-msgstr ""
-
-#: app/ui/home_tab.gd
-msgid "No ride recorded yet"
 msgstr ""
 
 #: app/scenes/analysis_tab.gd
@@ -3557,10 +3513,6 @@ msgstr ""
 
 #: app/ui/preparation_log.gd
 msgid "Ready in %s"
-msgstr ""
-
-#: app/ui/home_tab.gd
-msgid "Recent rides"
 msgstr ""
 
 #: app/ui/group_voice_dialog.gd
@@ -4979,10 +4931,6 @@ msgstr ""
 msgid "Weekly"
 msgstr ""
 
-#: app/ui/home_tab.gd
-msgid "Weeks"
-msgstr ""
-
 #: app/scenes/profile_tab.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
 msgid "Weight"
 msgstr ""
@@ -5099,7 +5047,7 @@ msgstr ""
 msgid "Workout: skip step"
 msgstr ""
 
-#: app/scenes/start_page.gd app/scenes/workouts_tab.gd app/ui/home_tab.gd
+#: app/scenes/start_page.gd app/scenes/workouts_tab.gd
 msgid "Workouts"
 msgstr ""
 
@@ -5127,7 +5075,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: app/scenes/group_rides_tab.gd app/ui/home_tab.gd
+#: app/scenes/group_rides_tab.gd
 msgid "You"
 msgstr ""
 
@@ -5516,7 +5464,7 @@ msgctxt "In-ride group panel"
 msgid "Riders"
 msgstr ""
 
-#: app/scenes/course_detail.gd
+#: app/scenes/course_detail.gd app/ui/route_card.gd
 msgctxt "ride_action"
 msgid "Ride"
 msgstr ""

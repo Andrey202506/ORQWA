@@ -73,7 +73,7 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	# The workouts page stands on the start page's field: its top words go white.
 	# The settings' sheet of the same page keeps them dark (24.12, п. 2).
 	_workouts.set_on_page(true)
-	_home.bind(orqwa, _workouts)
+	_home.bind(orqwa)
 	_history.bind(orqwa)
 	_analysis.bind(orqwa)
 	_profile.bind(orqwa)
@@ -120,11 +120,31 @@ func _show_page(page: StringName) -> void:
 		_tabs.current_tab = Tab.ANALYSIS
 
 
-## A course chosen on the home: its name in the page's own search box, so the rider lands on it
-## with the list around it (R347).
-func _seek_course(name: String) -> void:
-	_tabs.current_tab = Tab.COURSES
-	_courses.search(name)
+## A route's card on the home opens the route's page, or the world's for a world's card
+## (R347; ZADANIE.md, раздел Н, п. 5): the card opens what it draws.
+func _open_home_card(card: Dictionary) -> void:
+	if card.has("routes"):
+		var path: String = card["path"]
+		_open_world(card, _orqwa.world_preview(path))
+	else:
+		_open_course(card)
+
+
+## The big card's Ride: the route opens and the ride starts by itself as soon as it is loaded.
+## Without a trainer the devices' window stands over the home, and the rider comes back to it
+## (ZADANIE.md, раздел Н: «Поехали» → сразу заезд).
+func _ride_from_home(course: Dictionary) -> void:
+	if not _pending_ride.is_empty() or not _pending_workout.is_empty():
+		return
+	if _group_active():
+		_tabs.current_tab = Tab.GROUP_RIDES
+		return
+	if not _settings.connect_selected():
+		_settings.open(SettingsWindow.Sheet.CONNECTION)
+		return
+	_open_course(course)
+	var in_progress: bool = course.get("in_progress", false)
+	_detail.ride_at_once(in_progress)
 
 
 ## The point before "Devices": green while a device is connected, grey for none (MENYU.md,
@@ -205,7 +225,8 @@ func _ready() -> void:
 	home_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_home_page.add_child(home_scroll)
 	_home.page_chosen.connect(_show_page)
-	_home.course_chosen.connect(_seek_course)
+	_home.course_chosen.connect(_open_home_card)
+	_home.ride_requested.connect(_ride_from_home)
 	# i18n-begin
 	for page: Array in [
 		[_home_page, "Home"],

@@ -31,6 +31,10 @@ var _path: String = ""
 ## Waiting for this course's route, or for its world after Ride.
 var _loading_route: bool = false
 var _building: bool = false
+## The home's big card asked to ride at once: start as soon as the route is loaded.
+var _ride_when_loaded: bool = false
+## That ride continues the route from the saved point instead of starting afresh.
+var _continue_when_loaded: bool = false
 var _preparing_scene: bool = false
 ## Building the world again in place of one kept from an older ORQWA (R101), not to ride yet.
 var _regenerating: bool = false
@@ -103,6 +107,7 @@ func open(course: Dictionary) -> void:
 	_course = course
 	_path = course["path"]
 	_building = false
+	_ride_when_loaded = false
 	_preparing_scene = false
 	_regenerating = false
 	_regenerate.hide()
@@ -166,6 +171,23 @@ func build() -> void:
 	)
 	if _orqwa.build_world(_continuing, radius):
 		_on_world_ready({})
+
+
+## The rider asked to ride this course at once from the home's big card: the ride starts as
+## soon as the route is loaded — from the saved point when `continuing` (ZADANIE.md, раздел Н).
+func ride_at_once(continuing: bool = false) -> void:
+	_ride_when_loaded = true
+	_continue_when_loaded = continuing
+	_ride_if_asked()
+
+
+## Starts the ride asked for by `ride_at_once` once the page is ready to ride; the route's
+## loading calls it again when its figures are in.
+func _ride_if_asked() -> void:
+	if not _ride_when_loaded or _ride_button.disabled:
+		return
+	_ride_when_loaded = false
+	_choose_ride(_continue_when_loaded and not _orqwa.continuation_point().is_empty())
 
 
 ## Whether the ride being started goes along the course's video, with no 3D scene to prepare.
@@ -639,6 +661,7 @@ func _show_route() -> void:
 	var ftp: float = _orqwa.profile().get("ftp_w", 200.0)
 	_ghost.configure(_orqwa.has_personal_best(), ftp)
 	_keep_preview()
+	_ride_if_asked()
 
 
 ## The profile and the map mark the segments listed, but for those to check.

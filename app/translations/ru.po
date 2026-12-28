@@ -5003,10 +5003,6 @@ msgstr "%s · %s · %s · %s"
 msgid "Rolling resistance and air drag of your choice; gravel on a fat bike is field-calibrated"
 msgstr "Сопротивление качению и сопротивление воздуха от вашего выбора; фэтбайк на гравии откалиброван по реальному заезду"
 
-#: app/ui/workouts_sheet.gd
-msgid "%d steps"
-msgstr "%d шагов"
-
 #: app/scenes/ride_summary_dialog.gd
 msgid "A ride's FTP: %d W"
 msgstr "FTP по заезду: %d Вт"
@@ -5231,53 +5227,17 @@ msgstr "Тренажёр и датчики: пять слотов и скан"
 msgid "Camera, difficulty, weather, HUD"
 msgstr "Камера, сложность тренажёра, погода, цифры на экране"
 
-msgid "A ride"
-msgstr "Заезд"
-
-msgid "All courses"
-msgstr "Все маршруты"
-
-msgid "FTP %d W"
-msgstr "FTP %d Вт"
-
-msgid "For you"
-msgstr "Для вас"
-
-msgid "Group ride: looking for friends"
-msgstr "Групповой заезд: ищем друзей"
-
-msgid "Group ride: you are in it"
-msgstr "Групповой заезд: вы уже в нём"
-
-msgid "Group rides: friends, one workout, voice"
-msgstr "Групповые заезды: друзья, одна тренировка, голос"
-
 msgid "Home"
 msgstr "Главная"
 
 msgid "My courses"
 msgstr "Мои маршруты"
 
-msgid "No plan for today: choose a workout"
-msgstr "На сегодня плана нет: выберите тренировку"
-
-msgid "No ride recorded yet"
-msgstr "Заездов ещё не записано"
-
 msgid "This week"
 msgstr "Эта неделя"
 
 msgid "climbing"
 msgstr "подъёмов"
-
-msgid "Recent rides"
-msgstr "Последние заезды"
-
-msgid "Hours ridden in each week"
-msgstr "Часы по неделям"
-
-msgid "Weeks"
-msgstr "Недели"
 
 msgid "Camera: the next view (C), and the row of turning and distance - only in the 3D world"
 msgstr "Камера: следующий вид (C) и ряд поворота и расстояния — только в 3D"
