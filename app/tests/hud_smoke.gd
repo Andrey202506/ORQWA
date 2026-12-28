@@ -588,23 +588,48 @@ func _top_line_duplicates() -> void:
 			"distance",
 			"elapsed",
 			"calories",
-			"power_zone",
+			"heart_rate_zone",
 		]
 	)
 	var hud: HudPanel = HudPanel.new()
 	root.add_child(hud)
 	hud.show_layout(nine, true)
+	var on_course: Array = hud._tiles.keys()
 	_check(
-		hud._layout.size() == 6,
-		"on a course the block keeps the power and five figures: %s" % hud._layout
+		on_course == ["power", "grade", "heart_rate", "cadence", "calories", "heart_rate_zone"],
+		"on a course the block keeps the power and five figures: %s" % [on_course]
 	)
 	for id: String in RideTopLine.FIGURES:
-		_check(not id in hud._layout, "the row shows %s, the block does not draw it" % id)
+		_check(not id in on_course, "the row shows %s, the block does not draw it" % id)
 	hud.show_layout(nine, false)
-	_check(hud._layout.size() == 9, "without a route the block draws all nine: %s" % hud._layout)
+	var all_nine: Array = hud._tiles.keys()
+	_check(
+		(
+			all_nine
+			== [
+				"power",
+				"speed",
+				"grade",
+				"heart_rate",
+				"cadence",
+				"distance",
+				"elapsed",
+				"calories",
+				"heart_rate_zone",
+			]
+		),
+		"without a route the block draws all nine: %s" % [all_nine]
+	)
 	# A layout that begins with one of the four gives the large place to the next figure.
 	hud.show_layout(PackedStringArray(["speed", "power", "cadence"]), true)
-	_check(hud._layout[0] == "power", "the next figure becomes the large one: %s" % hud._layout)
+	var next_main: Array = hud._tiles.keys()
+	_check(
+		next_main == ["power", "cadence"],
+		(
+			"the next figure becomes the large one, and the top row's is not drawn twice: %s"
+			% [next_main]
+		)
+	)
 	hud.free()
 
 

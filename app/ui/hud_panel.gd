@@ -85,12 +85,12 @@ func show_layout(layout: PackedStringArray, under_top_line: bool = false) -> voi
 	_detail.text = ""
 	_detail.custom_minimum_size.x = 0.0
 	_detail_rule.hide()
-	if layout.is_empty():
+	if _layout.is_empty():
 		_detail.hide()
 		add_child(_detail)
 		add_child(_detail_rule)
 		return
-	var main_id: String = layout[0]
+	var main_id: String = _layout[0]
 	var main: _Cell = _Cell.new(self, main_id, 0, false)
 	_tiles[main_id] = main
 	main.add_child(UiTheme.caption(_caption(main_id), true))
@@ -101,7 +101,7 @@ func show_layout(layout: PackedStringArray, under_top_line: bool = false) -> voi
 	main.add_child(_detail)
 	main.add_child(_detail_rule)
 	add_child(main)
-	if layout.size() == 1:
+	if _layout.size() == 1:
 		return
 
 	var divider: ColorRect = ColorRect.new()
@@ -113,8 +113,8 @@ func show_layout(layout: PackedStringArray, under_top_line: bool = false) -> voi
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", UiTheme.FAR)
 	grid.add_theme_constant_override("v_separation", UiTheme.NEAR)
-	for i: int in range(1, layout.size()):
-		var id: String = layout[i]
+	for i: int in range(1, _layout.size()):
+		var id: String = _layout[i]
 		var cell: _Cell = _Cell.new(self, id, i, true)
 		_tiles[id] = cell
 		cell.custom_minimum_size = Vector2(98, 0)
