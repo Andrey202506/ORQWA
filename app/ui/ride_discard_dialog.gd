@@ -16,5 +16,5 @@ func _ready() -> void:
 
 ## Keeps the action that preserves the recording focused when the dialog opens.
 func ask() -> void:
-	UiScale.popup(self, Vector2i(435, 125))
+	UiScale.popup(self, Vector2i(480, 125))
 	get_ok_button().grab_focus()

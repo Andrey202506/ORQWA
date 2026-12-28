@@ -317,7 +317,7 @@ func _request_window_close() -> void:
 			if was_overlay and not _quitting and _orqwa.has_unsaved_recording():
 				_set_overlay(true)
 	)
-	UiScale.popup(dialog, Vector2i(435, 125))
+	UiScale.popup(dialog, Vector2i(480, 125))
 	dialog.get_ok_button().grab_focus()
 
 

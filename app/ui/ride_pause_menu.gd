@@ -155,7 +155,7 @@ func _build_actions() -> void:
 
 
 func _ask_quit() -> void:
-	UiScale.popup(_confirm_quit, Vector2i(435, 125))
+	UiScale.popup(_confirm_quit, Vector2i(480, 125))
 	# The ride is kept, not lost, until the rider says otherwise.
 	UiTheme.cancel_button(_confirm_quit).grab_focus()
 
