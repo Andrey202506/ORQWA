@@ -6,6 +6,11 @@ extends VBoxContainer
 ## What the rider asked to keep out of this window stays in the code: the voice the ride's
 ## moments are told in (R344, R345).
 
+## The volumes were changed: a running ride applies them at once (Claude 16:30, п. 3).
+signal volumes_changed(wind: float, bike: float, voices: float)
+## The video's sound was changed: a running ride applies it at once.
+signal video_sound_changed(on: bool)
+
 var _video_sound: CheckBox = CheckBox.new()
 var _chime: CheckBox = CheckBox.new()
 var _chime_preview: Button = Button.new()
@@ -29,6 +34,7 @@ func _init() -> void:
 		func(on: bool) -> void:
 			if _orqwa != null:
 				_orqwa.set_video_sound_default(on)
+				video_sound_changed.emit(on)
 	)
 	column.add_child(
 		UiTheme.row(tr("Video"), _video_sound, tr("Every video ride starts with this"))
@@ -117,6 +123,7 @@ func _apply_volumes(_value: float) -> void:
 	_show_volumes()
 	if _orqwa != null:
 		_orqwa.set_default_ride_volumes(_wind.value, _bike.value, _voices.value)
+		volumes_changed.emit(_wind.value, _bike.value, _voices.value)
 
 
 func _show_volumes() -> void:

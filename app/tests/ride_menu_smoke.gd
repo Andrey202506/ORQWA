@@ -234,6 +234,39 @@ func _run() -> void:
 		default_after == default_before,
 		"and leaves the profile's default alone: %s -> %s" % [default_before, default_after]
 	)
+	# Claude 16:30, п. 3: the Sound tab changes the running ride at once, and the ride's options
+	# keep the new values.
+	tabs.current_tab = SettingsWindow.Sheet.SOUND
+	await create_timer(0.4).timeout
+	var sound_sheet: SoundSheet = window.get("_sound")
+	var wind_slider: HSlider = sound_sheet.get("_wind")
+	var wind_before: float = orqwa.default_ride_volumes().get("wind", 50.0)
+	wind_slider.value = 35.0
+	await create_timer(0.2).timeout
+	var ride_wind: float = ride._options.get("wind_volume", -1.0)
+	_check(
+		is_equal_approx(ride_wind, 35.0),
+		"the Sound tab changes the running ride's volume: %s" % ride_wind
+	)
+	tabs.current_tab = SettingsWindow.Sheet.RIDE
+	await create_timer(0.4).timeout
+	var second_weather: OptionButton = ride_options.get("_weather")
+	second_weather.select((second_weather.selected + 1) % second_weather.item_count)
+	second_weather.item_selected.emit(second_weather.selected)
+	await create_timer(0.2).timeout
+	var kept_wind: float = ride._options.get("wind_volume", -1.0)
+	_check(is_equal_approx(kept_wind, 35.0), "and a later option change keeps it: %s" % kept_wind)
+	var video_toggle: CheckBox = sound_sheet.get("_video_sound")
+	var video_before: bool = video_toggle.button_pressed
+	var wanted_video: bool = not video_before
+	video_toggle.button_pressed = wanted_video
+	await create_timer(0.2).timeout
+	var ride_video: bool = ride._options.get("video_sound", video_before)
+	_check(ride_video == wanted_video, "the video's sound applies to the ride at once")
+	video_toggle.button_pressed = video_before
+	await create_timer(0.2).timeout
+	wind_slider.value = wind_before
+	await create_timer(0.2).timeout
 	# The dock's steps change the ride's options too: opening the window again shows the new
 	# value, not the profile's default.
 	window.hide()

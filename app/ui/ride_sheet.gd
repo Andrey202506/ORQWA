@@ -86,6 +86,12 @@ func configure_workout(zones: PackedVector2Array, ftp_w: float, plans: Array) ->
 		_workout.set_workout(shown)
 
 
+## Takes the volumes and the video's sound from the Sound tab, so a later change of the options
+## keeps them (Claude 16:30, п. 3).
+func sync_sound_defaults() -> void:
+	_options.set_default_volumes()
+
+
 ## The options as the ride knows them; `RideOptions.options()`.
 func options() -> Dictionary:
 	return _options.options()

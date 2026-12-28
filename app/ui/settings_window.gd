@@ -18,6 +18,9 @@ signal options_changed(options: Dictionary)
 signal workout_changed(workout: Dictionary)
 ## The HUD layouts were saved: a ride shows the new figures at once.
 signal hud_changed
+## The Sound tab changed the volumes or the video's sound: a running ride applies them at once.
+signal ride_volumes_changed(wind: float, bike: float, voices: float)
+signal ride_video_sound_changed(on: bool)
 
 ## The sheets, in the order their tabs stand.
 enum Sheet { RIDER, BIKE, CONNECTION, RIDE, INTERFACE, VIDEO, SOUND, MORE }
@@ -112,6 +115,8 @@ func bind(orqwa: OrqwaApp) -> void:
 	_ride.changed.connect(func(options: Dictionary) -> void: options_changed.emit(options))
 	_ride.workout_changed.connect(func(workout: Dictionary) -> void: workout_changed.emit(workout))
 	_interface.hud_saved.connect(func() -> void: hud_changed.emit())
+	_sound.volumes_changed.connect(_on_sound_volumes)
+	_sound.video_sound_changed.connect(_on_sound_video)
 
 
 ## Opens on `sheet`, showing everything as the app has it now. Each sheet is one screen: the
@@ -209,3 +214,27 @@ func _on_tab_changed(index: int) -> void:
 		_video.refresh()
 	elif index == Sheet.SOUND:
 		_sound.refresh()
+
+
+## The Sound tab's volumes: the ride at work takes them at once, and its options keep them so a
+## later change there does not put the old volumes back (Claude 16:30, п. 3).
+func _on_sound_volumes(wind: float, bike: float, voices: float) -> void:
+	if not _ride.in_ride or _orqwa == null:
+		return
+	_ride_options["wind_volume"] = wind
+	_ride_options["bike_volume"] = bike
+	_orqwa.group_voice_volume(voices / 100.0)
+	var weather: String = _ride_options.get("weather", "Clear")
+	_orqwa.set_ambient_sound(wind, bike, weather)
+	_ride.sync_sound_defaults()
+	ride_volumes_changed.emit(wind, bike, voices)
+
+
+## The video's sound box: the ride at work takes it at once, and its options keep it.
+func _on_sound_video(on: bool) -> void:
+	if not _ride.in_ride or _orqwa == null:
+		return
+	_ride_options["video_sound"] = on
+	_orqwa.set_video_sound(on)
+	_ride.sync_sound_defaults()
+	ride_video_sound_changed.emit(on)
