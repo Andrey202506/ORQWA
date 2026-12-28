@@ -6,8 +6,8 @@ extends AcceptDialog
 ## The ways stand one under the other in the order the rider asked for (22.12, раздел Г): the way
 ## back first - orange, the same word as the corner's - then the ride's settings, then the
 ## devices, then the way that ends and keeps the ride, and last the way that ends and loses it,
-## red and asking first. Leaving the application is not a way of the ride: it stands below the
-## column, a small line of its own.
+## red and asking first. Leaving the application is not a way of the ride (MENYU.md, этап 3,
+## п. 1): the app's own way out is the window's cross, and the menu holds no line for it.
 ##
 ## The ride is paused by the core, which already waits with the clock, the samples, the video and
 ## the road, and frees the trainer of its resistance: the menu asks for nothing of the bike. The
@@ -26,9 +26,6 @@ signal resumed
 signal main_menu_requested
 ## The rider wants to leave the ride with nothing saved, confirmed.
 signal quit_without_saving
-## The rider wants to leave the app: the root screen asks about the ride, as closing the
-## window does - quit and save, quit without saving, or stay.
-signal app_quit_requested
 ## The ride's own settings were asked for: camera, difficulty, weather, the screen's numbers
 ## (R346), the way the panel's cell has always opened them.
 signal settings_requested
@@ -37,7 +34,6 @@ signal settings_requested
 signal connection_requested
 
 var _finish: Button = Button.new()
-var _app_exit: Button = Button.new()
 var _quit: Button = Button.new()
 var _settings: Button = Button.new()
 var _connection: Button = Button.new()
@@ -117,9 +113,8 @@ func _build_actions() -> void:
 	_quit.tooltip_text = tr("The ride ends, and nothing is kept")
 	UiTheme.danger_button(_quit)
 	_quit.pressed.connect(_ask_quit)
-	# The dialog is a window: its Control children get the floor of the window, so the pause
-	# line, the ways and the application's way out stand in one column of their own, framed by
-	# the theme's margins (24.12, запись Claude 13:42: ничего не должно накладываться).
+	# The dialog is a window: its Control children get the floor of the window, so the ways
+	# stand in one column of their own, framed by the theme's margins.
 	var frame: MarginContainer = MarginContainer.new()
 	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	frame.add_theme_constant_override("margin_left", 16)
@@ -131,27 +126,13 @@ func _build_actions() -> void:
 	content.add_theme_constant_override("separation", UiTheme.NEAR)
 	frame.add_child(content)
 	var actions: VBoxContainer = VBoxContainer.new()
-	actions.add_theme_constant_override("separation", 10)
+	# Five equal ways of 360 x 56 with 16 px between them (MENYU.md, этап 3, п. 1).
+	actions.add_theme_constant_override("separation", 16)
 	content.add_child(actions)
 	for button: Button in [_resume, _settings, _connection, _finish, _quit]:
-		button.custom_minimum_size.y = 48.0
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size = Vector2(360, 56)
+		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		actions.add_child(button)
-	# Leaving the application is not a way of the ride: a small line below the column, out of
-	# the row of the ride's own ways (22.12, раздел Г: «убрать из колонки в самый низ мелкой
-	# строкой»). It asks the app's own way out, which speaks about the ride first.
-	_app_exit.text = tr("Quit the application")
-	_app_exit.flat = true
-	_app_exit.focus_mode = Control.FOCUS_ALL
-	_app_exit.add_theme_font_size_override("font_size", 12)
-	_app_exit.pressed.connect(
-		func() -> void:
-			hide()
-			app_quit_requested.emit()
-	)
-	var exit_row: CenterContainer = CenterContainer.new()
-	exit_row.add_child(_app_exit)
-	content.add_child(exit_row)
 
 
 func _ask_quit() -> void:
@@ -185,7 +166,7 @@ func takes_settings_back() -> bool:
 ## Opens the menu over the paused ride, with the way back to it focused.
 func open() -> void:
 	dismiss()
-	UiScale.popup(self, Vector2i(420, 300))
+	UiScale.popup(self, Vector2i(420, 480))
 	_resume.grab_focus()
 
 

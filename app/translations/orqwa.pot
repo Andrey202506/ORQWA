@@ -3499,7 +3499,7 @@ msgstr ""
 msgid "Quit and save"
 msgstr ""
 
-#: app/scenes/start_page.gd app/ui/ride_pause_menu.gd
+#: app/scenes/start_page.gd
 msgid "Quit the application"
 msgstr ""
 

@@ -12,9 +12,6 @@ signal overlay_requested(on: bool)
 signal fullscreen_requested
 ## The rider wants the overlay `steps` sizes larger, or smaller if negative (#124).
 signal overlay_zoom_requested(steps: int)
-## The paused menu's "Quit the application": the root screen closes the app, asking about the
-## ride the way the window's close button does.
-signal app_quit_requested
 
 ## Keys during the ride: C camera; M play/pause music, "." next and "," previous track.
 # i18n-begin
@@ -272,7 +269,6 @@ func _ready() -> void:
 	_menu.resumed.connect(_on_menu_resumed)
 	_menu.main_menu_requested.connect(_on_menu_main_menu)
 	_menu.quit_without_saving.connect(_on_abort_requested)
-	_menu.app_quit_requested.connect(app_quit_requested.emit)
 	_menu.settings_requested.connect(_open_settings)
 	_menu.connection_requested.connect(_open_connection)
 	add_child(_moment_card)

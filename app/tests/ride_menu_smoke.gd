@@ -11,7 +11,7 @@ const MAIN_SCENE: String = "res://scenes/main.tscn"
 ## The ways the rider asked the menu's column to hold, top to bottom (R346): the ways that end
 ## the ride - keeping before losing. The way back stands FIRST in the column, in the app's
 ## accent colour (22.12, раздел Г: «Продолжить (оранжевая), первой»), and leaving the application
-## is not a way of the ride: it stands below the column, a small line, checked on its own.
+## is not a way of the ride at all (MENYU.md, этап 3, п. 1).
 const WAYS: Array[String] = [
 	"Resume",
 	"Settings",
@@ -113,20 +113,23 @@ func _run() -> void:
 	# The order the rider asked for is the whole list: the way back first, then the ride's
 	# settings, then the devices, then keeping the ride, then losing it (22.12, раздел Г).
 	_check(_in_order(words, WAYS), "the menu's ways, one after the other: %s" % [words])
-	# Leaving the application is not a way of the ride: a small line below the column (раздел Г).
-	var app_exit: Button = menu.get("_app_exit")
-	_check(
-		app_exit.flat and app_exit.is_visible_in_tree(),
-		"the application's way out is a line, not a way of the ride"
-	)
-	_check(app_exit.get_parent() != quit_way.get_parent(), "it stands out of the column of ways")
-	_check(
-		app_exit.get_global_rect().position.y > quit_way.get_global_rect().end.y,
-		(
-			"and at the very bottom: %s of %s"
-			% [app_exit.get_global_rect(), quit_way.get_global_rect()]
+	# Leaving the application is no way of the ride at all: the app's own way out is the
+	# window's cross (MENYU.md, этап 3, п. 1).
+	_check(menu.get("_app_exit") == null, "no application exit line in the ride's menu")
+	_check(not "Quit the application" in words, "and no such word among the ways: %s" % [words])
+	var connection_way: Button = menu.get("_connection")
+	var finish_way: Button = menu.get("_finish")
+	var column: Array[Button] = [resume, settings_way, connection_way, finish_way, quit_way]
+	for way: Button in column:
+		_check(
+			way.custom_minimum_size == Vector2(360, 56),
+			"every way is 360 x 56: %s" % way.custom_minimum_size
 		)
-	)
+	for index: int in range(column.size() - 1):
+		var gap: float = (
+			column[index + 1].get_global_rect().position.y - column[index].get_global_rect().end.y
+		)
+		_check(absf(gap - 16.0) <= 1.0, "16 px between the ways: %s" % gap)
 	# The ride goes dark under the menu, and the card of ways carries no extra line: the title of
 	# the dialog says the ride is paused, and the line under it is taken out (24.12, запись
 	# Claude 16:20 по TSVETA: «Строку «Заезд на паузе: таймер…» убрать»). Nothing lies over a
