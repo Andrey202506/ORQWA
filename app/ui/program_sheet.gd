@@ -209,14 +209,26 @@ func _sound_section() -> Control:
 		tr("Chain, freewheel and gear shift volume; 0 mutes them")
 	)
 	_volume(block, tr("Friends' voices"), _voices, _voices_value, tr("Voices in a group ride"))
-	_chime.text = tr("Chime with the ride's moments")
+	_chime.text = ""
 	_chime.tooltip_text = tr("A short chime as a card tells of a climb topped, a record, a mile")
 	_chime.toggled.connect(
 		func(on: bool) -> void:
 			if _orqwa != null:
 				_orqwa.set_sounds(on)
 	)
-	block.add_child(_chime)
+	(
+		block
+		. add_child(
+			(
+				UiTheme
+				. row(
+					tr("Chime with the ride's moments"),
+					_chime,
+					tr("A short chime as a card tells of a climb topped, a record, a mile"),
+				)
+			)
+		)
+	)
 	_chime_preview.text = tr("Play the chime")
 	_chime_preview.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_chime_preview.pressed.connect(_chime_sound.play)
