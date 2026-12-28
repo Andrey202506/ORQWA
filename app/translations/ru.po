@@ -4342,7 +4342,7 @@ msgstr "Обновить сейчас"
 
 #: app/scenes/history_screen.gd
 msgid "Upload"
-msgstr "Загрузить"
+msgstr "Выгрузить"
 
 #: app/scenes/profile_tab.gd
 msgid "Upload automatically"
@@ -5416,3 +5416,10 @@ msgstr "кг"
 
 msgid "Exit"
 msgstr "Выход"
+
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Save file"
+msgstr "Сохранить файл"

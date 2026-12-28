@@ -4179,3 +4179,10 @@ msgstr "kg"
 
 msgid "Exit"
 msgstr "Beenden"
+
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid "Save file"
+msgstr "Datei speichern"

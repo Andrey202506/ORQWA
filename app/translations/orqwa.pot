@@ -1459,7 +1459,7 @@ msgstr ""
 msgid "Default speakers"
 msgstr ""
 
-#: app/scenes/world_detail.gd app/ui/course_settings.gd app/ui/delete_confirm.gd app/ui/workout_editor.gd
+#: app/scenes/history_screen.gd app/scenes/world_detail.gd app/ui/course_settings.gd app/ui/delete_confirm.gd app/ui/workout_editor.gd
 msgid "Delete"
 msgstr ""
 
@@ -3583,6 +3583,10 @@ msgstr ""
 msgid "Remove video"
 msgstr ""
 
+#: app/scenes/history_screen.gd
+msgid "Rename"
+msgstr ""
+
 #: app/ui/segment_list.gd
 msgid "Rename or move the segment"
 msgstr ""
@@ -3849,6 +3853,10 @@ msgstr ""
 
 #: app/scenes/group_rides_tab.gd
 msgid "Save effort when riding behind friends."
+msgstr ""
+
+#: app/scenes/history_screen.gd
+msgid "Save file"
 msgstr ""
 
 #: app/scenes/history_screen.gd

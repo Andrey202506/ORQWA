@@ -118,6 +118,7 @@ func _load() -> void:
 		entry.toggle_mode = true
 		entry.button_group = group
 		entry.button_pressed = i == 0
+		_style_ride(entry)
 		entry.pressed.connect(_show_ride.bind(i))
 		_list.add_child(entry)
 	_empty.visible = _rides.is_empty()
@@ -157,7 +158,7 @@ func _ready() -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	UiTheme.scroll_down_only(scroll)
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 8)
+	_list.add_theme_constant_override("separation", 0)
 	scroll.add_child(_list)
 	left_rows.add_child(scroll)
 	_empty.text = tr("No rides yet. Finished rides appear here.")
@@ -184,6 +185,7 @@ func _ready() -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_child(_summary_caption)
 	_title.edit_finished.connect(_rename)
+	_title.rename_action(tr("Rename"))
 	titles.add_child(_title)
 	_subtitle.add_theme_color_override("font_color", UiTheme.MUTED)
 	titles.add_child(_subtitle)
@@ -195,6 +197,7 @@ func _ready() -> void:
 	titles.add_child(_export_status)
 	title_row.add_child(titles)
 	_upload_button.icon = UiIcons.texture("upload")
+	_upload_button.text = tr("Upload")
 	_upload_button.tooltip_text = tr("Upload")
 	_upload_button.focus_mode = Control.FOCUS_NONE
 	# Drawn like the buttons beside it, not as a flat menu title.
@@ -208,6 +211,7 @@ func _ready() -> void:
 	_account_dialog.account_connected.connect(_on_account_connected)
 	add_child(_account_dialog)
 	_export_button.icon = UiIcons.texture("download")
+	_export_button.text = tr("Save file")
 	_export_button.tooltip_text = tr("Export FIT file")
 	_export_button.focus_mode = Control.FOCUS_NONE
 	_export_button.pressed.connect(_choose_export)
@@ -222,6 +226,7 @@ func _ready() -> void:
 	_export_dialog.file_selected.connect(_export)
 	add_child(_export_dialog)
 	_delete_button.icon = UiIcons.texture("bin")
+	_delete_button.text = tr("Delete")
 	_delete_button.tooltip_text = tr("Delete ride")
 	_delete_button.focus_mode = Control.FOCUS_NONE
 	_delete_button.pressed.connect(_ask_delete)
@@ -411,6 +416,8 @@ func _fill_stats(ride: Dictionary) -> void:
 		var value: Label = UiTheme.value(20)
 		value.text = "%s %s" % [text, unit] if not unit.is_empty() else text
 		cell.add_child(value)
+		# Equal columns of the figures (MENYU.md, этап 6, п. 1).
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_stats.add_child(cell)
 
 
@@ -772,6 +779,29 @@ func _list_text(ride: Dictionary) -> String:
 	var ride_name: String = ride["name"]
 	var title: String = ride_name if not ride_name.is_empty() else _default_name(ride)
 	return "%s\n%s  ·  %s  ·  %s" % [title, UiTheme.date(start), distance, _duration(elapsed_s)]
+
+
+## A ride's row of the list (MENYU.md, этап 6, п. 1): white with a rule under it; chosen, the
+## blue of the choice with white words.
+func _style_ride(entry: Button) -> void:
+	entry.add_theme_stylebox_override("normal", _ride_box(UiTheme.CARD))
+	entry.add_theme_stylebox_override(
+		"hover", _ride_box(Color(UiTheme.INFO, 0.1).blend(UiTheme.CARD))
+	)
+	entry.add_theme_stylebox_override("pressed", _ride_box(UiTheme.INFO))
+	entry.add_theme_stylebox_override("hover_pressed", _ride_box(UiTheme.INFO))
+	entry.add_theme_color_override("font_color", UiTheme.TEXT)
+	entry.add_theme_color_override("font_hover_color", UiTheme.TEXT)
+	for state: String in ["font_pressed_color", "font_hover_pressed_color"]:
+		entry.add_theme_color_override(state, Color.WHITE)
+
+
+static func _ride_box(color: Color) -> StyleBoxFlat:
+	var box: StyleBoxFlat = UiTheme.box(color, 0, 14, 10)
+	box.border_color = UiTheme.EDGE
+	box.border_width_bottom = 1
+	box.anti_aliasing = false
+	return box
 
 
 static func _duration(seconds: float) -> String:

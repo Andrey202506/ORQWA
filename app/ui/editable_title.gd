@@ -60,6 +60,12 @@ func set_editable(editable: bool) -> void:
 	_button.visible = editable
 
 
+## Gives the pencil words of its own, e.g. the history's "Rename" button (MENYU.md, этап 6,
+## п. 1): the pencil stays beside its word.
+func rename_action(text: String) -> void:
+	_button.text = text
+
+
 ## Places `button` beside the pencil, on the title's own line, so the two align (#190).
 func add_action(button: Button) -> void:
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
