@@ -3367,7 +3367,7 @@ msgstr ""
 msgid "Position on the route"
 msgstr ""
 
-#: app/scenes/history_screen.gd app/ui/ride_charts.gd app/ui/workout_editor.gd app/ui/workout_options.gd core/orqwa-app/src/hud.rs
+#: app/scenes/analysis_tab.gd app/scenes/history_screen.gd app/ui/ride_charts.gd app/ui/workout_editor.gd app/ui/workout_options.gd core/orqwa-app/src/hud.rs
 msgid "Power"
 msgstr ""
 

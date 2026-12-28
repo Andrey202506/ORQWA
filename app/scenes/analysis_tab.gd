@@ -106,24 +106,15 @@ func refresh() -> void:
 func _init() -> void:
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	UiTheme.scroll_down_only(_scroll)
-	# Room between the page and its scroll bar, which would cover the period's choice.
+	# Room between the card's edge and the scroll bar over it.
 	_scroll.add_theme_constant_override("scrollbar_h_separation", 12)
 	add_child(_scroll)
-	# The period applies to every section; it scrolls away with them, a choice at the top of the
-	# page rather than a bar over all of it. Each section has its own title.
+	# The period applies to every section and stands on the card of the power with the other
+	# choices of the page (MENYU.md, этап 6, п. 3); each section has its own title below.
 	var page: VBoxContainer = VBoxContainer.new()
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", 16)
 	_scroll.add_child(page)
-	var header: HBoxContainer = HBoxContainer.new()
-	header.alignment = BoxContainer.ALIGNMENT_END
-	for period: Array in PERIODS:
-		var period_name: String = period[0]
-		_period.add_item(tr(period_name))
-	_period.select(0)
-	_period.item_selected.connect(func(_index: int) -> void: refresh())
-	header.add_child(_period)
-	page.add_child(header)
 
 	_empty.text = tr(
 		"No rides with power yet: your best efforts show here once you ride with power."
@@ -148,8 +139,19 @@ func _power_card() -> PanelContainer:
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 12)
 	var settings: HBoxContainer = HBoxContainer.new()
-	settings.alignment = BoxContainer.ALIGNMENT_END
 	settings.add_theme_constant_override("separation", 16)
+	# The card's heading and, on its line, every choice of the page (MENYU.md, этап 6, п. 3):
+	# the period, the units of power and what the curve is compared with.
+	var heading: Label = UiTheme.caption(tr("Power"))
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	settings.add_child(heading)
+	for period: Array in PERIODS:
+		var period_name: String = period[0]
+		_period.add_item(tr(period_name))
+	_period.select(0)
+	_period.item_selected.connect(func(_index: int) -> void: refresh())
+	settings.add_child(_period)
 	# Switches the curve, the profile and the progress.
 	_per_kg.text = tr("Per kilogram")
 	_per_kg.toggled.connect(func(_on: bool) -> void: refresh())
@@ -198,8 +200,10 @@ func _profile_column() -> VBoxContainer:
 	rows.add_theme_constant_override("separation", 12)
 	rows.add_child(UiTheme.caption(tr("Power profile")))
 	var about: Label = Label.new()
-	# On one line: it sets the column's width, the curve beside it takes the rest.
 	about.text = tr("Your best of the period as a share of your best of all time.")
+	# Wrapped inside the column: the sentence used to set the column's width and ran into the
+	# card's edge (MENYU.md, этап 6, п. 3).
+	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	about.add_theme_color_override("font_color", UiTheme.MUTED)
 	rows.add_child(about)
 	_radar.custom_minimum_size = Vector2(380, 340)

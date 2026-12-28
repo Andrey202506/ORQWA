@@ -7,11 +7,13 @@ extends Control
 ## Durations marked on the time axis, in seconds.
 const TICKS: Array[int] = [1, 5, 15, 60, 300, 1200, 3600, 10800]
 const FONT_SIZE: int = 11
-## Room for the value labels on the left, the duration labels below and the readout above.
+## Room for the value labels on the left, the duration labels below and the readout above. The
+## durations stand clear of the lowest value: their line starts below its digits (MENYU.md,
+## этап 6, п. 3).
 const LEFT: float = 40.0
 const RIGHT: float = 10.0
 const TOP: float = 22.0
-const BOTTOM: float = 20.0
+const BOTTOM: float = 32.0
 const GRID: Color = Color(1, 1, 1, 0.07)
 
 ## The values' unit; "W/kg" shows them with one decimal.

@@ -14,6 +14,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# A window of the large kind: the curve and the profile stand side by side in it.
+	root.size = Vector2i(1600, 900)
 	_power_curve_chart()
 	_radar_chart()
 	_fitness_and_weeks()
@@ -54,6 +56,18 @@ func _power_curve_chart() -> void:
 	var first: Dictionary = added[0]
 	var points: PackedVector2Array = first["points"]
 	_check(points[1] == Vector2(300, 4.46), "per kilogram on the curve: %s" % points)
+	# The durations under the time axis stand below the digits of the value axis (MENYU.md,
+	# этап 6, п. 3): the line of "1 s" clears the "0" by a visible gap.
+	var font: Font = chart.get_theme_default_font()
+	var plot: Rect2 = chart.call("_plot")
+	var zero_bottom: float = (
+		plot.end.y + PowerCurveChart.FONT_SIZE * 0.35 + font.get_descent(PowerCurveChart.FONT_SIZE)
+	)
+	var ticks_top: float = chart.size.y - 4.0 - font.get_ascent(PowerCurveChart.FONT_SIZE)
+	_check(
+		ticks_top - zero_bottom >= 6.0,
+		"the durations stand clear of the values: %.1f px" % (ticks_top - zero_bottom)
+	)
 	chart.free()
 
 
@@ -147,6 +161,8 @@ func _analysis_tab() -> void:
 	_check(tab_bar.get_tab_title(StartPage.Tab.ANALYSIS) == "Analysis", "an Analysis tab")
 	var tabs: TabContainer = start.get("_tabs")
 	tabs.current_tab = StartPage.Tab.ANALYSIS
+	for i: int in range(6):
+		await process_frame
 	var analysis: AnalysisTab = start.get("_analysis")
 	var empty: Label = analysis.get("_empty")
 	var content: Control = analysis.get("_content")
@@ -158,16 +174,51 @@ func _analysis_tab() -> void:
 	var per_kg: Control = analysis.get("_per_kg")
 	var compare: Control = analysis.get("_compare")
 	var settings: Node = per_kg.get_parent()
-	var card: Node = settings.get_parent()
+	var card: Control = settings.get_parent().get_parent() as Control
 	_check(
 		(
 			compare.get_parent() == settings
 			and card.is_ancestor_of(radar)
 			and card.is_ancestor_of(curve)
 		),
-		"one power card: its two settings in a row over the curve and the profile"
+		"one power card: its choices in a row over the curve and the profile"
 	)
-	_check(per_kg.get_index() < compare.get_index(), "per kilogram first, then the comparison")
+	# MENYU.md, этап 6, п. 3: the period, the units and the comparison are one line by the
+	# card's heading, on the card itself rather than above it.
+	var heading: Label = settings.get_child(0) as Label
+	_check(
+		(
+			heading != null
+			and heading.text == "Power"
+			and period.get_parent() == settings
+			and period.get_index() < per_kg.get_index()
+			and per_kg.get_index() < compare.get_index()
+		),
+		"the period, the units and the comparison follow the card's heading"
+	)
+	_check(
+		(
+			absf(period.get_global_rect().position.y - per_kg.get_global_rect().position.y) <= 0.5
+			and (
+				absf(compare.get_global_rect().position.y - per_kg.get_global_rect().position.y)
+				<= 0.5
+			)
+			and card.get_global_rect().encloses(period.get_global_rect())
+		),
+		"the three filters stand on one line, inside the card: %s" % period.get_global_rect()
+	)
+	# The sentence above the radar wraps inside the card and keeps its edge's padding clear.
+	var profile: Control = radar.get_parent() as Control
+	var profile_about: Label = profile.get_child(1) as Label
+	var edge_gap: float = card.get_global_rect().end.x - profile_about.get_global_rect().end.x
+	_check(
+		(
+			profile_about.autowrap_mode != TextServer.AUTOWRAP_OFF
+			and profile_about.get_line_count() >= 2
+			and edge_gap >= float(UiTheme.MIDDLE) - 0.5
+		),
+		"the sentence above the radar wraps clear of the card's edge: %.1f px" % edge_gap
+	)
 	# A ticked box under the pointer keeps its place and its text: no state adds margins.
 	var theme: Theme = UiTheme.build()
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
