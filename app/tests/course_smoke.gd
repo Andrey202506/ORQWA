@@ -466,6 +466,20 @@ func _course_gallery() -> void:
 	for control: Control in [search, filters, sort, import_button]:
 		var centre: float = control.get_global_rect().get_center().y
 		_check(absf(centre - middle) < 4.0, "%s in the title's row" % control.get_class())
+		_check(
+			absf(control.size.y - 48.0) <= 0.5,
+			"%s is 48 tall as the whole search row: %s" % [control.get_class(), control.size]
+		)
+	_check(absf(heading.size.y - 48.0) <= 0.5, "the title is as tall: %s" % heading.size)
+	var import_box: StyleBoxFlat = import_button.get_theme_stylebox("normal") as StyleBoxFlat
+	_check(
+		(
+			import_box != null
+			and import_box.bg_color.is_equal_approx(UiTheme.ACCENT)
+			and import_button.get_theme_color("font_color").is_equal_approx(UiTheme.ON_ACCENT)
+		),
+		"Import is the page's main button: orange with light words"
+	)
 	var grid: GridContainer = tab.get("_chips")
 	var texts: PackedStringArray = PackedStringArray()
 	for chip: Button in _chips(grid):

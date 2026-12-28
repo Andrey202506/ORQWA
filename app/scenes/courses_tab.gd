@@ -53,7 +53,8 @@ const CARD_GAP: int = 20
 ## How wide the filter panel's rows of chips are before they wrap: seven countries fit.
 const CHIPS_WIDTH: float = 600.0
 ## The toolbar's fields and buttons are this tall, and the title beside them.
-const TOOLBAR_HEIGHT: float = 40.0
+## The gallery's search row: this tall, on one line (MENYU.md, этап 5, п. 1).
+const TOOLBAR_HEIGHT: float = 48.0
 
 var _orqwa: OrqwaApp
 var _heading: Label = Label.new()
@@ -246,7 +247,9 @@ func _init() -> void:
 	header.add_child(_toolbar)
 	_import_button.text = tr("Import")
 	_import_button.tooltip_text = tr("GPX routes, videos with GPS, route videos and course files")
-	_import_button.custom_minimum_size = Vector2(160, 44)
+	# The page's main action: the orange button of the screen, as tall as the search row.
+	_import_button.custom_minimum_size = Vector2(160, TOOLBAR_HEIGHT)
+	UiTheme.paint_primary(_import_button)
 	_import_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_import_button.pressed.connect(func() -> void: _file_dialog.popup_centered_ratio(0.7))
 	header.add_child(_import_button)
@@ -477,6 +480,7 @@ func _remove_filter(kind: String, choice: String) -> void:
 func _toolbar_label(text: String) -> Label:
 	var label: Label = Label.new()
 	label.text = text
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	# The toolbar's word stands on the page's field: it takes the field's grey
 	# (24.12, запись Claude 19:30, п. 2).
 	label.add_theme_color_override("font_color", UiTheme.PAGE_MUTED)
