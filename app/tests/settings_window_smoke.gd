@@ -185,6 +185,8 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	_room(window, SettingsWindow.Sheet.RIDE)
 	var ride_sheet: RideSheet = window.get("_ride")
 	var ride_options: RideOptions = ride_sheet.get("_options")
+	var workout_form: WorkoutOptions = ride_sheet.get("_workout")
+	_check(not workout_form.visible, "the workout form stays out of settings outside a ride")
 	var difficulty: HSlider = ride_options.get("_difficulty")
 	var before_difficulty: float = orqwa.profile().get("default_difficulty_pct", 100.0)
 	difficulty.value = 120.0

@@ -204,6 +204,21 @@ func _run() -> void:
 		is_equal_approx(shown_difficulty, 70.0),
 		"the ride's sheet shows the ride's own difficulty: %s" % shown_difficulty
 	)
+	var workout_form: WorkoutOptions = ride_sheet.get("_workout")
+	_check(workout_form.visible, "in a ride the sheet offers the workout")
+	var power_field: SpinBox = workout_form.get("_power")
+	_check(
+		is_equal_approx(power_field.value, 180.0),
+		"shows the ride's workout: %s" % power_field.value
+	)
+	power_field.value = 200.0
+	await create_timer(0.2).timeout
+	var changed_ride: Dictionary = ride.get("_workout")
+	var changed_power: float = changed_ride.get("power_w", 0.0)
+	_check(
+		is_equal_approx(changed_power, 200.0),
+		"a change applies to the running ride: %s" % changed_power
+	)
 	var weather: OptionButton = ride_options.get("_weather")
 	var chosen_weather: int = weather.selected
 	weather.select((chosen_weather + 1) % weather.item_count)

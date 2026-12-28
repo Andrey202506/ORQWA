@@ -14,6 +14,8 @@ extends AcceptDialog
 signal riders_changed
 ## The ride's options changed: a ride applies them at once, the start page keeps the defaults.
 signal options_changed(options: Dictionary)
+## The ride's workout was changed in the window: the ride applies it at once.
+signal workout_changed(workout: Dictionary)
 ## The HUD layouts were saved: a ride shows the new figures at once.
 signal hud_changed
 
@@ -108,6 +110,7 @@ func bind(orqwa: OrqwaApp) -> void:
 	_rider.changed.connect(func() -> void: riders_changed.emit())
 	_bike.changed.connect(func() -> void: riders_changed.emit())
 	_ride.changed.connect(func(options: Dictionary) -> void: options_changed.emit(options))
+	_ride.workout_changed.connect(func(workout: Dictionary) -> void: workout_changed.emit(workout))
 	_interface.hud_saved.connect(func() -> void: hud_changed.emit())
 
 
@@ -144,6 +147,12 @@ func open_in_ride(sheet: int, options: Dictionary, world_options: bool = true) -
 	_ride_options = options
 	_ride_world = world_options
 	_ride.in_ride = true
+	_configure_ride_workout()
+	var workout: Dictionary = options.get("workout", {})
+	var shared: bool = false
+	if _orqwa != null:
+		shared = _orqwa.group_status().get("workout_shared", false)
+	_ride.show_workout(not workout.is_empty() and not shared, workout)
 	open(sheet)
 
 
@@ -152,6 +161,18 @@ func open_in_ride(sheet: int, options: Dictionary, world_options: bool = true) -
 func sync_ride_options(options: Dictionary, world_options: bool = true) -> void:
 	_ride_options = options
 	_ride_world = world_options
+
+
+## Sets the rider's zones, FTP and library for the ride's workout form.
+func configure_ride_workout(zones: PackedVector2Array, ftp_w: float, plans: Array) -> void:
+	_ride.configure_workout(zones, ftp_w, plans)
+
+
+func _configure_ride_workout() -> void:
+	if _orqwa == null:
+		return
+	var ftp: float = _orqwa.profile().get("ftp_w", 200.0)
+	_ride.configure_workout(_orqwa.heart_rate_zones(), ftp, _orqwa.workouts())
 
 
 ## Makes sure the devices the rider chose are connected (R41); false when the trainer is not.

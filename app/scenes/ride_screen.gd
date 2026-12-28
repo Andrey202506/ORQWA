@@ -56,9 +56,7 @@ var _dock: RideDock = RideDock.new()
 ## The single orange word in the bottom left corner, the ride's way into its menu: the pause and
 ## the menu are one action (R342, R346). The panel holds everything else (22.12, п. 10).
 var _menu_button: RideMenuButton = RideMenuButton.new()
-## The ghost's card and its marks on the map and profile, and the pace with the frame-time
-## budget: self-contained blocks, moved out of this file on 24.12 (section В) so the screen
-## keeps room for its new layout.
+## The ghost, its marks and the pace, moved out of this file on 24.12 (раздел В).
 var _ghost: RideGhost = RideGhost.new()
 var _pace: RidePace = RidePace.new()
 var _cameras: RideCameraControls = RideCameraControls.new()
@@ -184,11 +182,7 @@ func begin(options: Dictionary) -> void:
 
 
 func _ready() -> void:
-	# The ride's blocks are dark plates over the road and their words white: one small theme on
-	# the screen's root gives every plain panel (the metrics, the profile, the workout, the
-	# toast) the ride's plate and the ride's ink. Windows and the ride's menu keep their own
-	# theme (`UiTheme.build`), the start page is not under this node (24.12, запись Claude
-	# 19:30, п. 2: «блок мощности белый с белыми цифрами, профиль высот белый»).
+	# The ride's blocks are dark plates; windows and the menu keep their own `UiTheme.build` theme.
 	var ride_theme: Theme = Theme.new()
 	ride_theme.set_stylebox("panel", "PanelContainer", RideStyle.panel())
 	ride_theme.set_stylebox("panel", "Panel", RideStyle.panel())
@@ -409,11 +403,7 @@ func _process(delta: float) -> void:
 	_profile.set_rider_distance(distance_m)
 
 
-## The wind rose under the block of power, and the word of a forecast that never came
-## (VETER-I-SINHRONIZACIYA.md, 24.12): shown with the rider's «Show» and the switch «по
-## прогнозу»; the route's heading turns the rose, as it turns the map.
-## The wind rose of this frame: the state's wind turns it, the rider's «Show» keeps it, and a
-## forecast that failed is told once (VETER-I-SINHRONIZACIYA.md, 24.12).
+## The wind rose under the power block, turned by the wind (VETER-I-SINHRONIZACIYA.md, 24.12).
 func _show_wind(state: Dictionary, heading: float, dt: float) -> void:
 	if _wind_rose.follow(state, heading, dt, WindRose.allowed(_orqwa)):
 		_show_toast(tr("Forecast not received, riding without wind"))
@@ -511,9 +501,7 @@ func _sync_ride_options() -> void:
 		_settings_window.sync_ride_options(_options, _ride_world())
 
 
-## The settings the ride's menu asked for are closed: the menu comes back over the paused ride
-## (22.12, раздел Г: «после закрытия настроек возвращаться в это меню»). The panel's cell opens
-## them over a running ride, and that way leaves the ride running (R342).
+## The menu's settings are closed: the menu comes back to the paused ride (22.12, раздел Г).
 func _on_settings_closed() -> void:
 	if (
 		_settings_window != null
@@ -533,6 +521,7 @@ func _ensure_settings_window() -> SettingsWindow:
 		add_child(_settings_window)
 		_settings_window.bind(_orqwa)
 		_settings_window.options_changed.connect(_on_options_changed)
+		_settings_window.workout_changed.connect(_on_workout_changed)
 		_settings_window.hud_changed.connect(_on_hud_changed)
 		_settings_window.riders_changed.connect(_on_settings_profile_changed)
 		_settings_window.visibility_changed.connect(_on_settings_closed)
@@ -580,9 +569,23 @@ func _on_hud_changed() -> void:
 	_apply_hud_layout()
 
 
-## The rider changed their profile in the ride settings (R98): it is saved, the core's ride
-## follows the weight, drivetrain and FTP, and the screen the rest. A heart-rate zone held
-## follows the new zones; a structured workout's chart, the new FTP.
+## A changed workout reaches the trainer at once; the ride keeps the name it started with.
+func _on_workout_changed(workout: Dictionary) -> void:
+	if _orqwa.group_status().get("workout_shared", false):
+		return
+	workout["name"] = _workout.get("name", "")
+	_workout = workout
+	_options["workout"] = workout
+	_sync_ride_options()
+	_orqwa.change_workout(workout)
+	_workout_panel.show_workout(workout)
+	# A plan turned on, off, or to another shape: the corner says again which effort it moves.
+	_sync_effort()
+	var ftp: float = _orqwa.profile().get("ftp_w", 200.0)
+	_charts.show_plan(_workout, ftp)
+
+
+## The rider's profile changed in the ride settings (R98): the core's ride and the screen follow.
 func _on_profile_changed(profile: Dictionary) -> void:
 	var before: Dictionary = _orqwa.profile()
 	var id: String = before.get("id", "")
@@ -611,6 +614,8 @@ func _apply_profile(profile: Dictionary, before: Dictionary) -> void:
 	_charts.chart.heart_rate_range = Vector2(max_heart_rate * 0.5, max_heart_rate)
 	var ftp: float = profile.get("ftp_w", 200.0)
 	var plans: Array = _orqwa.workouts()
+	if _settings_window != null:
+		_settings_window.configure_ride_workout(_orqwa.heart_rate_zones(), ftp, plans)
 	if _workout.get("kind", "") == "zone":
 		_orqwa.change_workout(_workout)
 	elif _orqwa.group_status().get("workout_shared", false):
@@ -665,9 +670,7 @@ func _set_imperial(imperial: bool) -> void:
 	_top_line.imperial = imperial
 
 
-## The left block for the layout the rider chose, without the figures the row at the top centre
-## shows on a course (запись Claude 26.12, 19:10, п. 2: «когда верхняя строка видна, левый блок
-## не рисует скорость, дистанцию, набор и время»; сохранённый набор в профиле не менять).
+## The left block hides the figures the top row shows on a course (19:10, п. 2).
 func _apply_hud_layout() -> void:
 	_hud.show_layout(_orqwa.hud_layout(not _workout.is_empty()), _top_line.visible)
 
@@ -795,9 +798,7 @@ func _on_control_requested(control: String) -> void:
 func _step_difficulty(step: int) -> void:
 	if _finished:
 		return
-	# In a step of the plan that asks the power straight (ERG), the grade on the trainer has no
-	# part to play: the corner's steps reach for the plan's power there, as the keyboard's I and
-	# L have always done, and the corner's word says which of the two it moves (22.12, п. 7).
+	# ERG leaves the trainer's grade no part to play: the corner's steps reach for the plan's power.
 	if _plan_asks_power():
 		_step_intensity(step)
 		return
@@ -824,16 +825,12 @@ func _step_intensity(step: int) -> void:
 		_show_toast(tr("Workout intensity: %d %%") % roundi(intensity))
 
 
-## Whether the plan asks the power straight (ERG): the core steps its powers, and answers with
-## nothing for a plan whose powers stand as they are (a heart-rate hold, an FTP test) - there the
-## grade on the trainer is what the rider rides on, and the corner's steps keep it (22.12, п. 7).
+## Whether the plan asks the power straight (ERG): the corner's steps then move the plan's power.
 func _plan_asks_power() -> bool:
 	return not _workout.is_empty() and _orqwa.step_intensity(0) >= 0.0
 
 
-## The corner says, in its word and its number, which effort its two steps move - the grade on
-## the trainer, or the plan's power (22.12, п. 7). The readings go through words of their own
-## type: the project names a Variant touched in place an error, and that answer takes the load.
+## The corner's word and number say which effort its steps move: the grade or the plan's power.
 func _sync_effort() -> void:
 	var power: bool = _plan_asks_power()
 	_dock.show_effort(power)

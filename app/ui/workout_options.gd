@@ -34,12 +34,21 @@ var _import_allowed: bool = true
 var _rows: Array[Array] = []
 ## The FTP the starting values were chosen for; another rider gets their own.
 var _ftp_w: float = -1.0
+## The rows of the settings window (Claude 28.12, 16:30, п. 2): one column of UiTheme rows, the
+## same fields and the same logic as the grid of the Workouts page.
+var _rows_style: bool = false
 
 
-func _init() -> void:
-	columns = 3
-	add_theme_constant_override("h_separation", 24)
-	add_theme_constant_override("v_separation", 8)
+func _init(rows_style: bool = false) -> void:
+	_rows_style = rows_style
+	if _rows_style:
+		columns = 1
+		add_theme_constant_override("h_separation", 0)
+		add_theme_constant_override("v_separation", 0)
+	else:
+		columns = 3
+		add_theme_constant_override("h_separation", 24)
+		add_theme_constant_override("v_separation", 8)
 	# i18n-begin
 	for kind: String in [
 		"Constant power", "Heart-rate zone", "Heart rate", "Structured workout", "FTP test"
@@ -221,12 +230,28 @@ func _show_rows() -> void:
 	# Its cell keeps its place in the grid, empty.
 	_import.modulate.a = 1.0 if _import_allowed else 0.0
 	_import.disabled = not _import_allowed
+	_import.visible = _import_allowed or not _rows_style
 	_import.mouse_filter = (
 		Control.MOUSE_FILTER_STOP if _import_allowed else Control.MOUSE_FILTER_IGNORE
 	)
 
 
 func _row(caption: String, field: Control, kinds: Array[Kind], extra: Control = null) -> void:
+	if _rows_style:
+		var element: Control = field
+		if extra != null:
+			var box: HBoxContainer = HBoxContainer.new()
+			box.add_theme_constant_override("separation", UiTheme.NEAR)
+			field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			box.add_child(field)
+			extra.custom_minimum_size.x = 48.0
+			extra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			box.add_child(extra)
+			element = box
+		var row: Control = UiTheme.row(caption, element)
+		add_child(row)
+		_rows.append([[row], kinds])
+		return
 	var label: Label = Label.new()
 	label.text = caption
 	label.custom_minimum_size = Vector2(RideOptions.CAPTION_WIDTH, 0)
