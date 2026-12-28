@@ -1,5 +1,5 @@
 class_name WorkoutsTab
-extends HBoxContainer
+extends ReflowGrid
 ## The Workouts tab (R58): a constant power or a heart rate to hold (R56), or a structured
 ## workout from the library (R21) with its steps shown, ridden on its own (the HUD only) or on
 ## a course in its 3D world → Start. A course's world is built once Start is pressed, as on the
@@ -17,11 +17,8 @@ signal profile_change_requested
 ## (R345). The settings window's Workouts sheet lists the steps, so it asks for this.
 signal plan_changed
 
-## The workout's side of the page takes this many times the start panel's share of its width.
-const WORKOUT_SHARE: float = 1.8
-
 var _orqwa: OrqwaApp
-var _options: WorkoutOptions = WorkoutOptions.new()
+var _options: WorkoutOptions = WorkoutOptions.new(true)
 ## The structured workout chosen: what it is about and its steps.
 var _about: Label = Label.new()
 var _plan_chart: WorkoutEffortChart = WorkoutEffortChart.new()
@@ -48,6 +45,8 @@ var _preparing_scene: bool = false
 ## Today's workouts from the platform holding the rider's plan (R81): a row per workout with
 ## a button that chooses it; shown only with such an account connected.
 var _planned_panel: PanelContainer = PanelContainer.new()
+## The card of "Where" and Start on the right (or under the form on a narrow window).
+var _panel: PanelContainer = PanelContainer.new()
 var _planned_rows: VBoxContainer = VBoxContainer.new()
 var _planned_note: Label = Label.new()
 ## The top words of the page, inked by `set_on_page`.
@@ -194,7 +193,9 @@ func cancel_preparation() -> void:
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 24)
+	# The two cards stand side by side on a wide window and one under the other on a narrow one.
+	add_theme_constant_override("h_separation", 24)
+	add_theme_constant_override("v_separation", 24)
 	var left: VBoxContainer = VBoxContainer.new()
 	left.add_theme_constant_override("separation", 14)
 	var heading: Label = Label.new()
@@ -249,7 +250,7 @@ func _init() -> void:
 	left.add_child(_planned_panel)
 	var left_scroll: ScrollContainer = UiTheme.scrolling(left)
 	left_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left_scroll.size_flags_stretch_ratio = WORKOUT_SHARE
+	left_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(left_scroll)
 	_options.changed.connect(_show_plan)
 	_options.import_requested.connect(func() -> void: _import_dialog.popup_centered_ratio(0.7))
@@ -266,11 +267,11 @@ func _init() -> void:
 	_import_dialog.file_selected.connect(_import)
 	add_child(_import_dialog)
 
-	var panel: PanelContainer = PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# The card is as tall as its content, not the whole page (MENYU.md, этап 5, п. 4).
+	_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var right: VBoxContainer = VBoxContainer.new()
 	right.add_theme_constant_override("separation", 14)
-	right.add_child(UiTheme.field_caption(tr("Where")))
 	# Course names are never translated.
 	_where.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	UiTheme.narrowable(_where)
@@ -278,13 +279,12 @@ func _init() -> void:
 		"On a course, the trainer holds the workout's power while you ride through its 3D world"
 	)
 	_where.item_selected.connect(_on_where_selected)
-	right.add_child(_where)
-	_overlay.text = tr("Start as overlay")
+	# Both cards' fields are the settings' rows: 320 wide, as tall as each other (MENYU.md,
+	# этап 5, п. 4).
+	right.add_child(UiTheme.row(tr("Where"), _where))
+	_overlay.text = ""
 	_overlay.tooltip_text = tr("Only the HUD, on top of other windows, e.g. over a video")
-	right.add_child(_overlay)
-	var fill: Control = Control.new()
-	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_child(fill)
+	right.add_child(UiTheme.row(tr("Start as overlay"), _overlay))
 	_loading_bar.max_value = 1.0
 	_loading_bar.show_percentage = false
 	_loading_bar.custom_minimum_size = Vector2(0, 8)
@@ -309,8 +309,8 @@ func _init() -> void:
 	_bike_line.profile_requested.connect(profile_change_requested.emit)
 	right.add_child(_bike_line)
 	right.add_child(_start_button)
-	panel.add_child(right)
-	add_child(panel)
+	_panel.add_child(right)
+	add_child(_panel)
 
 
 ## The chosen FTP test's steps, to show it before and behind it while riding; for the ramp

@@ -15,6 +15,7 @@ func _initialize() -> void:
 func _run() -> void:
 	_planned()
 	_course_choice()
+	await _layout()
 	if not _failed:
 		print("WORKOUTS SMOKE TEST PASSED")
 	quit(1 if _failed else 0)
@@ -91,6 +92,52 @@ func _course_choice() -> void:
 	log.finish()
 	where.item_selected.emit(2)
 	_check(not log.visible and log.steps().is_empty(), "another course clears the built one's log")
+	tab.free()
+
+
+## The page of the workouts (MENYU.md, этап 5, п. 4): the card on the right is as tall as its
+## content, not the page; the fields on the left and on the right have one width and height
+## (the settings' 320); a narrow window puts the cards one under the other.
+func _layout() -> void:
+	var tab: WorkoutsTab = WorkoutsTab.new()
+	tab.theme = UiTheme.build()
+	root.add_child(tab)
+	tab.size = Vector2(1440.0, 703.0)
+	for i: int in range(6):
+		await process_frame
+	var panel: PanelContainer = tab.get("_panel")
+	var left: Control = tab.get_child(0)
+	_check(
+		absf(panel.size.y - panel.get_combined_minimum_size().y) <= 1.0,
+		(
+			"the right card is as tall as its content: %s of %s"
+			% [panel.size.y, panel.get_combined_minimum_size().y]
+		)
+	)
+	_check(
+		panel.position.x > left.position.x and tab.columns == 2,
+		"on a wide window the cards stand side by side: %s, %s" % [panel.position, left.position]
+	)
+	var kind: OptionButton = tab._options.get("_kind")
+	var power: SpinBox = tab._options.get("_power")
+	var where: OptionButton = tab._where
+	_check(
+		(
+			is_equal_approx(kind.size.x, where.size.x)
+			and is_equal_approx(kind.size.y, where.size.y)
+			and is_equal_approx(power.size.x, where.size.x)
+		),
+		(
+			"the fields on the left and on the right share width and height: %s, %s, %s"
+			% [kind.size, power.size, where.size]
+		)
+	)
+	_check(is_equal_approx(where.size.x, 320.0), "the width of the settings' rows: %s" % where.size)
+	tab.size = Vector2(944.0, 640.0)
+	for i: int in range(6):
+		await process_frame
+	_check(tab.columns == 1, "a narrow window puts the cards one under the other: %d" % tab.columns)
+	_check(panel.position.y >= left.position.y + left.size.y, "the second card stands below")
 	tab.free()
 
 
