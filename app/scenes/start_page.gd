@@ -26,6 +26,8 @@ const WORDMARK_CAP_MIDDLE: float = 50.0 / 141.0
 var _orqwa: OrqwaApp
 var _world: RideWorld
 var _preparation_revision: int = 0
+## The darkening over the page while a window stands on it (MENYU.md, этап 1, п. 4).
+var _dim: ColorRect = ColorRect.new()
 var _tabs: TabContainer = TabContainer.new()
 ## The tabs' captions, in the header beside the logo so the two share one row.
 var _tab_bar: TabBar = TabBar.new()
@@ -292,6 +294,24 @@ func _ready() -> void:
 	# The course page sits over the gallery in its tab: a click on the Courses tab, already
 	# the current one, brings the gallery back like the page's own button does (#188).
 	_tab_bar.tab_clicked.connect(_on_tab_clicked)
+	# Half the light behind a window that stands on the page (MENYU.md, этап 1, п. 4).
+	_dim.color = Color(0, 0, 0, 0.5)
+	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dim.z_index = 100
+	_dim.visible = false
+	add_child(_dim)
+	_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+## The dim is shown while any window of the app stands over the page: the settings, a question,
+## the course's dialog (MENYU.md, этап 1, п. 4).
+func _process(_delta: float) -> void:
+	var covered: bool = false
+	for window: Window in get_tree().root.find_children("*", "Window", true, false):
+		if window != get_window() and window.visible:
+			covered = true
+			break
+	_dim.visible = covered
 
 
 func _notification(what: int) -> void:
