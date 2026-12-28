@@ -21,6 +21,10 @@ const DIMMED: float = 0.4
 const PADDING: float = 14.0
 const RADIUS: int = 10
 
+## The map fills the card, cropped to it, instead of being fitted whole: the gallery's 16:9
+## picture (MENYU.md, этап 5, п. 2). A page that draws marks or segments over the map keeps the
+## whole picture.
+var cover: bool = false
 ## Metres east/north of the start.
 var _track: PackedVector2Array = PackedVector2Array()
 ## The course's map with the track on it, drawn when the course was prepared (#192).
@@ -43,7 +47,9 @@ var _hovered: String = ""
 
 
 func _init() -> void:
-	clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	# AND_DRAW: in this Godot CLIP_CHILDREN_ONLY hides the card's own dark plate as well, and a
+	# route without a picture stood as a white field (MENYU.md, этап 5, п. 2).
+	clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -69,6 +75,11 @@ func set_map(png: PackedByteArray) -> void:
 func set_map_texture(texture: Texture2D) -> void:
 	_map.texture = texture
 	_map.visible = texture != null
+	_map.stretch_mode = (
+		TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		if cover
+		else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	)
 	_lines.queue_redraw()
 	queue_redraw()
 
@@ -137,7 +148,7 @@ func _draw() -> void:
 	background.set_corner_radius_all(RADIUS)
 	background.anti_aliasing = true
 	var area: Rect2 = Rect2(Vector2.ZERO, size)
-	if has_map():
+	if has_map() and not cover:
 		# A cover can be square or portrait. Clip its actual bounds, including when it
 		# leaves room at the sides, so its corners round just like a full-width map's.
 		var picture: Vector2 = _map.texture.get_size()

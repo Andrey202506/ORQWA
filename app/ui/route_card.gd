@@ -10,8 +10,9 @@ signal ride_pressed
 
 ## The width of a card in the "My routes" row: the gallery's card width.
 const WIDTH: float = 300.0
-## The picture's height to its width, as the course map is drawn (`CourseCard.MAP_ASPECT`).
-const MAP_ASPECT: float = 640.0 / 1072.0
+## The picture's height to its width: the 16:9 frame of the route cards (MENYU.md, этап 5,
+## п. 2).
+const MAP_ASPECT: float = 9.0 / 16.0
 
 var _picture: PathCard = PathCard.new()
 var _press_attempt: bool = false
@@ -25,6 +26,7 @@ func _init(
 	focus_entered.connect(queue_redraw)
 	focus_exited.connect(queue_redraw)
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_picture.cover = true
 	var track: PackedVector2Array = course.get("track", PackedVector2Array())
 	_picture.set_track(track)
 	_picture.set_map(map_png)

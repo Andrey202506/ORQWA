@@ -10,8 +10,8 @@ signal pressed
 
 ## The narrowest a card gets.
 const WIDTH: float = 300.0
-## The route's height to its width, as the course map is drawn (`course_map::PICTURE`).
-const MAP_ASPECT: float = 640.0 / 1072.0
+## The route's height to its width: the 16:9 picture of the gallery (MENYU.md, этап 5, п. 2).
+const MAP_ASPECT: float = 9.0 / 16.0
 
 var _path_card: PathCard = PathCard.new()
 var _title: Label = Label.new()
@@ -31,6 +31,8 @@ func _init(course: Dictionary, imperial: bool, interactive: bool = true) -> void
 	rows.add_theme_constant_override("separation", 12)
 	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_path_card.custom_minimum_size = Vector2(WIDTH - 32.0, (WIDTH - 32.0) * MAP_ASPECT)
+	# The map fills the 16:9 frame, cropped a little rather than fitted with bare sides.
+	_path_card.cover = true
 	_path_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_path_card.resized.connect(_fit_map)
 	var track: PackedVector2Array = course.get("track", PackedVector2Array())
@@ -92,6 +94,13 @@ func _init(course: Dictionary, imperial: bool, interactive: bool = true) -> void
 ## Shows the course's map under its route, `png` as the app drew it (#192); empty for none.
 func set_map(png: PackedByteArray) -> void:
 	_path_card.set_map(png)
+
+
+## The card's width, and its 16:9 picture's height for that width: the gallery lays the cards
+## in a row and gives them one height (MENYU.md, этап 5, п. 2).
+func set_card_width(width: float) -> void:
+	custom_minimum_size.x = width
+	_path_card.custom_minimum_size.y = roundf((width - 32.0) * MAP_ASPECT)
 
 
 ## Shows `texture` ([method PathCard.map_texture]) as the map and `track` on it, as a world's
@@ -174,29 +183,21 @@ static func add_figure(grid: GridContainer, caption: String, value: String) -> v
 	grid.add_child(value_label)
 
 
-## The countries the course passes (#230) by their codes, e.g. "CH · DE · FR", their names
-## on hover; nothing where they are not known.
+## The countries the course passes (#230) by their names, e.g. "Switzerland · France"
+## (MENYU.md, этап 5, п. 2: the word, not the code); nothing where they are not known.
 static func _add_countries(grid: GridContainer, countries: Array) -> void:
 	if countries.is_empty():
 		return
-	var codes: PackedStringArray = PackedStringArray()
 	var names: PackedStringArray = PackedStringArray()
 	for country: Dictionary in countries:
-		var code: String = country["code"]
 		var country_name: String = country["name"]
-		codes.append(code)
 		names.append(country_name)
 	var caption: String = (
 		TranslationServer.translate("Country")
 		if countries.size() == 1
 		else TranslationServer.translate("Countries")
 	)
-	add_figure(grid, caption, " · ".join(codes))
-	var value: Label = grid.get_child(grid.get_child_count() - 1) as Label
-	value.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	value.tooltip_text = ", ".join(names)
-	# Sees the mouse for its tooltip; the click still reaches the card.
-	value.mouse_filter = Control.MOUSE_FILTER_PASS
+	add_figure(grid, caption, " · ".join(names))
 
 
 ## An estimated time to the nearest 5 minutes, which is all an estimate can tell (R66, R67):

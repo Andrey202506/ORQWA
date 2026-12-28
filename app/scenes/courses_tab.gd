@@ -1,10 +1,7 @@
 class_name CoursesTab
 extends VBoxContainer
-## The course library as a gallery (R39), searched, filtered, sorted and grouped (R67): the
-## core picks and orders the courses, this tab shows its choices and the courses it returns.
-## Importing a GPX, a GoPro video with GPS or an Incyclist route video (R17) prepares a new
-## course here: it is built, added to the library and opened. A video without GPS cannot become
-## a course by itself: a dialog explains how to add it to the course of its GPX route instead.
+## The course library as a gallery (R39), searched, filtered, sorted and grouped (R67). Importing
+## a GPX, a GoPro video with GPS or an Incyclist route video (R17) prepares a new course here.
 
 ## Open the detail page of `course` (from `OrqwaApp.courses()`).
 signal course_opened(course: Dictionary)
@@ -21,8 +18,7 @@ const STEP_WEIGHTS: Dictionary[String, Vector2] = {
 	"Finding the countries": Vector2(0.78, 0.8),
 	"Building 3D world": Vector2(0.8, 1.0),
 }
-## The gallery's choices by the names the core knows them by; items and labels are
-## translated as they are shown.
+## The gallery's choices by the names the core knows them by; items are translated as shown.
 # i18n-begin
 const SORT_LABELS: Dictionary[String, String] = {
 	"name": "Name",
@@ -52,14 +48,12 @@ const METERS_PER_MILE: float = 1609.344
 const CARD_GAP: int = 20
 ## How wide the filter panel's rows of chips are before they wrap: seven countries fit.
 const CHIPS_WIDTH: float = 600.0
-## The toolbar's fields and buttons are this tall, and the title beside them.
 ## The gallery's search row: this tall, on one line (MENYU.md, этап 5, п. 1).
 const TOOLBAR_HEIGHT: float = 48.0
 
 var _orqwa: OrqwaApp
 var _heading: Label = Label.new()
-## Search, filters, sort and group, in one row with the title and Import (R85) where the
-## window is wide enough.
+## Search, filters, sort and group, in one row with the title and Import (R85).
 var _toolbar: HFlowContainer = HFlowContainer.new()
 ## Between finding and ordering the courses, drawn only while the two share a line.
 var _toolbar_rule: VSeparator = VSeparator.new()
@@ -119,8 +113,7 @@ var _replace_dialog: ConfirmationDialog = ConfirmationDialog.new()
 ## The file waiting for its course name.
 var _pending: String = ""
 ## What the running import is: "" none, "copy" an Android file being copied in, "gpx" a route
-## or "video" a video course being prepared, "oqc" a course file, "probe" a video being looked
-## at.
+## or "video" a video course, "oqc" a course file, "probe" a video being looked at.
 var _importing: String = ""
 var _copies: PickedCopies
 ## The course or world file being imported, or a world's pieces, removed once the core has
@@ -170,6 +163,7 @@ func refresh() -> void:
 	var groups: Array = library["groups"]
 	for group: Dictionary in groups:
 		_add_group(group)
+	_fit_cards()
 	_empty.visible = total == 0
 	_toolbar.visible = total > 0
 	# With nothing to search, the title takes the row so that Import stays at its end.
@@ -182,8 +176,7 @@ func refresh() -> void:
 	_show_filters_button()
 
 
-## Clear filters keeps its place in the panel while there is nothing to clear, so that the
-## open panel does not change its size under the mouse.
+## Clear filters keeps its place in the panel while there is nothing to clear, for no resize.
 func _show_clear(active: bool) -> void:
 	_clear.modulate.a = 1.0 if active else 0.0
 	_clear.disabled = not active
@@ -421,8 +414,7 @@ func _build_filter_panel() -> void:
 	add_child(_filter_panel)
 
 
-## Opens the filter panel under the Filters button. A click outside closes it, on the button
-## too: the panel takes that click.
+## Opens the filter panel under the Filters button; a click outside or on the button closes it.
 func _open_filter_panel() -> void:
 	var button: Rect2 = Rect2(_filters.get_screen_position(), _filters.size)
 	var width: float = _filter_panel.get_contents_minimum_size().x
@@ -432,8 +424,7 @@ func _open_filter_panel() -> void:
 	_show_filters_button()
 
 
-## The Filters button highlighted while chips are on, which are listed under the toolbar rather
-## than counted on it; the arrow says whether the panel is open.
+## The Filters button highlighted while chips are on (listed under the toolbar, not counted).
 func _show_filters_button() -> void:
 	var on: bool = false
 	for names: PackedStringArray in _chosen.values():
@@ -447,7 +438,6 @@ func _show_filters_button() -> void:
 
 
 ## The chips turned on, in the order chosen, each with a cross; with Clear filters at the end.
-## Hidden while none is on.
 func _show_active() -> void:
 	for child: Node in _active.get_children():
 		if child != _clear_active:
@@ -713,10 +703,21 @@ static func card_width(available: float) -> float:
 
 func _fit_cards() -> void:
 	var width: float = card_width(_gallery.size.x)
+	var cards: Array[CourseCard] = []
 	for row: Node in _gallery.get_children():
 		if row is HFlowContainer:
 			for card: Node in row.get_children():
-				(card as Control).custom_minimum_size.x = width
+				if card is CourseCard and not card.is_queued_for_deletion():
+					cards.append(card as CourseCard)
+	for card: CourseCard in cards:
+		card.custom_minimum_size.y = 0.0
+		card.set_card_width(width)
+	# The cards share one height, as tall as the fullest (MENYU.md, этап 5, п. 2).
+	var tallest: float = 0.0
+	for card: CourseCard in cards:
+		tallest = maxf(tallest, card.get_combined_minimum_size().y)
+	for card: CourseCard in cards:
+		card.custom_minimum_size.y = tallest
 
 
 ## The kind of chip the groups are of.
@@ -848,8 +849,7 @@ func _open_picked(path: String) -> void:
 	_name_edit.select_all()
 
 
-## The name question: 480 wide as a small question and as tall as what it holds (MENYU.md,
-## этап 1, п. 3).
+## The name question: 480 wide, as tall as it holds (MENYU.md, этап 1, п. 3).
 func _ask_name() -> void:
 	UiScale.popup(_name_dialog, Vector2i(480, 125))
 

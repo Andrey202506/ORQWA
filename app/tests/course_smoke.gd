@@ -195,10 +195,10 @@ func _card_countries() -> void:
 		{"code": "FR", "name": "France"},
 	]
 	var countries_card: CourseCard = CourseCard.new(course, false)
-	var countries: Label = _label_with_text(countries_card, "CH · FR")
+	var countries: Label = _label_with_text(countries_card, "Switzerland · France")
 	_check(
-		countries != null and countries.tooltip_text == "Switzerland, France",
-		"countries by code, named on hover"
+		countries != null and _label_with_text(countries_card, "CH · FR") == null,
+		"countries by their names, not by codes"
 	)
 	_check(_label_with_text(countries_card, "Countries") != null, "under Countries")
 	countries_card.free()
@@ -481,6 +481,20 @@ func _course_gallery() -> void:
 		"Import is the page's main button: orange with light words"
 	)
 	var grid: GridContainer = tab.get("_chips")
+	var gallery_cards: Array = tab.find_children("*", "CourseCard", true, false)
+	var wanted_height: float = 0.0
+	var same_height: bool = not gallery_cards.is_empty()
+	if not gallery_cards.is_empty():
+		var first_card: Control = gallery_cards[0]
+		wanted_height = first_card.size.y
+	for node: Node in gallery_cards:
+		var gallery_card: Control = node as Control
+		if absf(gallery_card.size.y - wanted_height) > 0.5:
+			same_height = false
+	_check(
+		same_height and wanted_height > 0.0,
+		"the gallery's cards share one height: %s of %d" % [wanted_height, gallery_cards.size()]
+	)
 	var texts: PackedStringArray = PackedStringArray()
 	for chip: Button in _chips(grid):
 		texts.append(chip.text)
@@ -695,6 +709,19 @@ func _card_widths() -> void:
 	_check(
 		absf(route.size.y - route.size.x * CourseCard.MAP_ASPECT) <= 1.0 and route.size.x > 500.0,
 		"the route grows with the card: %s" % route.size
+	)
+	_check(
+		is_equal_approx(1.0 / CourseCard.MAP_ASPECT, 16.0 / 9.0),
+		"the picture's frame is 16:9: %s" % CourseCard.MAP_ASPECT
+	)
+	_check(
+		(
+			route.cover
+			and route.clip_children == CanvasItem.CLIP_CHILDREN_AND_DRAW
+			and not route.has_map()
+			and PathCard.BACKGROUND == Color.BLACK
+		),
+		"a route without a picture draws the dark map, not a white field"
 	)
 	card.free()
 
