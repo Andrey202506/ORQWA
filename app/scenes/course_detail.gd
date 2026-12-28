@@ -872,10 +872,13 @@ func _show_continuation_point(point: Dictionary) -> void:
 	var length: float = point["length_m"]
 	var imperial: bool = _orqwa.profile().get("units", "metric") == "imperial"
 	var divisor: float = 1609.344 if imperial else 1000.0
-	var unit: String = "mi" if imperial else "km"
+	var unit: String = Units.distance(imperial)
 	_progress_label.text = (
 		tr("Saved at %s · %s remaining")
-		% ["%.1f %s" % [distance / divisor, unit], "%.1f %s" % [remaining / divisor, unit]]
+		% [
+			"%s %s" % [Units.number(distance / divisor, 1), unit],
+			"%s %s" % [Units.number(remaining / divisor, 1), unit]
+		]
 	)
 	_progress_bar.value = distance / length
 	_profile.set_rider_distance(distance)

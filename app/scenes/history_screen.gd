@@ -381,27 +381,27 @@ func _fill_stats(ride: Dictionary) -> void:
 		["Time", _duration(elapsed_s), ""],
 		[
 			"Distance",
-			"%.1f" % (distance_km / KM_PER_MILE if _imperial else distance_km),
-			"mi" if _imperial else "km"
+			Units.number(distance_km / KM_PER_MILE if _imperial else distance_km, 1),
+			Units.distance(_imperial)
 		],
 		[
 			"Climbing",
 			"%d" % roundi(gain_m / METERS_PER_FOOT if _imperial else gain_m),
-			"ft" if _imperial else "m"
+			Units.elevation(_imperial)
 		],
 		[
 			"Avg speed",
-			"%.1f" % (speed_kmh / KM_PER_MILE if _imperial else speed_kmh),
-			"mph" if _imperial else "km/h"
+			Units.number(speed_kmh / KM_PER_MILE if _imperial else speed_kmh, 1),
+			Units.speed(_imperial)
 		],
-		["Avg power", _number(ride["avg_power"], "%d"), "W"],
-		["Normalized", _number(ride["normalized_power"], "%d"), "W"],
-		["Max power", _number(ride["max_power"], "%d"), "W"],
+		["Avg power", _number(ride["avg_power"], "%d"), Units.word("W")],
+		["Normalized", _number(ride["normalized_power"], "%d"), Units.word("W")],
+		["Max power", _number(ride["max_power"], "%d"), Units.word("W")],
 		["Intensity", _number(ride["intensity_factor"], "%.2f"), ""],
 		["TSS", _number(ride["training_stress"], "%d"), ""],
-		["Work", _number(ride["work_kj"], "%d"), "kJ"],
-		["Avg heart rate", _number(ride["avg_heart_rate"], "%d"), "bpm"],
-		["Avg cadence", _number(ride["avg_cadence"], "%d"), "rpm"],
+		["Work", _number(ride["work_kj"], "%d"), Units.word("kJ")],
+		["Avg heart rate", _number(ride["avg_heart_rate"], "%d"), Units.word("bpm")],
+		["Avg cadence", _number(ride["avg_cadence"], "%d"), Units.word("rpm")],
 	]
 	# i18n-end
 	for stat: Array in stats:
@@ -509,7 +509,7 @@ func _time_row(what: String, seconds: float, power: Variant, record: bool) -> HB
 	time.custom_minimum_size = Vector2(70, 0)
 	row.add_child(time)
 	var watts: Label = Label.new()
-	watts.text = _number(power, "%d") + " W" if power != null else ""
+	watts.text = _number(power, "%d") + " " + Units.word("W") if power != null else ""
 	watts.custom_minimum_size = Vector2(70, 0)
 	watts.add_theme_color_override("font_color", UiTheme.MUTED)
 	row.add_child(watts)
@@ -770,4 +770,6 @@ static func _number(value: Variant, format: String) -> String:
 	if value == null:
 		return "--"
 	var number: float = value
+	if format == "%.2f":
+		return Units.number(number, 2)
 	return format % (roundi(number) if format == "%d" else number)

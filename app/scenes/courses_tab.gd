@@ -612,7 +612,7 @@ func _country_label(code: String) -> String:
 ## A length band in the rider's units, e.g. "< 25 km", "25–50 km" or "≥ 100 km".
 func _length_label(band_name: String) -> String:
 	var imperial: bool = _orqwa.profile().get("units", "metric") == "imperial"
-	var unit: String = "mi" if imperial else "km"
+	var unit: String = Units.distance(imperial)
 	var per_unit: float = METERS_PER_MILE if imperial else 1000.0
 	for band: Dictionary in _choices["lengths"]:
 		if band["name"] != band_name:
