@@ -42,9 +42,11 @@ static func capture(main: Control, out: String) -> void:
 	profile_tab.hide()
 	start_tabs.show()
 	var screen: RideScreen = main.get_node("RideScreen")
-	var settings: RideSettingsDialog = screen.get("_settings_dialog")
-	settings.edit(start.ride_options(), ride, false)
-	settings._tabs.current_tab = settings._hud_page.get_index()
+	var settings: SettingsWindow = screen.call("_ensure_settings_window")
+	settings.open_ride(start.ride_options())
+	await tree.create_timer(0.4).timeout
+	var tabs: TabContainer = settings.get("_tabs")
+	tabs.current_tab = SettingsWindow.Sheet.INTERFACE
 	await tree.create_timer(0.4).timeout
 	_save(main, out, "ride-settings-en")
 	settings.hide()

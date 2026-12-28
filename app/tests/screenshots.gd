@@ -570,21 +570,24 @@ func _run() -> void:
 	# The HUD editor.
 	side.current = false
 	var ride_screen: RideScreen = _main.get_node("RideScreen")
+	if ride_screen.get("_settings_window") == null:
+		ride_screen.call("_ensure_settings_window")
 	for child: Node in ride_screen.get_children():
-		if child is RideSettingsDialog:
-			var settings_dialog: RideSettingsDialog = child
-			settings_dialog.edit(start.ride_options(), orqwa.hud_layout(false), false)
+		if child is SettingsWindow:
+			var settings_dialog: SettingsWindow = child
+			settings_dialog.open_ride(start.ride_options())
 			await create_timer(0.5).timeout
 			root.get_texture().get_image().save_png(out_dir.path_join("ride-settings.png"))
 			print("saved ride settings")
-			var tabs: TabContainer = (
-				settings_dialog.find_children("*", "TabContainer", true, false)[0]
-			)
-			var hud_editor: Node = settings_dialog.find_children("*", "HudEditor", true, false)[0]
-			tabs.current_tab = hud_editor.get_parent().get_index()
-			await process_frame
+			var tabs: TabContainer = settings_dialog.get("_tabs")
+			var interface_sheet: InterfaceSheet = settings_dialog.get("_interface")
+			tabs.current_tab = SettingsWindow.Sheet.INTERFACE
+			await create_timer(0.5).timeout
+			interface_sheet.call("_open_hud")
+			await create_timer(0.5).timeout
 			# Hover a figure over the HUD's grid, so the drop indicator shows.
-			var preview: HudPanel = settings_dialog.find_children("*", "HudPanel", true, false)[0]
+			var hud_dialog: AcceptDialog = interface_sheet.get("_hud")
+			var preview: HudPanel = hud_dialog.find_children("*", "HudPanel", true, false)[0]
 			var grid: Node = preview.get_child(preview.get_child_count() - 1)
 			grid.get_child(2).call(
 				"_can_drop_data", Vector2(80, 10), {HudPanel.DRAG_KEY: "power_3s"}
@@ -592,15 +595,14 @@ func _run() -> void:
 			await create_timer(0.5).timeout
 			root.get_texture().get_image().save_png(out_dir.path_join("hud-settings_dialog.png"))
 			print("saved hud settings_dialog")
+			hud_dialog.hide()
 			# The devices, to reconnect them (R69).
-			var devices: Node = settings_dialog.find_children("*", "RideDevices", true, false)[0]
-			tabs.current_tab = devices.get_index()
+			tabs.current_tab = SettingsWindow.Sheet.CONNECTION
 			await create_timer(0.5).timeout
 			root.get_texture().get_image().save_png(out_dir.path_join("ride-devices.png"))
 			print("saved ride devices")
 			# The rider's profile, changed during the ride (R98).
-			var profile: Node = settings_dialog.find_children("*", "RideProfile", true, false)[0]
-			tabs.current_tab = profile.get_parent().get_index()
+			tabs.current_tab = SettingsWindow.Sheet.RIDER
 			await create_timer(0.5).timeout
 			root.get_texture().get_image().save_png(out_dir.path_join("ride-profile.png"))
 			print("saved ride profile")
@@ -789,8 +791,7 @@ func _software_render(world: RideWorld) -> void:
 	environment.glow_enabled = false
 
 
-## The last six weeks against the six before, read off at 5 minutes, as wiki/Analysis.md shows.
-## the power curve (R62).
+## The last six weeks against the six before, at 5 minutes, as wiki/Analysis.md shows (R62).
 func _compare_periods(start: StartPage) -> void:
 	var analysis: AnalysisTab = start.find_children("*", "AnalysisTab", true, false)[0]
 	var compare: OptionButton = analysis.get("_compare")
@@ -890,7 +891,7 @@ func _workout_screens(orqwa: OrqwaApp, start: StartPage) -> void:
 	await create_timer(0.5).timeout
 	root.get_texture().get_image().save_png(out_dir.path_join("workout-settings.png"))
 	print("saved workout")
-	for dialog: Node in ride_screen.find_children("*", "RideSettingsDialog", true, false):
+	for dialog: Node in ride_screen.find_children("*", "SettingsWindow", true, false):
 		(dialog as Window).hide()
 	# The overlay (R55): the window shrinks to the HUD, on top and see-through.
 	ride_screen.overlay_requested.emit(true)

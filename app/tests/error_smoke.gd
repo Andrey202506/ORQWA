@@ -32,7 +32,8 @@ func _run() -> void:
 		heading.atr(heading.text) == "Leistungszonen: jeweilige Obergrenze in % der FTP",
 		"captions built in English follow the switch to German: %s" % heading.atr(heading.text)
 	)
-	var zone: Label = (zones.get_child(1) as GridContainer).get_child(0)
+	var cell: HBoxContainer = (zones.get_child(1) as GridContainer).get_child(0)
+	var zone: Label = cell.get_child(1) as Label
 	_check(zone.text == "Z1 Erholung", "zone names follow the language: %s" % zone.text)
 	var path: String = "C:/Räder/100%/%s.fit"
 	var failure: Dictionary = {

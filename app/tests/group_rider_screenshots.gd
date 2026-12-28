@@ -108,8 +108,10 @@ static func capture(main: Control, out: String) -> void:
 		{"phase": "riding", "roster": roster, "voice": true, "microphone": false}
 	)
 	ride._open_settings()
-	var settings: RideSettingsDialog = ride._settings_dialog
-	settings._options.show_voice(true, 60.0)
+	var settings: SettingsWindow = ride.get("_settings_window")
+	var ride_sheet: RideSheet = settings.get("_ride")
+	var ride_options: RideOptions = ride_sheet.get("_options")
+	ride_options.show_voice(true, 60.0)
 	for frame: int in range(5):
 		await tree.process_frame
 	root.get_texture().get_image().save_png(out.path_join("group-voice-ride.png"))

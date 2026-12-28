@@ -56,11 +56,14 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 	viewport.get_texture().get_image().save_png(out.path_join("quit-ride.png"))
 	dialog.get_ok_button().pressed.emit()
 	ride._dock._settings.pressed.emit()
-	var settings: RideSettingsDialog = ride._settings_dialog
+	var settings: SettingsWindow = ride.get("_settings_window")
 	await tree.create_timer(0.4).timeout
 	check.call(settings.visible and orqwa.is_paused(), "ride settings open during a paused workout")
 	viewport.get_texture().get_image().save_png(out.path_join("ride-settings.png"))
-	settings._tabs.current_tab = settings._hud_page.get_index()
+	var tabs: TabContainer = settings.get("_tabs")
+	tabs.current_tab = SettingsWindow.Sheet.INTERFACE
+	var sheet: InterfaceSheet = settings.get("_interface")
+	sheet.call("_open_hud")
 	await tree.create_timer(0.4).timeout
 	viewport.get_texture().get_image().save_jpg(out.path_join("hud-editor.jpg"), 0.9)
 	print("saved pause, quit confirmation and ride settings")
@@ -69,11 +72,12 @@ static func capture(main: Control, out: String, check: Callable) -> void:
 static func capture_course_settings(ride: RideScreen, out: String) -> void:
 	var tree: SceneTree = ride.get_tree()
 	var viewport: Viewport = ride.get_viewport()
-	var settings: RideSettingsDialog = ride._settings_dialog
 	ride._dock._settings.pressed.emit()
 	await tree.create_timer(0.5).timeout
+	var settings: SettingsWindow = ride.get("_settings_window")
 	viewport.get_texture().get_image().save_jpg(out.path_join("ride-settings.jpg"), 0.9)
-	settings._tabs.current_tab = settings._profile.get_parent().get_index()
+	var tabs: TabContainer = settings.get("_tabs")
+	tabs.current_tab = SettingsWindow.Sheet.RIDER
 	await tree.create_timer(0.5).timeout
 	viewport.get_texture().get_image().save_png(out.path_join("ride-profile.png"))
 	print("saved course ride settings and profile")

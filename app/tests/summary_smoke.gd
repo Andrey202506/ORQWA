@@ -192,7 +192,7 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 	_cancel_quit(main, root)
 	_check(not orqwa.is_paused(), "canceling quit leaves a running workout running")
 	var bar: RideDock = ride.get("_dock")
-	var settings: RideSettingsDialog = ride.get("_settings_dialog")
+	var settings: SettingsWindow = ride.get("_settings_window")
 	var menu: RidePauseMenu = ride.get("_menu")
 	var pause_button: Button = bar.get("_pause")
 	var gear: Button = bar.get("_settings")
@@ -231,15 +231,21 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 	)
 	gear.pressed.emit()
 	await process_frame
+	settings = ride.get("_settings_window")
 	_check(
-		settings.visible and not orqwa.is_paused() and settings._back.text == "Back to ride",
+		settings != null and settings.visible and not orqwa.is_paused(),
 		"the control bar opens Ride settings on the ride as it runs (R342)"
 	)
-	settings._back.pressed.emit()
+	if settings != null:
+		settings.hide()
 	await process_frame
 	_check(
-		not settings.visible and not orqwa.is_paused() and not banner.is_visible_in_tree(),
-		"Back to ride returns to the ride as it ran (R342)"
+		(
+			(settings == null or not settings.visible)
+			and not orqwa.is_paused()
+			and not banner.is_visible_in_tree()
+		),
+		"closing the settings returns to the ride as it ran (R342)"
 	)
 	pause_button.pressed.emit()
 	await process_frame
@@ -271,8 +277,9 @@ func _pause_and_finish(main: Control, orqwa: OrqwaApp, start: StartPage, ride: R
 		orqwa.is_paused() and banner.is_visible_in_tree(), "Full view restores the paused banner"
 	)
 	_check(RemoteNavigation.topmost_window(root) == root, "Full view leaves the controls available")
-	gear.pressed.emit()
-	settings._finish.pressed.emit()
+	menu.open()
+	var finish: Button = menu.get("_finish")
+	finish.pressed.emit()
 	await process_frame
 	await process_frame
 
@@ -299,64 +306,73 @@ func _cancel_quit(main: Control, owner: Window) -> void:
 func _finish_and_abort_from_settings(
 	orqwa: OrqwaApp, start: StartPage, ride: RideScreen, summary: RideSummaryDialog
 ) -> void:
-	var gear: Button = ride._dock._settings
-	var settings: RideSettingsDialog = ride._settings_dialog
+	var bar: RideDock = ride.get("_dock")
+	var gear: Button = bar.get("_settings")
+	var pause_button: Button = bar.get("_pause")
+	var menu: RidePauseMenu = ride.get("_menu")
 	await _record_workout(orqwa, start)
 	gear.pressed.emit()
 	await process_frame
-	_check(settings.visible and not orqwa.is_paused(), "gear opens settings while riding")
-	_check(settings._back.has_focus(), "Back stays focused in ride settings")
+	var settings: SettingsWindow = ride.get("_settings_window")
 	_check(
-		settings._tabs.get_global_rect().end.x <= settings._back.get_global_rect().position.x,
-		"ride actions have their own column beside the settings"
+		settings != null and settings.visible and not orqwa.is_paused(),
+		"gear opens the one settings window while riding"
 	)
+	if settings == null:
+		return
+	var tabs: TabContainer = settings.get("_tabs")
 	_check(
-		settings._abort.position.y < settings._back.position.y,
-		"Back stays separate from the actions that end the ride"
+		tabs.current_tab == SettingsWindow.Sheet.RIDE,
+		"the settings open on the ride's sheet: %s" % tabs.current_tab
 	)
-	var abort_ring: StyleBoxFlat = settings._abort.get_theme_stylebox("focus") as StyleBoxFlat
-	_check(abort_ring.border_color == UiTheme.DANGER, "Abort uses a matching red focus ring")
-	var finish_ring: StyleBoxFlat = settings._finish.get_theme_stylebox("focus") as StyleBoxFlat
-	_check(
-		finish_ring.border_color == UiTheme.FIELD_EDGE,
-		(
-			"Finish is the ordinary white way of the light windows, ringed as its frame"
-			+ " (24.12, `TSVETA.md`: no green buttons; the green tells of a status)"
-		)
-	)
-	settings._finish.pressed.emit()
+	settings.hide()
+	await process_frame
+	_check(not settings.visible, "hiding the window closes the settings")
+	# Finishing and leaving belong to the ride's menu (ZADANIE.md, раздел Д): a pause opens the
+	# menu, and its "Finish and save" saves the workout.
+	pause_button.pressed.emit()
+	await process_frame
+	_check(menu.visible and orqwa.is_paused(), "the pause opens the menu with the way to finish")
+	var finish: Button = menu.get("_finish")
+	finish.pressed.emit()
 	await process_frame
 	await process_frame
-	_check(summary.visible and not settings.visible, "Finish & save from settings opens summary")
+	_check(summary.visible and not settings.visible, "Finish and save opens summary")
 	if summary.visible:
 		var saved: String = summary.get("_path")
-		_check(FileAccess.file_exists(saved), "settings save writes the workout")
+		_check(FileAccess.file_exists(saved), "the finish writes the workout")
 		summary.get_ok_button().pressed.emit()
 		orqwa.delete_ride(saved)
 
 	await _record_workout(orqwa, start)
 	var saved_count: int = orqwa.history().size()
-	gear.pressed.emit()
-	settings._abort.pressed.emit()
-	var confirm: RideDiscardDialog = settings.get("_confirm_discard")
-	_check(confirm.visible and orqwa.has_unsaved_recording(), "Abort asks before discarding")
-	_check(confirm.get_ok_button().has_focus(), "Cancel is focused in confirmation")
+	pause_button.pressed.emit()
+	await process_frame
+	var quit: Button = menu.get("_quit")
+	quit.pressed.emit()
+	await process_frame
+	var confirm: ConfirmationDialog = menu.get("_confirm_quit")
+	_check(
+		confirm.visible and orqwa.has_unsaved_recording(),
+		"Quit without saving asks before discarding"
+	)
+	var cancel: Button = UiTheme.cancel_button(confirm)
+	_check(cancel.has_focus(), "Cancel is focused in confirmation")
+	cancel.pressed.emit()
+	await process_frame
+	_check(menu.visible and not confirm.visible, "Cancel returns to the ride's menu")
+	_check(orqwa.is_paused() and orqwa.has_unsaved_recording(), "Cancel keeps recording")
+	quit.pressed.emit()
+	await process_frame
 	confirm.get_ok_button().pressed.emit()
-	_check(settings.visible and not confirm.visible, "Cancel returns to ride settings")
-	_check(not orqwa.is_paused() and orqwa.has_unsaved_recording(), "Cancel keeps recording")
-	settings._abort.pressed.emit()
-	var discard: Button = _footer_button(confirm, "Discard ride")
-	if discard == null:
-		return
-	discard.pressed.emit()
 	await process_frame
 	_check(
-		start.visible and not settings.visible and not confirm.visible and not summary.visible,
-		"confirmed abort closes both dialogs and returns home"
+		start.visible and not confirm.visible and not summary.visible,
+		"confirmed quit closes the dialogs and returns home"
 	)
 	_check(
 		not orqwa.has_unsaved_recording() and orqwa.history().size() == saved_count,
-		"confirmed abort drops the recording without saving"
+		"confirmed quit drops the recording without saving"
 	)
 
 

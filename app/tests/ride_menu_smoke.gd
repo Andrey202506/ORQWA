@@ -182,7 +182,7 @@ func _run() -> void:
 	var pair: Button = menu.get("_connection")
 	pair.pressed.emit()
 	await create_timer(0.4).timeout
-	var window: SettingsWindow = ride.get("_connection_window")
+	var window: SettingsWindow = ride.get("_settings_window")
 	_check(window != null and window.visible, "the devices open over the ride")
 	var tabs: TabContainer = window.get("_tabs")
 	_check(
@@ -190,15 +190,20 @@ func _run() -> void:
 		"on the devices' sheet: %s" % tabs.current_tab
 	)
 	window.hide()
-	# The ride's own settings, which the bar's cog has always opened.
+	# The ride's own settings, in the same one window (ZADANIE.md, раздел Д).
 	var cog: Button = menu.get("_settings")
 	cog.pressed.emit()
 	await create_timer(0.4).timeout
-	var settings: RideSettingsDialog = ride.get("_settings_dialog")
+	var settings: SettingsWindow = ride.get("_settings_window")
 	_check(settings.visible and orqwa.is_paused(), "the ride's settings open, paused")
-	settings._back.pressed.emit()
+	_check(
+		tabs.current_tab == SettingsWindow.Sheet.RIDE,
+		"on the ride's own sheet: %s" % tabs.current_tab
+	)
+	settings.hide()
 	await create_timer(0.4).timeout
-	_check(not settings.visible, "and the way back to the ride closes them")
+	_check(not settings.visible, "hiding the window closes the settings")
+	_check(menu.visible, "and the paused ride's menu comes back")
 	_check(orqwa.is_paused(), "the ride stays paused, as from the bar's cog (R342)")
 	# The compact overlay leaves no controls on screen.
 	ride.set_overlay(true)

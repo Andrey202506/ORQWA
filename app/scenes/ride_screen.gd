@@ -29,7 +29,8 @@ const METERS_PER_FOOT: float = 0.3048
 
 var _orqwa: OrqwaApp
 var _world: RideWorld
-var _settings_dialog: RideSettingsDialog = RideSettingsDialog.new()
+## The one settings window of the ride (ZADANIE.md, раздел Д), built on first use.
+var _settings_window: SettingsWindow = null
 var _continuation_dialog: ContinuationDialog = ContinuationDialog.new()
 ## The ride options in effect (`RideOptions.options()`).
 var _options: Dictionary = {}
@@ -63,8 +64,6 @@ var _menu_button: RideMenuButton = RideMenuButton.new()
 ## keeps room for its new layout.
 var _ghost: RideGhost = RideGhost.new()
 var _pace: RidePace = RidePace.new()
-## The devices, opened from the ride's menu in the settings' own window (R346).
-var _connection_window: SettingsWindow = null
 var _cameras: RideCameraControls = RideCameraControls.new()
 ## The group ride's window, its offer, the listening card and the chime (R180, R194, #424).
 var _cards: RideGroupCards = RideGroupCards.new()
@@ -105,7 +104,6 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_orqwa.device_connected.connect(_on_device_connected)
 	_orqwa.device_disconnected.connect(_on_device_disconnected)
 	_orqwa.remembered_missing.connect(_on_remembered_missing)
-	_settings_dialog.bind(_orqwa)
 	# Deferred: the handler calls back into ORQWA, which is still busy emitting the signal.
 	_orqwa.ride_finished.connect(_on_ride_finished, CONNECT_DEFERRED)
 	_orqwa.ride_saved.connect(_on_ride_saved)
@@ -156,7 +154,6 @@ func begin(options: Dictionary) -> void:
 	_sync_effort()
 	var rider: Dictionary = _orqwa.profile()
 	var ftp: float = rider.get("ftp_w", 200.0)
-	_settings_dialog.configure_workout(_orqwa.heart_rate_zones(), ftp, _orqwa.workouts())
 	_charts.show_plan(_workout, ftp)
 	_minimap.set_track(_orqwa.track(2000))
 	_minimap.set_map(_orqwa.minimap_mesh())
@@ -249,14 +246,6 @@ func _ready() -> void:
 	($HudColumn as VBoxContainer).minimum_size_changed.connect(_request_navigation_layout)
 	_request_navigation_layout()
 	_jumps.listen(_minimap, _profile, _show_toast)
-	add_child(_settings_dialog)
-	_settings_dialog.options_changed.connect(_on_options_changed)
-	_settings_dialog.workout_changed.connect(_on_workout_changed)
-	_settings_dialog.hud_changed.connect(_on_hud_changed)
-	_settings_dialog.profile_changed.connect(_on_profile_changed)
-	_settings_dialog.finish_requested.connect(_on_finish_requested)
-	_settings_dialog.discard_requested.connect(_on_abort_requested)
-	_settings_dialog.visibility_changed.connect(_on_settings_closed)
 	_continuation_dialog.confirmed.connect(func() -> void: _finish_ride(true))
 	_continuation_dialog.canceled.connect(_finish_ride)
 	add_child(_continuation_dialog)
@@ -519,26 +508,41 @@ func _open_settings() -> void:
 	_options["camera"] = _world.camera()
 	_options["camera_angle"] = _world.camera_angle()
 	var world: bool = not _orqwa.riding_along_video()
-	_settings_dialog.edit(_options, _orqwa.hud_layout(not _workout.is_empty()), _imperial, world)
+	_ensure_settings_window().open_ride(_options, world)
 
 
 ## The settings the ride's menu asked for are closed: the menu comes back over the paused ride
 ## (22.12, раздел Г: «после закрытия настроек возвращаться в это меню»). The panel's cell opens
 ## them over a running ride, and that way leaves the ride running (R342).
 func _on_settings_closed() -> void:
-	if not _settings_dialog.visible and _menu.takes_settings_back() and not _finished:
+	if (
+		_settings_window != null
+		and not _settings_window.visible
+		and _menu.takes_settings_back()
+		and not _finished
+	):
 		_dock.show_dim(true)
 		_menu.open()
+
+
+## The one settings window of the ride (ZADANIE.md, раздел Д), built on first use and bound to
+## the ride: its options, the HUD, the rider's figures and the devices all come through it.
+func _ensure_settings_window() -> SettingsWindow:
+	if _settings_window == null:
+		_settings_window = SettingsWindow.new()
+		add_child(_settings_window)
+		_settings_window.bind(_orqwa)
+		_settings_window.options_changed.connect(_on_options_changed)
+		_settings_window.hud_changed.connect(_on_hud_changed)
+		_settings_window.riders_changed.connect(_on_settings_profile_changed)
+		_settings_window.visibility_changed.connect(_on_settings_closed)
+	return _settings_window
 
 
 ## The devices, in the settings' own window: the ride's menu asks, and the rider's trainer and
 ## sensors are paired without leaving the ride (R346).
 func _open_connection() -> void:
-	if _connection_window == null:
-		_connection_window = SettingsWindow.new()
-		add_child(_connection_window)
-		_connection_window.bind(_orqwa)
-	_connection_window.open(SettingsWindow.Sheet.CONNECTION)
+	_ensure_settings_window().open(SettingsWindow.Sheet.CONNECTION)
 
 
 func _on_options_changed(options: Dictionary) -> void:
@@ -569,25 +573,9 @@ func _apply_sound_options(options: Dictionary) -> void:
 	_orqwa.set_ambient_sound(wind, bike, weather)
 
 
-## A changed workout reaches the trainer at once; the ride keeps the name it started with.
-func _on_workout_changed(workout: Dictionary) -> void:
-	if _orqwa.group_status().get("workout_shared", false):
-		return
-	workout["name"] = _workout.get("name", "")
-	_workout = workout
-	_options["workout"] = workout
-	_orqwa.change_workout(workout)
-	_workout_panel.show_workout(workout)
-	# A plan turned on, off, or to another shape: the corner says again which effort it moves.
-	_sync_effort()
-	var ftp: float = _orqwa.profile().get("ftp_w", 200.0)
-	_charts.show_plan(_workout, ftp)
-
-
-func _on_hud_changed(layout: PackedStringArray) -> void:
-	var saved: PackedStringArray = _orqwa.set_hud_layout(layout, not _workout.is_empty())
-	if not saved.is_empty():
-		_apply_hud_layout()
+func _on_hud_changed() -> void:
+	# The Interface sheet has already saved the layouts through the core; the ride shows them.
+	_apply_hud_layout()
 
 
 ## The rider changed their profile in the ride settings (R98): it is saved, the core's ride
@@ -598,6 +586,17 @@ func _on_profile_changed(profile: Dictionary) -> void:
 	var id: String = before.get("id", "")
 	if _orqwa.save_profile(id, profile).is_empty():
 		return
+	_apply_profile(profile, before)
+
+
+## The settings window writes the rider's and the bike's fields itself (ZADANIE.md, Д: applied
+## at once), so the ride follows the profile it now has.
+func _on_settings_profile_changed() -> void:
+	var profile: Dictionary = _orqwa.profile()
+	_apply_profile(profile, profile)
+
+
+func _apply_profile(profile: Dictionary, before: Dictionary) -> void:
 	var language: String = profile.get("language", "")
 	ProfileTab.apply_language(language)
 	var units: String = profile.get("units", "metric")
@@ -610,7 +609,6 @@ func _on_profile_changed(profile: Dictionary) -> void:
 	_charts.chart.heart_rate_range = Vector2(max_heart_rate * 0.5, max_heart_rate)
 	var ftp: float = profile.get("ftp_w", 200.0)
 	var plans: Array = _orqwa.workouts()
-	_settings_dialog.configure_workout(_orqwa.heart_rate_zones(), ftp, plans)
 	if _workout.get("kind", "") == "zone":
 		_orqwa.change_workout(_workout)
 	elif _orqwa.group_status().get("workout_shared", false):
@@ -625,7 +623,8 @@ func _on_profile_changed(profile: Dictionary) -> void:
 func _on_finish_requested() -> void:
 	if _finished or _continuation_dialog.visible:
 		return
-	_settings_dialog.dismiss()
+	if _settings_window != null:
+		_settings_window.hide()
 	_menu.dismiss()
 	_orqwa.set_paused(true)
 	if _orqwa.can_save_continuation():
@@ -957,7 +956,8 @@ func stop_presentation() -> void:
 	_pause_banner.hide()
 	_dock.show_dim(false)
 	_menu.dismiss()
-	_settings_dialog.dismiss()
+	if _settings_window != null:
+		_settings_window.hide()
 	_continuation_dialog.hide()
 	_cards.window.hide()
 	_assistance.show_feedback({})

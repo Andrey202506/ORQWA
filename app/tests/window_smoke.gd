@@ -439,8 +439,8 @@ func _small_window(locale: String, ride: String) -> void:
 	await _settle()
 	_fits(ride_screen, room, "%s, the ride's screen" % locale)
 	ride_screen.call("_open_settings")
-	var ride_settings: RideSettingsDialog = (
-		ride_screen.find_children("*", "RideSettingsDialog", true, false)[0]
+	var ride_settings: SettingsWindow = (
+		ride_screen.find_children("*", "SettingsWindow", true, false)[0]
 	)
 	await _dialog_fits(ride_settings, room, locale)
 	main.free()

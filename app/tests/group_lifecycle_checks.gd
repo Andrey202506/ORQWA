@@ -297,9 +297,12 @@ static func check_difficulty(tree: SceneTree, verify: Callable) -> void:
 		is_equal_approx(difficulty, 100.0), "the first group ride uses the saved 100% default"
 	)
 	ride._dock.settings_requested.emit()
-	var shown: float = ride._settings_dialog._options.options()["difficulty"]
+	var ride_settings: SettingsWindow = ride.get("_settings_window")
+	var ride_sheet: RideSheet = ride_settings.get("_ride")
+	var ride_options: RideOptions = ride_sheet.get("_options")
+	var shown: float = ride_options.options()["difficulty"]
 	verify.call(is_equal_approx(shown, 100.0), "the ride settings show the saved difficulty too")
-	ride._settings_dialog.hide()
+	ride_settings.hide()
 	# A previously visited course must not override the profile on a later group start either.
 	start._detail._options.set_difficulty(25.0)
 	var profile: Dictionary = app.profile()

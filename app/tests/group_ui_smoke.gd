@@ -862,12 +862,13 @@ func _ride_dock() -> void:
 	var bar: RideDock = RideDock.new()
 	root.add_child(bar)
 	var group: Button = bar._group
-	_check(not group.is_visible_in_tree(), "no group button outside a group")
+	var group_cell: Control = bar.get("_group_cell")
+	_check(not group_cell.visible, "no group button outside a group")
 	bar.show_group(true)
 	var asked: Array[bool] = []
 	bar.group_requested.connect(func() -> void: asked.append(true))
 	group.pressed.emit()
-	_check(group.is_visible_in_tree() and asked == [true], "in a group, the bar opens it")
+	_check(group_cell.visible and asked == [true], "in a group, the bar opens it")
 	var listen: GroupListenCard = GroupListenCard.new()
 	root.add_child(listen)
 	var answers: Array[bool] = []
@@ -880,12 +881,13 @@ func _ride_dock() -> void:
 	(listen.get_child(0).get_child(2).get_child(0) as Button).pressed.emit()
 	_check(answers == [false] and not listen.visible, "headphones answer it and close it")
 	listen.free()
+	var microphone_cell: Control = bar.get("_microphone_cell")
 	var microphone: Button = bar._microphone
-	_check(not microphone.is_visible_in_tree(), "no microphone button outside voice")
+	_check(not microphone_cell.visible, "no microphone button outside voice")
 	bar.show_microphone(true, false)
 	_check(
 		(
-			microphone.is_visible_in_tree()
+			microphone_cell.visible
 			and microphone.tooltip_text == tr("Turn your microphone on")
 		),
 		"in voice, the bar switches the microphone"
@@ -939,11 +941,12 @@ func _organizer_offer() -> void:
 	var ride: RideScreen = main.get_node("RideScreen")
 	var card: GroupOfferCard = ride._cards.offer
 	var group: Button = ride._dock._group
+	var group_cell: Control = ride._dock.get("_group_cell")
 	var roster: Array = [{"name": "Alex", "organizer": true}, {"name": "Sam", "me": true}]
 	ride._cards.show_group({"phase": "idle"})
-	_check(not group.visible and not card.visible, "nothing of the group outside one")
+	_check(not group_cell.visible and not card.visible, "nothing of the group outside one")
 	ride._cards.show_group({"phase": "riding", "roster": roster})
-	_check(group.visible and not card.visible, "in a group its button, and no request")
+	_check(group_cell.visible and not card.visible, "in a group its button, and no request")
 	var offer: Dictionary = {
 		"phase": "riding", "roster": roster, "handover_offer": true, "reachability": "strict"
 	}
