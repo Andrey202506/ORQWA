@@ -64,6 +64,9 @@ func _lines() -> void:
 	_check(_plain(done, false) == "All 4 planned rides this week done.", "the plan done")
 	done["rides"] = 5
 	_check(_plain(done, false) == "Ride 5 this week, 4 planned.", "beyond the plan")
+	# Nothing planned: no line comparing with a plan of 0 (MENYU.md, этап 1, п. 8).
+	done["planned"] = 0
+	_check(_plain(done, false).is_empty(), "no plan, no plan line: %s" % _plain(done, false))
 	var seeded: String = MomentLines.line(MOMENTS[8], "casual", false, 7)
 	for _i: int in range(4):
 		_check(MomentLines.line(MOMENTS[8], "casual", false, 7) == seeded, "a seed keeps the line")

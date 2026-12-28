@@ -168,6 +168,10 @@ static func _kind(moment: Dictionary) -> String:
 		"week_plan":
 			var rides: int = moment.get("rides", 0)
 			var planned: int = moment.get("planned", 0)
+			if planned <= 0:
+				# Nothing planned, nothing to compare with: «more than the 0 you planned!» is
+				# nonsense; the page then says the plain fact instead (MENYU.md, этап 1, п. 8).
+				return ""
 			if rides == planned:
 				return "week_plan_done"
 			return "week_plan_beyond" if rides > planned else kind
