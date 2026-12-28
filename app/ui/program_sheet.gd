@@ -390,6 +390,8 @@ func _open_hud() -> void:
 	_hud_index = 0
 	_hud_choice.select(0)
 	_hud_editor.edit(_hud_layouts[0], _imperial())
+	# The window keeps its size: the editor's lists scroll inside it (MENYU.md, этап 1, п. 3).
+	WindowBounds.attach(_hud).fit_contents = false
 	UiScale.popup(_hud, Vector2i(900, 640))
 
 

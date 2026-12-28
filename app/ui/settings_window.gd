@@ -76,6 +76,9 @@ func open(sheet: int = Sheet.PROGRAM) -> void:
 	if sheet == Sheet.WORKOUTS:
 		# The page's workouts live in this sheet while the window is open (R345).
 		_workouts.attach()
+	# The window keeps its size whatever the sheet: only the middle scrolls (MENYU.md, этап 1,
+	# п. 3). Without this the bounds grow the window to the sheet's content.
+	WindowBounds.attach(self).fit_contents = false
 	UiScale.popup(self, Vector2i(1040, 760))
 
 
