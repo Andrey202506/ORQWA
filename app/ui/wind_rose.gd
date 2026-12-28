@@ -133,7 +133,7 @@ func kind_text() -> String:
 func figures_text() -> String:
 	if not known or speed_ms < CALM:
 		return ""
-	return "%s %s %s" % [RideUnits.number(speed_ms, 1), tr("m/s"), point_name(from_deg)]
+	return "%s %s %s" % [Units.number(speed_ms, 1), tr("m/s"), point_name(from_deg)]
 
 
 func _show_words() -> void:

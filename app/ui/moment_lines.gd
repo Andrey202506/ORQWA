@@ -194,7 +194,7 @@ static func figure(moment: Dictionary, imperial: bool) -> String:
 			return _one(imperial)
 		"power_peak", "step_held":
 			var power: float = moment["power_w"]
-			return "%d %s" % [roundi(power), RideUnits.word("W")]
+			return "%d %s" % [roundi(power), Units.word("W")]
 	return ""
 
 
@@ -204,11 +204,11 @@ static func distance(meters: float, imperial: bool) -> String:
 	if meters < 1000.0:
 		return climbing(meters, imperial)
 	var value: float = meters / 1000.0 / (KM_PER_MILE if imperial else 1.0)
-	var unit: String = RideUnits.word("mi") if imperial else RideUnits.word("km")
+	var unit: String = Units.word("mi") if imperial else Units.word("km")
 	var rounded: float = snappedf(value, 0.1)
 	if is_equal_approx(rounded, roundf(rounded)):
 		return "%d %s" % [roundi(rounded), unit]
-	return "%s %s" % [RideUnits.number(rounded, 1), unit]
+	return "%s %s" % [Units.number(rounded, 1), unit]
 
 
 ## A heads-up's `[figure, line]` afresh for `MomentCard.tell`, with `left` the metres to go
@@ -247,12 +247,12 @@ static func span(seconds: float) -> String:
 ## `meters` of climbing in the rider's units.
 static func climbing(meters: float, imperial: bool) -> String:
 	if imperial:
-		return "%d %s" % [roundi(meters / METERS_PER_FOOT), RideUnits.word("ft")]
-	return "%d %s" % [roundi(meters), RideUnits.word("m")]
+		return "%d %s" % [roundi(meters / METERS_PER_FOOT), Units.word("ft")]
+	return "%d %s" % [roundi(meters), Units.word("m")]
 
 
 static func _one(imperial: bool) -> String:
-	return "1 %s" % RideUnits.word("mi") if imperial else "1 %s" % RideUnits.word("km")
+	return "1 %s" % Units.word("mi") if imperial else "1 %s" % Units.word("km")
 
 
 static func _values(moment: Dictionary, imperial: bool) -> Dictionary:

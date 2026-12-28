@@ -1,4 +1,4 @@
-class_name RideUnits
+class_name Units
 extends RefCounted
 ## The figures of the ride in the rider's language and unit system (R23, раздел В): «км/ч, км, м,
 ## Вт, уд/мин, об/мин, ккал», with a comma between the digits where the language writes one.

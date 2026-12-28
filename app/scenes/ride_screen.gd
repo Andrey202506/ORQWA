@@ -418,8 +418,8 @@ func _process(delta: float) -> void:
 	var y_m: float = state["y"]
 	var heading: float = state["heading"]
 	var high: float = elevation / (METERS_PER_FOOT if _imperial else 1.0)
-	var signed: String = ("+%s" if grade >= 0.0 else "-%s") % RideUnits.number(absf(grade), 1)
-	_profile_info.text = "%d %s  ·  %s %%" % [roundi(high), RideUnits.elevation(_imperial), signed]
+	var signed: String = ("+%s" if grade >= 0.0 else "-%s") % Units.number(absf(grade), 1)
+	_profile_info.text = "%d %s  ·  %s %%" % [roundi(high), Units.elevation(_imperial), signed]
 	_map_grade.text = "%s %%" % signed
 	_minimap.set_rider(Vector2(x_m, y_m), heading)
 	_show_wind(state, heading, delta)

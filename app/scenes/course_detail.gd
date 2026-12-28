@@ -467,7 +467,7 @@ func _add_wind(grid: GridContainer) -> void:
 	var text: String = (
 		"%s %s %s %s"
 		% [
-			RideUnits.number(shown, 1),
+			Units.number(shown, 1),
 			"mph" if imperial else tr("m/s"),
 			WindRose.point_name(from_deg),
 			_arrow(from_deg),
@@ -479,7 +479,7 @@ func _add_wind(grid: GridContainer) -> void:
 	if imperial:
 		gust *= MPS_TO_MPH
 	var at: String = report.get("time", "")
-	value.tooltip_text = tr("Gusts %s m/s, forecast for %s") % [RideUnits.number(gust, 1), at]
+	value.tooltip_text = tr("Gusts %s m/s, forecast for %s") % [Units.number(gust, 1), at]
 
 
 ## The arrow of the wind on the page, whose north is up: it points where the wind blows to.

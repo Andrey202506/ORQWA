@@ -246,17 +246,17 @@ func _value_row(id: String, size: int) -> HBoxContainer:
 func _unit(metric: Dictionary) -> String:
 	match metric["kind"]:
 		"speed":
-			return RideUnits.speed(imperial)
+			return Units.speed(imperial)
 		"distance":
-			return RideUnits.distance(imperial)
+			return Units.distance(imperial)
 		"elevation":
-			return RideUnits.elevation(imperial)
+			return Units.elevation(imperial)
 		"ascent_rate":
-			return RideUnits.ascent_rate(imperial)
+			return Units.ascent_rate(imperial)
 		"grade":
 			return "%"
 	var unit: String = metric["unit"]
-	return RideUnits.word(unit)
+	return Units.word(unit)
 
 
 ## A metric's value (km/h, km, m, m/h or s from `ride_state()["metrics"]`) as display text, with
@@ -276,11 +276,11 @@ func _format(metric: Dictionary, value: Variant) -> String:
 		"duration":
 			return UiTheme.duration(number)
 		"grade":
-			var grade: String = RideUnits.number(absf(number), 1)
+			var grade: String = Units.number(absf(number), 1)
 			return ("+%s" % grade) if number >= 0.0 else ("-%s" % grade)
 		"zone":
 			return "Z%d" % roundi(number)
-	return RideUnits.number(number, decimals)
+	return Units.number(number, decimals)
 
 
 ## "3.6 W/kg · 98 % FTP · Z4 Threshold"; empty without power, and without the percentage for a
@@ -298,7 +298,7 @@ func _show_power_detail(watts_per_kg: Variant, percent_ftp: Variant, zone: Varia
 	var zone_name: String = UiTheme.POWER_ZONES[index][0]
 	var color: Color = UiTheme.POWER_ZONES[index][1]
 	var parts: PackedStringArray = PackedStringArray(
-		["%s %s" % [RideUnits.number(ratio, 1), RideUnits.word("W/kg")]]
+		["%s %s" % [Units.number(ratio, 1), Units.word("W/kg")]]
 	)
 	if percent_ftp != null:
 		var percent: float = percent_ftp

@@ -68,9 +68,9 @@ func _init() -> void:
 	_left.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(_left)
 	add_child(rows)
-	_units["speed"].text = RideUnits.speed(imperial)
-	_units["distance"].text = RideUnits.distance(imperial)
-	_units["elevation_gain"].text = RideUnits.elevation(imperial)
+	_units["speed"].text = Units.speed(imperial)
+	_units["distance"].text = Units.distance(imperial)
+	_units["elevation_gain"].text = Units.elevation(imperial)
 	hide()
 
 
@@ -103,9 +103,9 @@ func show_values(metrics: Dictionary, travelled_m: float, left_m: float) -> void
 
 
 func _redraw() -> void:
-	_units["speed"].text = RideUnits.speed(imperial)
-	_units["distance"].text = RideUnits.distance(imperial)
-	_units["elevation_gain"].text = RideUnits.elevation(imperial)
+	_units["speed"].text = Units.speed(imperial)
+	_units["distance"].text = Units.distance(imperial)
+	_units["elevation_gain"].text = Units.elevation(imperial)
 	_update_figures()
 
 
@@ -122,16 +122,16 @@ func _figure(id: String, value: Variant) -> String:
 	if id == "elapsed":
 		return UiTheme.duration(number)
 	if id == "speed":
-		return RideUnits.number(number / (KM_PER_MILE if imperial else 1.0), 1)
+		return Units.number(number / (KM_PER_MILE if imperial else 1.0), 1)
 	if id == "distance":
-		return RideUnits.number(number / (KM_PER_MILE if imperial else 1.0), 1)
-	return RideUnits.number(number / (METERS_PER_FOOT if imperial else 1.0), 0)
+		return Units.number(number / (KM_PER_MILE if imperial else 1.0), 1)
+	return Units.number(number / (METERS_PER_FOOT if imperial else 1.0), 0)
 
 
 ## A distance in kilometres, in the rider's units and digits, with its unit: "7.0 km".
 func _distance(kilometres: float) -> String:
 	var value: float = kilometres / (KM_PER_MILE if imperial else 1.0)
-	return "%s %s" % [RideUnits.number(value, 1), RideUnits.distance(imperial)]
+	return "%s %s" % [Units.number(value, 1), Units.distance(imperial)]
 
 
 func _duration_of(value: Variant) -> String:

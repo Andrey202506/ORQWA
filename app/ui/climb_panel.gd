@@ -60,10 +60,10 @@ func show_climb(climb: Variant) -> void:
 		"%d %s"
 		% [
 			roundi(ascent_m / (METERS_PER_FOOT if imperial else 1.0)),
-			RideUnits.elevation(imperial),
+			Units.elevation(imperial),
 		]
 	)
-	var left_grade: String = "%s %%" % RideUnits.number(grade, 1)
+	var left_grade: String = "%s %%" % Units.number(grade, 1)
 	_left.text = (
 		tr("To go: %s · %s · %s")
 		% [
@@ -79,7 +79,7 @@ func show_climb(climb: Variant) -> void:
 ## rider's language and with its digits (раздел В: «2,0 км»).
 static func short_distance(meters: float, in_miles: bool) -> String:
 	if in_miles:
-		return "%s %s" % [RideUnits.number(meters / 1000.0 / KM_PER_MILE, 2), RideUnits.word("mi")]
+		return "%s %s" % [Units.number(meters / 1000.0 / KM_PER_MILE, 2), Units.word("mi")]
 	if meters >= 1000.0:
-		return "%s %s" % [RideUnits.number(meters / 1000.0, 1), RideUnits.word("km")]
-	return "%d %s" % [roundi(meters), RideUnits.word("m")]
+		return "%s %s" % [Units.number(meters / 1000.0, 1), Units.word("km")]
+	return "%d %s" % [roundi(meters), Units.word("m")]
