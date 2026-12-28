@@ -186,7 +186,7 @@ func _screen_section() -> Control:
 			tr("Screen size"), _resolution, tr("The window's size; full screen fills the display")
 		)
 	)
-	_fullscreen.text = tr("Full screen (F11)")
+	_fullscreen.text = ""
 	_fullscreen.toggled.connect(
 		func(on: bool) -> void:
 			_fullscreen_on = on
@@ -198,7 +198,7 @@ func _screen_section() -> Control:
 
 func _sound_section() -> Control:
 	var block: VBoxContainer = _block(tr("Sound"))
-	_video_sound.text = tr("Play the video's sound")
+	_video_sound.text = ""
 	_video_sound.tooltip_text = tr("The sound of a video course, when it has one")
 	_video_sound.toggled.connect(
 		func(on: bool) -> void:

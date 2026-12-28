@@ -194,14 +194,14 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	shifting.chosen.emit(1)
 	# The box of the teeth is a Control of its own word: `get_parent()` answers a `Node`, and
 	# `visible` is asked of a Control, not of a `Node` (the project reads that as an error).
-	var teeth_box: Control = chainring.get_parent()
+	var teeth_box: Control = _row_of(chainring, teeth)
 	_check(
 		teeth.has(teeth_box) and teeth_box.visible,
 		"virtual gears ask for the teeth of the drivetrain (R9)"
 	)
 	shifting.select(0 if cassette else 1)
 	shifting.chosen.emit(0 if cassette else 1)
-	var cog_box: Control = cog.get_parent()
+	var cog_box: Control = _row_of(cog, teeth)
 	_check(not cog_box.visible, "a cassette has no teeth for the rider to set")
 	_check(sheet.save(), "OK writes what the sheet shows")
 	var saved: Dictionary = orqwa.profile()
@@ -565,6 +565,15 @@ func _shows(node: Node, text: String) -> bool:
 func _host_of(owner: Object, name: String) -> Node:
 	var host: Node = owner.get(name)
 	return host
+
+
+## The row of a settings control: UiTheme.row wraps its line in a plate with the bottom rule
+## (MENYU.md, этап 2, п. 1), so the control's parent is the line, not the row itself.
+func _row_of(control: Control, rows: Array) -> Control:
+	var at: Node = control.get_parent()
+	while at != null and not rows.has(at):
+		at = at.get_parent()
+	return at as Control
 
 
 func _check(condition: bool, what: String) -> void:
