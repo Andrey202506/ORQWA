@@ -29,6 +29,17 @@ func _run() -> void:
 		tabs.current_tab == StartPage.Tab.HOME, "the app lands on its home: %s" % [tabs.current_tab]
 	)
 	var home: HomeTab = start.get("_home")
+	var empty_note: Label = HomeTab.page_hint("No ride recorded yet")
+	root.add_child(empty_note)
+	_check(
+		empty_note.get_theme_color("font_color") == UiTheme.PAGE_MUTED,
+		"the empty home note uses the page's muted grey"
+	)
+	_check(
+		PaletteChecks.contrast(UiTheme.PAGE_MUTED, UiTheme.MAIN_BG) >= PaletteChecks.LABEL_NEED,
+		"the page's muted grey reads on the blue"
+	)
+	empty_note.free()
 	home.refresh()
 	var goal: Label = home.get("_goal")
 	_check(not goal.text.is_empty(), "the week is told: %s" % goal.text)

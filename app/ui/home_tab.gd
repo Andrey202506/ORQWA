@@ -214,6 +214,14 @@ func _group_line() -> String:
 	return tr("Group rides: friends, one workout, voice")
 
 
+## A note on the blue page: its own light grey, not the muted grey of the white cards
+## (Claude 16:30, п. 10).
+static func page_hint(text: String) -> Label:
+	var hint: Label = UiTheme.hint_label(text)
+	hint.add_theme_color_override("font_color", UiTheme.PAGE_MUTED)
+	return hint
+
+
 ## The rides closed lately, under the one the card above names; the list opens History (R347).
 func _fill_rides() -> void:
 	for child: Node in _rides.get_children():
@@ -221,7 +229,7 @@ func _fill_rides() -> void:
 		child.queue_free()
 	var rides: Array = _orqwa.history()
 	if rides.is_empty():
-		_rides.add_child(UiTheme.hint_label(tr("No ride recorded yet")))
+		_rides.add_child(page_hint(tr("No ride recorded yet")))
 		return
 	# The first ride counts: starting at 1 left the list empty when the rider had one
 	# (MENYU.md, этап 0, п. 2).
