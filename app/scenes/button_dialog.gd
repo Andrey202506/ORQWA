@@ -77,6 +77,12 @@ const PHONE_REMOTE: String = "phone_remote"
 
 var _orqwa: OrqwaApp
 var _grid: GridContainer = GridContainer.new()
+## The phone remote's buttons as rows of the settings' own look (MENYU.md, этап 3, п. 6): a row
+## per button, the choice at the right 320 wide. The shifters keep their grid of presses.
+var _body: VBoxContainer = VBoxContainer.new()
+var _phone_rows: VBoxContainer = VBoxContainer.new()
+var _phone_captions: Array[Label] = []
+var _phone_assignments: Array[OptionButton] = []
 var _press_headings: Array[Label] = []
 var _channel_captions: Array[Label] = []
 var _assignments: Array[OptionButton] = []
@@ -101,15 +107,30 @@ func open(model: String, device_name: String) -> void:
 	_layout()
 	if _orqwa != null:
 		var assigned: Array = _orqwa.button_map(_model)
-		for channel: int in range(assigned.size()):
-			var presses: PackedStringArray = assigned[channel]
-			for press: int in range(presses.size()):
-				var option: OptionButton = _assignments[channel * PRESSES.size() + press]
-				for i: int in range(option.item_count):
-					if option.get_item_metadata(i) == presses[press]:
-						option.select(i)
-	# As tall as a Click v2's ten rows where the window has room; they scroll in a small one.
-	UiScale.popup(self, Vector2i(980, 780))
+		if _model == PHONE_REMOTE:
+			for channel: int in range(mini(assigned.size(), _phone_assignments.size())):
+				var presses: PackedStringArray = assigned[channel]
+				if not presses.is_empty():
+					_select(_phone_assignments[channel], presses[0])
+		else:
+			for channel: int in range(assigned.size()):
+				var presses: PackedStringArray = assigned[channel]
+				for press: int in range(presses.size()):
+					var option: OptionButton = _assignments[channel * PRESSES.size() + press]
+					_select(option, presses[press])
+	if _model == PHONE_REMOTE:
+		# As tall as its ten rows of settings (MENYU.md, этап 3, п. 5): no empty height below.
+		UiScale.popup(self, Vector2i(560, 190 + 64 * _phone_rows.get_child_count()))
+	else:
+		# As tall as a Click v2's ten rows where the window has room; they scroll in a small one.
+		UiScale.popup(self, Vector2i(980, 780))
+
+
+func _select(option: OptionButton, action: String) -> void:
+	for i: int in range(option.item_count):
+		if option.get_item_metadata(i) == action:
+			option.select(i)
+			return
 
 
 func _init() -> void:
@@ -159,7 +180,32 @@ func _init() -> void:
 			)
 			_assignments.append(option)
 			_grid.add_child(option)
-	scroll.add_child(_grid)
+	_phone_rows.add_theme_constant_override("separation", 0)
+	for channel: int in range(PHONE_BUTTONS.size()):
+		var option: OptionButton = OptionButton.new()
+		option.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		option.add_item("")
+		option.set_item_metadata(0, "")
+		for action: String in OrqwaApp.button_actions():
+			option.add_item("")
+			option.set_item_metadata(option.item_count - 1, action)
+		option.item_selected.connect(
+			func(index: int) -> void:
+				var action: String = option.get_item_metadata(index)
+				_orqwa.assign_button(_model, channel, 0, action)
+		)
+		for i: int in range(option.item_count):
+			if option.get_item_metadata(i) == "finish_ride":
+				option.set_item_disabled(i, true)
+		_phone_assignments.append(option)
+		var row: Control = UiTheme.row(PHONE_BUTTONS[channel], option)
+		var caption: Label = row.find_children("*", "Label", true, false)[0] as Label
+		caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_phone_captions.append(caption)
+		_phone_rows.add_child(row)
+	_body.add_child(_grid)
+	_body.add_child(_phone_rows)
+	scroll.add_child(_body)
 	rows.add_child(scroll)
 	add_child(rows)
 	_label_actions()
@@ -178,6 +224,8 @@ func _layout() -> void:
 	var captions: Array[String] = _captions()
 	var buttons: int = captions.size()
 	var presses: int = PRESSES.size()
+	_grid.visible = _model != PHONE_REMOTE
+	_phone_rows.visible = _model == PHONE_REMOTE
 	if _model in [ZWIFT_CLICK, ZWIFT_CLICK_V2]:
 		presses = CLICK_PRESSES
 	elif _model == PHONE_REMOTE:
@@ -221,8 +269,16 @@ func _captions() -> Array[String]:
 
 ## Names the actions in the interface language.
 func _label_actions() -> void:
+	for channel: int in range(_phone_captions.size()):
+		_phone_captions[channel].text = tr(PHONE_BUTTONS[channel])
 	for option: OptionButton in _assignments:
-		for i: int in range(option.item_count):
-			var action: String = option.get_item_metadata(i)
-			var label: String = ACTION_LABELS.get(action, action)
-			option.set_item_text(i, tr(label) if action else tr("Nothing"))
+		_name_options(option)
+	for option: OptionButton in _phone_assignments:
+		_name_options(option)
+
+
+func _name_options(option: OptionButton) -> void:
+	for i: int in range(option.item_count):
+		var action: String = option.get_item_metadata(i)
+		var label: String = ACTION_LABELS.get(action, action)
+		option.set_item_text(i, tr(label) if action else tr("Nothing"))

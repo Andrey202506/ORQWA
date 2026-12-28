@@ -87,13 +87,28 @@ func _shifter_buttons() -> void:
 	_check(not phone_pen.disabled, "the phone's buttons are set up with the remote off too")
 	phone_pen.pressed.emit()
 	_check(dialog.visible, "the phone's pen opens the dialog")
-	_check(grid.columns == 2, "a phone has presses only")
-	captions = _captions(grid)
+	var phone_rows: VBoxContainer = dialog.get("_phone_rows")
+	_check(phone_rows.visible and not grid.visible, "the phone's buttons are rows, not a grid")
 	_check(
-		captions.size() == 10 and captions[0] == "Big button 1" and captions[9] == "Row 4, right",
-		"the two big buttons, then the grid row by row: %s" % captions
+		phone_rows.get_child_count() == 10, "a row per button: %d" % phone_rows.get_child_count()
 	)
-	_check(_shown_choices(grid) == 10, "a choice per button")
+	var phone_labels: Array[Node] = phone_rows.find_children("*", "Label", true, false)
+	var first_caption: Label = phone_labels[0] as Label
+	var last_caption: Label = phone_labels[9] as Label
+	_check(
+		first_caption.text == "Big button 1" and last_caption.text == "Row 4, right",
+		(
+			"the two big buttons, then the grid row by row: %s, %s"
+			% [first_caption.text, last_caption.text]
+		)
+	)
+	var phone_options: Array[Node] = phone_rows.find_children("*", "OptionButton", true, false)
+	_check(phone_options.size() == 10, "a choice per button: %d" % phone_options.size())
+	var phone_choice: OptionButton = phone_options[0] as OptionButton
+	_check(
+		phone_choice.custom_minimum_size.x == 320.0,
+		"the choice stands at the right 320 wide: %s" % phone_choice.custom_minimum_size
+	)
 	tab.free()
 
 
