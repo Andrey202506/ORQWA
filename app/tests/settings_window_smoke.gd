@@ -181,7 +181,7 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	_check(height.value == height_cm, "the height shows in cm")
 	var captions: PackedStringArray = shifting.labels()
 	_check(
-		captions == PackedStringArray(["Mechanical (cassette)", "Virtual (Zwift)"]),
+		captions == PackedStringArray(["Cassette", "Virtual"]),
 		"the shifting says which way is which: %s" % [captions]
 	)
 	_check(not sheet.save(), "nothing changed, so OK writes nothing")

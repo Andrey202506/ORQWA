@@ -847,6 +847,10 @@ msgstr ""
 msgid "Cannot connect."
 msgstr ""
 
+#: app/ui/rider_sheet.gd
+msgid "Cassette"
+msgstr ""
+
 #: app/scenes/profile_tab.gd app/ui/profile_form.gd
 msgid "Cassette: shift on the bike"
 msgstr ""
@@ -2371,7 +2375,11 @@ msgstr ""
 msgid "If Advanced Protection is on, turn it off in Android's settings."
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd app/ui/program_sheet.gd
+#: app/ui/program_sheet.gd
+msgid "Imperial"
+msgstr ""
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
 msgid "Imperial (mi, lb)"
 msgstr ""
 
@@ -2719,10 +2727,6 @@ msgstr ""
 msgid "May"
 msgstr ""
 
-#: app/ui/rider_sheet.gd
-msgid "Mechanical (cassette)"
-msgstr ""
-
 #: app/translations/extra-msgids.txt
 msgid "Mechanical: the gears you shift with your own derailleurs."
 msgstr ""
@@ -2743,7 +2747,11 @@ msgstr ""
 msgid "Message at the start of the step"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd app/ui/program_sheet.gd
+#: app/ui/program_sheet.gd
+msgid "Metric"
+msgstr ""
+
+#: app/scenes/profile_tab.gd app/ui/profile_form.gd
 msgid "Metric (km, kg)"
 msgstr ""
 
@@ -4864,7 +4872,7 @@ msgid "View on %s"
 msgstr ""
 
 #: app/ui/rider_sheet.gd
-msgid "Virtual (Zwift)"
+msgid "Virtual"
 msgstr ""
 
 #: app/translations/extra-msgids.txt

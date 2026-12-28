@@ -3865,10 +3865,6 @@ msgstr "Oberfläche"
 msgid "Maximum heart rate"
 msgstr "Maximalpuls"
 
-#: app/ui/rider_sheet.gd
-msgid "Mechanical (cassette)"
-msgstr "Mechanisch (Kassette)"
-
 #: app/translations/extra-msgids.txt
 msgid "Mechanical: the gears you shift with your own derailleurs."
 msgstr "Mechanisch: die Gänge, die du wie auf der Straße am Fahrrad schaltest."
@@ -3980,10 +3976,6 @@ msgstr "Trainer · Widerstand"
 #: app/ui/program_sheet.gd
 msgid "Video and graphics"
 msgstr "Video und Grafik"
-
-#: app/ui/rider_sheet.gd
-msgid "Virtual (Zwift)"
-msgstr "Virtuell (Zwift)"
 
 #: app/translations/extra-msgids.txt
 msgid "Virtual: a single cog, 24 gears the app shifts with ↑ and ↓."
@@ -4213,3 +4205,16 @@ msgstr "m/s"
 
 msgid "%s this week"
 msgstr "%s diese Woche"
+
+
+msgid "Metric"
+msgstr "Metrisch"
+
+msgid "Imperial"
+msgstr "Imperial"
+
+msgid "Cassette"
+msgstr "Kassette"
+
+msgid "Virtual"
+msgstr "Virtuell"

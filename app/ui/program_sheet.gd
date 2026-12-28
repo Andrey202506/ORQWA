@@ -142,7 +142,7 @@ func _interface_section() -> Control:
 	_language.tooltip_text = tr("The language of the app's own words; it changes as you choose it")
 	block.add_child(UiTheme.row(tr("Language"), _language, tr("Applies at once")))
 	_units.setup(
-		PackedStringArray([tr("Metric (km, kg)"), tr("Imperial (mi, lb)")]),
+		PackedStringArray([tr("Metric"), tr("Imperial")]),
 		tr("How distances, weights and speeds are shown")
 	)
 	_units.chosen.connect(_apply_units)

@@ -179,7 +179,7 @@ func _bike_section() -> Control:
 	(
 		_drivetrain
 		. setup(
-			PackedStringArray([tr("Mechanical (cassette)"), tr("Virtual (Zwift)")]),
+			PackedStringArray([tr("Cassette"), tr("Virtual")]),
 			# Both halves are translated, so the sentence reads whole in every language.
 			"%s %s" % [tr(SHIFTING_MECHANICAL), tr(SHIFTING_VIRTUAL)]
 		)
