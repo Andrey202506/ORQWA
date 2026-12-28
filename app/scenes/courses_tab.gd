@@ -326,6 +326,9 @@ func _init() -> void:
 	add_child(_file_dialog)
 	_name_dialog.title = tr("Name the course")
 	_name_dialog.ok_button_text = tr("Import")
+	# The main action of the window is orange, the Cancel beside it stays white (MENYU.md,
+	# этап 3, п. 4).
+	UiTheme.paint_primary(_name_dialog.get_ok_button())
 	_name_edit.custom_minimum_size = Vector2(420, 0)
 	_name_edit.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_name_dialog.add_child(_name_edit)
@@ -334,10 +337,11 @@ func _init() -> void:
 	add_child(_name_dialog)
 	_replace_dialog.title = tr("Course name in use")
 	_replace_dialog.ok_button_text = tr("Replace")
+	UiTheme.paint_primary(_replace_dialog.get_ok_button())
 	_replace_dialog.add_button(tr("Keep both"), false, "keep")
 	_replace_dialog.confirmed.connect(func() -> void: _import(true))
 	_replace_dialog.custom_action.connect(_on_replace_action)
-	_replace_dialog.canceled.connect(func() -> void: _name_dialog.popup_centered())
+	_replace_dialog.canceled.connect(func() -> void: _ask_name())
 	add_child(_replace_dialog)
 	_no_gps_dialog.title = tr("Video without GPS")
 	_no_gps_dialog.dialog_autowrap = true
@@ -835,9 +839,15 @@ func _open_picked(path: String) -> void:
 			return
 	_pending = path
 	_name_edit.text = OrqwaApp.suggested_course_name(path)
-	_name_dialog.popup_centered()
+	_ask_name()
 	_name_edit.grab_focus()
 	_name_edit.select_all()
+
+
+## The name question: 480 wide as a small question and as tall as what it holds (MENYU.md,
+## этап 1, п. 3).
+func _ask_name() -> void:
+	UiScale.popup(_name_dialog, Vector2i(480, 125))
 
 
 ## Joins a world's pieces into the library, checked as a world file is (R333).
@@ -853,7 +863,7 @@ func _import_pieces(paths: PackedStringArray) -> void:
 func _on_name_confirmed() -> void:
 	var name: String = _name_edit.text.strip_edges()
 	if name.is_empty():
-		_name_dialog.popup_centered.call_deferred()
+		_ask_name.call_deferred()
 		return
 	if _orqwa.course_exists(name):
 		_replace_dialog.dialog_text = (

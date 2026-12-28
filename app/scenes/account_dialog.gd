@@ -69,7 +69,7 @@ func open(rider: String, account: Dictionary, why: String = "") -> void:
 		_show_status(why, UiTheme.DANGER)
 	_login_link.hide()
 	_set_connecting(false)
-	popup_centered()
+	UiScale.popup(self, Vector2i(480, 125))
 	if not _edits.is_empty():
 		var first: LineEdit = _edits.values()[0]
 		first.grab_focus()
@@ -80,14 +80,14 @@ func _init() -> void:
 	UiTheme.paint_primary(get_ok_button())
 	# Stays open until the platform has said yes, to show what went wrong otherwise.
 	dialog_hide_on_ok = false
-	min_size = Vector2i(520, 0)
+	min_size = Vector2i(480, 0)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 8)
 	_fields.add_theme_constant_override("separation", 8)
 	rows.add_child(_fields)
 	# Wrapped texts need a width: without one they wrap at every word, and the dialog grows as
 	# tall as the window.
-	_help.custom_minimum_size = Vector2(480, 0)
+	_help.custom_minimum_size = Vector2(432, 0)
 	_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_help.add_theme_color_override("font_color", UiTheme.MUTED)
 	rows.add_child(_help)
@@ -96,7 +96,7 @@ func _init() -> void:
 	rows.add_child(_link)
 	# The platform's own words.
 	_status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_status.custom_minimum_size = Vector2(480, 0)
+	_status.custom_minimum_size = Vector2(432, 0)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(_status)
 	rows.add_child(_failure_details)

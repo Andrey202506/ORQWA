@@ -47,7 +47,7 @@ func edit(orqwa: OrqwaApp, course_name: String, video: Dictionary, with_video: b
 	_choosing = ""
 	_video_section.visible = with_video
 	_show_video()
-	popup_centered()
+	UiScale.popup(self, Vector2i(480, 125))
 	_name_edit.grab_focus()
 	_name_edit.select_all()
 
@@ -56,7 +56,7 @@ func _init() -> void:
 	title = tr("Edit course")
 	ok_button_text = tr("Save")
 	UiTheme.paint_primary(get_ok_button())
-	min_size = Vector2i(560, 0)
+	min_size = Vector2i(480, 0)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 8)
 	rows.add_child(UiTheme.field_caption(tr("Name")))
@@ -69,7 +69,9 @@ func _init() -> void:
 	var gap: Control = Control.new()
 	gap.custom_minimum_size = Vector2(0, 10)
 	_video_section.add_child(gap)
-	_video_section.add_child(UiTheme.caption(tr("Video")))
+	# The caption over a field is an ordinary 13 px MUTED word, not upper case (MENYU.md,
+	# этап 1, п. 6).
+	_video_section.add_child(UiTheme.field_caption(tr("Video")))
 	var card: PanelContainer = PanelContainer.new()
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)

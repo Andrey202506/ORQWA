@@ -12,6 +12,7 @@ func _node_added(node: Node) -> void:
 	if not node is Window or node == get_tree().root:
 		return
 	var window: Window = node as Window
+	WindowChrome.polish(window)
 	if window.is_node_ready():
 		WindowBounds.attach(window)
 	else:

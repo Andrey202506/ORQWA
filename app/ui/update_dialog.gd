@@ -26,7 +26,7 @@ func _init() -> void:
 	exclusive = false
 	dialog_hide_on_ok = false
 	dialog_autowrap = true
-	min_size = Vector2i(520, 0)
+	min_size = Vector2i(480, 0)
 	confirmed.connect(_on_confirmed)
 	custom_action.connect(_on_custom_action)
 	add_button(tr("What's new"), false, "notes")
@@ -57,7 +57,7 @@ func offer(version: String, page: String, installable: bool) -> void:
 	_installable = installable and not _forbidden
 	_downloading = false
 	_show_offer()
-	UiScale.popup(self, Vector2i(560, 220))
+	UiScale.popup(self, Vector2i(480, 125))
 
 
 func _show_offer() -> void:
@@ -66,7 +66,6 @@ func _show_offer() -> void:
 	)
 	if _installable:
 		ok_button_text = tr("Update now")
-		UiTheme.paint_primary(get_ok_button())
 		# Names the button as translated, so the text always matches it.
 		var how: String = tr("“%s” downloads and installs the new version, then restarts the app.")
 		if Engine.has_singleton(ANDROID):
@@ -84,6 +83,8 @@ func _show_offer() -> void:
 		else:
 			text += " " + tr("You can download the new version from the release page.")
 		ok_button_text = tr("Open the release page")
+	# Either way the button is the window's main action: orange (MENYU.md, этап 3, п. 4).
+	UiTheme.paint_primary(get_ok_button())
 	dialog_text = text
 	cancel_button_text = tr("Later")
 	get_ok_button().disabled = false
