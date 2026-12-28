@@ -33,6 +33,8 @@ var _direction_row: Array[Control] = []
 var _camera: OptionButton = OptionButton.new()
 var _camera_angle: OptionButton = OptionButton.new()
 var _difficulty: HSlider = HSlider.new()
+## The wind of the forecast or none: the switch before the ride (VETER-I-SINHRONIZACIYA.md, 1).
+var _wind_choice: Segments = Segments.new()
 var _difficulty_label: Label = Label.new()
 var _flat_descents: CheckBox = CheckBox.new()
 var _time: OptionButton = OptionButton.new()
@@ -123,6 +125,16 @@ func _init() -> void:
 	_voice_row.assign(get_children().slice(-6, -3))
 	_direction_row.assign(get_children().slice(0, 3))
 	show_direction(false)
+	# The wind of the forecast, or no wind at all: «по прогнозу» is the default (24.12, 1).
+	(
+		_wind_choice
+		. setup(
+			PackedStringArray([tr("From forecast"), tr("No wind")]),
+			tr("The wind of the forecast for the middle of the course, or no wind at all"),
+		)
+	)
+	_wind_choice.chosen.connect(func(_index: int) -> void: _changed())
+	_row("Wind", _wind_choice, null)
 	for slider: HSlider in [_wind_volume, _bike_volume]:
 		slider.min_value = 0.0
 		slider.max_value = 100.0
@@ -164,6 +176,7 @@ func options() -> Dictionary:
 		"camera_angle": _camera_angle.selected,
 		"difficulty": _difficulty.value,
 		"flat_descents": _flat_descents.button_pressed,
+		"wind_forecast": _wind_choice.selected() == 0,
 		"time": _time.get_item_text(_time.selected),
 		"weather": _weather.get_item_text(_weather.selected),
 		"season": _season.get_item_text(_season.selected),
@@ -224,6 +237,7 @@ func set_options(options: Dictionary) -> void:
 	var video_sound: bool = options.get("video_sound", true)
 	var wind_volume: float = options.get("wind_volume", 50.0)
 	var bike_volume: float = options.get("bike_volume", 50.0)
+	var wind_forecast: bool = options.get("wind_forecast", true)
 	_camera.select(camera_mode)
 	_camera_angle.select(camera_angle)
 	_difficulty.set_value_no_signal(difficulty)
@@ -234,6 +248,7 @@ func set_options(options: Dictionary) -> void:
 	_video_sound.set_pressed_no_signal(video_sound)
 	_wind_volume.set_value_no_signal(wind_volume)
 	_bike_volume.set_value_no_signal(bike_volume)
+	_wind_choice.select(0 if wind_forecast else 1)
 	_update_labels()
 
 

@@ -20,6 +20,7 @@ func _run() -> void:
 	_vam()
 	_top_line()
 	_top_line_duplicates()
+	_wind_rose()
 	_ghost_card()
 	_rider_layouts()
 	await _session_layouts()
@@ -583,6 +584,53 @@ func _top_line_duplicates() -> void:
 	hud.show_layout(PackedStringArray(["speed", "power", "cadence"]), true)
 	_check(hud._layout[0] == "power", "the next figure becomes the large one: %s" % hud._layout)
 	hud.free()
+
+
+## The wind rose (VETER-I-SINHRONIZACIYA.md, 24.12): the arrow by the wind and the course, the
+## word, the eight points and their 22.5° bounds; a calm, no forecast, the rider's «no wind».
+func _wind_rose() -> void:
+	var rose: WindRose = WindRose.new()
+	root.add_child(rose)
+	rose.show_state({"asked": true, "known": true, "speed_ms": 3.4, "from_deg": 0.0}, 0.0, 1.0)
+	_check(rose.visible, "the rose shows with the rider's choice and a forecast")
+	_check(rose.arrow().is_equal_approx(Vector2(0, 1)), "north wind riding north: the arrow down")
+	_check(rose.point_name(0.0) == "N", "the wind comes from the north: %s" % rose.point_name(0.0))
+	_check(rose.kind_text() == tr("Headwind"), "a head wind: %s" % rose.kind_text())
+	_check(rose.figures_text() == "3.4 m/s N", "the figures: %s" % rose.figures_text())
+	_check(rose.wind_color() == WindRose.AGAINST, "a head wind's arrow is orange")
+	rose.show_state({"asked": true, "known": true, "speed_ms": 3.4, "from_deg": 0.0}, PI / 2.0, 1.0)
+	_check(
+		rose.arrow().is_equal_approx(Vector2(1, 0)), "riding east, a north wind: the arrow right"
+	)
+	_check(rose.kind_text() == tr("Crosswind"), "a side wind: %s" % rose.kind_text())
+	rose.show_state({"asked": true, "known": true, "speed_ms": 3.4, "from_deg": 180.0}, 0.0, 1.0)
+	_check(rose.arrow().is_equal_approx(Vector2(0, -1)), "a south wind riding north: the arrow up")
+	_check(rose.kind_text() == tr("Tailwind"), "a tail wind: %s" % rose.kind_text())
+	_check(rose.wind_color() == WindRose.BEHIND, "a tail wind's arrow is green")
+	_check(
+		WindRose.point_index(22.4) == 0 and WindRose.point_index(22.5) == 1,
+		"the north-east bound lies at 22.5°"
+	)
+	_check(
+		WindRose.point_index(337.4) == 7 and WindRose.point_index(337.5) == 0,
+		"the north bound lies at 337.5°"
+	)
+	var locale: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("ru")
+	_check(
+		WindRose.point_name(315.0) == "СЗ", "the Russian letters: %s" % WindRose.point_name(315.0)
+	)
+	_check(rose.kind_text() == tr("Tailwind"), "the Russian word: %s" % rose.kind_text())
+	TranslationServer.set_locale(locale)
+	rose.show_state({"asked": true, "known": true, "speed_ms": 0.2, "from_deg": 90.0}, 0.0, 1.0)
+	_check(rose.kind_text() == tr("Calm"), "a calm: %s" % rose.kind_text())
+	_check(rose.figures_text() == "", "no figures in a calm")
+	rose.show_state({"asked": true, "known": false, "failed": true}, 0.0, 1.0)
+	_check(rose.kind_text() == tr("No forecast"), "no forecast: %s" % rose.kind_text())
+	_check(rose.figures_text() == "", "no figures without a forecast")
+	rose.show_state({"asked": false}, 0.0, 1.0)
+	_check(not rose.visible, "the rider's «no wind»: no rose at all")
+	rose.free()
 
 
 ## The card of the ghost a rider races (раздел В): a ride of their own is named by the day the

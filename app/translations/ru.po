@@ -5410,3 +5410,47 @@ msgstr "на маршруте видно сверху"
 msgid "Best %s: %d W"
 msgstr "Лучшее %s: %d Вт"
 
+msgid "Calm"
+msgstr "штиль"
+
+msgid "Crosswind"
+msgstr "боковой"
+
+msgid "Forecast not received, riding without wind"
+msgstr "Прогноз не получен, едем без ветра"
+
+msgid "From forecast"
+msgstr "По прогнозу"
+
+msgid "Gusts %s m/s, forecast for %s"
+msgstr "Порывы %s м/с, прогноз на %s"
+
+msgid "Headwind"
+msgstr "встречный"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "Hides only the indicator: the wind still bears on the effort and the speed"
+msgstr "Скрывает только индикатор: ветер по-прежнему влияет на усилие и скорость"
+
+msgid "No forecast"
+msgstr "нет прогноза"
+
+msgid "No wind"
+msgstr "Без ветра"
+
+msgid "Tailwind"
+msgstr "попутный"
+
+msgid "The wind of the forecast for the middle of the course, or no wind at all"
+msgstr "Ветер по прогнозу для середины маршрута или совсем без ветра"
+
+msgid "Wind now"
+msgstr "Ветер сейчас"
+
+msgid "Wind rose"
+msgstr "Роза ветров"
+
+msgid "m/s"
+msgstr "м/с"

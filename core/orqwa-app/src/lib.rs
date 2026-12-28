@@ -35,6 +35,7 @@ pub mod updates;
 pub mod uploads;
 pub mod video;
 pub mod view;
+pub mod weather;
 mod world_chunks;
 pub mod world_map;
 
@@ -570,6 +571,17 @@ enum JobResult {
     /// The countries of the course at the path, prepared at the given time, were found
     /// (#230); `None` once the lookup is over.
     Countries(Option<(PathBuf, u64, Vec<CourseCountry>)>),
+    /// The forecast of the ride's wind came: the place it was asked for, and the answer
+    /// (VETER-I-SINHRONIZACIYA.md, 1).
+    Wind(
+        orqwa_weather::Place,
+        Result<orqwa_weather::Forecast, orqwa_weather::WeatherError>,
+    ),
+    /// The forecast for a route's page came: its place, and the answer (25.12).
+    WindPage(
+        orqwa_weather::Place,
+        Result<orqwa_weather::Forecast, orqwa_weather::WeatherError>,
+    ),
     Failed(Failure),
 }
 
@@ -920,6 +932,8 @@ pub struct App {
     /// The training platforms rides can be uploaded to and the uploads under way (R29).
     uploads: uploads::UploadState,
     updates: updates::UpdateState,
+    /// The wind of the ride and of the routes' pages (VETER-I-SINHRONIZACIYA.md, 1, 25.12).
+    wind: weather::Wind,
     /// Map detail's downloads (ADR 0033).
     detail: detail::DetailState,
     data_dir: PathBuf,
@@ -1031,6 +1045,8 @@ impl App {
             calendar_year: orqwa_domain::calendar::utc_year(SystemTime::now()).unwrap_or(0),
             uploads: uploads::UploadState::new(uploads::platforms()),
             updates: updates::UpdateState::default(),
+            // The wind of the ride and of the routes' pages (VETER-I-SINHRONIZACIYA.md, 1).
+            wind: weather::Wind::default(),
             detail: detail::DetailState::default(),
             data_dir,
             cache_dir,
@@ -4821,11 +4837,19 @@ impl App {
         self.report_growth(&mut events);
         self.pace_build();
 
+        // The wind of the forecast: asked at the start of a ride and again every hour; its
+        // head wind of the last moments eases into the ride's effort (VETER-I-SINHRONIZACIYA.md,
+        // 1). A group ride goes without wind for now.
+        let wind = self.wind_step(dt);
+
         if let Some(active) = &mut self.ride
             && active.started.is_some()
             && !active.finished
             && !active.paused
         {
+            // The wind reaches the ride's drag and the trainer's slope simulation; a workout's
+            // ERG keeps its power, and only the speed on the screen changes.
+            active.ride.set_wind(MetersPerSecond(wind));
             // Sped up, the ride advances in small steps all the same, so its physics and
             // one-second samples stay as exact as at real speed.
             let mut left = dt.mul_f64(active.time_scale);
@@ -5117,6 +5141,8 @@ impl App {
                 JobResult::Update(done) => events.extend(self.update_done(done)),
                 JobResult::Detail(serial, done) => events.extend(self.detail_done(serial, done)),
                 JobResult::Countries(found) => self.countries_found(found, events),
+                JobResult::Wind(place, result) => self.wind_answer(place, result),
+                JobResult::WindPage(place, result) => self.wind_page_answer(place, result),
                 JobResult::Scan(Err(message)) => self.scan_failed(message, events),
                 JobResult::Route(load, Err(message)) => {
                     if load == self.world_load {

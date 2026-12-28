@@ -41,6 +41,8 @@ var _segment_panel: SegmentPanel = SegmentPanel.new()
 var _top_line: RideTopLine = RideTopLine.new()
 ## The grade of the road, in the corner of the map (раздел В).
 var _map_grade: Label = Label.new()
+## The wind rose under the block of power (VETER-I-SINHRONIZACIYA.md, 24.12).
+var _wind_rose: WindRose = WindRose.new()
 var _group_riders: GroupRidersPanel = GroupRidersPanel.new()
 var _assistance: GroupAssistance = GroupAssistance.new()
 var _finished: bool = false
@@ -232,6 +234,9 @@ func _ready() -> void:
 	_charts.build(self)
 	_workout_panel.hide()
 	($HudColumn as VBoxContainer).add_child(_workout_panel)
+	# The wind rose sits under the block of power in the left column (VETER-I-SINHRONIZACIYA.md,
+	# 24.12: «слева под блоком мощности, 8 px ниже»); the column's separation is 8 px.
+	($HudColumn as VBoxContainer).add_child(_wind_rose)
 	# The row of figures rides at the top centre, over the road (раздел В).
 	add_child(_top_line)
 	_top_line.hide()
@@ -417,10 +422,21 @@ func _process(delta: float) -> void:
 	_profile_info.text = "%d %s  ·  %s %%" % [roundi(high), RideUnits.elevation(_imperial), signed]
 	_map_grade.text = "%s %%" % signed
 	_minimap.set_rider(Vector2(x_m, y_m), heading)
+	_show_wind(state, heading, delta)
 	_climb_panel.show_climb(state["climb"])
 	_segment_panel.show_segment(state["segment"])
 	_ghost.show_ghost(state["ghost"], _minimap, _profile)
 	_profile.set_rider_distance(distance_m)
+
+
+## The wind rose under the block of power, and the word of a forecast that never came
+## (VETER-I-SINHRONIZACIYA.md, 24.12): shown with the rider's «Show» and the switch «по
+## прогнозу»; the route's heading turns the rose, as it turns the map.
+## The wind rose of this frame: the state's wind turns it, the rider's «Show» keeps it, and a
+## forecast that failed is told once (VETER-I-SINHRONIZACIYA.md, 24.12).
+func _show_wind(state: Dictionary, heading: float, dt: float) -> void:
+	if _wind_rose.follow(state, heading, dt, WindRose.allowed(_orqwa)):
+		_show_toast(tr("Forecast not received, riding without wind"))
 
 
 ## Active assistance follows the metrics HUD in the main 3D course view (R210).
@@ -533,6 +549,11 @@ func _on_options_changed(options: Dictionary) -> void:
 			options[key] = _options[key]
 	_options = options
 	_world.apply_options(options)
+	# The wind's switch can also be flipped in the ride's settings: it takes effect at once
+	# (VETER-I-SINHRONIZACIYA.md, 1).
+	var wind_forecast: bool = options.get("wind_forecast", true)
+	if _orqwa.has_method("set_wind_choice"):
+		_orqwa.call("set_wind_choice", wind_forecast)
 	var difficulty: float = options["difficulty"]
 	var flat_descents: bool = options["flat_descents"]
 	_orqwa.adjust_ride(difficulty, flat_descents)

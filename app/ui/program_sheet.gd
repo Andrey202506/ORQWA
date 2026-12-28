@@ -34,6 +34,7 @@ const SYNC_SECONDS: float = 0.5
 var _language: OptionButton = OptionButton.new()
 var _units: Segments = Segments.new()
 var _hud_button: Button = Button.new()
+var _wind_rose: Segments = Segments.new()
 var _quality: OptionButton = OptionButton.new()
 var _quality_note: Label = Label.new()
 var _resolution: OptionButton = OptionButton.new()
@@ -93,6 +94,10 @@ func refresh() -> void:
 	var language: String = _orqwa.profile().get("language", "")
 	_select_language(language)
 	_units.select(maxi(ProfileForm.UNITS.find(_units_key()), 0))
+	var rose_shown: bool = (
+		not _orqwa.has_method("wind_rose_shown") or _orqwa.call("wind_rose_shown")
+	)
+	_wind_rose.select(0 if rose_shown else 1)
 	_select_quality(_orqwa.graphics_quality())
 	_fill_resolutions()
 	_video_sound.set_pressed_no_signal(_orqwa.video_sound_default())
@@ -146,6 +151,14 @@ func _interface_section() -> Control:
 	_hud_button.tooltip_text = tr("The figures on the ride's screen, and where they stand")
 	_hud_button.pressed.connect(_open_hud)
 	block.add_child(UiTheme.row(tr("Ride screen"), _hud_button, tr("The HUD's numbers")))
+	# The wind rose is the rider's to hide, and hiding takes only the indicator away: the wind
+	# still bears on the effort and the speed (VETER-I-SINHRONIZACIYA.md, 24.12).
+	var note: String = tr(
+		"Hides only the indicator: the wind still bears on the effort and the speed"
+	)
+	_wind_rose.setup(PackedStringArray([tr("Show"), tr("Hide")]), note)
+	_wind_rose.chosen.connect(_apply_wind_rose)
+	block.add_child(UiTheme.row(tr("Wind rose"), _wind_rose, note))
 	return block
 
 
@@ -286,6 +299,13 @@ func _apply_language(index: int) -> void:
 
 func _apply_units(index: int) -> void:
 	_save_profile({"units": ProfileForm.UNITS[index]})
+
+
+## The wind rose's row: «Show» is 0, «Hide» is 1. Only the indicator hides; the wind stays.
+func _apply_wind_rose(index: int) -> void:
+	if _orqwa == null or not _orqwa.has_method("set_wind_rose_shown"):
+		return
+	_orqwa.call("set_wind_rose_shown", index == 0)
 
 
 func _apply_quality(index: int) -> void:

@@ -537,6 +537,10 @@ func _start_ride() -> void:
 	_pending_ride = []
 	var difficulty: float = options["difficulty"]
 	var flat_descents: bool = options["flat_descents"]
+	# The wind's switch before the ride (VETER-I-SINHRONIZACIYA.md, 1): by default «по прогнозу».
+	var wind_forecast: bool = options.get("wind_forecast", true)
+	if _orqwa.has_method("set_wind_choice"):
+		_orqwa.call("set_wind_choice", wind_forecast)
 	var started: bool = (
 		_orqwa.continue_ride(difficulty, flat_descents, ghost)
 		if options.get("continue_course", false)

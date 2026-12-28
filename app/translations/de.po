@@ -4170,3 +4170,48 @@ msgstr "Auf einer Route oben sichtbar"
 
 msgid "Best %s: %d W"
 msgstr "Bestleistung %s: %d W"
+
+msgid "Calm"
+msgstr "Flaute"
+
+msgid "Crosswind"
+msgstr "Seitenwind"
+
+msgid "Forecast not received, riding without wind"
+msgstr "Keine Vorhersage erhalten, wir fahren ohne Wind"
+
+msgid "From forecast"
+msgstr "Laut Vorhersage"
+
+msgid "Gusts %s m/s, forecast for %s"
+msgstr "Böen %s m/s, Vorhersage für %s"
+
+msgid "Headwind"
+msgstr "Gegenwind"
+
+msgid "Hide"
+msgstr "Ausblenden"
+
+msgid "Hides only the indicator: the wind still bears on the effort and the speed"
+msgstr "Blendet nur die Anzeige aus: der Wind wirkt weiterhin auf den Aufwand und die Geschwindigkeit"
+
+msgid "No forecast"
+msgstr "Keine Vorhersage"
+
+msgid "No wind"
+msgstr "Kein Wind"
+
+msgid "Tailwind"
+msgstr "Rückenwind"
+
+msgid "The wind of the forecast for the middle of the course, or no wind at all"
+msgstr "Der Wind laut Vorhersage für die Mitte der Strecke oder gar kein Wind"
+
+msgid "Wind now"
+msgstr "Wind jetzt"
+
+msgid "Wind rose"
+msgstr "Windrose"
+
+msgid "m/s"
+msgstr "m/s"

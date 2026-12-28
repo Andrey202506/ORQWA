@@ -3812,6 +3812,7 @@ impl OrqwaApp {
                     }
                     .to_variant()
                 }),
+                "wind" => &wind_state(app),
                 "climb" => &app
                     .current_climb()
                     .map_or_else(Variant::nil, |c| climb_state(&c, route.climbs().len())),
@@ -3921,6 +3922,95 @@ impl OrqwaApp {
                 self.report_failure(&Failure::from(error));
                 PackedStringArray::new()
             }
+        }
+    }
+
+    /// The wind the ride's screen shows (VETER-I-SINHRONIZACIYA.md, 24.12):
+    /// `{asked, known, failed, speed_ms, from_deg, gust_ms}`. `asked` false is the rider's
+    /// «без ветра»: no rose. `known` false without a forecast, `failed` when the call failed.
+    #[func]
+    fn wind_of_ride(&self) -> VarDictionary {
+        self.app.as_ref().map_or_else(
+            || vdict! { "asked" => true, "known" => false, "failed" => false },
+            wind_state,
+        )
+    }
+
+    /// Whether the rider rides with the forecast's wind (the switch before the ride).
+    #[func]
+    fn wind_choice(&self) -> bool {
+        self.app.as_ref().is_some_and(App::wind_choice)
+    }
+
+    /// The rider's choice: ride with the forecast's wind, or without any.
+    #[func]
+    fn set_wind_choice(&mut self, on: bool) {
+        if let Some(app) = self.app.as_mut() {
+            app.set_wind_choice(on);
+        }
+    }
+
+    /// Whether the ride's screen shows the wind rose (the Interface section of the settings).
+    #[func]
+    fn wind_rose_shown(&self) -> bool {
+        self.app.as_ref().is_some_and(App::wind_rose_shown)
+    }
+
+    /// Saves the rider's answer about the wind rose; returns it as saved. It hides only the
+    /// indicator: the wind still bears on the effort.
+    #[func]
+    fn set_wind_rose_shown(&mut self, shown: bool) -> bool {
+        let Some(app) = self.app.as_mut() else {
+            return false;
+        };
+        match app.set_wind_rose_shown(shown) {
+            Ok(saved) => saved,
+            Err(error) => {
+                self.report_failure(&Failure::from(error));
+                false
+            }
+        }
+    }
+
+    /// The middle of the loaded route, where the wind's forecast is asked for for its page
+    /// (VETER-I-SINHRONIZACIYA.md, 25.12): `{lat, lon}` in degrees, or empty without a route.
+    #[func]
+    fn route_middle(&self) -> VarDictionary {
+        match self.app.as_ref().and_then(App::wind_place_degrees) {
+            Some((lat, lon)) => vdict! { "lat" => lat, "lon" => lon },
+            None => VarDictionary::new(),
+        }
+    }
+
+    /// The wind at a place for a route's page: asks for it when its answer is older than
+    /// fifteen minutes or it was never asked, and returns at once. The page does not wait.
+    #[func]
+    fn ask_wind_at(&mut self, lat: f64, lon: f64) -> bool {
+        let Some(app) = self.app.as_mut() else {
+            return false;
+        };
+        app.ask_wind_at(lat, lon)
+    }
+
+    /// The wind at a place for a route's page: `{known, failed, speed_ms, from_deg, gust_ms,
+    /// time}`. `known` false while the call is on its way (or it was never asked), `failed`
+    /// true when the call failed; only this place's answer, never a route left behind.
+    #[func]
+    fn wind_at(&self, lat: f64, lon: f64) -> VarDictionary {
+        let Some(app) = self.app.as_ref() else {
+            return vdict! { "known" => false, "failed" => false };
+        };
+        match app.wind_at(lat, lon) {
+            Some(Ok(forecast)) => vdict! {
+                "known" => true,
+                "failed" => false,
+                "speed_ms" => forecast.speed_ms,
+                "from_deg" => forecast.from_deg,
+                "gust_ms" => forecast.gust_ms,
+                "time" => forecast.time.as_str(),
+            },
+            Some(Err(_)) => vdict! { "known" => false, "failed" => true },
+            None => vdict! { "known" => false, "failed" => false },
         }
     }
 
@@ -5426,6 +5516,28 @@ fn climb_times(entry: &orqwa_app::HistoryEntry) -> VarArray {
 }
 
 /// The climb the rider is on, of `count` on the route, as `ride_state()["climb"]` gives it.
+/// The wind of the ride for its rose (VETER-I-SINHRONIZACIYA.md, 24.12): `{asked, known,
+/// failed}` plus `speed_ms`, `from_deg`, `gust_ms` when the forecast came. `asked` false is the
+/// rider's «без ветра»: no rose at all. `known` false without a forecast, and `failed` says
+/// whether the call failed.
+fn wind_state(app: &App) -> VarDictionary {
+    if let Some(forecast) = app.wind_forecast() {
+        return vdict! {
+            "asked" => app.wind_choice(),
+            "known" => true,
+            "failed" => false,
+            "speed_ms" => forecast.speed_ms,
+            "from_deg" => forecast.from_deg,
+            "gust_ms" => forecast.gust_ms,
+        };
+    }
+    vdict! {
+        "asked" => app.wind_choice(),
+        "known" => false,
+        "failed" => app.wind_failed(),
+    }
+}
+
 fn climb_state(c: &orqwa_app::ClimbProgress, count: usize) -> Variant {
     let optional = |value: Option<f64>| value.map_or_else(Variant::nil, |v| v.to_variant());
     vdict! {

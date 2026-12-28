@@ -78,6 +78,7 @@ func _ride_settings() -> void:
 		# The grade the scale can carry: fifty to one hundred and fifty in steps of ten (22.12, п. 7).
 		"difficulty": 80.0,
 		"flat_descents": true,
+		"wind_forecast": true,
 		"time": "Evening",
 		"weather": "Rain",
 		"season": "Summer",
@@ -94,7 +95,7 @@ func _ride_settings() -> void:
 		if caption.visible:
 			shown.append(caption.text)
 	_check(
-		shown == PackedStringArray(["Trainer difficulty", "Descents", "Sound"]),
+		shown == PackedStringArray(["Trainer difficulty", "Descents", "Sound", "Wind"]),
 		"video course options: %s" % shown
 	)
 	_check(options.options() == wanted, "hidden options keep their values")

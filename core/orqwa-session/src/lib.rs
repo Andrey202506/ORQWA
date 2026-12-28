@@ -605,10 +605,13 @@ impl Ride {
                 self.group_effect.grade(self.road_grade()),
                 self.config.difficulty,
             );
-            let road = self
+            let mut road = self
                 .group_effect
                 .setup(self.config.setup)
                 .simulation_parameters(grade);
+            // The wind of the road bears on the trainer's slope simulation too; a virtual gear
+            // divides it by its ratio inside `in_gear` (VETER-I-SINHRONIZACIYA.md, 1).
+            road.wind_speed = self.wind;
             TrainerControl::Simulation(match self.config.gears {
                 Some(gears) => gears.in_gear(road, self.gear),
                 None => road,
@@ -812,6 +815,47 @@ mod tests {
         group.set_group_effect(GroupEffect::default());
         let controls = pedal(&mut group, 200.0, 2);
         assert!(controls.iter().any(|c| matches!(c, TrainerControl::Simulation(p) if p.grade==GradePercent(0.0) && (p.cw.0-normal.cw.0).abs()<1e-9)));
+    }
+
+    /// The wind the app sets bears on the ride's effort and on the trainer's slope simulation;
+    /// a workout's ERG keeps its target power (VETER-I-SINHRONIZACIYA.md, 1).
+    #[tokio::test]
+    async fn the_wind_reaches_the_effort_and_the_trainer_and_erg_keeps_its_power() {
+        let route = route(&[0.0], 10_000.0).await;
+        let config = RideConfig {
+            difficulty: Percent(100.0),
+            ..RideConfig::default()
+        };
+        let mut calm = Ride::new(route.clone(), config);
+        let mut windy = Ride::new(route.clone(), config);
+        windy.set_wind(MetersPerSecond(5.0));
+        assert_eq!(windy.wind(), MetersPerSecond(5.0));
+        let _calm_controls = pedal(&mut calm, 200.0, 30);
+        let windy_controls = pedal(&mut windy, 200.0, 30);
+        assert!(
+            windy.state().distance.0 < calm.state().distance.0,
+            "a head wind slows the rider: {} against {}",
+            windy.state().distance.0,
+            calm.state().distance.0
+        );
+        let TrainerControl::Simulation(params) = windy_controls[0] else {
+            panic!("a slope control with wind");
+        };
+        assert!(
+            (params.wind_speed.0 - 5.0).abs() < 1e-9,
+            "the trainer meets the wind too: {}",
+            params.wind_speed.0
+        );
+        // A workout holds its target power in ERG: the wind changes the speed on the screen only.
+        let mut erg = Ride::new(route, config).with_workout(Workout::ConstantPower(Watts(240.0)));
+        erg.set_wind(MetersPerSecond(5.0));
+        let controls = pedal(&mut erg, 180.0, 10);
+        assert!(
+            controls
+                .iter()
+                .all(|c| *c == TrainerControl::TargetPower(Watts(240.0))),
+            "ERG keeps its target"
+        );
     }
 
     #[test]

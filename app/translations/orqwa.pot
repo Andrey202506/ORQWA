@@ -767,6 +767,10 @@ msgstr ""
 msgid "Cadence"
 msgstr ""
 
+#: app/scenes/course_detail.gd app/ui/wind_rose.gd
+msgid "Calm"
+msgstr ""
+
 #: app/ui/profile_form.gd core/orqwa-app/src/hud.rs
 msgid "Calories"
 msgstr ""
@@ -1407,6 +1411,10 @@ msgstr ""
 msgid "Creating your ride…"
 msgstr ""
 
+#: app/ui/wind_rose.gd
+msgid "Crosswind"
+msgstr ""
+
 #: app/ui/profile_form.gd
 msgid "Crr %.4f · CdA %.2f m²"
 msgstr ""
@@ -1967,6 +1975,10 @@ msgstr ""
 msgid "For you"
 msgstr ""
 
+#: app/scenes/ride_screen.gd
+msgid "Forecast not received, riding without wind"
+msgstr ""
+
 #: app/scenes/analysis_tab.gd
 msgid "Form"
 msgstr ""
@@ -2037,6 +2049,10 @@ msgstr ""
 
 #: app/ui/segment_list.gd
 msgid "From GPX…"
+msgstr ""
+
+#: app/ui/ride_options.gd
+msgid "From forecast"
 msgstr ""
 
 #: app/scenes/course_detail.gd
@@ -2175,6 +2191,10 @@ msgstr ""
 msgid "Group workout complete"
 msgstr ""
 
+#: app/scenes/course_detail.gd
+msgid "Gusts %s m/s, forecast for %s"
+msgstr ""
+
 #: app/ui/ui_theme.gd core/orqwa-routes/src/climbs.rs
 msgid "HC"
 msgstr ""
@@ -2223,6 +2243,10 @@ msgstr ""
 msgid "Headphones"
 msgstr ""
 
+#: app/ui/wind_rose.gd
+msgid "Headwind"
+msgstr ""
+
 #: app/scenes/devices_tab.gd app/scenes/history_screen.gd app/ui/connection_sheet.gd app/ui/ride_charts.gd app/ui/ride_devices.gd app/ui/workout_options.gd app/ui/workout_panel.gd core/orqwa-app/src/hud.rs
 msgid "Heart rate"
 msgstr ""
@@ -2263,8 +2287,16 @@ msgstr ""
 msgid "Helps friends in other homes reach you. Contacts public address lookup services; your ride data and voice are not sent to them. Turn this off only if you know you can connect without it."
 msgstr ""
 
+#: app/ui/program_sheet.gd
+msgid "Hide"
+msgstr ""
+
 #: app/ui/ride_dock.gd
 msgid "Hide the ride's controls"
+msgstr ""
+
+#: app/ui/program_sheet.gd
+msgid "Hides only the indicator: the wind still bears on the effort and the speed"
 msgstr ""
 
 #: app/ui/graphics_settings.gd
@@ -2911,6 +2943,10 @@ msgstr ""
 msgid "No estimate"
 msgstr ""
 
+#: app/scenes/course_detail.gd app/ui/wind_rose.gd
+msgid "No forecast"
+msgstr ""
+
 #: app/ui/group_add_row.gd
 msgid "No more friends can be added to this ride."
 msgstr ""
@@ -2957,6 +2993,10 @@ msgstr ""
 
 #: core/orqwa-app/src/failure.rs
 msgid "No video course is loaded."
+msgstr ""
+
+#: app/ui/ride_options.gd
+msgid "No wind"
 msgstr ""
 
 #: app/ui/ghost_picker.gd
@@ -3987,7 +4027,7 @@ msgstr ""
 msgid "Shifting"
 msgstr ""
 
-#: app/ui/hud_editor.gd
+#: app/ui/hud_editor.gd app/ui/program_sheet.gd
 msgid "Show"
 msgstr ""
 
@@ -4189,6 +4229,10 @@ msgstr ""
 
 #: app/ui/fitness_chart.gd
 msgid "TSS %d"
+msgstr ""
+
+#: app/ui/wind_rose.gd
+msgid "Tailwind"
 msgstr ""
 
 #: app/ui/failure_details.gd
@@ -4453,6 +4497,10 @@ msgstr ""
 
 #: core/orqwa-app/src/failure.rs
 msgid "The video and the route do not match."
+msgstr ""
+
+#: app/ui/ride_options.gd
+msgid "The wind of the forecast for the middle of the course, or no wind at all"
 msgstr ""
 
 #: app/ui/program_sheet.gd
@@ -4979,6 +5027,14 @@ msgstr ""
 msgid "Wind and rain volume; 0 mutes them"
 msgstr ""
 
+#: app/scenes/course_detail.gd
+msgid "Wind now"
+msgstr ""
+
+#: app/ui/program_sheet.gd
+msgid "Wind rose"
+msgstr ""
+
 #: app/ui/ride_options.gd app/ui/sound_settings.gd
 msgid "Wind sound"
 msgstr ""
@@ -5329,6 +5385,10 @@ msgstr ""
 
 #: app/translations/extra-msgids.txt
 msgid "m/h"
+msgstr ""
+
+#: app/scenes/course_detail.gd app/ui/wind_rose.gd
+msgid "m/s"
 msgstr ""
 
 #: app/translations/extra-msgids.txt

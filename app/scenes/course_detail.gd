@@ -22,6 +22,8 @@ const COURSE_SHARE: float = 1.5
 const ANDROID: StringName = &"OrqwaAndroid"
 ## The map stands beside the figures only where it gets at least this width, else above them.
 const MAP_ROOM: float = 280.0
+## Metres per second in miles per hour: the wind of the page in imperial units.
+const MPS_TO_MPH: float = 2.236936
 
 var _orqwa: OrqwaApp
 var _course: Dictionary = {}
@@ -51,6 +53,11 @@ var _continue_button: Button = Button.new()
 var _from_start: Button = Button.new()
 var _reset_progress: Button = Button.new()
 var _continuing: bool = false
+## The wind of this route's page: its place, the answer it showed last, and a clock that paces
+## the look for an answer still on its way (VETER-I-SINHRONIZACIYA.md, 25.12).
+var _wind_place: Dictionary = {}
+var _wind_report: Dictionary = {}
+var _wind_clock: float = 0.0
 var _loading_bar: ProgressBar = ProgressBar.new()
 var _log: PreparationLog = PreparationLog.new()
 var _status: Label = Label.new()
@@ -407,6 +414,7 @@ func _show_figures() -> void:
 	var imperial: bool = _orqwa.profile().get("units", "metric") == "imperial"
 	var grid: GridContainer = CourseCard.figure_rows(_ridden_course(), imperial)
 	_add_estimate(grid)
+	_add_wind(grid)
 	_figures.add_child(grid)
 
 
@@ -423,6 +431,77 @@ func _add_estimate(grid: GridContainer) -> void:
 	var share: float = estimate["ftp_share_pct"]
 	var caption: String = tr("Time at %d %% FTP") % roundi(share)
 	CourseCard.add_figure(grid, caption, CourseCard.estimate(seconds))
+
+
+## «Ветер сейчас»: the wind at the middle of this course (VETER-I-SINHRONIZACIYA.md, 25.12).
+## The page asks for it on opening and does not wait: «…» until the answer comes, then the
+## figures; the app keeps the answer for the place for a quarter of an hour.
+func _add_wind(grid: GridContainer) -> void:
+	if _loading_route or not _is_loaded():
+		return
+	# An extension older than the scripts knows no wind: no cell then (as no coordinates).
+	if not _orqwa.has_method("route_middle") or not _orqwa.has_method("wind_at"):
+		return
+	var place: Dictionary = _orqwa.call("route_middle")
+	_wind_place = place
+	if place.is_empty():
+		# A route without coordinates has no wind cell.
+		return
+	var lat: float = place.get("lat", 0.0)
+	var lon: float = place.get("lon", 0.0)
+	_orqwa.call("ask_wind_at", lat, lon)
+	var report: Dictionary = _orqwa.call("wind_at", lat, lon)
+	_wind_report = report
+	var caption: String = tr("Wind now")
+	if not report.get("known", false):
+		var failed: bool = report.get("failed", false)
+		CourseCard.add_figure(grid, caption, tr("No forecast") if failed else "…")
+		return
+	var speed_ms: float = report.get("speed_ms", 0.0)
+	if speed_ms < WindRose.CALM:
+		CourseCard.add_figure(grid, caption, tr("Calm"))
+		return
+	var imperial: bool = _orqwa.profile().get("units", "metric") == "imperial"
+	var shown: float = speed_ms * MPS_TO_MPH if imperial else speed_ms
+	var from_deg: float = report.get("from_deg", 0.0)
+	var text: String = (
+		"%s %s %s %s"
+		% [
+			RideUnits.number(shown, 1),
+			"mph" if imperial else tr("m/s"),
+			WindRose.point_name(from_deg),
+			_arrow(from_deg),
+		]
+	)
+	CourseCard.add_figure(grid, caption, text)
+	var value: Label = grid.get_child(grid.get_child_count() - 1) as Label
+	var gust: float = report.get("gust_ms", speed_ms)
+	if imperial:
+		gust *= MPS_TO_MPH
+	var at: String = report.get("time", "")
+	value.tooltip_text = tr("Gusts %s m/s, forecast for %s") % [RideUnits.number(gust, 1), at]
+
+
+## The arrow of the wind on the page, whose north is up: it points where the wind blows to.
+static func _arrow(from_deg: float) -> String:
+	const ARROWS: Array[String] = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"]
+	return ARROWS[WindRose.point_index(from_deg + 180.0)]
+
+
+## While the answer of the wind is on its way, look again a few times a second, and draw the
+## figures when it came (25.12: «страница его не ждёт»).
+func _process(delta: float) -> void:
+	if not is_visible_in_tree() or _wind_place.is_empty():
+		return
+	_wind_clock -= delta
+	if _wind_clock > 0.0:
+		return
+	_wind_clock = 0.25
+	var lat: float = _wind_place.get("lat", 0.0)
+	var lon: float = _wind_place.get("lon", 0.0)
+	var report: Dictionary = _orqwa.call("wind_at", lat, lon)
+	if report != _wind_report:
+		_show_figures()
 
 
 func _on_options_changed() -> void:

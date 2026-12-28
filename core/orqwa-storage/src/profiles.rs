@@ -801,6 +801,9 @@ pub fn new_id(data_dir: &Path, name: &str) -> String {
 struct HudFile {
     metrics: Vec<String>,
     workout_metrics: Option<Vec<String>>,
+    /// Whether the ride's screen shows the wind rose (VETER-I-SINHRONIZACIYA.md, 24.12); `None`
+    /// for a rider who never hid it, and true is the answer.
+    wind_rose: Option<bool>,
 }
 
 /// The rider's chosen ride or workout HUD metrics (R207), in order, if chosen.
@@ -838,6 +841,35 @@ pub fn save_hud(
     } else {
         file.metrics = metrics.to_vec();
     }
+    write_atomically(
+        &profile_dir(data_dir, id).join(HUD_FILE),
+        &toml::to_string_pretty(&file)?,
+    )
+}
+
+/// Whether the ride's screen shows the wind rose for this rider; true for one who never hid it
+/// (VETER-I-SINHRONIZACIYA.md, 24.12: «по умолчанию „Показать“», старые профили открываются
+/// как раньше). It hides only the indicator: the wind still bears on the effort.
+#[must_use]
+pub fn wind_rose(data_dir: &Path, id: &str) -> bool {
+    std::fs::read_to_string(profile_dir(data_dir, id).join(HUD_FILE))
+        .ok()
+        .and_then(|text| toml::from_str::<HudFile>(&text).ok())
+        .and_then(|file| file.wind_rose)
+        .unwrap_or(true)
+}
+
+/// Saves the rider's answer about the wind rose in the same file as the HUD layout, leaving the
+/// layout itself as it was.
+///
+/// # Errors
+/// On file system errors.
+pub fn save_wind_rose(data_dir: &Path, id: &str, shown: bool) -> Result<(), ProfileError> {
+    let mut file = std::fs::read_to_string(profile_dir(data_dir, id).join(HUD_FILE))
+        .ok()
+        .and_then(|text| toml::from_str::<HudFile>(&text).ok())
+        .unwrap_or_default();
+    file.wind_rose = Some(shown);
     write_atomically(
         &profile_dir(data_dir, id).join(HUD_FILE),
         &toml::to_string_pretty(&file)?,
@@ -2040,6 +2072,35 @@ mod tests {
             assert_eq!(load_hud(&data, "anna", !workout), Some(legacy));
             std::fs::remove_dir_all(data).unwrap();
         }
+    }
+
+    #[test]
+    fn the_wind_rose_is_shown_until_hidden_and_keeps_the_hud_layout() {
+        let data = temp_dir("wind-rose");
+        // An old profile, with a HUD layout and no word of the wind rose, sees it.
+        assert!(wind_rose(&data, "anna"));
+        save_hud(
+            &data,
+            "anna",
+            &["power".to_owned(), "cadence".to_owned()],
+            false,
+        )
+        .unwrap();
+        assert!(
+            wind_rose(&data, "anna"),
+            "a layout saved before the rose does not hide it"
+        );
+        save_wind_rose(&data, "anna", false).unwrap();
+        assert!(!wind_rose(&data, "anna"));
+        assert_eq!(
+            load_hud(&data, "anna", false),
+            Some(vec!["power".to_owned(), "cadence".to_owned()]),
+            "the HUD layout stays as it was"
+        );
+        assert!(wind_rose(&data, "zoe"), "the choice is the rider's own");
+        save_wind_rose(&data, "anna", true).unwrap();
+        assert!(wind_rose(&data, "anna"));
+        std::fs::remove_dir_all(data).unwrap();
     }
 
     #[test]
