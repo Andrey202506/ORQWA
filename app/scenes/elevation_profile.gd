@@ -27,6 +27,9 @@ const PADDING: float = 2.0
 ## The smallest elevation range drawn, so flat routes do not look mountainous.
 const MIN_RANGE_M: float = 40.0
 const OUTLINE: Color = Color(1, 1, 1, 0.75)
+## On the light card of a route's page the white line vanished; dark ink stands there instead
+## (Claude 16:30, п. 8).
+const OUTLINE_DARK: Color = Color("171723bf")
 const AHEAD: Color = Color(1, 1, 1, 0.13)
 ## The gradient, in percent either way, drawn in the darkest shade (R241); everything in between
 ## spreads over the scale, so 10% climbs already read clearly red and only walls go deep red.
@@ -236,7 +239,7 @@ func _draw() -> void:
 	if gradient_colours:
 		_draw_gradient_line(outline)
 	else:
-		draw_polyline(outline, OUTLINE, 1.5, true)
+		draw_polyline(outline, outline_color(), 1.5, true)
 	for climb: Array in _climbs:
 		var start_m: float = climb[0]
 		var end_m: float = climb[1]
@@ -286,6 +289,11 @@ static func grade_color(grade_percent: float) -> Color:
 	if steepness < 0.5:
 		return FLAT.lerp(near, steepness * 2.0)
 	return near.lerp(far, (steepness - 0.5) * 2.0)
+
+
+## The plain line's colour: white over the ride's dark plate, dark ink on a light card.
+func outline_color() -> Color:
+	return OUTLINE if shows_progress else OUTLINE_DARK
 
 
 ## The gradient in percent at each of `profile`'s `(distance m, elevation m)` points, over

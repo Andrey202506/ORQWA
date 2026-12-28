@@ -703,6 +703,16 @@ func _ghost_card() -> void:
 	var profile: ElevationProfile = ElevationProfile.new()
 	root.add_child(map)
 	root.add_child(profile)
+	_check(
+		profile.outline_color() == ElevationProfile.OUTLINE_DARK,
+		"on a light card the profile draws a dark outline"
+	)
+	profile.shows_progress = true
+	_check(
+		profile.outline_color() == ElevationProfile.OUTLINE,
+		"on the ride's dark plate the outline stays white"
+	)
+	profile.shows_progress = false
 	var base: Dictionary = {"x": 10.0, "y": 20.0, "distance_m": 1200.0, "gap_s": 42.0}
 	var own: Dictionary = base.duplicate()
 	own["name"] = "orqwa-20261224-143056"
