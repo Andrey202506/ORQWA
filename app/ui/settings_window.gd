@@ -56,6 +56,7 @@ func _ready() -> void:
 	_tabs.move_child(_ride, Sheet.RIDE)
 	add_child(_tabs)
 	UiTheme.paint_primary(get_ok_button())
+	_center_ok.call_deferred()
 	# The sheets take their content when the rider turns to them, not only when the window is
 	# opened on one (R345).
 	_tabs.tab_changed.connect(_on_tab_changed)
@@ -72,6 +73,22 @@ func _notification(what: int) -> void:
 func _translate_tabs() -> void:
 	if is_instance_valid(_ride) and _ride.get_parent() == _tabs:
 		_tabs.set_tab_title(_ride.get_index(), tr("Ride", "ride_tab"))
+
+
+## One big orange OK in the middle under the sheet (ZADANIE.md, раздел Д).
+func _center_ok() -> void:
+	var ok: Button = get_ok_button()
+	var bar: Node = ok.get_parent()
+	if bar is BoxContainer:
+		(bar as BoxContainer).alignment = BoxContainer.ALIGNMENT_CENTER
+	add_theme_constant_override("buttons_min_width", 360)
+	for state: String in ["normal", "hover", "pressed", "disabled"]:
+		var style: StyleBox = ok.get_theme_stylebox(state)
+		if style is StyleBoxFlat:
+			var tall: StyleBoxFlat = (style as StyleBoxFlat).duplicate()
+			tall.content_margin_top = 18.0
+			tall.content_margin_bottom = 18.0
+			ok.add_theme_stylebox_override(state, tall)
 
 
 func bind(orqwa: OrqwaApp) -> void:

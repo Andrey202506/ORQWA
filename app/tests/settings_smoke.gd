@@ -104,6 +104,18 @@ func _sheets(window: SettingsWindow, start: StartPage) -> void:
 	_check(tabs.current_tab == SettingsWindow.Sheet.RIDER, "opening on the rider's sheet")
 	for index: int in range(tabs.get_tab_count()):
 		_check(tabs.get_tab_control(index).get_parent() == tabs, "sheet %d is a page" % index)
+	await process_frame
+	await process_frame
+	var ok: Button = window.get_ok_button()
+	var bar: Control = ok.get_parent() as Control
+	_check(
+		ok.size.x >= 320.0 and ok.size.y >= 56.0,
+		"one big OK under the sheet: %s" % ok.size
+	)
+	_check(
+		absf(ok.get_global_rect().get_center().x - bar.get_global_rect().get_center().x) <= 1.0,
+		"the OK stands in the middle: %s in %s" % [ok.get_global_rect(), bar.get_global_rect()]
+	)
 	var workouts: WorkoutsTab = start.get("_workouts")
 	var page_host: Node = start.get("_tabs")
 	_check(
