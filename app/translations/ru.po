@@ -4446,7 +4446,7 @@ msgstr "Видео с GPS, видео маршрутов (Incyclist .xml, Tacx .
 
 #: app/scenes/ride_summary_dialog.gd
 msgid "View details"
-msgstr "Смотреть подробности"
+msgstr "Подробнее"
 
 #: app/ui/graphics_settings.gd
 msgid "View distance"

@@ -31,6 +31,16 @@ func _run() -> void:
 		),
 		"the offer stands as dark words on a light plate"
 	)
+	var summary_bar: Node = summary.get_ok_button().get_parent()
+	var ways: Array = []
+	for child: Node in summary_bar.get_children():
+		var button: Button = child as Button
+		if button != null:
+			ways.append(button.text)
+	_check(
+		ways == ["Delete ride", "View details", "Done"],
+		"the summary's buttons: Delete ride, View details, Done: %s" % [ways]
+	)
 	var detail: HistoryScreen = main.get_node("HistoryScreen")
 	var path: String = OS.get_user_data_dir().path_join("summary-smoke.gpx")
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
@@ -71,6 +81,38 @@ func _run() -> void:
 		captions.has("Time") and captions.has("Distance") and captions.has("Avg power"),
 		"key figures shown: %s" % [captions]
 	)
+	(
+		summary
+		. call(
+			"_fill_stats",
+			{
+				"elapsed_s": 3661.0,
+				"distance_m": 1609.344,
+				"elevation_gain_m": 304.8,
+				"avg_power": 180.0,
+				"avg_heart_rate": 130.0,
+				"avg_cadence": 85.0,
+			},
+		)
+	)
+	await process_frame
+	var cells: Array = stats.get_children()
+	var equal_cells: bool = cells.size() == 6 and stats.columns == 3
+	var wanted_size: Vector2 = Vector2.ZERO
+	if not cells.is_empty():
+		var first_cell: Control = cells[0]
+		wanted_size = first_cell.size
+	for cell: Node in cells:
+		var box: Control = cell as Control
+		if absf(box.size.x - wanted_size.x) > 1.0 or absf(box.size.y - wanted_size.y) > 0.5:
+			equal_cells = false
+	_check(
+		equal_cells,
+		(
+			"the six figures stand in equal 3 x 2 cells: %d, columns %d, first %s"
+			% [cells.size(), stats.columns, wanted_size]
+		)
+	)
 	var saved: String = summary.get("_path")
 	var recap: RideRecap = summary.get("_recap")
 	# Earlier runs may have ridden the course already: then it tells of the week, if anything.
@@ -90,6 +132,16 @@ func _run() -> void:
 	summary.call("_show_ride", record_ride)
 	var records: PowerRecordBadges = summary.get("_power_records")
 	_check(records.visible and records.get_child_count() == 2, "only power PRs get badges")
+	await process_frame
+	await process_frame
+	var title_height: int = summary.get_theme_constant("title_height")
+	_check(
+		summary.size.y <= ceili(summary.get_contents_minimum_size().y) + title_height + 26,
+		(
+			"no empty height under the records: %s vs %s"
+			% [summary.size.y, summary.get_contents_minimum_size().y]
+		)
+	)
 	record_ride["assisted"] = true
 	summary.call("_show_ride", record_ride)
 	_check(
@@ -184,7 +236,7 @@ func _run() -> void:
 	var confirm: ConfirmationDialog = summary.get("_confirm_discard")
 	_check(confirm.visible and FileAccess.file_exists(saved), "discard asks before deleting")
 	_check(
-		_footer_button(summary, "Discard ride").icon == UiIcons.texture("bin"),
+		_footer_button(summary, "Delete ride").icon == UiIcons.texture("bin"),
 		"the way of throwing the ride away shows the app's bin (R346)"
 	)
 	confirm.hide()

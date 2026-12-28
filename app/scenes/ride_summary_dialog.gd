@@ -28,6 +28,7 @@ var _offer: PanelContainer = PanelContainer.new()
 var _offer_text: Label = Label.new()
 var _offer_apply: Button = Button.new()
 var _estimates: Dictionary = {}
+var _rows: VBoxContainer = VBoxContainer.new()
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -37,51 +38,44 @@ func bind(orqwa: OrqwaApp) -> void:
 func _ready() -> void:
 	theme = UiTheme.build()
 	title = tr("Ride summary")
-	# The word the rider asked for on this screen: pressing it keeps the ride recorded, the red
-	# button beside it throws the recording away (R346, §1 of the menu plan).
-	ok_button_text = tr("Save")
+	# The word the rider asked for on this screen: pressing it keeps the ride recorded (ZADANIE.md,
+	# Г: «Готово»); the details and the red Delete ride stand beside it.
+	ok_button_text = tr("Done")
 	# And the market's shape of it: the saving button is the orange primary of the screen, the
 	# throwing-away stays the red one (R346).
 	UiTheme.paint_primary(get_ok_button())
 	min_size = Vector2i(560, 300)
-	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", UiTheme.MIDDLE)
-	rows.add_child(_title)
-	rows.add_child(_offer)
+	# The width is known before the first open: the rows wrap at 640 from the start, so their
+	# height is not measured at a zero width.
+	size = Vector2i(640, 300)
+	_rows.add_theme_constant_override("separation", UiTheme.MIDDLE)
+	_rows.add_child(_title)
+	_rows.add_child(_offer)
 	_assisted.text = tr("Assisted group ride · speed records excluded")
 	_assisted.add_theme_color_override("font_color", UiTheme.MUTED)
 	_assisted.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_assisted.custom_minimum_size.x = 480
-	rows.add_child(_assisted)
+	_rows.add_child(_assisted)
 	_title.edit_finished.connect(_rename)
-	rows.add_child(_recap)
+	_rows.add_child(_recap)
 	_stats.max_columns = 3
 	_stats.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
 	_stats.add_theme_constant_override("v_separation", UiTheme.MIDDLE)
-	rows.add_child(_stats)
+	_rows.add_child(_stats)
 	_segments.add_theme_constant_override("separation", UiTheme.NEAR)
-	rows.add_child(_segments)
-	rows.add_child(_power_records)
-	add_child(rows)
-	var discard: Button = add_button(tr("Discard ride"), true, "discard")
+	_rows.add_child(_segments)
+	_rows.add_child(_power_records)
+	add_child(_rows)
+	add_button(tr("View details"), false, "details")
+	var discard: Button = add_button(tr("Delete ride"), false, "discard")
 	UiTheme.danger_button(discard)
-	# The way of parting with a ride is drawn as the app draws deleting everywhere else: the
-	# plugin's bin, beside the word (R346).
-	discard.icon = UiIcons.texture("bin")
-	# The way of parting with a ride, drawn as the app draws deleting everywhere else: the
-	# plugin's bin (R346).
-	discard.icon = UiIcons.texture("bin")
 	# The way of parting with a ride the market's screen shows as a bin, and the app's own
 	# deleting has always carried the plugin's bin icon (R346).
 	discard.icon = UiIcons.texture("bin")
-	add_button(tr("View details"), false, "details")
 	custom_action.connect(_on_action)
 	confirmed.connect(_keep)
 	canceled.connect(_cancel)
 	_confirm_discard.theme = theme
-	_confirm_discard.title = tr("Discard ride?")
-	_confirm_discard.dialog_text = tr("The ride and its FIT file are deleted.")
-	_confirm_discard.ok_button_text = tr("Discard ride")
 	UiTheme.danger_button(_confirm_discard.get_ok_button())
 	_confirm_discard.confirmed.connect(_discard)
 	add_child(_confirm_discard)
@@ -120,13 +114,9 @@ func _show_ride(ride: Dictionary) -> void:
 	var segments: Array = ride.get("segments", [])
 	_fill_segments(segments)
 	_fill_offer()
-	var height: int = 420 if _power_records.visible else 340
-	height += (40 if _recap.visible else 0) + (40 if _assisted.visible else 0)
-	if _offer.visible:
-		height += 60
-	if not segments.is_empty():
-		height += 40 + 28 * segments.size()
-	UiScale.popup(self, Vector2i(640, height))
+	# A small request, grown to the content by WindowBounds: no empty room under the records
+	# (MENYU.md, этап 3, п. 3).
+	UiScale.popup(self, Vector2i(640, 300))
 	get_ok_button().grab_focus()
 
 
@@ -271,6 +261,8 @@ func _fill_stats(ride: Dictionary) -> void:
 
 func _stat(caption: String, text: String) -> void:
 	var cell: VBoxContainer = VBoxContainer.new()
+	# Equal cells of the 3 × 2 grid (MENYU.md, этап 3, п. 3).
+	cell.custom_minimum_size = Vector2(170, 64)
 	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cell.add_child(UiTheme.caption(caption))
 	var value: Label = UiTheme.value(28)
@@ -288,6 +280,14 @@ func _rename() -> void:
 
 func _on_action(action: StringName) -> void:
 	if action == &"discard":
+		(
+			DeleteConfirm
+			. ask(
+				_confirm_discard,
+				tr("Delete ride?"),
+				tr("The ride and its FIT file are deleted."),
+			)
+		)
 		_confirm_discard.popup_centered()
 	elif action == &"details":
 		_rename()

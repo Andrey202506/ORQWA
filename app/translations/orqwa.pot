@@ -1491,11 +1491,11 @@ msgstr ""
 msgid "Delete region"
 msgstr ""
 
-#: app/scenes/history_screen.gd
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd
 msgid "Delete ride"
 msgstr ""
 
-#: app/scenes/history_screen.gd
+#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd
 msgid "Delete ride?"
 msgstr ""
 
@@ -1551,11 +1551,11 @@ msgstr ""
 msgid "Dirt"
 msgstr ""
 
-#: app/scenes/history_screen.gd app/scenes/ride_summary_dialog.gd app/ui/ride_discard_dialog.gd
+#: app/scenes/history_screen.gd app/ui/ride_discard_dialog.gd
 msgid "Discard ride"
 msgstr ""
 
-#: app/scenes/ride_summary_dialog.gd app/ui/ride_discard_dialog.gd
+#: app/ui/ride_discard_dialog.gd
 msgid "Discard ride?"
 msgstr ""
 
@@ -1571,7 +1571,7 @@ msgstr ""
 msgid "Distance"
 msgstr ""
 
-#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd app/ui/interface_sheet.gd app/ui/ride_group_cards.gd
+#: app/scenes/button_dialog.gd app/scenes/history_screen.gd app/scenes/remote_dialog.gd app/scenes/ride_summary_dialog.gd app/scenes/settings_dialog.gd app/ui/group_voice_dialog.gd app/ui/interface_sheet.gd app/ui/ride_group_cards.gd
 msgid "Done"
 msgstr ""
 
@@ -3895,7 +3895,7 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
-#: app/scenes/course_edit_dialog.gd app/scenes/profile_dialog.gd app/scenes/ride_summary_dialog.gd app/ui/segment_list.gd app/ui/workout_editor.gd
+#: app/scenes/course_edit_dialog.gd app/scenes/profile_dialog.gd app/ui/segment_list.gd app/ui/workout_editor.gd
 msgid "Save"
 msgstr ""
 
