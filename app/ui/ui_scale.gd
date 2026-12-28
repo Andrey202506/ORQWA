@@ -9,7 +9,7 @@ const MIN_WINDOW_SIZE: Vector2 = Vector2(1024, 640)
 ## A new window too large for its screen takes this share of it.
 const SCREEN_SHARE: float = 0.9
 ## Room left around a dialog in a window too small for it, in interface units.
-const DIALOG_MARGIN: int = 12
+const DIALOG_MARGIN: int = 24
 
 
 ## Window pixels per interface unit on `screen`: the system's own scale there, made smaller
