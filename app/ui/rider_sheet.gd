@@ -46,17 +46,12 @@ var _orqwa: OrqwaApp
 
 func _init() -> void:
 	add_theme_constant_override("separation", UiTheme.NEAR)
-	var columns: ReflowGrid = ReflowGrid.new()
-	columns.max_columns = 2
-	columns.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
+	var columns: VBoxContainer = VBoxContainer.new()
 	columns.add_theme_constant_override("v_separation", UiTheme.MIDDLE)
-	# The same framing and the same floor as the program sheet: the card's own room is counted
-	# into the cell, so two of them stand in the smallest window the layouts are made for (R94).
+	# The rider's settings are one column of rows, not cards in two columns (MENYU.md, этап 2).
 	var sections: Array[Control] = [_rider_section(), _bike_section(), _road_section()]
 	for cell: Control in sections:
-		var box: PanelContainer = UiTheme.card(cell)
-		box.custom_minimum_size = Vector2(300, 150)
-		columns.add_child(box)
+		columns.add_child(cell)
 	# The body fills the sheet, as the program sheet's does (R345).
 	add_child(UiTheme.sheet_body(columns))
 
