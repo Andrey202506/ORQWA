@@ -7,6 +7,9 @@ extends VBoxContainer
 ## What the rider asked to keep out of this window stays in the code: the avatar, the map's style,
 ## the elevation colours (R344, R345).
 
+## The HUD layouts were saved: a ride shows the new figures at once.
+signal hud_saved
+
 var _language: OptionButton = OptionButton.new()
 var _units: Segments = Segments.new()
 var _hud_button: Button = Button.new()
@@ -144,6 +147,7 @@ func _save_hud() -> void:
 	_hud_layouts[_hud_index] = _hud_editor.layout()
 	_orqwa.set_hud_layout(_hud_layouts[0], false)
 	_orqwa.set_hud_layout(_hud_layouts[1], true)
+	hud_saved.emit()
 
 
 ## Writes only the fields the sheet shows; the rest of the profile, kept out of this window,

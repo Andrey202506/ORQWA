@@ -14,6 +14,8 @@ extends AcceptDialog
 signal riders_changed
 ## The ride's options changed: a ride applies them at once, the start page keeps the defaults.
 signal options_changed(options: Dictionary)
+## The HUD layouts were saved: a ride shows the new figures at once.
+signal hud_changed
 
 ## The sheets, in the order their tabs stand.
 enum Sheet { RIDER, BIKE, CONNECTION, RIDE, INTERFACE, VIDEO, SOUND, MORE }
@@ -104,6 +106,7 @@ func bind(orqwa: OrqwaApp) -> void:
 	_rider.changed.connect(func() -> void: riders_changed.emit())
 	_bike.changed.connect(func() -> void: riders_changed.emit())
 	_ride.changed.connect(func(options: Dictionary) -> void: options_changed.emit(options))
+	_interface.hud_saved.connect(func() -> void: hud_changed.emit())
 
 
 ## Opens on `sheet`, showing everything as the app has it now. Each sheet is one screen: the
@@ -121,6 +124,14 @@ func open(sheet: int = Sheet.RIDER) -> void:
 	# п. 3). Without this the bounds grow the window to the sheet's content.
 	WindowBounds.attach(self).fit_contents = false
 	UiScale.popup(self, Vector2i(1040, 760))
+
+
+## Opens the window on the ride's sheet for a ride at work (ZADANIE.md, раздел Д): the ride's
+## own options, and the rider's figures and the HUD apply to the ride as they change.
+func open_ride(options: Dictionary, world_options: bool = true) -> void:
+	open(Sheet.RIDE)
+	_ride.in_ride = true
+	_ride.edit(options, world_options)
 
 
 ## Makes sure the devices the rider chose are connected (R41); false when the trainer is not.
