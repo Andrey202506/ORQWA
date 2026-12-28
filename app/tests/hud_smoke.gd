@@ -615,6 +615,18 @@ func _wind_rose() -> void:
 	root.add_child(rose)
 	rose.show_state({"asked": true, "known": true, "speed_ms": 3.4, "from_deg": 0.0}, 0.0, 1.0)
 	_check(rose.visible, "the rose shows with the rider's choice and a forecast")
+	var face: Control = rose.get("_face")
+	_check(
+		face.size_flags_horizontal == Control.SIZE_SHRINK_CENTER,
+		"the rose's face stands centred, not stretched by the column"
+	)
+	_check(
+		(
+			is_equal_approx(WindRose.radius_for(Vector2(300.0, 104.0)), 50.0)
+			and is_equal_approx(WindRose.radius_for(Vector2(104.0, 104.0)), 50.0)
+		),
+		"the circle keeps to the shorter side of its box"
+	)
 	_check(rose.arrow().is_equal_approx(Vector2(0, 1)), "north wind riding north: the arrow down")
 	_check(rose.point_name(0.0) == "N", "the wind comes from the north: %s" % rose.point_name(0.0))
 	_check(rose.kind_text() == tr("Headwind"), "a head wind: %s" % rose.kind_text())

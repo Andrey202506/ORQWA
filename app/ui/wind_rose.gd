@@ -46,6 +46,7 @@ func _init() -> void:
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 4)
 	_face.custom_minimum_size = Vector2(FACE, FACE)
+	_face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_face.rose = self
 	rows.add_child(_face)
 	_figures.add_theme_font_size_override("font_size", UiTheme.BODY)
@@ -188,6 +189,12 @@ func wind_color() -> Color:
 			return SIDEWAYS
 
 
+## The circle's radius in a box of `size`: the shorter side never lets it leave the plate
+## (Claude 16:30, п. 6).
+static func radius_for(size: Vector2) -> float:
+	return minf(size.x, size.y) / 2.0 - 2.0
+
+
 ## The unit vector of the arrow on the screen: the wind from the north, riding north, points
 ## down (0, 1) — into the rider's face; the wind from the south points up (0, -1).
 func arrow() -> Vector2:
@@ -205,7 +212,7 @@ class _Face:
 
 	func _draw() -> void:
 		var centre: Vector2 = size / 2.0
-		var radius: float = size.x / 2.0 - 2.0
+		var radius: float = WindRose.radius_for(size)
 		var ink: Color = UiTheme.RIDE_TEXT
 		draw_arc(centre, radius, 0.0, TAU, 60, Color(ink, 0.35), 1.5, true)
 		for i: int in range(8):
