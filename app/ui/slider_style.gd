@@ -1,9 +1,7 @@
 class_name SliderStyle
 extends RefCounted
-## The slider's own parts (MENYU.md, этап 0, п. 11: «ручка белая на белом, видна как разрыв
-## полоски»). The engine draws a slider's handle from an icon, so the app paints one: an 18 px
-## square of the app's blue inside a white ring, which reads on the white card and on the strip
-## of the slider alike.
+## The slider's own parts (MENYU.md, этап 0, п. 11): the engine draws the handle from an icon, so
+## the app paints one — an 18 px round of blue inside a white ring (Claude 16:30, п. 13).
 
 ## The handle's side, in pixels.
 const SIDE: int = 18
@@ -23,6 +21,16 @@ static func paint(theme: Theme) -> void:
 ## The handle: `color` inside a white ring two pixels wide.
 static func grabber(color: Color) -> ImageTexture:
 	var image: Image = Image.create(SIDE, SIDE, false, Image.FORMAT_RGBA8)
-	image.fill(Color.WHITE)
-	image.fill_rect(Rect2i(RING, RING, SIDE - 2 * RING, SIDE - 2 * RING), color)
+	var centre: float = (SIDE - 1) / 2.0
+	var outer: float = SIDE / 2.0
+	var inner: float = outer - RING
+	for y: int in range(SIDE):
+		for x: int in range(SIDE):
+			var distance: float = Vector2(x - centre, y - centre).length()
+			if distance <= inner:
+				image.set_pixel(x, y, color)
+			elif distance <= outer:
+				image.set_pixel(x, y, Color.WHITE)
+			else:
+				image.set_pixel(x, y, Color(0, 0, 0, 0))
 	return ImageTexture.create_from_image(image)
