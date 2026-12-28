@@ -101,6 +101,12 @@ func _run() -> void:
 			),
 			"%s stands on the buttons' line: %s" % [button.text, button.get_global_rect()]
 		)
+	var back: Button = history.get("_back")
+	var back_row: Control = history.get("_back_row")
+	_check(
+		not back.is_visible_in_tree() and not back_row.visible,
+		"the History tab has no Back: its page is a tab of the start page"
+	)
 	var before: String = TranslationServer.get_locale()
 	TranslationServer.set_locale("ru")
 	await process_frame

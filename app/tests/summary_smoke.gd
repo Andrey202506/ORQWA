@@ -226,6 +226,33 @@ func _run() -> void:
 	)
 	summary.custom_action.emit(&"details")
 	_check(not summary.visible and detail.visible, "View details opens charts and uploads")
+	await process_frame
+	# The page of "View details" (MENYU.md, этап 6, п. 2): the calm blue of the main screen, not
+	# black; "Back" with its word top-left above the ride; the ride's card as in History.
+	var page_background: ColorRect = detail.get_node("Background") as ColorRect
+	_check(
+		page_background.color.is_equal_approx(UiTheme.MAIN_BG),
+		"the details page stands on the calm blue: %s" % page_background.color.to_html(false)
+	)
+	var details_back: Button = detail.get("_back")
+	var ride_card: Control = detail.get("_detail")
+	_check(
+		(
+			details_back.is_visible_in_tree()
+			and details_back.text == "Back"
+			and details_back.get_global_rect().end.y <= ride_card.get_global_rect().position.y + 0.5
+			and details_back.get_global_rect().position.x <= 60.0
+		),
+		"Back with its word stands top-left above the ride: %s" % details_back.get_global_rect()
+	)
+	var export_button: Button = detail.get("_export_button")
+	var delete_button: Button = detail.get("_delete_button")
+	var rides_list: Control = detail.get("_left")
+	_check(
+		export_button.text == "Save file" and delete_button.visible,
+		"the ride's card is History's card, its buttons named"
+	)
+	_check(not rides_list.visible, "the rides list stays in History")
 	detail.go_back()
 	_check(start.visible, "details return home")
 	main.call("_show_quick_summary", saved)

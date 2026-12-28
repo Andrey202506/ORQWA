@@ -34,6 +34,9 @@ var _confirm_delete: ConfirmationDialog = ConfirmationDialog.new()
 ## Showing a single ride's summary after riding it, rather than the history.
 var _summary: bool = false
 var _back: Button = Button.new()
+## The row of the page's own "Back", above the columns: the page opened from the summary only
+## (MENYU.md, этап 6, п. 2).
+var _back_row: HBoxContainer = HBoxContainer.new()
 var _subtitle: Label = Label.new()
 var _stats: ReflowGrid = ReflowGrid.new()
 var _climbs: VBoxContainer = VBoxContainer.new()
@@ -98,10 +101,12 @@ func open() -> void:
 
 
 func _load() -> void:
+	# The page opened from the summary looks like History's ride card (MENYU.md, этап 6, п. 2):
+	# the same buttons (Delete among them), the same figures; the rides list stays in the tab.
 	_left.visible = not _summary
-	_summary_caption.visible = _summary
-	_actions.visible = _summary
-	_delete_button.visible = not _summary
+	_summary_caption.visible = false
+	_actions.visible = false
+	_delete_button.visible = true
 	_imperial = _orqwa.profile().get("units", "metric") == "imperial"
 	_rides = _orqwa.history()
 	var curves: Dictionary = _orqwa.power_curves(0, false, false)
@@ -130,7 +135,23 @@ func _load() -> void:
 func _ready() -> void:
 	var columns: HBoxContainer = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 20)
-	(%Margin as MarginContainer).add_child(columns)
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var rows: VBoxContainer = VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 12)
+	(%Margin as MarginContainer).add_child(rows)
+	# "Back" with its word, top-left above the ride, on the page opened from the summary; the
+	# History tab has no back, its page is a tab of the start page (MENYU.md, этап 6, п. 2).
+	_back.icon = UiIcons.texture("back")
+	_back.text = tr("Back")
+	_back.tooltip_text = tr("Back")
+	_back.focus_mode = Control.FOCUS_NONE
+	_back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_back.pressed.connect(_close)
+	_back_row.add_child(_back)
+	rows.add_child(_back_row)
+	rows.add_child(columns)
+	# The page's field is the calm blue of the main screen, not black (MENYU.md, этап 6, п. 2).
+	($Background as ColorRect).color = UiTheme.MAIN_BG
 
 	var left: PanelContainer = _left
 	left.custom_minimum_size = Vector2(400, 0)
@@ -140,13 +161,6 @@ func _ready() -> void:
 	left.add_child(left_rows)
 	var header: HBoxContainer = HBoxContainer.new()
 	header.add_theme_constant_override("separation", 14)
-	var back: Button = _back
-	back.icon = UiIcons.texture("back")
-	back.tooltip_text = tr("Back")
-	back.focus_mode = Control.FOCUS_NONE
-	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	back.pressed.connect(_close)
-	header.add_child(back)
 	var heading: Label = Label.new()
 	heading.text = tr("Your rides")
 	heading.add_theme_font_size_override("font_size", UiTheme.SECTION)
@@ -324,6 +338,7 @@ func _ready() -> void:
 
 func _apply_embedded() -> void:
 	_back.visible = not embedded
+	_back_row.visible = not embedded
 	($Background as ColorRect).visible = not embedded
 	if embedded:
 		var margin: MarginContainer = %Margin
