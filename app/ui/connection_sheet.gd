@@ -88,20 +88,12 @@ var _orqwa: OrqwaApp
 
 func _init() -> void:
 	add_theme_constant_override("separation", UiTheme.NEAR)
-	var slots: ReflowGrid = ReflowGrid.new()
-	slots.max_columns = 3
-	slots.add_theme_constant_override("h_separation", UiTheme.MIDDLE)
+	# The devices are rows of one column (MENYU.md, этап 2, п. 7): a row each, the scan below.
+	var slots: VBoxContainer = VBoxContainer.new()
 	slots.add_theme_constant_override("v_separation", UiTheme.NEAR)
-	# A card names the cell it needs: room for a device's name and its state, narrow enough for
-	# three of them in the smallest window the layouts are made for (R94). The grid counts its
-	# columns from those.
 	for role: String in ROLES:
-		var card: Control = _slot(role)
-		card.custom_minimum_size = Vector2(280, 120)
-		slots.add_child(card)
-	var scan: Control = _scan_slot()
-	scan.custom_minimum_size = Vector2(280, 120)
-	slots.add_child(scan)
+		slots.add_child(_slot(role))
+	slots.add_child(_scan_slot())
 	# The body fills the sheet, as the other sheets' do (R345).
 	add_child(UiTheme.sheet_body(slots))
 	_reset()
@@ -152,19 +144,45 @@ func scan() -> void:
 ## A slot: its caption, the device it holds with a search of its own, and how that device is
 ## doing (R76).
 func _slot(role: String) -> Control:
-	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", UiTheme.NEAR)
+	# The row of a device (MENYU.md, этап 2, п. 7): its name and state with the point at the left,
+	# the device's choice of 320 and its Search at the right.
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", UiTheme.MIDDLE)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var titles: VBoxContainer = VBoxContainer.new()
+	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	titles.custom_minimum_size.x = 140.0
+	titles.add_theme_constant_override("separation", 2)
 	var label: Label = Label.new()
 	label.text = tr(CAPTIONS[role])
-	# The caption over the field: 13 px, the window's ink, not in capitals (MENYU.md, этап 1,
-	# п. 6).
-	label.add_theme_font_size_override("font_size", UiTheme.HINT)
-	label.add_theme_color_override("font_color", UiTheme.MUTED)
-	rows.add_child(label)
+	label.add_theme_font_override("font", UiTheme.font_semibold())
+	label.add_theme_font_size_override("font_size", UiTheme.BODY)
+	label.add_theme_color_override("font_color", UiTheme.TEXT)
+	titles.add_child(label)
+	var state: Label = Label.new()
+	state.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	state.add_theme_font_size_override("font_size", UiTheme.HINT)
+	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_state_labels[role] = state
+	_states[role] = ""
+	# The state's colour lives in the point at the left of its words; the words stay the window's
+	# ink (MENYU.md, этап 0, п. 10: «Connected» was green on white).
+	state.add_theme_color_override("font_color", UiTheme.TEXT)
+	state.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var point: Panel = WindowNotes.dot(UiTheme.MUTED)
+	_state_dots[role] = point
+	var seen: HBoxContainer = HBoxContainer.new()
+	seen.add_theme_constant_override("separation", 8)
+	seen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	seen.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	seen.add_child(point)
+	seen.add_child(state)
+	titles.add_child(seen)
+	row.add_child(titles)
 	var option: OptionButton = OptionButton.new()
 	# Device names the riders know from their own sensors are never translated.
 	option.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	option.custom_minimum_size.x = 320.0
 	UiTheme.narrowable(option)
 	option.item_selected.connect(func(_index: int) -> void: _choose(role))
 	_options[role] = option
@@ -176,34 +194,8 @@ func _slot(role: String) -> Control:
 	line.add_theme_constant_override("separation", UiTheme.NEAR)
 	line.add_child(option)
 	line.add_child(search)
-	rows.add_child(line)
-	var state: Label = Label.new()
-	state.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	state.add_theme_font_size_override("font_size", UiTheme.HINT)
-	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_state_labels[role] = state
-	_states[role] = ""
-	# The state's colour lives in the point at the left of its words; the words stay the window's
-	# ink (MENYU.md, этап 0, п. 10: «Connected» was green on white).
-	state.add_theme_color_override("font_color", UiTheme.TEXT)
-	# The word takes the rest of the row after the point: without this it was squeezed to a
-	# letter a line (MENYU.md, этап 0: «слова столбиком по букве»).
-	state.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var point: Panel = WindowNotes.dot(UiTheme.MUTED)
-	_state_dots[role] = point
-	var seen: HBoxContainer = HBoxContainer.new()
-	seen.add_theme_constant_override("separation", 8)
-	seen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	seen.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	seen.add_child(point)
-	seen.add_child(state)
-	rows.add_child(seen)
-	var card: PanelContainer = UiTheme.card(rows)
-	# The slot's card takes the column's room: squeezed to its content, the state's word fell to
-	# one letter a line (MENYU.md, этап 0: «слова столбиком по букве»).
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.size_flags_stretch_ratio = 1.0
-	return card
+	row.add_child(line)
+	return row
 
 
 func _scan_slot() -> Control:
