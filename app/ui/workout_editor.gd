@@ -21,6 +21,8 @@ var _ftp_w: float = 200.0
 var _name_edit: LineEdit = LineEdit.new()
 var _description: LineEdit = LineEdit.new()
 var _rows: VBoxContainer = VBoxContainer.new()
+## The column captions over the steps, kept to align them with the fields (MENYU.md, этап 3, п. 7).
+var _header: HBoxContainer = HBoxContainer.new()
 var _chart: WorkoutChart = WorkoutChart.new()
 var _total: Label = Label.new()
 var _repeat: SpinBox = SpinBox.new()
@@ -138,7 +140,8 @@ func _ready() -> void:
 		fields.add_child(edit_field)
 	rows.add_child(fields)
 
-	rows.add_child(_Step.header())
+	_header = _Step.header()
+	rows.add_child(_header)
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	UiTheme.scroll_down_only(scroll)
@@ -285,12 +288,17 @@ class _Step:
 	signal move_requested(by: int)
 	signal remove_requested
 
-	const WIDTHS: Array[float] = [130.0, 80.0, 100.0, 100.0, 125.0, 0.0]
+	## The columns are wide enough for the captions in the rider's language (MENYU.md, этап 3,
+	## п. 7: «Длительность» and «Мощность» stood over the wrong fields when a caption was wider
+	## than its column), so a caption never pushes the next one aside.
+	const WIDTHS: Array[float] = [190.0, 120.0, 110.0, 120.0, 110.0, 0.0]
 
 	var _kind: OptionButton = OptionButton.new()
 	var _time: LineEdit = LineEdit.new()
 	var _from: SpinBox = SpinBox.new()
 	var _to: SpinBox = SpinBox.new()
+	## A dash in place of the ramp's target when the step is not a ramp (MENYU.md, этап 3, п. 7).
+	var _to_empty: Label = Label.new()
 	var _cadence: SpinBox = SpinBox.new()
 	var _message: LineEdit = LineEdit.new()
 	var _seconds: float = 300.0
@@ -321,11 +329,18 @@ class _Step:
 		_message.placeholder_text = tr("Message at the start of the step")
 		var kind: int = Kind.FREE if free else (Kind.STEADY if from_pct == to_pct else Kind.RAMP)
 		_kind.select(kind)
+		_to_empty.text = "—"
+		_to_empty.custom_minimum_size.x = WIDTHS[3]
+		_to_empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_to_empty.add_theme_color_override("font_color", UiTheme.TEXT)
+		_to_empty.visible = false
 		var fields: Array[Control] = [_kind, _time, _from, _to, _cadence, _message]
 		for i: int in range(fields.size()):
 			var field: Control = fields[i]
 			field.custom_minimum_size.x = WIDTHS[i]
 			add_child(field)
+			if field == _to:
+				add_child(_to_empty)
 		_message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		# i18n-begin
 		for action: Array in [["↑", -1, "Move up"], ["↓", 1, "Move down"]]:
@@ -393,6 +408,8 @@ class _Step:
 	func _show_kind() -> void:
 		var kind: int = _kind.selected
 		_from.editable = kind != Kind.FREE
-		_to.editable = kind == Kind.RAMP
+		var ramp: bool = kind == Kind.RAMP
+		_to.editable = ramp
+		_to.visible = ramp
+		_to_empty.visible = not ramp
 		_from.modulate.a = 0.4 if kind == Kind.FREE else 1.0
-		_to.modulate.a = 1.0 if kind == Kind.RAMP else 0.4
