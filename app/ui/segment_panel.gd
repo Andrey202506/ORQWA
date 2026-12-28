@@ -58,7 +58,7 @@ func show_segment(segment: Variant) -> void:
 		var so_far: String = UiTheme.duration(elapsed)
 		if info["avg_power"] != null:
 			var power: float = info["avg_power"]
-			so_far += " · %d W" % roundi(power)
+			so_far += " · %d %s" % [roundi(power), Units.word("W")]
 		_progress.text = (
 			tr("%s · %s to go") % [so_far, ClimbPanel.short_distance(length - ridden, imperial)]
 		)
@@ -77,7 +77,7 @@ func _against_best(best: Variant, best_power: Variant, elapsed: float, share: fl
 	var text: String = tr("Best %s") % UiTheme.duration(best_s)
 	if best_power != null:
 		var power: float = best_power
-		text += " · %d W" % roundi(power)
+		text += " · %d %s" % [roundi(power), Units.word("W")]
 	if share < GAP_FROM:
 		_best.add_theme_color_override("font_color", UiTheme.RIDE_MUTED)
 		return text

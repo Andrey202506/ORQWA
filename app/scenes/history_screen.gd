@@ -754,7 +754,11 @@ func _list_text(ride: Dictionary) -> String:
 	var distance_km: float = ride["distance_m"] / 1000.0
 	var elapsed_s: float = ride["elapsed_s"]
 	var distance: String = (
-		"%.1f mi" % (distance_km / KM_PER_MILE) if _imperial else "%.1f km" % distance_km
+		"%s %s"
+		% [
+			Units.number(distance_km / KM_PER_MILE if _imperial else distance_km, 1),
+			Units.distance(_imperial)
+		]
 	)
 	var ride_name: String = ride["name"]
 	var title: String = ride_name if not ride_name.is_empty() else _default_name(ride)

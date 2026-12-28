@@ -116,4 +116,7 @@ static func show_speaking(icon: TextureRect, speaking: bool) -> void:
 static func effort(peer: Dictionary) -> String:
 	var watts: float = peer.get("power_w", 0.0)
 	var per_kg: float = peer.get("watts_per_kg", 0.0)
-	return "%d W · %.1f W/kg" % [roundi(watts), per_kg]
+	return (
+		"%d %s · %s %s"
+		% [roundi(watts), Units.word("W"), Units.number(per_kg, 1), Units.word("W/kg")]
+	)

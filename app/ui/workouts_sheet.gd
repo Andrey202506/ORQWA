@@ -194,7 +194,7 @@ func _step_row(number: int, step: Dictionary) -> Control:
 			ask.text = tr("Free")
 		else:
 			var target: float = watts
-			ask.text = "%d W" % roundi(target)
+			ask.text = "%d %s" % [roundi(target), Units.word("W")]
 	row.add_child(ask)
 	var length: Label = Label.new()
 	length.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

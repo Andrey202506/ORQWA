@@ -63,7 +63,7 @@ func show_state(workout: Variant, heart_rate: Variant) -> float:
 		_target.text = tr("All out") if progress.get("all_out", false) else tr("Free ride")
 	else:
 		var target: float = info["target_power_w"]
-		_target.text = "%d W" % roundi(target)
+		_target.text = "%d %s" % [roundi(target), Units.word("W")]
 	_show_progress(info["progress"])
 	if info["target_heart_rate"] == null:
 		_heart.hide()
@@ -101,7 +101,7 @@ func _show_progress(progress: Variant) -> void:
 		)
 	if info["cadence"] != null:
 		var cadence: float = info["cadence"]
-		line += "  ·  %d rpm" % roundi(cadence)
+		line += "  ·  %d %s" % [roundi(cadence), Units.word("rpm")]
 	if info["next"] != null:
 		var next: Dictionary = info["next"]
 		var next_s: float = next["duration_s"]

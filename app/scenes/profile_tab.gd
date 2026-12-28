@@ -249,8 +249,16 @@ func _key_figures(rider: Dictionary) -> String:
 	var max_hr: float = rider.get("max_heart_rate_bpm", 0.0)
 	var mass: String = "%.1f lb" % (weight * 2.20462) if imperial else "%.1f kg" % weight
 	return (
-		"%d W  ·  %.1f W/kg  ·  %s  ·  %d bpm"
-		% [roundi(ftp), ftp / maxf(weight, 1.0), mass, roundi(max_hr)]
+		"%d %s  ·  %s %s  ·  %s  ·  %d %s"
+		% [
+			roundi(ftp),
+			Units.word("W"),
+			Units.number(ftp / maxf(weight, 1.0), 1),
+			Units.word("W/kg"),
+			mass,
+			roundi(max_hr),
+			Units.word("bpm")
+		]
 	)
 
 
@@ -287,8 +295,19 @@ func _setting_rows(rider: Dictionary) -> Array[Array]:
 	var rows: Array[Array] = [
 		["Weight", mass % (weight * factor)],
 		["Bike weight", mass % (bike * factor)],
-		["FTP", "%d W  ·  %.1f W/kg" % [roundi(ftp), ftp / maxf(weight, 1.0)]],
-		["Max heart rate", "%d bpm" % roundi(max_hr)],
+		[
+			"FTP",
+			(
+				"%d %s  ·  %s %s"
+				% [
+					roundi(ftp),
+					Units.word("W"),
+					Units.number(ftp / maxf(weight, 1.0), 1),
+					Units.word("W/kg")
+				]
+			)
+		],
+		["Max heart rate", "%d %s" % [roundi(max_hr), Units.word("bpm")]],
 		["Units", "Imperial (mi, lb)" if imperial else "Metric (km, kg)"],
 		["Rider on the bike", "Male rider" if rider.get("avatar") == "male" else "Female rider"],
 		["Ride map", "Dark" if rider.get("map_style") == "dark" else "Colored"],

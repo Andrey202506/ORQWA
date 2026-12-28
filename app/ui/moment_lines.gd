@@ -275,7 +275,7 @@ static func _values(moment: Dictionary, imperial: bool) -> Dictionary:
 		values["distance"] = approach(meters, imperial) if ahead else distance(meters, imperial)
 	if moment.has("power_w"):
 		var power: float = moment["power_w"]
-		values["power"] = "%d W" % roundi(power)
+		values["power"] = "%d %s" % [roundi(power), Units.word("W")]
 	if moment.has("duration_s"):
 		var seconds: float = moment["duration_s"]
 		values["duration"] = span(seconds)

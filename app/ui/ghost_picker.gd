@@ -78,7 +78,7 @@ func choice() -> Dictionary:
 func _on_selected(index: int) -> void:
 	_value.visible = index in [Ghost.POWER, Ghost.WATTS_PER_KG]
 	if index == Ghost.POWER:
-		_set_value(50.0, 600.0, 5.0, " W", 200.0)
+		_set_value(50.0, 600.0, 5.0, " " + Units.word("W"), 200.0)
 	elif index == Ghost.WATTS_PER_KG:
 		_set_value(1.0, 7.0, 0.1, " W/kg", 3.0)
 	elif index == Ghost.ACTIVITY:

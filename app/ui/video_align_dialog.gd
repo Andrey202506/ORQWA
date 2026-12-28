@@ -281,7 +281,7 @@ func _show_frame() -> void:
 func _distance_text(meters: float) -> String:
 	if _imperial:
 		return "%.2f mi" % (meters / 1000.0 / HudPanel.KM_PER_MILE)
-	return "%.2f km" % (meters / 1000.0)
+	return "%s %s" % [Units.number(meters / 1000.0, 2), Units.distance(false)]
 
 
 static func _time_text(seconds: float) -> String:

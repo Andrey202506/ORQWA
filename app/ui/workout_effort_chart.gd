@@ -69,7 +69,9 @@ func _draw() -> void:
 	draw_circle(Vector2(size.x - HANDLE_RADIUS - 2.0, y), HANDLE_RADIUS, Color(1, 1, 1))
 	draw_circle(Vector2(size.x - HANDLE_RADIUS - 2.0, y), HANDLE_RADIUS - 2.0, Color(line, 0.95))
 	var font: Font = UiTheme.font_semibold()
-	var text: String = "%s %d W · %d%%" % [tr("FTP"), roundi(_ftp_w), roundi(_effort * 100.0)]
+	var text: String = (
+		"%s %d %s · %d%%" % [tr("FTP"), roundi(_ftp_w), Units.word("W"), roundi(_effort * 100.0)]
+	)
 	var width: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_string(
 		font,
