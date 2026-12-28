@@ -67,6 +67,21 @@ func _lines() -> void:
 	# Nothing planned: no line comparing with a plan of 0 (MENYU.md, этап 1, п. 8).
 	done["planned"] = 0
 	_check(_plain(done, false).is_empty(), "no plan, no plan line: %s" % _plain(done, false))
+	# Russian counts the rides in three forms: 1 заезд, 3 заезда, 5 заездов (MENYU.md, 1, п. 8).
+	var locale: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("ru")
+	var counted: Dictionary = {"kind": "week_plan", "rides": 1, "planned": 1}
+	var one: String = MomentLines.line(counted, "casual", false, 0)
+	_check("1 заезд" in one, "one ride in Russian: %s" % one)
+	counted["rides"] = 3
+	counted["planned"] = 3
+	var three: String = MomentLines.line(counted, "casual", false, 0)
+	_check("3 заезда" in three, "three rides in Russian: %s" % three)
+	counted["rides"] = 5
+	counted["planned"] = 5
+	var five: String = MomentLines.line(counted, "casual", false, 0)
+	_check("5 заездов" in five, "five rides in Russian: %s" % five)
+	TranslationServer.set_locale(locale)
 	var seeded: String = MomentLines.line(MOMENTS[8], "casual", false, 7)
 	for _i: int in range(4):
 		_check(MomentLines.line(MOMENTS[8], "casual", false, 7) == seeded, "a seed keeps the line")

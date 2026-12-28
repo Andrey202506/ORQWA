@@ -43,6 +43,14 @@ static func ascent_rate(imperial: bool) -> String:
 	return word("ft/h") if imperial else word("m/h")
 
 
+## The word for a count of rides alone: «заезд», «заезда» or «заездов»; "ride" or "rides".
+static func rides_word(count: int) -> String:
+	var locale: String = TranslationServer.get_locale().get_slice("-", 0)
+	if locale == "ru":
+		return _ru_count(count, "заезд", "заезда", "заездов")
+	return "ride" if count == 1 else "rides"
+
+
 ## The count of rides with its word: «1 заезд», «2 заезда», «5 заездов»; "1 ride", "2 rides"
 ## (MENYU.md, этап 1, п. 8). Russian knows three forms: one (ends in 1, not 11), few (2–4, not
 ## 12–14) and many (the rest).

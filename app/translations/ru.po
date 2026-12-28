@@ -438,7 +438,7 @@ msgstr "Всё время"
 
 #: app/ui/moment_lines.gd
 msgid "All {planned} planned rides this week done."
-msgstr "Все {planned} запланированных на неделю заездов выполнены."
+msgstr "План недели выполнен: {planned} {planned_word}!"
 
 #: app/ui/group_voice_controls.gd
 msgid "Allow ORQWA in macOS System Settings → Privacy & Security → Microphone, then restart ORQWA."
@@ -1666,7 +1666,7 @@ msgstr "Каждый заезд начинается с этих громкос�
 
 #: app/ui/moment_lines.gd
 msgid "Every ride you planned this week is done, all {planned} of them!"
-msgstr "Все заезды на неделю сделаны, все {planned}!"
+msgstr "Все запланированные заезды на неделе сделаны — {planned} {planned_word}!"
 
 #: app/ui/group_next_step.gd
 msgid "Everyone is ready"
@@ -3424,7 +3424,7 @@ msgstr "Ехать с друзьями"
 
 #: app/ui/moment_lines.gd
 msgid "Ride {rides} of {planned} planned this week."
-msgstr "Заезд {rides} из {planned} запланированных на неделю."
+msgstr "Заезд {rides} из {planned} на неделю."
 
 #: app/ui/moment_lines.gd
 msgid "Ride {rides} this week puts you beyond your plan of {planned}. Brilliant!"
@@ -3966,7 +3966,7 @@ msgstr "Это ответ. Вставьте приглашение от орга
 
 #: app/ui/moment_lines.gd
 msgid "That's all {planned} rides you planned this week. Well done!"
-msgstr "Это все {planned} заезды, запланированные на неделю. Отлично!"
+msgstr "Недельный план выполнен: {planned} {planned_word}. Отлично!"
 
 #: app/ui/group_add_row.gd
 msgid "That's not a reply. Paste the whole reply your friend sent."
@@ -3994,11 +3994,11 @@ msgstr "Это {name} позади вас, через {time}!"
 
 #: app/ui/moment_lines.gd
 msgid "That's {rides} rides this week, even more than the {planned} you planned!"
-msgstr "{rides} заездов на неделе — больше плана в {planned}!"
+msgstr "{rides} {rides_word} на неделе — больше плана в {planned}!"
 
 #: app/ui/moment_lines.gd
 msgid "That's {rides} rides this week, keep it up!"
-msgstr "{rides} заездов на неделе, так держать!"
+msgstr "{rides} {rides_word} на неделе, так держать!"
 
 #: app/scenes/analysis_tab.gd
 msgid "The best power you held for each length of effort, from a sprint to hours."
@@ -4950,11 +4950,11 @@ msgstr "{power} на {duration} — ваш новый рекорд!"
 
 #: app/ui/moment_lines.gd
 msgid "{rides} of your {planned} rides this week are done, keep going!"
-msgstr "{rides} из {planned} заездов на неделе сделаны, так держать!"
+msgstr "Сделано {rides} из {planned} на неделе, так держать!"
 
 #: app/ui/moment_lines.gd
 msgid "{rides} rides this week already, you're on a roll!"
-msgstr "Уже {rides} заездов на неделе, вы в ударе!"
+msgstr "Уже {rides} {rides_word} на неделе, вы в ударе!"
 
 #: app/ui/moment_lines.gd
 msgid "{time} on climb {n} is your best time up there yet!"

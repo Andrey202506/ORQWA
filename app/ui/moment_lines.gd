@@ -281,8 +281,12 @@ static func _values(moment: Dictionary, imperial: bool) -> Dictionary:
 		values["duration"] = span(seconds)
 	if moment.has("rides"):
 		values["rides"] = moment["rides"]
+		var rides_count: int = moment["rides"]
+		values["rides_word"] = Units.rides_word(rides_count)
 	if moment.has("planned"):
 		values["planned"] = moment["planned"]
+		var planned_count: int = moment["planned"]
+		values["planned_word"] = Units.rides_word(planned_count)
 	if moment.has("course"):
 		values["course"] = moment["course"]
 	if moment.has("name"):
