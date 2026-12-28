@@ -1,7 +1,8 @@
 //! The real wind of a ride (VETER-I-SINHRONIZACIYA.md, 1) and of a route's page (its addition
 //! of 25.12): Open-Meteo's forecast for the middle of the course, asked once at the start of a
-//! ride and again every hour after; the head wind it gives the ride's effort; and the answers
-//! a route's page keeps in memory for a quarter of an hour.
+//! ride and again every hour after, and retried in 1, 2, 5 then every 10 minutes when it fails;
+//! the head wind it gives the ride's effort; and the answers a route's page keeps in memory for
+//! a quarter of an hour, or a minute when the call failed.
 
 use std::time::{Duration, Instant};
 
@@ -12,6 +13,18 @@ use crate::{App, AppError, Failure, JobResult, Kind, profiles};
 
 /// How many places a route's page remembers: a rider opens a few routes in a row.
 const PAGE_PLACES: usize = 8;
+/// A good forecast is kept while it is younger than this, even when a later call fails.
+const GOOD_FOR: Duration = Duration::from_secs(3 * 60 * 60);
+/// A failed call is retried after this long: a minute, two, five, then every ten.
+#[allow(clippy::duration_suboptimal_units)]
+const RETRY_WAITS: [Duration; 4] = [
+    Duration::from_secs(60),
+    Duration::from_secs(2 * 60),
+    Duration::from_secs(5 * 60),
+    Duration::from_secs(10 * 60),
+];
+/// A route page's failed answer is kept for a minute, not the quarter of an hour of a good one.
+const PAGE_ERROR_AGE: Duration = Duration::from_secs(60);
 
 /// What the app knows of the wind.
 #[derive(Debug)]
@@ -21,8 +34,12 @@ pub struct Wind {
     pub with_forecast: bool,
     /// The forecast for the place of the ride, where it was asked for, when it came.
     forecast: Option<Forecast>,
+    /// When the last good forecast came, to know how long it may still be kept.
+    forecast_at: Option<Instant>,
     place: Option<Place>,
     answered: Option<Instant>,
+    /// Failed calls in a row: the wait before the next call follows `RETRY_WAITS`.
+    failures: u32,
     /// The last call for the ride failed: the screen says so, and there is no wind.
     failed: bool,
     /// A request for the ride is in flight.
@@ -38,8 +55,10 @@ impl Default for Wind {
         Self {
             with_forecast: true,
             forecast: None,
+            forecast_at: None,
             place: None,
             answered: None,
+            failures: 0,
             failed: false,
             asking: false,
             eased: Smoothed::default(),
@@ -57,6 +76,31 @@ pub struct PageWind {
     pub asked: Instant,
     /// The answer, once it came; `None` while the request is in flight.
     pub answer: Option<Result<Forecast, WeatherError>>,
+}
+
+/// How long to wait before asking again after `failures` failed calls in a row.
+#[must_use]
+fn retry_wait(failures: u32) -> Duration {
+    let index = (failures.saturating_sub(1) as usize).min(RETRY_WAITS.len() - 1);
+    RETRY_WAITS[index]
+}
+
+/// Whether a good forecast may still be kept: younger than three hours.
+#[must_use]
+fn forecast_usable(forecast_at: Option<Instant>, now: Instant) -> bool {
+    forecast_at.is_some_and(|at| now.duration_since(at) < GOOD_FOR)
+}
+
+/// Whether a route page's answer is still fresh: a failed one for a minute, a good one for a
+/// quarter of an hour.
+#[must_use]
+fn page_fresh(page: &PageWind, now: Instant) -> bool {
+    let age = if matches!(&page.answer, Some(Err(_))) {
+        PAGE_ERROR_AGE
+    } else {
+        PAGE_AGE
+    };
+    now.duration_since(page.asked) < age
 }
 
 impl App {
@@ -135,11 +179,18 @@ impl App {
         if self.wind.place != Some(place) {
             // Another course is another wind: the old answer does not speak for it.
             self.wind.forecast = None;
+            self.wind.forecast_at = None;
             self.wind.answered = None;
+            self.wind.failures = 0;
             self.wind.failed = false;
             self.wind.place = None;
         }
-        let stale = self.wind.answered.is_none_or(|at| at.elapsed() >= RIDE_AGE);
+        let wait = if self.wind.failures > 0 {
+            retry_wait(self.wind.failures)
+        } else {
+            RIDE_AGE
+        };
+        let stale = self.wind.answered.is_none_or(|at| at.elapsed() >= wait);
         if stale && !self.wind.asking {
             self.wind.asking = true;
             let tx = self.jobs_tx.clone();
@@ -168,15 +219,24 @@ impl App {
             return;
         }
         self.wind.place = Some(place);
-        self.wind.answered = Some(Instant::now());
+        let now = Instant::now();
+        self.wind.answered = Some(now);
         match result {
             Ok(forecast) => {
                 self.wind.forecast = Some(forecast);
+                self.wind.forecast_at = Some(now);
                 self.wind.failed = false;
+                self.wind.failures = 0;
             }
             Err(_) => {
-                self.wind.forecast = None;
-                self.wind.failed = true;
+                self.wind.failures = self.wind.failures.saturating_add(1);
+                if forecast_usable(self.wind.forecast_at, now) {
+                    // The old wind still stands while it is younger than three hours.
+                    self.wind.failed = false;
+                } else {
+                    self.wind.forecast = None;
+                    self.wind.failed = true;
+                }
             }
         }
     }
@@ -186,9 +246,7 @@ impl App {
     pub fn ask_wind_at(&mut self, lat_deg: f64, lon_deg: f64) -> bool {
         let place = Place::new(lat_deg, lon_deg);
         let now = Instant::now();
-        self.wind
-            .pages
-            .retain(|page| now.duration_since(page.asked) < PAGE_AGE);
+        self.wind.pages.retain(|page| page_fresh(page, now));
         if self.wind.pages.iter().any(|page| page.place == place) {
             // Its answer is still fresh, or a call for it is already on its way.
             return false;
@@ -227,5 +285,51 @@ impl App {
         if let Some(page) = self.wind.pages.iter_mut().find(|page| page.place == place) {
             page.answer = Some(result);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_failed_call_waits_1_2_5_then_every_10_minutes() {
+        assert_eq!(retry_wait(1), Duration::from_secs(60));
+        assert_eq!(retry_wait(2), Duration::from_secs(120));
+        assert_eq!(retry_wait(3), Duration::from_secs(300));
+        assert_eq!(retry_wait(4), Duration::from_secs(600));
+        assert_eq!(retry_wait(9), Duration::from_secs(600));
+    }
+
+    #[test]
+    fn a_good_forecast_is_kept_for_three_hours_and_no_longer() {
+        let now = Instant::now();
+        assert!(forecast_usable(
+            Some(now),
+            now + Duration::from_secs(3 * 60 * 60 - 1)
+        ));
+        assert!(!forecast_usable(
+            Some(now),
+            now + Duration::from_secs(3 * 60 * 60)
+        ));
+        assert!(!forecast_usable(None, now));
+    }
+
+    #[test]
+    fn a_failed_route_page_is_kept_for_a_minute_not_fifteen() {
+        let base = Instant::now();
+        let page = PageWind {
+            place: Place::new(0.0, 0.0),
+            asked: base,
+            answer: Some(Err(WeatherError::Unreachable)),
+        };
+        assert!(page_fresh(&page, base + Duration::from_secs(59)));
+        assert!(!page_fresh(&page, base + Duration::from_secs(61)));
+        let good = PageWind {
+            answer: None,
+            ..page
+        };
+        assert!(page_fresh(&good, base + Duration::from_secs(14 * 60)));
+        assert!(!page_fresh(&good, base + Duration::from_secs(15 * 60)));
     }
 }
