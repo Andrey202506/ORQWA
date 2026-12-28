@@ -15,3 +15,12 @@ static func paint_theme(theme: Theme) -> void:
 	theme.set_icon(
 		"close_pressed", "Window", UiIcons.texture("cross", 24, Color(UiTheme.TEXT, 0.6))
 	)
+	# The bottom row of a dialog's buttons (MENYU.md, этап 1, п. 2): each at least 160 wide,
+	# 16 apart; the height of 48 comes with the button's style. The frame's bottom margin is
+	# the 24 px under the row.
+	theme.set_constant("buttons_min_width", "AcceptDialog", 160)
+	theme.set_constant("buttons_separation", "AcceptDialog", 16)
+	# 24 px under the row: the dialog's own frame keeps the margin.
+	var panel: StyleBox = theme.get_stylebox("panel", "AcceptDialog")
+	if panel is StyleBoxFlat:
+		(panel as StyleBoxFlat).content_margin_bottom = 24.0
