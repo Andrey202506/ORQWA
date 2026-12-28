@@ -15,8 +15,8 @@ const AGE_HINT: String = "Your age in years; it grows by one each New Year. 0 me
 # i18n-end
 
 var _name: LineEdit = LineEdit.new()
-var _height: SpinBox = _spin(0.0, 250.0, 1.0, " cm")
-var _mass: SpinBox = _spin(30.0, 200.0, 0.5, " kg")
+var _height: SpinBox = _spin(0.0, 250.0, 1.0, " " + Units.word("cm"))
+var _mass: SpinBox = _spin(30.0, 200.0, 0.5, " " + Units.word("kg"))
 var _ftp: SpinBox = _spin(50.0, 600.0, 1.0, " " + Units.word("W"))
 var _max_heart_rate: SpinBox = _spin(100.0, 230.0, 1.0, " " + Units.word("bpm"))
 var _age: SpinBox = _spin(0.0, 100.0, 1.0, "")
@@ -84,6 +84,10 @@ func refresh() -> void:
 	if _orqwa == null:
 		return
 	var profile: Dictionary = _orqwa.profile()
+	_height.suffix = " " + Units.word("cm")
+	_mass.suffix = " " + Units.word("kg")
+	_ftp.suffix = " " + Units.word("W")
+	_max_heart_rate.suffix = " " + Units.word("bpm")
 	_name.text = profile.get("name", "")
 	_fill_spin(_height, profile.get("height_cm", 0.0))
 	_fill_spin(_mass, profile.get("rider_mass_kg", 75.0))

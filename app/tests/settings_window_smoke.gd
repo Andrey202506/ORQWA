@@ -282,6 +282,23 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	_check(kept_surface == own_surface, "the surface comes back to where it was")
 	var kept_drive: String = saved_bike.get("drivetrain", "")
 	_check(kept_drive == drivetrain, "and the drivetrain too")
+	var locale_before: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("ru")
+	window.open(SettingsWindow.Sheet.RIDER)
+	await _settle()
+	var height_ru: SpinBox = sheet.get("_height")
+	var mass_ru: SpinBox = sheet.get("_mass")
+	_check(height_ru.suffix.contains("см"), "the height's unit is Russian: %s" % height_ru.suffix)
+	_check(mass_ru.suffix.contains("кг"), "the weight's unit is Russian: %s" % mass_ru.suffix)
+	var bike_mass_ru: SpinBox = bike.get("_bike_mass")
+	_check(
+		bike_mass_ru.suffix.contains("кг"),
+		"the bike's weight unit is Russian: %s" % bike_mass_ru.suffix
+	)
+	_check(TranslationServer.translate("Wind") == "Ветер", "the wind row is translated")
+	TranslationServer.set_locale(locale_before)
+	window.open(SettingsWindow.Sheet.RIDER)
+	await _settle()
 
 
 ## The connection sheet: five slots, and what a scan lists lands in the slot it belongs to.

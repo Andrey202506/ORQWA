@@ -5450,3 +5450,13 @@ msgstr "Дополнительно"
 
 msgid "Bike"
 msgstr "Велосипед"
+
+
+msgid "Wind"
+msgstr "Ветер"
+
+msgid "cm"
+msgstr "см"
+
+msgid "kg"
+msgstr "кг"

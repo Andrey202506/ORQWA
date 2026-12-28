@@ -17,7 +17,7 @@ const SHIFTING_VIRTUAL: String = "Virtual: a single cog, 24 gears the app shifts
 # i18n-end
 
 var _bike_type: OptionButton = OptionButton.new()
-var _bike_mass: SpinBox = _spin(3.0, 40.0, 0.1, " kg")
+var _bike_mass: SpinBox = _spin(3.0, 40.0, 0.1, " " + Units.word("kg"))
 var _position: OptionButton = OptionButton.new()
 var _drivetrain: Segments = Segments.new()
 var _chainring: SpinBox = _spin(20.0, 60.0, 1.0, " T")
@@ -99,6 +99,7 @@ func refresh() -> void:
 	if _orqwa == null:
 		return
 	var profile: Dictionary = _orqwa.profile()
+	_bike_mass.suffix = " " + Units.word("kg")
 	_fill_spin(_bike_mass, profile.get("bike_mass_kg", 8.0))
 	_fill_spin(_chainring, profile.get("chainring", 50.0))
 	_fill_spin(_cog, profile.get("cog", 14.0))

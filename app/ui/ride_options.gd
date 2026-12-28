@@ -147,7 +147,7 @@ func _init(rows_style: bool = false) -> void:
 		)
 	)
 	_wind_choice.chosen.connect(func(_index: int) -> void: _changed())
-	_row("Wind", _wind_choice, null)
+	_row(tr("Wind"), _wind_choice, null)
 	for slider: HSlider in [_wind_volume, _bike_volume]:
 		slider.min_value = 0.0
 		slider.max_value = 100.0

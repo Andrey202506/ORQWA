@@ -36,3 +36,5 @@ W
 rpm
 bpm
 kcal
+cm
+kg

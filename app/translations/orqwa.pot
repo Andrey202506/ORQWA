@@ -5019,6 +5019,10 @@ msgstr ""
 msgid "Whole route"
 msgstr ""
 
+#: app/ui/ride_options.gd
+msgid "Wind"
+msgstr ""
+
 #: app/ui/sound_sheet.gd
 msgid "Wind and rain"
 msgstr ""
@@ -5328,6 +5332,10 @@ msgid "climbing"
 msgstr ""
 
 #: app/translations/extra-msgids.txt
+msgid "cm"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
 msgid "connecting timed out"
 msgstr ""
 
@@ -5365,6 +5373,10 @@ msgstr ""
 
 #: app/translations/extra-msgids.txt
 msgid "kcal"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "kg"
 msgstr ""
 
 #: app/translations/extra-msgids.txt

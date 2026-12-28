@@ -4212,3 +4212,13 @@ msgstr "Mehr"
 
 msgid "Bike"
 msgstr "Fahrrad"
+
+
+msgid "Wind"
+msgstr "Wind"
+
+msgid "cm"
+msgstr "cm"
+
+msgid "kg"
+msgstr "kg"
