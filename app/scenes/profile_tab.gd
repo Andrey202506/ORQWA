@@ -349,7 +349,9 @@ func _show_zones(columns: ReflowGrid, rider: Dictionary) -> void:
 		power = ZonesEditor.DEFAULT_POWER
 	if heart.size() != ZonesEditor.DEFAULT_HEART.size():
 		heart = ZonesEditor.DEFAULT_HEART
-	columns.add_child(_zone_column(tr("Power zones"), UiTheme.POWER_ZONES, power, 0.0, ftp, "W"))
+	columns.add_child(
+		_zone_column(tr("Power zones"), UiTheme.POWER_ZONES, power, 0.0, ftp, Units.word("W"))
+	)
 	columns.add_child(
 		_zone_column(
 			tr("Heart-rate zones"),
@@ -357,7 +359,7 @@ func _show_zones(columns: ReflowGrid, rider: Dictionary) -> void:
 			heart,
 			ZonesEditor.HEART_FLOOR_PCT,
 			max_hr,
-			"bpm"
+			Units.word("bpm")
 		)
 	)
 

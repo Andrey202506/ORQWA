@@ -160,8 +160,8 @@ func _bounds(spins: Array[SpinBox]) -> PackedFloat64Array:
 
 
 func _show_values() -> void:
-	_show(_power, _power_values, _ftp_w, 0.0, "W")
-	_show(_heart, _heart_values, _max_hr, HEART_FLOOR_PCT, "bpm")
+	_show(_power, _power_values, _ftp_w, 0.0, Units.word("W"))
+	_show(_heart, _heart_values, _max_hr, HEART_FLOOR_PCT, Units.word("bpm"))
 
 
 ## Each zone's range in `unit`: from the bound before (or `floor_pct`) to its own, the last

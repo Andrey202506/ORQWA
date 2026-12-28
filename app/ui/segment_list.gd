@@ -309,7 +309,7 @@ func _open_form(
 	_check_note.visible = checking
 	for spin: SpinBox in [_start, _end]:
 		spin.max_value = _from_meters(_length_m)
-		spin.suffix = "mi" if _imperial else "km"
+		spin.suffix = " " + Units.distance(_imperial)
 	_name.text = segment_name
 	_set_ends(start_m, end_m)
 	_picks_end = false

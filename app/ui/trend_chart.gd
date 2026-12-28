@@ -170,8 +170,8 @@ func _period_name(index: int, full: bool) -> String:
 
 
 func _format(value: float, with_unit: bool) -> String:
-	var number: String = "%.1f" % value if unit == "W/kg" else "%d" % roundi(value)
-	return "%s %s" % [number, unit] if with_unit else number
+	var number: String = Units.number(value, 1) if unit == "W/kg" else "%d" % roundi(value)
+	return "%s %s" % [number, Units.word(unit)] if with_unit else number
 
 
 ## The values' range on the chart, with some room around them; zero without values.

@@ -313,7 +313,7 @@ class _Step:
 		_from.value = roundf(from_pct)
 		_to.value = roundf(to_pct)
 		_cadence.max_value = 150.0
-		_cadence.suffix = "rpm"
+		_cadence.suffix = " " + Units.word("rpm")
 		_cadence.tooltip_text = tr("The cadence to keep; 0 for none")
 		_cadence.value = 0.0 if step.get("cadence") == null else step["cadence"]
 		_message.text = step.get("message", "")

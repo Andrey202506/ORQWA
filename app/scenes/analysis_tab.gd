@@ -82,7 +82,7 @@ func refresh() -> void:
 		compared = []
 	_empty.visible = current.is_empty() and compared.is_empty()
 	_content.visible = not _empty.visible
-	_chart.unit = Units.word("W/kg") if per_kg else Units.word("W")
+	_chart.unit = "W/kg" if per_kg else "W"
 	_chart.clear()
 	_chart.add_efforts(current, UiTheme.POWER_COLOR, per_kg)
 	_chart.add_efforts(compared, UiTheme.MUTED, per_kg)
@@ -501,7 +501,7 @@ static func _hours(hours: float) -> String:
 ## The weeks or months of `progress` (`OrqwaApp.progress()`): the best efforts and the FTP as
 ## lines, FTP tests as dots.
 func _fill_progress(progress: Dictionary, per_kg: bool) -> void:
-	_trend.unit = Units.word("W/kg") if per_kg else Units.word("W")
+	_trend.unit = "W/kg" if per_kg else "W"
 	var monthly: bool = progress.get("monthly", false)
 	var starts: PackedInt64Array = progress.get("start_unix_s", PackedInt64Array())
 	_trend.set_periods(starts, monthly)

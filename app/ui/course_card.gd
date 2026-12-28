@@ -231,7 +231,10 @@ static func figures(course: Dictionary, imperial: bool) -> Array[PackedStringArr
 
 static func distance(length_m: float, imperial: bool) -> String:
 	var km: float = length_m / 1000.0
-	return "%.1f mi" % (km / HudPanel.KM_PER_MILE) if imperial else "%.1f km" % km
+	return (
+		"%s %s"
+		% [Units.number(km / HudPanel.KM_PER_MILE if imperial else km, 1), Units.distance(imperial)]
+	)
 
 
 static func ascent(gain_m: float, imperial: bool) -> String:

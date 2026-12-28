@@ -219,7 +219,7 @@ func _fill_segments(segments: Array) -> void:
 		time.text = UiTheme.duration(time_s)
 		if segment["avg_power"] != null:
 			var power: float = segment["avg_power"]
-			time.text += " · %d W" % roundi(power)
+			time.text += " · %d %s" % [roundi(power), Units.word("W")]
 		time.text += "  ★" if record else ""
 		if record:
 			time.add_theme_color_override("font_color", UiTheme.SEGMENT_COLOR)
@@ -238,21 +238,30 @@ func _fill_stats(ride: Dictionary) -> void:
 	_stat(tr("Time"), UiTheme.duration(elapsed_s))
 	_stat(
 		tr("Distance"),
-		("%.1f mi" % (distance_km / KM_PER_MILE)) if imperial else "%.1f km" % distance_km
+		(
+			"%s %s"
+			% [
+				Units.number(distance_km / KM_PER_MILE if imperial else distance_km, 1),
+				Units.distance(imperial)
+			]
+		)
 	)
 	_stat(
 		tr("Climbing"),
-		("%d ft" % roundi(gain_m / METERS_PER_FOOT)) if imperial else "%d m" % roundi(gain_m)
+		(
+			"%d %s"
+			% [roundi(gain_m / METERS_PER_FOOT if imperial else gain_m), Units.elevation(imperial)]
+		)
 	)
 	if ride["avg_power"] != null:
 		var watts: float = ride["avg_power"]
-		_stat(tr("Avg power"), "%d W" % roundi(watts))
+		_stat(tr("Avg power"), "%d %s" % [roundi(watts), Units.word("W")])
 	if ride["avg_heart_rate"] != null:
 		var bpm: float = ride["avg_heart_rate"]
-		_stat(tr("Avg heart rate"), "%d bpm" % roundi(bpm))
+		_stat(tr("Avg heart rate"), "%d %s" % [roundi(bpm), Units.word("bpm")])
 	if ride["avg_cadence"] != null:
 		var rpm: float = ride["avg_cadence"]
-		_stat(tr("Avg cadence"), "%d rpm" % roundi(rpm))
+		_stat(tr("Avg cadence"), "%d %s" % [roundi(rpm), Units.word("rpm")])
 
 
 func _stat(caption: String, text: String) -> void:

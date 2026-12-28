@@ -201,8 +201,8 @@ func _nearest(points: PackedVector2Array, seconds: float) -> int:
 
 
 func _format(value: float, with_unit: bool) -> String:
-	var number: String = "%.1f" % value if unit == "W/kg" else "%d" % roundi(value)
-	return "%s %s" % [number, unit] if with_unit else number
+	var number: String = Units.number(value, 1) if unit == "W/kg" else "%d" % roundi(value)
+	return "%s %s" % [number, Units.word(unit)] if with_unit else number
 
 
 func _plot() -> Rect2:

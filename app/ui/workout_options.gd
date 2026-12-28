@@ -55,7 +55,7 @@ func _init() -> void:
 	_watts(_max_power, 30.0)
 	_bpm.min_value = 60.0
 	_bpm.max_value = 220.0
-	_bpm.suffix = "bpm"
+	_bpm.suffix = " " + Units.word("bpm")
 	_kind.item_selected.connect(func(_index: int) -> void: _changed())
 	_zone.item_selected.connect(func(_index: int) -> void: _changed())
 	_plan.item_selected.connect(func(_index: int) -> void: _changed())
@@ -246,7 +246,7 @@ static func _watts(spin: SpinBox, low: float) -> void:
 	spin.min_value = low
 	spin.max_value = 1500.0
 	spin.step = 5.0
-	spin.suffix = "W"
+	spin.suffix = " " + Units.word("W")
 
 
 static func _round_watts(watts: float) -> float:
