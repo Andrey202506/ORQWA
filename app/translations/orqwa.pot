@@ -3643,10 +3643,6 @@ msgstr ""
 msgid "Ride map"
 msgstr ""
 
-#: app/scenes/course_detail.gd
-msgid "Ride options"
-msgstr ""
-
 #: app/scenes/group_rides_tab.gd
 msgid "Ride organizer"
 msgstr ""
@@ -5469,7 +5465,7 @@ msgctxt "ride_action"
 msgid "Ride"
 msgstr ""
 
-#: app/scenes/ride_settings_dialog.gd app/ui/settings_window.gd
+#: app/scenes/course_detail.gd app/scenes/ride_settings_dialog.gd app/ui/settings_window.gd
 msgctxt "ride_tab"
 msgid "Ride"
 msgstr ""

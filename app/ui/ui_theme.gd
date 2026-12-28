@@ -719,7 +719,7 @@ static func section(caption: String, on_page: bool = false) -> Control:
 
 ## A row of a window: the name of the setting and the word under it, one control at the row's
 ## end; the row keeps the height the settings are laid out in (Д, А).
-static func row(caption: String, control: Control, hint: String = "") -> Control:
+static func row(text: String, control: Control, hint: String = "", width: float = 320.0) -> Control:
 	var line: HBoxContainer = HBoxContainer.new()
 	line.add_theme_constant_override("separation", MIDDLE)
 	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -733,7 +733,7 @@ static func row(caption: String, control: Control, hint: String = "") -> Control
 	# a line: the screenshot showed «Единицы» printed in a column (запись 17:35, п. 13).
 	titles.custom_minimum_size.x = 140
 	var label: Label = Label.new()
-	label.text = caption
+	label.text = text
 	label.add_theme_font_override("font", font_semibold())
 	label.add_theme_font_size_override("font_size", BODY)
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -746,7 +746,7 @@ static func row(caption: String, control: Control, hint: String = "") -> Control
 	line.add_child(titles)
 	# The element stands at the right, the same 320 wide in every row (MENYU.md, этап 2, п. 2):
 	# no branch puts it under the name any more.
-	control.custom_minimum_size.x = 320.0
+	control.custom_minimum_size.x = width
 	control.size_flags_horizontal = Control.SIZE_SHRINK_END
 	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(control)

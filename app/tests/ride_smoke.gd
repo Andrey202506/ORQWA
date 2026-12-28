@@ -216,6 +216,8 @@ func _run() -> void:
 	# loads, a spinner turns and Ride waits until its route is in.
 	var page: CourseDetail = CourseDetail.new()
 	root.add_child(page)
+	# The page lies out as a page of the app: its width shares the tiles equally.
+	page.size = Vector2(1400, 800)
 	page.bind(_orqwa)
 	var spinner: LogoSpinner = page.get("_spinner")
 	var ride: Button = page.get("_ride_button")
@@ -225,13 +227,66 @@ func _run() -> void:
 	page.open(found)
 	_check(spinner.is_visible_in_tree() and ride.disabled, "a spinner while the course loads")
 	var reopened: Array = await _wait_for(_orqwa.route_loaded)
-	var figures: VBoxContainer = page.get("_figures")
+	var figures: HBoxContainer = page.get("_figures")
 	var estimated: bool = figures.find_children("*", "Label", true, false).any(
 		func(label: Label) -> bool: return label.text.begins_with("Time at")
 	)
 	_check(
 		not spinner.visible and not ride.disabled and estimated,
 		"the spinner stops once the course is loaded, its estimate shown"
+	)
+	# The course's page (MENYU.md, этап 5, п. 3): the figures in one row of tiles under the name,
+	# then the map, then the profile; the ride card on the right with the settings' rows, 280 at
+	# the right, and the bike line and Ride right under them.
+	var map_card: PathCard = page.get("_path_card")
+	var profile_card: ElevationProfile = page.get("_profile")
+	var tiles: Array = figures.get_children()
+	_check(tiles.size() >= 4, "the figures' tiles: %d" % tiles.size())
+	var captions: Array = []
+	var equal_tiles: bool = true
+	var first_tile: Control = tiles[0]
+	for node: Node in tiles:
+		var tile: Control = node as Control
+		if (
+			absf(tile.size.x - first_tile.size.x) > 1.0
+			or absf(tile.size.y - first_tile.size.y) > 1.0
+		):
+			equal_tiles = false
+	for label: Node in figures.find_children("*", "Label", true, false):
+		captions.append((label as Label).text)
+	for wanted: String in ["Length", "Climbing", "Steepest"]:
+		_check(captions.has(wanted), "a figure's tile says %s: %s" % [wanted, captions])
+	_check(
+		captions.any(func(text: String) -> bool: return text.begins_with("Time at")),
+		"and the time at the rider's FTP: %s" % [captions]
+	)
+	_check(equal_tiles, "the tiles share one row of equal cells: %s" % [first_tile.size])
+	_check(
+		(
+			figures.get_global_rect().end.y <= map_card.get_global_rect().position.y + 0.5
+			and map_card.get_global_rect().end.y <= profile_card.get_global_rect().position.y + 0.5
+		),
+		"the tiles stand above the map and the map above the profile"
+	)
+	var options: RideOptions = page.get("_options")
+	var camera: OptionButton = options.get("_camera")
+	_check(
+		options.columns == 1 and is_equal_approx(camera.custom_minimum_size.x, 280.0),
+		"the ride card's rows are the settings' rows, 280 at the right"
+	)
+	var ride_card: PanelContainer = page.get("_panel")
+	var titled: bool = false
+	for label: Node in ride_card.find_children("*", "Label", true, false):
+		if (label as Label).text == "Ride":
+			titled = true
+	_check(titled, "the ride card is titled Ride")
+	var rows_scroll: ScrollContainer = page.get("_rows_scroll")
+	var bike: BikeLine = page.get("_bike_line")
+	var gap: float = bike.get_global_rect().position.y - rows_scroll.get_global_rect().end.y
+	_check(gap >= -0.5 and gap <= 32.0, "the bike summary stands right under the rows: %.1f" % gap)
+	_check(
+		ride.get_global_rect().position.y - bike.get_global_rect().end.y <= 32.0,
+		"Ride right under the bike summary"
 	)
 	page.free()
 	var reopened_route: Dictionary = reopened[0]

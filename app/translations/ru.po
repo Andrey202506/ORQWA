@@ -3394,10 +3394,6 @@ msgstr "Ехать от старта к финишу"
 msgid "Ride map"
 msgstr "Карта заезда"
 
-#: app/scenes/course_detail.gd
-msgid "Ride options"
-msgstr "Параметры заезда"
-
 #: app/scenes/group_rides_tab.gd
 msgid "Ride organizer"
 msgstr "Организатор заезда"

@@ -1544,9 +1544,6 @@ msgstr "Abfahrten wie flache Strassen fahren"
 msgid "Ride map"
 msgstr "Kartenstil während der Fahrt"
 
-msgid "Ride options"
-msgstr "Fahrtoptionen"
-
 msgid "Ride settings"
 msgstr "Fahrteinstellungen"
 

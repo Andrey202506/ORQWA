@@ -20,8 +20,6 @@ signal profile_change_requested
 ## The course's side of the page takes this many times the ride options' share of its width.
 const COURSE_SHARE: float = 1.5
 const ANDROID: StringName = &"OrqwaAndroid"
-## The map stands beside the figures only where it gets at least this width, else above them.
-const MAP_ROOM: float = 280.0
 ## Metres per second in miles per hour: the wind of the page in imperial units.
 const MPS_TO_MPH: float = 2.236936
 
@@ -40,12 +38,18 @@ var _preparing_scene: bool = false
 var _regenerating: bool = false
 var _regenerate: Button = Button.new()
 var _title: EditableTitle = EditableTitle.new(tr("Edit the course's name and video"), false)
-var _figures: VBoxContainer = VBoxContainer.new()
+var _figures: HBoxContainer = HBoxContainer.new()
 var _path_card: PathCard = PathCard.new()
 var _profile: ElevationProfile = ElevationProfile.new()
 var _records: Label = Label.new()
 var _segments: SegmentList = SegmentList.new()
-var _options: RideOptions = RideOptions.new()
+var _options: RideOptions = RideOptions.new(true, 280.0)
+## The ride card's rows: the settings' rows (280 at the right), scrolling when the page is too
+## low for them all (MENYU.md, этап 5, п. 3).
+var _panel: PanelContainer = PanelContainer.new()
+var _ride_rows: VBoxContainer = VBoxContainer.new()
+var _rows_scroll: ScrollContainer = ScrollContainer.new()
+var _fitting: bool = false
 ## The bike, surface and position the ride will use, above the Ride button (R342).
 var _bike_line: BikeLine = BikeLine.new()
 var _ghost: GhostPicker = GhostPicker.new()
@@ -279,19 +283,15 @@ func _init() -> void:
 	_world.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_world.add_theme_color_override("font_color", UiTheme.MUTED)
 	left.add_child(_world)
-	# The figures beside the map, or under it in a small window (R94).
-	var overview: ReflowGrid = ReflowGrid.new()
-	overview.expand_room = MAP_ROOM
-	overview.add_theme_constant_override("h_separation", 24)
-	overview.add_theme_constant_override("v_separation", 14)
-	_path_card.custom_minimum_size = Vector2(0, 200)
+	# The figures in one row of tiles under the name, then the map, then the profile (MENYU.md,
+	# этап 5, п. 3).
+	_figures.add_theme_constant_override("separation", 12)
+	_figures.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_child(_figures)
+	_path_card.custom_minimum_size = Vector2(0, 300)
 	_path_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_path_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	overview.add_child(_path_card)
-	_figures.custom_minimum_size = Vector2(220, 0)
-	overview.add_child(_figures)
-	overview.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_child(overview)
+	left.add_child(_path_card)
 	left.add_child(UiTheme.caption(tr("Elevation")))
 	_profile.custom_minimum_size = Vector2(0, 120)
 	left.add_child(_profile)
@@ -316,25 +316,24 @@ func _init() -> void:
 	left_card.size_flags_stretch_ratio = COURSE_SHARE
 	add_child(left_card)
 
-	var panel: PanelContainer = PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# The ride card: the heading "Ride", the options as the settings' rows with 280 at the right,
+	# the bike and Ride straight under them (MENYU.md, этап 5, п. 3).
+	_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	var panel_content: VBoxContainer = VBoxContainer.new()
-	panel_content.add_theme_constant_override("separation", 14)
-	var right: VBoxContainer = VBoxContainer.new()
-	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_theme_constant_override("separation", 14)
-	right.add_child(UiTheme.caption(tr("Ride options")))
+	panel_content.add_theme_constant_override("separation", 12)
+	panel_content.add_child(UiTheme.section(tr("Ride", "ride_tab")))
 	_options.changed.connect(_on_options_changed)
 	_options.direction_changed.connect(_turn)
-	right.add_child(_options)
-	right.add_child(UiTheme.caption(tr("Race against")))
-	right.add_child(_ghost)
-	var fill: Control = Control.new()
-	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_child(fill)
+	_ride_rows.add_theme_constant_override("separation", 0)
+	_ride_rows.add_child(_options)
+	_ride_rows.add_child(UiTheme.row(tr("Race against"), _ghost, "", 280.0))
+	_rows_scroll = UiTheme.scrolling(_ride_rows)
+	panel_content.add_child(_rows_scroll)
 	_loading_bar.max_value = 1.0
 	_loading_bar.show_percentage = false
 	_loading_bar.custom_minimum_size = Vector2(0, 8)
+	_loading_bar.hide()
 	# A world kept from an older ORQWA is ridden as it is until the rider has it built again.
 	_regenerate.text = tr("Regenerate world")
 	_regenerate.tooltip_text = tr(
@@ -343,9 +342,10 @@ func _init() -> void:
 	_regenerate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_regenerate.pressed.connect(_regenerate_world)
 	_regenerate.hide()
-	right.add_child(_regenerate)
-	right.add_child(_log)
-	right.add_child(_loading_bar)
+	# The progress of a build scrolls with the rows, as the log did when they shared a scroll.
+	_ride_rows.add_child(_regenerate)
+	_ride_rows.add_child(_log)
+	_ride_rows.add_child(_loading_bar)
 	var status_row: HBoxContainer = HBoxContainer.new()
 	status_row.add_theme_constant_override("separation", 10)
 	_spinner.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -359,7 +359,7 @@ func _init() -> void:
 	_videos_button.hide()
 	_videos_button.pressed.connect(_on_videos_pressed)
 	status_row.add_child(_videos_button)
-	right.add_child(status_row)
+	_ride_rows.add_child(status_row)
 	_ride_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_ride_button.text = tr("Ride", "ride_action")
 	_ride_button.custom_minimum_size = Vector2(0, 56)
@@ -367,10 +367,6 @@ func _init() -> void:
 	_ride_button.add_theme_stylebox_override("normal", UiTheme.accent_button())
 	_ride_button.pressed.connect(_on_ride_pressed)
 	_ride_button.add_to_group(RemoteNavigation.FIRST)
-	# The build log grows while preparing a world; Ride keeps its place on a short screen.
-	var right_scroll: ScrollContainer = UiTheme.scrolling(right)
-	right_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	panel_content.add_child(right_scroll)
 	# The bike the ride runs on, right above the button that starts it (R342): the choice lives
 	# in the profile, and this is where a rider thinks about the ride they are about to start.
 	_bike_line.profile_requested.connect(profile_change_requested.emit)
@@ -406,8 +402,12 @@ func _init() -> void:
 	_continuation.add_child(actions)
 	_continuation.hide()
 	panel_content.add_child(_continuation)
-	panel.add_child(panel_content)
-	add_child(panel)
+	UiTheme.card(panel_content, _panel)
+	add_child(_panel)
+	resized.connect(_fit_ride_rows)
+	panel_content.minimum_size_changed.connect(_fit_ride_rows)
+	_ride_rows.minimum_size_changed.connect(_fit_ride_rows)
+	_fit_ride_rows.call_deferred()
 
 	UiTheme.danger_button(_confirm_delete.get_ok_button())
 	_confirm_delete.confirmed.connect(_delete)
@@ -431,15 +431,39 @@ func _show_figures() -> void:
 		_figures.remove_child(child)
 		child.queue_free()
 	var imperial: bool = _orqwa.profile().get("units", "metric") == "imperial"
-	var grid: GridContainer = CourseCard.figure_rows(_ridden_course(), imperial)
-	_add_estimate(grid)
-	_add_wind(grid)
-	_figures.add_child(grid)
+	for figure: PackedStringArray in CourseCard.figures(_ridden_course(), imperial):
+		_add_tile(TranslationServer.translate(figure[0]), figure[1])
+	_add_estimate()
+	_add_wind()
+
+
+## One figure in a tile of its own: its word (13 px, muted, not upper case) over the figure
+## (MENYU.md, этап 5, п. 3). Returns the value's label, for a tooltip.
+func _add_tile(caption: String, text: String) -> Label:
+	var content: VBoxContainer = VBoxContainer.new()
+	content.add_theme_constant_override("separation", 0)
+	var word: Label = UiTheme.field_caption(caption)
+	word.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_child(word)
+	var value: Label = UiTheme.value(UiTheme.SECTION)
+	value.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	value.text = text
+	value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_child(value)
+	var plate: PanelContainer = PanelContainer.new()
+	var box: StyleBoxFlat = UiTheme.box(Color(UiTheme.INFO, 0.08), 10, 12, 10)
+	plate.add_theme_stylebox_override("panel", box)
+	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plate.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plate.add_child(content)
+	_figures.add_child(plate)
+	return value
 
 
 ## The time the rider would take at the planned share of their FTP (R66), once the route is
 ## loaded.
-func _add_estimate(grid: GridContainer) -> void:
+func _add_estimate() -> void:
 	if _loading_route or not _is_loaded():
 		return
 	_estimated_flat_descents = _options.options()["flat_descents"]
@@ -449,13 +473,13 @@ func _add_estimate(grid: GridContainer) -> void:
 	var seconds: float = estimate["time_s"]
 	var share: float = estimate["ftp_share_pct"]
 	var caption: String = tr("Time at %d %% FTP") % roundi(share)
-	CourseCard.add_figure(grid, caption, CourseCard.estimate(seconds))
+	_add_tile(caption, CourseCard.estimate(seconds))
 
 
 ## «Ветер сейчас»: the wind at the middle of this course (VETER-I-SINHRONIZACIYA.md, 25.12).
 ## The page asks for it on opening and does not wait: «…» until the answer comes, then the
 ## figures; the app keeps the answer for the place for a quarter of an hour.
-func _add_wind(grid: GridContainer) -> void:
+func _add_wind() -> void:
 	if _loading_route or not _is_loaded():
 		return
 	# An extension older than the scripts knows no wind: no cell then (as no coordinates).
@@ -474,11 +498,11 @@ func _add_wind(grid: GridContainer) -> void:
 	var caption: String = tr("Wind now")
 	if not report.get("known", false):
 		var failed: bool = report.get("failed", false)
-		CourseCard.add_figure(grid, caption, tr("No forecast") if failed else "…")
+		_add_tile(caption, tr("No forecast") if failed else "…")
 		return
 	var speed_ms: float = report.get("speed_ms", 0.0)
 	if speed_ms < WindRose.CALM:
-		CourseCard.add_figure(grid, caption, tr("Calm"))
+		_add_tile(caption, tr("Calm"))
 		return
 	var imperial: bool = _orqwa.profile().get("units", "metric") == "imperial"
 	var shown: float = speed_ms * MPS_TO_MPH if imperial else speed_ms
@@ -492,13 +516,28 @@ func _add_wind(grid: GridContainer) -> void:
 			_arrow(from_deg),
 		]
 	)
-	CourseCard.add_figure(grid, caption, text)
-	var value: Label = grid.get_child(grid.get_child_count() - 1) as Label
+	var value: Label = _add_tile(caption, text)
 	var gust: float = report.get("gust_ms", speed_ms)
 	if imperial:
 		gust *= MPS_TO_MPH
 	var at: String = report.get("time", "")
 	value.tooltip_text = tr("Gusts %s m/s, forecast for %s") % [Units.number(gust, 1), at]
+
+
+## The ride card's rows take the height they need; when the page is too low for them all they
+## scroll, and the bike line and Ride stay right under them (MENYU.md, этап 5, п. 3).
+func _fit_ride_rows() -> void:
+	if _fitting:
+		return
+	_fitting = true
+	var need: float = _ride_rows.get_combined_minimum_size().y
+	var other: float = _panel.get_combined_minimum_size().y - _rows_scroll.custom_minimum_size.y
+	var page: Control = get_parent_control()
+	# A page of its own (not inside a page of the app) has all the room it asks for.
+	var fitted: float = clampf(page.size.y - other, 0.0, need) if page != null else need
+	if not is_equal_approx(_rows_scroll.custom_minimum_size.y, fitted):
+		_rows_scroll.custom_minimum_size.y = fitted
+	_fitting = false
 
 
 ## The arrow of the wind on the page, whose north is up: it points where the wind blows to.

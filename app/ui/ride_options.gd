@@ -61,10 +61,13 @@ var _trainer_rows: Array[Control] = []
 var _rows_style: bool = false
 ## The sound rows, kept for the Ride sheet: the sounds live on the Sound tab (ZADANIE.md, Д).
 var _sound_rows: Array[Control] = []
+## The width of the element at the row's end: 320 in the settings, 280 on the course page.
+var _element_width: float = 320.0
 
 
-func _init(rows_style: bool = false) -> void:
+func _init(rows_style: bool = false, element_width: float = 320.0) -> void:
 	_rows_style = rows_style
+	_element_width = element_width
 	if _rows_style:
 		columns = 1
 		add_theme_constant_override("h_separation", 0)
@@ -368,7 +371,7 @@ func _row(
 			extra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			box.add_child(extra)
 			element = box
-		var row: Control = UiTheme.row(caption, element)
+		var row: Control = UiTheme.row(caption, element, "", _element_width)
 		add_child(row)
 		if world:
 			_world_rows.append(row)
