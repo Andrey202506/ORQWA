@@ -133,7 +133,11 @@ func _show_ride(ride: Dictionary) -> void:
 ## The panel offering a figure the ride found (R345): a trophy, the words, and the button that
 ## keeps them. Refused, the rider's own figures stand.
 func _build_offer() -> void:
-	var box: StyleBoxFlat = RideStyle.panel(0.97)
+	# A light plate with dark words: the offer is news of the rider, not the ride's dark screen
+	# (Claude 16:30, п. 9: the dark-on-dark contrast was 1.8).
+	var box: StyleBoxFlat = UiTheme.box(
+		UiTheme.CARD, UiTheme.RADIUS_CARD, UiTheme.MIDDLE, UiTheme.MIDDLE
+	)
 	box.border_color = Color(UiTheme.GHOST_COLOR, 0.8)
 	box.set_border_width_all(2)
 	_offer.add_theme_stylebox_override("panel", box)
@@ -147,6 +151,7 @@ func _build_offer() -> void:
 	_offer_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_offer_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_offer_text.add_theme_font_size_override("font_size", UiTheme.BODY)
+	_offer_text.add_theme_color_override("font_color", UiTheme.TEXT)
 	line.add_child(_offer_text)
 	_offer_apply.text = tr("Apply")
 	_offer_apply.focus_mode = Control.FOCUS_NONE

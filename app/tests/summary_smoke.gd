@@ -17,6 +17,20 @@ func _run() -> void:
 	var start: StartPage = main.get_node("StartPage")
 	var ride: RideScreen = main.get_node("RideScreen")
 	var summary: RideSummaryDialog = main.get("_quick_summary")
+	var offer: PanelContainer = summary.get("_offer")
+	var offer_box: StyleBoxFlat = offer.get_theme_stylebox("panel") as StyleBoxFlat
+	var offer_text: Label = summary.get("_offer_text")
+	_check(
+		(
+			offer_box != null
+			and offer_box.bg_color.is_equal_approx(UiTheme.CARD)
+			and (
+				PaletteChecks.contrast(offer_text.get_theme_color("font_color"), offer_box.bg_color)
+				>= PaletteChecks.LABEL_NEED
+			)
+		),
+		"the offer stands as dark words on a light plate"
+	)
 	var detail: HistoryScreen = main.get_node("HistoryScreen")
 	var path: String = OS.get_user_data_dir().path_join("summary-smoke.gpx")
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
