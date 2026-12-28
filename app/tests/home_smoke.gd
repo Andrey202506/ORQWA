@@ -83,6 +83,26 @@ func _run() -> void:
 			absf(baseline - tab_baseline) <= 1.0,
 			"%s sits on the tabs' baseline: %.1f vs %.1f" % [button.text, baseline, tab_baseline]
 		)
+	# Content of every page is no wider than 1440 and centered (MENYU.md, этап 4, п. 3).
+	root.size = Vector2i(2200, 900)
+	await _settle()
+	for tab: int in range(tabs.get_tab_count()):
+		tabs.current_tab = tab
+		await _settle()
+		var page: Control = tabs.get_tab_control(tab)
+		var rect: Rect2 = page.get_global_rect()
+		var room: float = root.get_visible_rect().size.x
+		_check(
+			rect.size.x <= 1440.0 + 0.5, "%s: no wider than 1440: %.1f" % [page.name, rect.size.x]
+		)
+		_check(
+			absf(rect.position.x - (room - rect.end.x)) <= 1.0,
+			"%s: centered, margins %.1f and %.1f" % [page.name, rect.position.x, room - rect.end.x]
+		)
+	root.size = Vector2i(1600, 900)
+	await _settle()
+	tabs.current_tab = StartPage.Tab.HOME
+	await _settle()
 	home.refresh()
 	await _settle()
 	var goal: Label = home.get("_goal")

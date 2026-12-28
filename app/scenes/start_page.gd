@@ -22,6 +22,8 @@ enum Tab { HOME, COURSES, WORKOUTS, GROUP_RIDES, HISTORY, ANALYSIS, PROFILE, DEV
 ## of its height above the bottom, the middle of their capitals this share above the baseline.
 const WORDMARK_DESCENT: float = 21.0 / 141.0
 const WORDMARK_CAP_MIDDLE: float = 50.0 / 141.0
+## The widest a page's content is, with equal margins at both sides (MENYU.md, этап 4, п. 3).
+const MAX_CONTENT_WIDTH: float = 1440.0
 
 var _orqwa: OrqwaApp
 var _world: RideWorld
@@ -31,6 +33,8 @@ var _dim: ColorRect = ColorRect.new()
 var _tabs: TabContainer = TabContainer.new()
 ## The tabs' captions, in the header beside the logo so the two share one row.
 var _tab_bar: TabBar = TabBar.new()
+## The pages' own room: no wider than MAX_CONTENT_WIDTH and centered (MENYU.md, этап 4, п. 3).
+var _pages: MarginContainer = MarginContainer.new()
 ## The home: the week's figures, the rider's, the plan, the courses (R347).
 var _home_page: Control = Control.new()
 var _home: HomeTab = HomeTab.new()
@@ -172,9 +176,16 @@ func ride_options() -> Dictionary:
 
 
 func _ready() -> void:
-	(%Rows as VBoxContainer).add_child(_tabs)
+	_pages.name = "Pages"
+	_pages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pages.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	(%Rows as VBoxContainer).add_child(_pages)
+	_pages.add_child(_tabs)
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tabs.tabs_visible = false
+	# The rows are laid out after the page's own resize: the margins follow on the next pass.
+	resized.connect(func() -> void: _fit_pages.call_deferred())
+	_fit_pages.call_deferred()
 	var gap: Control = Control.new()
 	gap.custom_minimum_size = Vector2(16, 0)
 	(%Header as HBoxContainer).add_child(gap)
@@ -315,6 +326,16 @@ func _process(_delta: float) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED and is_node_ready():
 		_align_brand()
+
+
+## The pages stay no wider than [constant MAX_CONTENT_WIDTH] and stand in the middle of the
+## window, the margins at both sides equal; the header above keeps the whole width (MENYU.md,
+## этап 4, п. 3).
+func _fit_pages() -> void:
+	var rows: Control = _pages.get_parent() as Control
+	var inner: int = maxi(0, roundi((rows.size.x - MAX_CONTENT_WIDTH) / 2.0))
+	_pages.add_theme_constant_override("margin_left", inner)
+	_pages.add_theme_constant_override("margin_right", inner)
 
 
 ## The wordmark stands on the tabs' baseline and the mark centres on its capitals, so logo and
