@@ -575,7 +575,7 @@ msgstr ""
 msgid "Asking for the size of %s…"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Asphalt"
 msgstr ""
 
@@ -723,11 +723,15 @@ msgstr ""
 msgid "Big button 2"
 msgstr ""
 
-#: app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/settings_window.gd
+msgid "Bike"
+msgstr ""
+
+#: app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Bike type"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Bike weight"
 msgstr ""
 
@@ -847,7 +851,7 @@ msgstr ""
 msgid "Cannot connect."
 msgstr ""
 
-#: app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd
 msgid "Cassette"
 msgstr ""
 
@@ -883,7 +887,7 @@ msgstr ""
 msgid "Chain, freewheel and gear shift volume; 0 mutes them"
 msgstr ""
 
-#: app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Chainring"
 msgstr ""
 
@@ -1063,7 +1067,7 @@ msgstr ""
 msgid "Code and address for the phone or tablet"
 msgstr ""
 
-#: app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Cog"
 msgstr ""
 
@@ -1543,7 +1547,7 @@ msgstr ""
 msgid "Direction"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Dirt"
 msgstr ""
 
@@ -1863,7 +1867,7 @@ msgstr ""
 msgid "Far"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Fat bike"
 msgstr ""
 
@@ -2139,11 +2143,11 @@ msgstr ""
 msgid "Grass"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Gravel"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Gravel bike"
 msgstr ""
 
@@ -2363,7 +2367,7 @@ msgstr ""
 msgid "How do you want to ride?"
 msgstr ""
 
-#: app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd
 msgid "How the gears you ride are shifted"
 msgstr ""
 
@@ -2371,7 +2375,7 @@ msgstr ""
 msgid "How to check"
 msgstr ""
 
-#: app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "How you sit: the frontal area you show to the wind"
 msgstr ""
 
@@ -2731,7 +2735,7 @@ msgstr ""
 msgid "May"
 msgstr ""
 
-#: app/translations/extra-msgids.txt
+#: app/ui/bike_sheet.gd app/translations/extra-msgids.txt
 msgid "Mechanical: the gears you shift with your own derailleurs."
 msgstr ""
 
@@ -2811,7 +2815,7 @@ msgstr ""
 msgid "Morning"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Mountain bike"
 msgstr ""
 
@@ -3187,11 +3191,11 @@ msgstr ""
 msgid "On its own (HUD only)"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "On the drops"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "On the hoods"
 msgstr ""
 
@@ -3771,7 +3775,7 @@ msgstr ""
 msgid "Riding"
 msgstr ""
 
-#: app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Riding position"
 msgstr ""
 
@@ -3791,7 +3795,7 @@ msgstr ""
 msgid "Rival"
 msgstr ""
 
-#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Road bike"
 msgstr ""
 
@@ -3807,7 +3811,7 @@ msgstr ""
 msgid "Rolling resistance and air drag of your choice; gravel on a fat bike is field-calibrated"
 msgstr ""
 
-#: app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd
 msgid "Rolling resistance follows it"
 msgstr ""
 
@@ -4035,7 +4039,7 @@ msgstr ""
 msgid "Shifter"
 msgstr ""
 
-#: app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd
 msgid "Shifting"
 msgstr ""
 
@@ -4079,7 +4083,7 @@ msgstr ""
 msgid "Single cog: virtual gears"
 msgstr ""
 
-#: app/ui/bike_line.gd app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/bike_line.gd app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Sitting upright"
 msgstr ""
 
@@ -4219,7 +4223,7 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "Surface"
 msgstr ""
 
@@ -4343,10 +4347,6 @@ msgstr ""
 msgid "The best power you held for each length of effort, from a sprint to hours."
 msgstr ""
 
-#: app/ui/rider_sheet.gd
-msgid "The bike"
-msgstr ""
-
 #: app/ui/workout_editor.gd
 msgid "The cadence to keep; 0 for none"
 msgstr ""
@@ -4451,16 +4451,8 @@ msgstr ""
 msgid "The ride's summary counts your rides this week against it; 0 if you plan no number"
 msgstr ""
 
-#: app/ui/rider_sheet.gd
-msgid "The rider"
-msgstr ""
-
 #: core/orqwa-app/src/failure.rs
 msgid "The rider profile was not found."
-msgstr ""
-
-#: app/ui/rider_sheet.gd
-msgid "The road"
 msgstr ""
 
 #: core/orqwa-app/src/failure.rs
@@ -4487,7 +4479,7 @@ msgstr ""
 msgid "The sound of a video course, when it has one"
 msgstr ""
 
-#: app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "The surface your rides roll on. A course can set its own for the ride."
 msgstr ""
 
@@ -4499,7 +4491,7 @@ msgstr ""
 msgid "The trainer, the heart-rate strap, the sensors: pair them here"
 msgstr ""
 
-#: app/ui/profile_form.gd app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd app/ui/profile_form.gd
 msgid "The tyres and bars you ride: they set the rolling resistance and the air drag"
 msgstr ""
 
@@ -4875,11 +4867,11 @@ msgstr ""
 msgid "View on %s"
 msgstr ""
 
-#: app/ui/rider_sheet.gd
+#: app/ui/bike_sheet.gd
 msgid "Virtual"
 msgstr ""
 
-#: app/translations/extra-msgids.txt
+#: app/ui/bike_sheet.gd app/translations/extra-msgids.txt
 msgid "Virtual: a single cog, 24 gears the app shifts with ↑ and ↓."
 msgstr ""
 

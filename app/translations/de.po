@@ -3914,10 +3914,6 @@ msgid "The HUD's numbers"
 msgstr "Zahlen des HUD"
 
 #: app/ui/rider_sheet.gd
-msgid "The bike"
-msgstr "Das Fahrrad"
-
-#: app/ui/rider_sheet.gd
 msgid "The fastest your heart goes; a ride offers a higher figure when it sees one"
 msgstr "Dein höchster Puls; eine Fahrt bietet eine höhere Zahl an, wenn sie eine sieht"
 
@@ -3940,14 +3936,6 @@ msgstr "Zahlen anzeigen …"
 #: app/ui/rider_sheet.gd
 msgid "The power you can hold for an hour; a ride offers a better figure when it finds one"
 msgstr "Die Leistung, die du eine Stunde halten kannst; eine Fahrt bietet einen besseren Wert an, wenn sie einen findet"
-
-#: app/ui/rider_sheet.gd
-msgid "The rider"
-msgstr "Der Fahrer"
-
-#: app/ui/rider_sheet.gd
-msgid "The road"
-msgstr "Die Straße"
 
 #: app/ui/program_sheet.gd
 msgid "The sound of a video course, when it has one"
@@ -4220,3 +4208,7 @@ msgstr "Die Version, die Lizenz und die Lizenzhinweise seiner Teile"
 
 msgid "More"
 msgstr "Mehr"
+
+
+msgid "Bike"
+msgstr "Fahrrad"

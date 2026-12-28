@@ -14,10 +14,11 @@ extends AcceptDialog
 signal riders_changed
 
 ## The sheets, in the order their tabs stand.
-enum Sheet { RIDER, CONNECTION, INTERFACE, VIDEO, SOUND, MORE }
+enum Sheet { RIDER, BIKE, CONNECTION, INTERFACE, VIDEO, SOUND, MORE }
 
 var _tabs: TabContainer = TabContainer.new()
 var _rider: RiderSheet = RiderSheet.new()
+var _bike: BikeSheet = BikeSheet.new()
 var _connection: ConnectionSheet = ConnectionSheet.new()
 var _interface: InterfaceSheet = InterfaceSheet.new()
 var _video: VideoSheet = VideoSheet.new()
@@ -34,6 +35,7 @@ func _ready() -> void:
 	# i18n-begin
 	for page: Array in [
 		[_rider, "Rider"],
+		[_bike, "Bike"],
 		[_connection, "Devices"],
 		[_interface, "Interface"],
 		[_video, "Video"],
@@ -47,7 +49,6 @@ func _ready() -> void:
 		_tabs.add_child(sheet)
 	add_child(_tabs)
 	UiTheme.paint_primary(get_ok_button())
-	confirmed.connect(_save)
 	# The sheets take their content when the rider turns to them, not only when the window is
 	# opened on one (R345).
 	_tabs.tab_changed.connect(_on_tab_changed)
@@ -56,11 +57,14 @@ func _ready() -> void:
 func bind(orqwa: OrqwaApp) -> void:
 	_orqwa = orqwa
 	_rider.bind(orqwa)
+	_bike.bind(orqwa)
 	_connection.bind(orqwa)
 	_interface.bind(orqwa)
 	_video.bind(orqwa)
 	_sound.bind(orqwa)
 	_more.bind(orqwa)
+	_rider.changed.connect(func() -> void: riders_changed.emit())
+	_bike.changed.connect(func() -> void: riders_changed.emit())
 
 
 ## Opens on `sheet`, showing everything as the app has it now. Each sheet is one screen: the
@@ -68,6 +72,7 @@ func bind(orqwa: OrqwaApp) -> void:
 func open(sheet: int = Sheet.RIDER) -> void:
 	_tabs.current_tab = clampi(sheet, 0, Sheet.size() - 1)
 	_rider.refresh()
+	_bike.refresh()
 	_connection.refresh()
 	_interface.refresh()
 	_video.refresh()
@@ -93,15 +98,12 @@ func scan() -> void:
 	_connection.scan()
 
 
-func _save() -> void:
-	if _rider.save():
-		riders_changed.emit()
-
-
 ## A sheet turned to by the bar's click: its children take their content once more.
 func _on_tab_changed(index: int) -> void:
 	if index == Sheet.RIDER:
 		_rider.refresh()
+	elif index == Sheet.BIKE:
+		_bike.refresh()
 	elif index == Sheet.CONNECTION:
 		_connection.refresh()
 	elif index == Sheet.INTERFACE:

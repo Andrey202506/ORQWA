@@ -14,7 +14,7 @@ const MAIN_SCENE: String = "res://scenes/main.tscn"
 const SMALL: Vector2i = Vector2i(1024, 640)
 ## The fewest controls a sheet must draw in room, by the sheet's number, for it to read as the
 ## sheet it is: the program's fields, the rider's figures, the five slots and their scan.
-const SHOWN_FLOOR: Array[int] = [12, 8, 12, 9, 12, 3]
+const SHOWN_FLOOR: Array[int] = [12, 12, 8, 12, 9, 12, 3]
 
 var _failed: bool = false
 
@@ -182,7 +182,9 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 		about_window.hide()
 
 
-## The rider's sheet: its fields, and the profile it writes.
+## The rider and the bike (ZADANIE.md, раздел Д): each change is written at once, so OK and Esc
+## only close the window; the fields kept out go back unchanged; the teeth show only for virtual
+## gears (R9, R345).
 func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void:
 	window.open(SettingsWindow.Sheet.RIDER)
 	await _settle()
@@ -191,23 +193,49 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	var name_edit: LineEdit = sheet.get("_name")
 	var height: SpinBox = sheet.get("_height")
 	var ftp: SpinBox = sheet.get("_ftp")
-	var shifting: Segments = sheet.get("_drivetrain")
-	var chainring: SpinBox = sheet.get("_chainring")
-	var cog: SpinBox = sheet.get("_cog")
-	var teeth: Array = sheet.get("_teeth")
 	var written: String = before.get("name", "")
 	_check(name_edit.text == written, "the rider's name stands in the field")
 	var height_cm: float = before.get("height_cm", 0.0)
 	_check(height.value == height_cm, "the height shows in cm")
+	# The rider's own fields are applied as they change: no OK has to be waited for.
+	name_edit.text = "Test rider"
+	name_edit.text_changed.emit("Test rider")
+	height.value = 183.0
+	ftp.value = 211.0
+	var saved: Dictionary = orqwa.profile()
+	var saved_name: String = saved.get("name", "")
+	_check(saved_name == "Test rider", "the name is written at once")
+	var kept_height: int = saved.get("height_cm", 0)
+	_check(kept_height == 183, "the height is written at once")
+	var kept_ftp: float = saved.get("ftp_w", 0.0)
+	_check(absf(kept_ftp - 211.0) < 0.01, "FTP is written at once")
+	var kept_avatar: String = saved.get("avatar", "")
+	var kept_voice: String = saved.get("voice", "")
+	var own_avatar: String = before.get("avatar", "")
+	var own_voice: String = before.get("voice", "")
+	var kept_difficulty: int = saved.get("default_difficulty_pct", 0)
+	var own_difficulty: int = before.get("default_difficulty_pct", 0)
+	_check(
+		kept_avatar == own_avatar and kept_voice == own_voice,
+		"the fields kept out of the window go back unchanged"
+	)
+	_check(
+		kept_difficulty == own_difficulty,
+		"the trainer difficulty is not the rider sheet's to change"
+	)
+	window.open(SettingsWindow.Sheet.BIKE)
+	await _settle()
+	_room(window, SettingsWindow.Sheet.BIKE)
+	var bike: BikeSheet = window.get("_bike")
+	var shifting: Segments = bike.get("_drivetrain")
+	var chainring: SpinBox = bike.get("_chainring")
+	var cog: SpinBox = bike.get("_cog")
+	var teeth: Array = bike.get("_teeth")
 	var captions: PackedStringArray = shifting.labels()
 	_check(
 		captions == PackedStringArray(["Cassette", "Virtual"]),
 		"the shifting says which way is which: %s" % [captions]
 	)
-	_check(not sheet.save(), "nothing changed, so OK writes nothing")
-	name_edit.text = "Test rider"
-	height.value = 183.0
-	ftp.value = 211.0
 	var drivetrain: String = before.get("drivetrain", "")
 	var cassette: bool = drivetrain == "cassette"
 	shifting.select(1)
@@ -223,31 +251,24 @@ func _rider(window: SettingsWindow, orqwa: OrqwaApp, before: Dictionary) -> void
 	shifting.chosen.emit(0 if cassette else 1)
 	var cog_box: Control = _row_of(cog, teeth)
 	_check(not cog_box.visible, "a cassette has no teeth for the rider to set")
-	_check(sheet.save(), "OK writes what the sheet shows")
-	var saved: Dictionary = orqwa.profile()
-	var saved_name: String = saved.get("name", "")
-	_check(saved_name == "Test rider", "the name is kept")
-	var kept_height: int = saved.get("height_cm", 0)
-	_check(kept_height == 183, "the height is kept (the new field)")
-	var kept_ftp: float = saved.get("ftp_w", 0.0)
-	_check(absf(kept_ftp - 211.0) < 0.01, "FTP is kept")
-	var kept_surface: String = saved.get("surface", "")
-	var kept_avatar: String = saved.get("avatar", "")
-	var kept_voice: String = saved.get("voice", "")
+	# A bike's change is written at once too.
+	var surface_field: OptionButton = bike.get("_surface")
 	var own_surface: String = before.get("surface", "")
-	var own_avatar: String = before.get("avatar", "")
-	var own_voice: String = before.get("voice", "")
+	var other: int = 1 if surface_field.selected == 0 else 0
+	surface_field.select(other)
+	surface_field.item_selected.emit(other)
+	var written_surface: String = orqwa.profile().get("surface", "")
 	_check(
-		kept_surface == own_surface and kept_avatar == own_avatar and kept_voice == own_voice,
-		"the fields kept out of the window go back unchanged"
+		written_surface == ProfileForm.SURFACES[other],
+		"a bike change is written at once: %s" % written_surface
 	)
-	var kept_difficulty: int = saved.get("default_difficulty_pct", 0)
-	var own_difficulty: int = before.get("default_difficulty_pct", 0)
-	_check(
-		kept_difficulty == own_difficulty,
-		"the trainer difficulty is not the rider sheet's to change"
-	)
-	_check(not sheet.save(), "and after a save the sheet has nothing to write")
+	surface_field.select(maxi(ProfileForm.SURFACES.find(own_surface), 0))
+	surface_field.item_selected.emit(surface_field.selected)
+	var saved_bike: Dictionary = orqwa.profile()
+	var kept_surface: String = saved_bike.get("surface", "")
+	_check(kept_surface == own_surface, "the surface comes back to where it was")
+	var kept_drive: String = saved_bike.get("drivetrain", "")
+	_check(kept_drive == drivetrain, "and the drivetrain too")
 
 
 ## The connection sheet: five slots, and what a scan lists lands in the slot it belongs to.

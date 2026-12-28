@@ -5152,10 +5152,6 @@ msgid "The HUD's numbers"
 msgstr "Цифры на экране"
 
 #: app/ui/rider_sheet.gd
-msgid "The bike"
-msgstr "Велосипед"
-
-#: app/ui/rider_sheet.gd
 msgid "The fastest your heart goes; a ride offers a higher figure when it sees one"
 msgstr "Самый высокий ваш пульс; заезд предложит больше, если увидит"
 
@@ -5178,14 +5174,6 @@ msgstr "Какие цифры показывать…"
 #: app/ui/rider_sheet.gd
 msgid "The power you can hold for an hour; a ride offers a better figure when it finds one"
 msgstr "Мощность, которую вы держите час; заезд предложит больше, если найдёт"
-
-#: app/ui/rider_sheet.gd
-msgid "The rider"
-msgstr "Райдер"
-
-#: app/ui/rider_sheet.gd
-msgid "The road"
-msgstr "Дорога"
 
 #: app/ui/program_sheet.gd
 msgid "The sound of a video course, when it has one"
@@ -5458,3 +5446,7 @@ msgstr "Версия, лицензия и уведомления о лиценз
 
 msgid "More"
 msgstr "Дополнительно"
+
+
+msgid "Bike"
+msgstr "Велосипед"

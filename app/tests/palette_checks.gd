@@ -103,6 +103,7 @@ static func scan(main: Control, tree: SceneTree, check: Callable) -> void:
 	var sheets: SettingsWindow = start.get("_settings")
 	for sheet: int in [
 		SettingsWindow.Sheet.RIDER,
+		SettingsWindow.Sheet.BIKE,
 		SettingsWindow.Sheet.CONNECTION,
 		SettingsWindow.Sheet.INTERFACE,
 		SettingsWindow.Sheet.VIDEO,
