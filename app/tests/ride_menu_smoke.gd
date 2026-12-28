@@ -182,6 +182,8 @@ func _run() -> void:
 	# The turning of the view is asked in `camera_smoke`, where the ride has a world to look at:
 	# the panel's camera row is a 3D thing, and this ride is a workout on its own (22.12, п. 10).
 	# The devices, in the settings' own window (R345).
+	var default_before: int = orqwa.profile().get("default_difficulty_pct", 0)
+	ride._options["difficulty"] = 70.0
 	var pair: Button = menu.get("_connection")
 	pair.pressed.emit()
 	await create_timer(0.4).timeout
@@ -191,6 +193,42 @@ func _run() -> void:
 	_check(
 		tabs.current_tab == SettingsWindow.Sheet.CONNECTION,
 		"on the devices' sheet: %s" % tabs.current_tab
+	)
+	# Claude 16:30, п. 1: the window opened by the ride keeps the ride's mode on every sheet.
+	tabs.current_tab = SettingsWindow.Sheet.RIDE
+	await create_timer(0.4).timeout
+	var ride_sheet: RideSheet = window.get("_ride")
+	var ride_options: RideOptions = ride_sheet.get("_options")
+	var shown_difficulty: float = ride_options.options()["difficulty"]
+	_check(
+		is_equal_approx(shown_difficulty, 70.0),
+		"the ride's sheet shows the ride's own difficulty: %s" % shown_difficulty
+	)
+	var weather: OptionButton = ride_options.get("_weather")
+	var chosen_weather: int = weather.selected
+	weather.select((chosen_weather + 1) % weather.item_count)
+	weather.item_selected.emit(weather.selected)
+	await create_timer(0.2).timeout
+	var kept_difficulty: float = ride_options.options()["difficulty"]
+	_check(
+		is_equal_approx(kept_difficulty, 70.0),
+		"changing the weather keeps the ride's difficulty: %s" % kept_difficulty
+	)
+	var default_after: int = orqwa.profile().get("default_difficulty_pct", 0)
+	_check(
+		default_after == default_before,
+		"and leaves the profile's default alone: %s -> %s" % [default_before, default_after]
+	)
+	# The dock's steps change the ride's options too: opening the window again shows the new
+	# value, not the profile's default.
+	window.hide()
+	ride._options["difficulty"] = 60.0
+	ride.call("_open_settings")
+	await create_timer(0.4).timeout
+	var shown_after: float = ride_options.options()["difficulty"]
+	_check(
+		is_equal_approx(shown_after, 60.0),
+		"the dock's change shows in the window: %s" % shown_after
 	)
 	window.hide()
 	# The ride's own settings, in the same one window (ZADANIE.md, раздел Д).

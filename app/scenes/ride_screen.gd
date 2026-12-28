@@ -115,6 +115,7 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 ## Prepares the screen for a new ride on the loaded route with `options` in effect.
 func begin(options: Dictionary) -> void:
 	_options = options
+	_sync_ride_options()
 	($RightColumnScroll as ScrollContainer).scroll_vertical = 0
 	_apply_sound_options(options)
 	_finished = false
@@ -206,15 +207,13 @@ func _ready() -> void:
 	_pause_banner.add_theme_stylebox_override("panel", RideStyle.pause_banner())
 	(%PauseStatus as Label).add_theme_color_override("font_color", UiTheme.WARNING)
 	add_child(_sound)
-	# The map panel clips the map to its rounded shape; it must be opaque, as the clip mask
-	# also takes its transparency.
+	# The map panel clips the map to its rounded shape; clipping also takes its transparency.
 	var map_panel: Panel = _minimap.get_parent() as Panel
 	var opaque: StyleBoxFlat = RideStyle.panel()
 	opaque.bg_color = Color(0.1, 0.11, 0.12)
 	map_panel.add_theme_stylebox_override("panel", opaque)
-	# The grade of the road in the corner of the map (раздел В: «карта, в её углу уклон»). The
-	# word rides on its own dark plate: on the route's line it was unreadable (запись Claude
-	# 26.12, 19:10, п. 3).
+	# The grade of the road in the map's corner (раздел В): its word rides on its own dark plate,
+	# as it was unreadable on the route's line (запись Claude 26.12, 19:10, п. 3).
 	_map_grade.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_map_grade.add_theme_color_override("font_color", UiTheme.RIDE_TEXT)
 	_map_grade.add_theme_stylebox_override("normal", RideStyle.strip())
@@ -300,8 +299,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# The key A calls the panel of the ride's actions up, and puts it away (22.12, п. 10).
 		_dock.toggle()
 	elif not _dock.folded and key.keycode == KEY_ESCAPE:
-		# Esc puts the panel away first; the pause and its menu come with the next Esc, as the
-		# rider expects them (22.12, п. 10).
+		# Esc puts the panel away first; the pause and its menu come with the next Esc (22.12, п. 10).
 		_dock.close()
 	elif key.keycode in [KEY_UP, KEY_DOWN] and not _world.is_free_camera():
 		# Virtual gears (R9); with a cassette the rider shifts on the bike.
@@ -311,8 +309,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key.keycode in [KEY_P, KEY_SPACE] and not _finished:
 		_pause_menu()
 	elif key.keycode == KEY_ESCAPE and not _finished:
-		# Esc in a ride opens the menu of the pause, in full screen as well (22.12, раздел Г).
-		# The size of the screen is F11's business, not the first Esc's.
+		# Esc opens the menu of the pause in full screen too; the screen's size is F11's business.
 		_pause_menu()
 	elif key.keycode == KEY_S and not _finished:
 		_open_settings()
@@ -345,8 +342,7 @@ func _process(delta: float) -> void:
 		_assistance.hide()
 		return
 	_jumps.update()
-	# The frame budget watches the road behind the panels: the video and the workout's
-	# backdrop stand for the same, as the moved-out block asks.
+	# The frame budget watches the road behind the panels: the video and the workout's backdrop too.
 	(
 		_pace
 		. watch(
@@ -374,8 +370,7 @@ func _process(delta: float) -> void:
 	var zones: Dictionary = state["metric_zones"]
 	_hud.show_zones(zones)
 	# The top row shows on a course, where the way gone and the way left are known (раздел В).
-	# Coming and going, it changes what the left block draws: the four figures are not shown
-	# twice (запись Claude 26.12, 19:10, п. 2).
+	# Coming and going, it changes what the left block draws: the four figures are not shown twice.
 	var on_course: bool = state.has("x")
 	if _top_line.visible != on_course:
 		_top_line.visible = on_course
@@ -503,8 +498,17 @@ func _show_gear(gear: Variant) -> void:
 func _open_settings() -> void:
 	_options["camera"] = _world.camera()
 	_options["camera_angle"] = _world.camera_angle()
-	var world: bool = not _orqwa.riding_along_video()
-	_ensure_settings_window().open_ride(_options, world)
+	_sync_ride_options()
+	_ensure_settings_window().open_ride(_options, _ride_world())
+
+
+func _ride_world() -> bool:
+	return not _orqwa.riding_along_video()
+
+
+func _sync_ride_options() -> void:
+	if _settings_window != null:
+		_settings_window.sync_ride_options(_options, _ride_world())
 
 
 ## The settings the ride's menu asked for are closed: the menu comes back over the paused ride
@@ -538,7 +542,8 @@ func _ensure_settings_window() -> SettingsWindow:
 ## The devices, in the settings' own window: the ride's menu asks, and the rider's trainer and
 ## sensors are paired without leaving the ride (R346).
 func _open_connection() -> void:
-	_ensure_settings_window().open(SettingsWindow.Sheet.CONNECTION)
+	_sync_ride_options()
+	_ensure_settings_window().open_in_ride(SettingsWindow.Sheet.CONNECTION, _options, _ride_world())
 
 
 func _on_options_changed(options: Dictionary) -> void:
@@ -546,6 +551,7 @@ func _on_options_changed(options: Dictionary) -> void:
 		if _options.has(key):
 			options[key] = _options[key]
 	_options = options
+	_sync_ride_options()
 	_world.apply_options(options)
 	# The wind's switch can also be flipped in the ride's settings: it takes effect at once
 	# (VETER-I-SINHRONIZACIYA.md, 1).
@@ -799,6 +805,7 @@ func _step_difficulty(step: int) -> void:
 	if difficulty < 0.0:
 		return
 	_options["difficulty"] = difficulty
+	_sync_ride_options()
 	_dock.show_level(difficulty)
 	_dock.show_edges(
 		difficulty <= RideEffortSteps.SCALE_FLOOR, difficulty >= RideEffortSteps.SCALE_CEIL

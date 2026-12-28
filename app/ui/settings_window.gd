@@ -25,6 +25,8 @@ var _rider: RiderSheet = RiderSheet.new()
 var _bike: BikeSheet = BikeSheet.new()
 var _connection: ConnectionSheet = ConnectionSheet.new()
 var _ride: RideSheet = RideSheet.new()
+var _ride_options: Dictionary = {}
+var _ride_world: bool = true
 var _interface: InterfaceSheet = InterfaceSheet.new()
 var _video: VideoSheet = VideoSheet.new()
 var _sound: SoundSheet = SoundSheet.new()
@@ -116,7 +118,10 @@ func open(sheet: int = Sheet.RIDER) -> void:
 	_rider.refresh()
 	_bike.refresh()
 	_connection.refresh()
-	_ride.refresh()
+	if _ride.in_ride:
+		_ride.edit(_ride_options, _ride_world)
+	else:
+		_ride.refresh()
 	_interface.refresh()
 	_video.refresh()
 	_sound.refresh()
@@ -129,9 +134,24 @@ func open(sheet: int = Sheet.RIDER) -> void:
 ## Opens the window on the ride's sheet for a ride at work (ZADANIE.md, раздел Д): the ride's
 ## own options, and the rider's figures and the HUD apply to the ride as they change.
 func open_ride(options: Dictionary, world_options: bool = true) -> void:
-	open(Sheet.RIDE)
+	open_in_ride(Sheet.RIDE, options, world_options)
+
+
+## Opens any sheet for a ride at work (Claude 28.12, 16:30, п. 1): the window keeps the ride's
+## mode whatever sheet the rider turns to, and its Ride sheet shows the ride's live options,
+## never the profile's defaults.
+func open_in_ride(sheet: int, options: Dictionary, world_options: bool = true) -> void:
+	_ride_options = options
+	_ride_world = world_options
 	_ride.in_ride = true
-	_ride.edit(options, world_options)
+	open(sheet)
+
+
+## The ride's options were replaced by a change in the window: the stored ones follow, so the
+## next opening or tab shows them.
+func sync_ride_options(options: Dictionary, world_options: bool = true) -> void:
+	_ride_options = options
+	_ride_world = world_options
 
 
 ## Makes sure the devices the rider chose are connected (R41); false when the trainer is not.
@@ -158,7 +178,10 @@ func _on_tab_changed(index: int) -> void:
 	elif index == Sheet.CONNECTION:
 		_connection.refresh()
 	elif index == Sheet.RIDE:
-		_ride.refresh()
+		if _ride.in_ride:
+			_ride.edit(_ride_options, _ride_world)
+		else:
+			_ride.refresh()
 	elif index == Sheet.INTERFACE:
 		_interface.refresh()
 	elif index == Sheet.VIDEO:
