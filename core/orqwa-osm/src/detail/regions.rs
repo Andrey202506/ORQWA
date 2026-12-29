@@ -26,7 +26,7 @@ pub struct Region {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub data_time: Option<i64>,
     /// The file Geofabrik served, dated, e.g. `switzerland-261024.osm.pbf`: a newer one is an
-    /// update. `None` for a download ORQWA did not make itself.
+    /// update. `None` for a download RideBack did not make itself.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
     /// What its extract holds, as [`CONTENT`] counts: 0 for extracts made before it did.
@@ -70,7 +70,7 @@ fn with_suffix(path: &Path, suffix: &str) -> PathBuf {
     PathBuf::from(name)
 }
 
-/// The file Geofabrik served for region `id`'s whole download, if ORQWA downloaded it.
+/// The file Geofabrik served for region `id`'s whole download, if RideBack downloaded it.
 #[must_use]
 pub fn download_source(osm_dir: &Path, id: &str) -> Option<String> {
     let download = download_path(osm_dir, id);

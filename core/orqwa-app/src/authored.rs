@@ -1,4 +1,4 @@
-//! Worlds authored outside ORQWA (R282–R285, ADR 0042): world files in the library's
+//! Worlds authored outside RideBack (R282–R285, ADR 0042): world files in the library's
 //! `worlds/` folder, each of their routes a ride of its own. A route is known to the rest of the
 //! app by a path, `<world file>#<route id>`, so the library, the course page and the rides on it
 //! need no second way to name what is ridden.
@@ -187,7 +187,7 @@ pub type Opened = (Route, Vec<Option<bool>>, Authored, String);
 /// What the library has read of each world file: its modification time, size and routes.
 type Read = HashMap<PathBuf, (SystemTime, u64, Vec<CourseEntry>)>;
 
-/// The roots and withdrawals world files are checked against: those built into this ORQWA
+/// The roots and withdrawals world files are checked against: those built into this RideBack
 /// (ADR 0043).
 #[must_use]
 pub fn trust() -> world::Trust {
@@ -382,7 +382,7 @@ fn manifest(
         generator: world
             .publisher
             .clone()
-            .unwrap_or_else(|| "ORQWA World".to_owned()),
+            .unwrap_or_else(|| "RideBack World".to_owned()),
         name,
         length_m: route.length().0,
         elevation_gain_m: route.elevation_gain().0,

@@ -1,6 +1,6 @@
 class_name GroupCodeRow
 extends HBoxContainer
-## A group code to send outside ORQWA (R195): shown read-only, so the rider sees what they
+## A group code to send outside RideBack (R195): shown read-only, so the rider sees what they
 ## send, with Copy, which says Copied for a moment once the code is on the clipboard, and its
 ## QR code for a phone to pass on.
 

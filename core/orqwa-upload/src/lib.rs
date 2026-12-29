@@ -30,9 +30,9 @@ pub fn platforms() -> Vec<Arc<dyn ActivityUploader>> {
 fn client() -> Result<reqwest::Client, UploadError> {
     reqwest::Client::builder()
         .user_agent(concat!(
-            "ORQWA/",
+            "RideBack/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/ORQWA/ORQWA)"
+            " (+https://github.com/Andrey202506/rideback)"
         ))
         .timeout(Duration::from_secs(60))
         .build()

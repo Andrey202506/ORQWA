@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4a84o1f6gcy4"
-path="res://.godot/imported/orqwa-wordmark-dark.svg-7940ff246ed4616cebd6625a9df0d959.ctex"
+uid="uid://4wi0eew75bn4"
+path="res://.godot/imported/rideback-wordmark-dark.svg-b37ec08db771b94f5a4b6b6d65607539.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/brand/orqwa-wordmark-dark.svg"
-dest_files=["res://.godot/imported/orqwa-wordmark-dark.svg-7940ff246ed4616cebd6625a9df0d959.ctex"]
+source_file="res://assets/brand/rideback-wordmark-dark.svg"
+dest_files=["res://.godot/imported/rideback-wordmark-dark.svg-b37ec08db771b94f5a4b6b6d65607539.ctex"]
 
 [params]
 

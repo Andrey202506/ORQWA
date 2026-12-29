@@ -1,6 +1,6 @@
 class_name PickedCopy
 extends RefCounted
-## Copies a picked Android file into ORQWA's folder ([method PickedFile.copy_of]) on a thread of
+## Copies a picked Android file into RideBack's folder ([method PickedFile.copy_of]) on a thread of
 ## its own. A world runs to gigabytes: copied on the main thread, the app drew nothing for
 ## minutes and Android showed it see-through.
 

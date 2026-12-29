@@ -10,21 +10,21 @@ import unittest
 
 SCRIPT = Path(__file__).with_name("publish.sh").resolve()
 ASSETS = (
-    "ORQWA-macos-arm64.zip",
+    "RideBack-macos-arm64.zip",
     "orqwa-cli-macos-arm64.tar.gz",
-    "ORQWA-windows-x86_64.zip",
-    "ORQWA-windows-x86_64.msi",
+    "RideBack-windows-x86_64.zip",
+    "RideBack-windows-x86_64.msi",
     "orqwa-cli-windows-x86_64.zip",
-    "ORQWA-linux-x86_64.tar.gz",
+    "RideBack-linux-x86_64.tar.gz",
     "orqwa-cli-linux-x86_64.tar.gz",
-    "ORQWA-linux-arm64.tar.gz",
+    "RideBack-linux-arm64.tar.gz",
     "orqwa-cli-linux-arm64.tar.gz",
-    "ORQWA-android-arm64.apk",
+    "RideBack-android-arm64.apk",
 )
 
 
 def versioned(name, version="0.1.0"):
-    app = "orqwa-cli" if name.startswith("orqwa-cli-") else "ORQWA"
+    app = "orqwa-cli" if name.startswith("orqwa-cli-") else "RideBack"
     return f"{app}-{version}-{name[len(app) + 1:]}"
 
 
@@ -41,7 +41,7 @@ class PublishTests(unittest.TestCase):
             **os.environ,
             "PATH": f"{self.root}:{os.environ['PATH']}",
             "RELEASE_TAG": "releases/v0.1.0",
-            "GH_REPO": "example/ORQWA",
+            "GH_REPO": "example/rideback",
             "GH_TEST_LOG": str(self.log),
             "GH_TEST_STATE": "missing",
             "GH_TEST_FAIL": "",
@@ -98,9 +98,9 @@ if args[1] == "view":
         self.assertEqual(self.publish().returncode, 0)
         uploads = self.calls()[2]
         for name in (
-            "ORQWA-0.5.2-windows-x86_64.msi",
-            "ORQWA-0.5.2-macos-arm64.zip",
-            "ORQWA-0.5.2-android-arm64.apk",
+            "RideBack-0.5.2-windows-x86_64.msi",
+            "RideBack-0.5.2-macos-arm64.zip",
+            "RideBack-0.5.2-android-arm64.apk",
             "orqwa-cli-0.5.2-linux-arm64.tar.gz",
         ):
             self.assertIn(f"dist/{name}", uploads)

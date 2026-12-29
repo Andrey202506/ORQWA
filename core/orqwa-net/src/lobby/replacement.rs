@@ -729,7 +729,7 @@ mod tests {
             )
         })
         .await;
-        // The organizer's ORQWA is back: its standby link reconnects and learns of the takeover.
+        // The organizer's RideBack is back: its standby link reconnects and learns of the takeover.
         let mut original = original;
         original.reconnect();
         client_event(&mut original, |event| {

@@ -1,4 +1,4 @@
-//! Storage for ORQWA: recorded rides as FIT activities (R28), course files (R32–R35), rider
+//! Storage for RideBack: recorded rides as FIT activities (R28), course files (R32–R35), rider
 //! profiles (R22), their segments of courses (R304) and their accounts on training platforms
 //! (R29), the history index that
 //! spares reading every ride's metadata (R79) and the 3D worlds a computer keeps (R101).
@@ -256,7 +256,7 @@ fn file_id(created: typedef::DateTime) -> mesgdef::FileId {
     file_id.manufacturer = typedef::Manufacturer::DEVELOPMENT;
     file_id.product = 0;
     file_id.time_created = created;
-    "ORQWA".clone_into(&mut file_id.product_name);
+    "RideBack".clone_into(&mut file_id.product_name);
     file_id
 }
 

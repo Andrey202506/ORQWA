@@ -1,12 +1,12 @@
 class_name PickedFile
 extends RefCounted
-## A file the rider picked, as ORQWA's core can open or write it. On Android the file pickers
+## A file the rider picked, as RideBack's core can open or write it. On Android the file pickers
 ## hand over a content address (`content://…`) that only Android's own file access reads and
-## writes (ADR 0024): a picked file is copied into ORQWA's folder first, and one to save is
+## writes (ADR 0024): a picked file is copied into RideBack's folder first, and one to save is
 ## written there by the core, then copied to the address. Elsewhere paths stay as they are.
 
 const COPIES: String = "user://picked"
-## ORQWA's Android plugin (ADR 0024), there only on Android: it names picked files the address
+## RideBack's Android plugin (ADR 0024), there only on Android: it names picked files the address
 ## itself does not name.
 const ANDROID: StringName = &"OrqwaAndroid"
 ## How much of a picked file is held at once while it is copied.
@@ -21,7 +21,7 @@ static func open_filters(filters: PackedStringArray) -> PackedStringArray:
 	return PackedStringArray() if OS.has_feature("android") else filters
 
 
-## Why ORQWA does not open `picked`, which the rider meant as one of `extensions` (lower case,
+## Why RideBack does not open `picked`, which the rider meant as one of `extensions` (lower case,
 ## without the dot); "" if it has one of them. Checked by name before the file is copied or
 ## read, so a file that is something else is never handed to a reader for another format.
 static func refusal(picked: String, extensions: PackedStringArray) -> String:
@@ -32,7 +32,7 @@ static func refusal(picked: String, extensions: PackedStringArray) -> String:
 	for extension: String in extensions:
 		dotted.append("." + extension)
 	return (
-		TranslationServer.translate("ORQWA cannot open %s: it opens %s files.")
+		TranslationServer.translate("RideBack cannot open %s: it opens %s files.")
 		% [file, ", ".join(dotted)]
 	)
 
@@ -49,7 +49,7 @@ static func local_path(picked: String) -> String:
 	return copy if not copy.is_empty() else picked
 
 
-## Copies `picked` into ORQWA's folder as `file_name` (from [method name_of], which asks
+## Copies `picked` into RideBack's folder as `file_name` (from [method name_of], which asks
 ## Android and so stays on the main thread) and returns the copy's path; "" if it could not be
 ## read or written whole, or `on_chunk(done, total)` returned false to stop. Safe off the main
 ## thread.

@@ -1,4 +1,4 @@
-//! Routes for ORQWA: GPX import (R11), elevation correction and smoothing (R12) and position,
+//! Routes for RideBack: GPX import (R11), elevation correction and smoothing (R12) and position,
 //! elevation and gradient lookup along the route.
 
 pub mod climbs;
@@ -114,7 +114,7 @@ pub fn reversed_gpx(xml: &str) -> Result<String, RouteError> {
     let gpx = gpx::parse(xml)?;
     let mut out = String::from(concat!(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n",
-        "<gpx version=\"1.1\" creator=\"ORQWA\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n<trk>\n"
+        "<gpx version=\"1.1\" creator=\"RideBack\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n<trk>\n"
     ));
     if let Some(name) = &gpx.name {
         let _ = writeln!(
@@ -399,7 +399,7 @@ impl Route {
     }
 
     /// A fingerprint of the route as prepared: unlike [`Route::key`], it changes when the
-    /// same track comes out differently (snapped to other map data, prepared by a newer ORQWA,
+    /// same track comes out differently (snapped to other map data, prepared by a newer RideBack,
     /// on other elevations), so places along the route kept by distance can be checked
     /// against it. Centimetres are fine enough to see such a change and coarse enough that
     /// floating-point rounding on another platform does not count as one.

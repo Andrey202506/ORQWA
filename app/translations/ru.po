@@ -1,4 +1,4 @@
-# Russian translation of the ORQWA interface.
+# Russian translation of the RideBack interface.
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -441,8 +441,8 @@ msgid "All {planned} planned rides this week done."
 msgstr "План недели выполнен: {planned} {planned_word}!"
 
 #: app/ui/group_voice_controls.gd
-msgid "Allow ORQWA in macOS System Settings → Privacy & Security → Microphone, then restart ORQWA."
-msgstr "Разрешите ORQWA доступ: «Системные настройки» macOS → «Конфиденциальность и безопасность» → «Микрофон», затем перезапустите ORQWA."
+msgid "Allow RideBack in macOS System Settings → Privacy & Security → Microphone, then restart RideBack."
+msgstr "Разрешите RideBack доступ: «Системные настройки» macOS → «Конфиденциальность и безопасность» → «Микрофон», затем перезапустите RideBack."
 
 #: app/ui/group_voice_controls.gd
 msgid "Allow microphone access in the macOS prompt, then try the microphone again."
@@ -1085,8 +1085,8 @@ msgid "Correcting elevations"
 msgstr "Уточнение высот"
 
 #: core/orqwa-app/src/failure.rs
-msgid "Could not check Android's available memory. Reopen ORQWA and try again."
-msgstr "Не удалось проверить свободную память Android. Перезапустите ORQWA и попробуйте снова."
+msgid "Could not check Android's available memory. Reopen RideBack and try again."
+msgstr "Не удалось проверить свободную память Android. Перезапустите RideBack и попробуйте снова."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not complete the group ride action."
@@ -1157,8 +1157,8 @@ msgid "Could not load the workout."
 msgstr "Не удалось загрузить тренировку."
 
 #: core/orqwa-app/src/failure.rs
-msgid "Could not look for a newer version of ORQWA."
-msgstr "Не удалось поискать новую версию ORQWA."
+msgid "Could not look for a newer version of RideBack."
+msgstr "Не удалось поискать новую версию RideBack."
 
 #: core/orqwa-app/src/failure.rs
 msgid "Could not open %s."
@@ -1493,8 +1493,8 @@ msgid "Downloading %s: %s of %s"
 msgstr "Скачивание %s: %s из %s"
 
 #: app/ui/update_dialog.gd
-msgid "Downloading ORQWA %s…"
-msgstr "Скачиваем ORQWA %s…"
+msgid "Downloading RideBack %s…"
+msgstr "Скачиваем RideBack %s…"
 
 #: core/orqwa-app/src/import.rs
 msgid "Downloading map data"
@@ -2143,8 +2143,8 @@ msgid "Hold to finish"
 msgstr "Удерживайте, чтобы завершить"
 
 #: app/ui/profile_form.gd
-msgid "How ORQWA tells you of climbs topped, milestones and records during the ride"
-msgstr "Как ORQWA сообщает о вершинах подъёмов, рубежах и рекордах во время заезда"
+msgid "How RideBack tells you of climbs topped, milestones and records during the ride"
+msgstr "Как RideBack сообщает о вершинах подъёмов, рубежах и рекордах во время заезда"
 
 #: app/ui/group_listen_card.gd app/ui/group_voice_dialog.gd
 msgid "How are you listening?"
@@ -2196,8 +2196,8 @@ msgid "In progress"
 msgstr "В работе"
 
 #: app/ui/update_dialog.gd
-msgid "Installing ORQWA %s…"
-msgstr "Устанавливаем ORQWA %s…"
+msgid "Installing RideBack %s…"
+msgstr "Устанавливаем RideBack %s…"
 
 #: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
 msgid "Intensity"
@@ -2228,8 +2228,8 @@ msgid "It is under Security & privacy; then check for updates again."
 msgstr "Это в разделе «Безопасность и конфиденциальность»; затем снова проверьте обновления."
 
 #: app/scenes/course_detail.gd
-msgid "Its 3D world was kept from an older ORQWA: build it with this one"
-msgstr "3D-мир остался от старой версии ORQWA: постройте его в этой"
+msgid "Its 3D world was kept from an older version: build it with this one"
+msgstr "3D-мир остался от старой версии: постройте его в этой"
 
 #: app/ui/workout_editor.gd
 msgid "Its file is deleted from your workouts."
@@ -2416,12 +2416,12 @@ msgid "Loading the regions…"
 msgstr "Загружаем регионы…"
 
 #: app/scenes/account_dialog.gd
-msgid "Log in to %s in your browser and let ORQWA upload your rides. Then come back here."
-msgstr "Войдите в %s в браузере и разрешите ORQWA загружать ваши заезды. Затем вернитесь сюда."
+msgid "Log in to %s in your browser and let RideBack upload your rides. Then come back here."
+msgstr "Войдите в %s в браузере и разрешите RideBack загружать ваши заезды. Затем вернитесь сюда."
 
 #: app/ui/about_page.gd
-msgid "Look for updates when ORQWA starts"
-msgstr "Искать обновления при запуске ORQWA"
+msgid "Look for updates when RideBack starts"
+msgstr "Искать обновления при запуске RideBack"
 
 #: app/ui/about_page.gd
 msgid "Looking for updates…"
@@ -2775,8 +2775,8 @@ msgid "Normalized power"
 msgstr "Нормализованная мощность"
 
 #: app/scenes/course_detail.gd
-msgid "Not allowed. In Android's settings for ORQWA, set Photos and videos to Allow all."
-msgstr "Запрещено. В настройках ORQWA в Android выберите «Фото и видео» → «Разрешить всё»."
+msgid "Not allowed. In Android's settings for RideBack, set Photos and videos to Allow all."
+msgstr "Запрещено. В настройках RideBack в Android выберите «Фото и видео» → «Разрешить всё»."
 
 #: app/scenes/profile_tab.gd
 msgid "Not connected"
@@ -2827,64 +2827,64 @@ msgid "OK"
 msgstr "ОК"
 
 #: app/ui/about_page.gd
-msgid "ORQWA %s is available."
-msgstr "Доступна ORQWA %s."
+msgid "RideBack %s is available."
+msgstr "Доступна RideBack %s."
 
 #: app/ui/picked_file.gd
-msgid "ORQWA cannot open %s: it opens %s files."
-msgstr "ORQWA не откроет %s: он открывает файлы %s."
+msgid "RideBack cannot open %s: it opens %s files."
+msgstr "RideBack не откроет %s: он открывает файлы %s."
 
 #: app/scenes/account_dialog.gd
-msgid "ORQWA could not connect. Go back to ORQWA to try again."
-msgstr "ORQWA не смог подключиться. Вернитесь в ORQWA и попробуйте снова."
+msgid "RideBack could not connect. Go back to RideBack to try again."
+msgstr "RideBack не смог подключиться. Вернитесь в RideBack и попробуйте снова."
 
 #: app/ui/group_connection_dialog.gd
-msgid "ORQWA could not create the ride. See Technical details for more information."
-msgstr "ORQWA не смог создать заезд. Подробности — в «Технические детали»."
+msgid "RideBack could not create the ride. See Technical details for more information."
+msgstr "RideBack не смог создать заезд. Подробности — в «Технические детали»."
 
 #: app/ui/group_join_card.gd
-msgid "ORQWA could not join with this invitation. See Technical details for more information."
-msgstr "ORQWA не смог войти по этому приглашению. Подробности — в «Технические детали»."
+msgid "RideBack could not join with this invitation. See Technical details for more information."
+msgstr "RideBack не смог войти по этому приглашению. Подробности — в «Технические детали»."
 
 #: core/orqwa-app/src/failure.rs
-msgid "ORQWA could not start."
-msgstr "ORQWA не смог запуститься."
+msgid "RideBack could not start."
+msgstr "RideBack не смог запуститься."
 
 #: app/scenes/group_rides_tab.gd
-msgid "ORQWA could not tell whether friends at other homes can reach you. If nobody can join, let a friend at another home create the ride."
-msgstr "ORQWA не смог определить, достанут ли вас друзья из других домов. Если никто не входит, пусть заезд создаст друг из другого дома."
+msgid "RideBack could not tell whether friends at other homes can reach you. If nobody can join, let a friend at another home create the ride."
+msgstr "RideBack не смог определить, достанут ли вас друзья из других домов. Если никто не входит, пусть заезд создаст друг из другого дома."
 
 #: app/scenes/group_rides_tab.gd
-msgid "ORQWA could not tell whether friends at other homes could reach you as organizer."
-msgstr "ORQWA не смог определить, достанут ли вас друзья из других домов как организатора."
+msgid "RideBack could not tell whether friends at other homes could reach you as organizer."
+msgstr "RideBack не смог определить, достанут ли вас друзья из других домов как организатора."
 
 #: app/scenes/courses_tab.gd
-msgid "ORQWA courses"
-msgstr "Маршруты ORQWA"
+msgid "RideBack courses"
+msgstr "Маршруты RideBack"
 
 #: app/scenes/account_dialog.gd
-msgid "ORQWA is connected. You can close this page."
-msgstr "ORQWA подключён. Страницу можно закрыть."
+msgid "RideBack is connected. You can close this page."
+msgstr "RideBack подключён. Страницу можно закрыть."
 
 #: app/ui/about_page.gd
-msgid "ORQWA is free software under the GNU General Public License, version 3:"
-msgstr "ORQWA — свободная программа по лицензии GNU GPL версии 3:"
+msgid "RideBack is free software under the GNU General Public License, version 3:"
+msgstr "RideBack — свободная программа по лицензии GNU GPL версии 3:"
 
 #: app/ui/about_page.gd
-msgid "ORQWA is up to date."
-msgstr "ORQWA актуален."
+msgid "RideBack is up to date."
+msgstr "RideBack актуален."
 
 #: app/translations/extra-msgids.txt
-msgid "ORQWA keeps each rendered world on this computer after it is built, so rides on that course start right away. A saved world uses about 10 MB per kilometre. If an update changes how the world looks, regenerate it from the course page."
-msgstr "ORQWA хранит построенные миры на этом компьютере, поэтому заезды по маршруту стартуют сразу. Мир занимает около 10 МБ на километр. Если обновление меняет вид, перестройте мир на странице маршрута."
+msgid "RideBack keeps each rendered world on this computer after it is built, so rides on that course start right away. A saved world uses about 10 MB per kilometre. If an update changes how the world looks, regenerate it from the course page."
+msgstr "RideBack хранит построенные миры на этом компьютере, поэтому заезды по маршруту стартуют сразу. Мир занимает около 10 МБ на километр. Если обновление меняет вид, перестройте мир на странице маршрута."
 
 #: app/scenes/remote_dialog.gd
-msgid "ORQWA remote"
-msgstr "Пульт ORQWA"
+msgid "RideBack remote"
+msgstr "Пульт RideBack"
 
 #: app/scenes/courses_tab.gd
-msgid "ORQWA worlds"
-msgstr "Миры ORQWA"
+msgid "RideBack worlds"
+msgstr "Миры RideBack"
 
 #: app/ui/ui_theme.gd
 msgid "Oct"
@@ -2903,8 +2903,8 @@ msgid "On a course, the trainer holds the workout's power while you ride through
 msgstr "На маршруте тренажёр держит мощность тренировки, пока вы едете по 3D-миру"
 
 #: app/ui/profile_form.gd
-msgid "On a single cog such as the Zwift Cog, ORQWA shifts 24 virtual gears: ↑ and ↓ while riding"
-msgstr "На одной звезде, например Zwift Cog, ORQWA переключает 24 виртуальные передачи: ↑ и ↓ во время езды"
+msgid "On a single cog such as the Zwift Cog, RideBack shifts 24 virtual gears: ↑ and ↓ while riding"
+msgstr "На одной звезде, например Zwift Cog, RideBack переключает 24 виртуальные передачи: ↑ и ↓ во время езды"
 
 #: app/scenes/workouts_tab.gd
 msgid "On its own (HUD only)"
@@ -2943,8 +2943,8 @@ msgid "Only {left} left, so bring it home strong!"
 msgstr "Осталось {left}, финал — сильным!"
 
 #: app/scenes/courses_tab.gd
-msgid "Open a GPX route, video, ORQWA course or world"
-msgstr "Открыть GPX-маршрут, видео, маршрут или мир ORQWA"
+msgid "Open a GPX route, video, RideBack course or world"
+msgstr "Открыть GPX-маршрут, видео, маршрут или мир RideBack"
 
 #: core/orqwa-app/src/failure.rs
 msgid "Open a course first."
@@ -3195,8 +3195,8 @@ msgid "Quit the application"
 msgstr "Выход из приложения"
 
 #: app/scenes/main.gd
-msgid "Quit ORQWA?"
-msgstr "Выйти из ORQWA?"
+msgid "Quit RideBack?"
+msgstr "Выйти из RideBack?"
 
 #: app/scenes/main.gd
 msgid "Quit and save"
@@ -3275,8 +3275,8 @@ msgid "Reconnected"
 msgstr "Переподключено"
 
 #: app/scenes/remote_dialog.gd
-msgid "Reconnecting to ORQWA…"
-msgstr "Переподключение к ORQWA…"
+msgid "Reconnecting to RideBack…"
+msgstr "Переподключение к RideBack…"
 
 #: app/scenes/devices_tab.gd
 msgid "Reconnecting your devices…"
@@ -3548,8 +3548,8 @@ msgid "Row 4, right"
 msgstr "Ряд 4, справа"
 
 #: app/ui/group_voice_controls.gd
-msgid "Run the downloaded ORQWA app to request microphone access on macOS."
-msgstr "Запустите скачанное приложение ORQWA, чтобы запросить доступ к микрофону в macOS."
+msgid "Run the downloaded RideBack app to request microphone access on macOS."
+msgstr "Запустите скачанное приложение RideBack, чтобы запросить доступ к микрофону в macOS."
 
 #: app/ui/about_page.gd
 msgid "Rust libraries"
@@ -3785,8 +3785,8 @@ msgid "Stand in as organizer"
 msgstr "Подстраховать организатора"
 
 #: app/ui/group_fallback_consent_dialog.gd
-msgid "Stand in as organizer if the organizer's connection is lost during a ride? Your agreement lasts while you stay in this group. Accepting allows ORQWA to share connection addresses with everyone in this group when preparing the fallback, using your connection settings."
-msgstr "Подстраховать организатора при обрыве связи во время заезда? Согласие действует, пока вы в группе. Соглашаясь, вы разрешаете ORQWA передавать адреса соединения всем в группе при подготовке замены, с вашими настройками соединения."
+msgid "Stand in as organizer if the organizer's connection is lost during a ride? Your agreement lasts while you stay in this group. Accepting allows RideBack to share connection addresses with everyone in this group when preparing the fallback, using your connection settings."
+msgstr "Подстраховать организатора при обрыве связи во время заезда? Согласие действует, пока вы в группе. Соглашаясь, вы разрешаете RideBack передавать адреса соединения всем в группе при подготовке замены, с вашими настройками соединения."
 
 #: app/scenes/group_rides_tab.gd app/ui/group_offer_card.gd
 msgid "Stand in as organizer if the organizer's connection is lost? After about a minute without them you would take over, so the group rides on. Accepting shares connection addresses with everyone in this group now, using your connection settings."
@@ -3805,8 +3805,8 @@ msgid "Start a group ride"
 msgstr "Начать групповой заезд"
 
 #: app/scenes/remote_dialog.gd
-msgid "Start a ride in ORQWA"
-msgstr "Начните заезд в ORQWA"
+msgid "Start a ride in RideBack"
+msgstr "Начните заезд в RideBack"
 
 #: app/scenes/workouts_tab.gd
 msgid "Start as overlay"
@@ -4081,8 +4081,8 @@ msgid "The selected platform is not supported."
 msgstr "Выбранная платформа не поддерживается."
 
 #: app/ui/group_connection_dialog.gd
-msgid "The services that find your internet address. Leave this empty for the public ones shown, or enter up to four of your own as name:port, separated by commas. With two or more, ORQWA can tell whether friends can reach you."
-msgstr "Службы, определяющие ваш адрес в интернете. Оставьте пустыми показанные публичные или впишите до четырёх своих в формате имя:порт через запятую. С двумя и более ORQWA поймёт, достанут ли вас друзья."
+msgid "The services that find your internet address. Leave this empty for the public ones shown, or enter up to four of your own as name:port, separated by commas. With two or more, RideBack can tell whether friends can reach you."
+msgstr "Службы, определяющие ваш адрес в интернете. Оставьте пустыми показанные публичные или впишите до четырёх своих в формате имя:порт через запятую. С двумя и более RideBack поймёт, достанут ли вас друзья."
 
 #: app/ui/profile_form.gd
 msgid "The surface your rides roll on. A course can set its own for the ride."
@@ -4101,8 +4101,8 @@ msgid "They are reconnected automatically. If their network changed, paste the n
 msgstr "Они подключатся сами. Если их сеть изменилась, вставьте новый ответ от %s."
 
 #: app/scenes/remote_dialog.gd
-msgid "This address no longer works: scan the new code in ORQWA."
-msgstr "Адрес больше не работает: отсканируйте новый код в ORQWA."
+msgid "This address no longer works: scan the new code in RideBack."
+msgstr "Адрес больше не работает: отсканируйте новый код в RideBack."
 
 #: app/scenes/remote_dialog.gd
 msgid "This computer has no network: connect it to the same Wi-Fi as the phone or tablet."
@@ -4125,16 +4125,16 @@ msgid "This course needs its video because it has no geographic route."
 msgstr "Маршруту нужно видео: географического маршрута у него нет."
 
 #: app/ui/update_dialog.gd
-msgid "This device lets no app install apps, so ORQWA cannot update itself."
-msgstr "Устройство не разрешает приложениям устанавливать приложения, ORQWA не может обновиться."
+msgid "This device lets no app install apps, so RideBack cannot update itself."
+msgstr "Устройство не разрешает приложениям устанавливать приложения, RideBack не может обновиться."
 
 #: app/ui/group_join_card.gd
-msgid "This invitation is from a newer ORQWA version. Update ORQWA to join."
-msgstr "Приглашение из новой версии ORQWA. Обновите ORQWA, чтобы войти."
+msgid "This invitation is from a newer RideBack version. Update RideBack to join."
+msgstr "Приглашение из новой версии RideBack. Обновите RideBack, чтобы войти."
 
 #: app/ui/group_join_card.gd
-msgid "This invitation is from an older ORQWA version. Ask the organizer to update ORQWA and send a new invitation."
-msgstr "Приглашение из старой версии ORQWA. Попросите организатора обновить ORQWA и прислать новое приглашение."
+msgid "This invitation is from an older RideBack version. Ask the organizer to update RideBack and send a new invitation."
+msgstr "Приглашение из старой версии RideBack. Попросите организатора обновить RideBack и прислать новое приглашение."
 
 #: core/orqwa-app/src/failure.rs
 msgid "This is not a licence key. A key has 25 letters and digits, in groups of five."
@@ -5380,7 +5380,7 @@ msgid "Chime sound"
 msgstr "Звук сигнала"
 
 
-msgid "About ORQWA"
+msgid "About RideBack"
 msgstr "О программе"
 
 msgid "The version, the licence and the licence notices of its parts"

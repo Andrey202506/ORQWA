@@ -78,7 +78,7 @@ def main():
     """
     godot = ["godot", "--path", str(ROOT / "app")]
     run_must("Godot import", [*godot, "--headless", "--import"])
-    run_must("Main scene", [*godot, "--headless", "--quit-after", "10"], r"^ORQWA ")
+    run_must("Main scene", [*godot, "--headless", "--quit-after", "10"], r"^RideBack ")
     failed = []
     for name in HEADLESS:
         failed.append(

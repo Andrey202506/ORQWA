@@ -1,4 +1,4 @@
-//! Godot GDExtension bindings exposing the ORQWA core to the presentation layer.
+//! Godot GDExtension bindings exposing the RideBack core to the presentation layer.
 //!
 //! This crate only translates between Godot types and [`orqwa_app`]; it holds no logic.
 
@@ -65,7 +65,7 @@ struct OrqwaExtension;
 #[gdextension]
 unsafe impl ExtensionLibrary for OrqwaExtension {}
 
-/// Static information about the ORQWA core.
+/// Static information about the RideBack core.
 #[derive(GodotClass)]
 #[class(base = RefCounted, init)]
 pub struct OrqwaCore;
@@ -131,7 +131,7 @@ impl OrqwaCore {
             .collect()
     }
 
-    /// The memory ORQWA's process holds (R323), in bytes: resident memory, or the working set
+    /// The memory RideBack's process holds (R323), in bytes: resident memory, or the working set
     /// on Windows; -1 where the system does not tell.
     #[func]
     fn app_memory() -> i64 {
@@ -140,7 +140,7 @@ impl OrqwaCore {
             .unwrap_or(-1)
     }
 
-    /// Version of the ORQWA core.
+    /// Version of the RideBack core.
     #[func]
     fn version() -> GString {
         GString::from(orqwa_domain::version())
@@ -176,13 +176,13 @@ impl OrqwaCore {
         GString::from(&name)
     }
 
-    /// Where ORQWA's source code is.
+    /// Where RideBack's source code is.
     #[func]
     fn source_url() -> GString {
         GString::from(orqwa_app::about::SOURCE)
     }
 
-    /// The licence notices of ORQWA and of everything built into the app, in the order to list
+    /// The licence notices of RideBack and of everything built into the app, in the order to list
     /// them (R83): `[{part, text}]`, `part` one of `orqwa`, `godot`, `ffmpeg`, `crates` and
     /// `assets`.
     #[func]
@@ -263,7 +263,7 @@ fn engine_credits() -> orqwa_app::about::EngineCredits {
     }
 }
 
-/// The ORQWA application as a node: add it to the scene tree, call its commands and listen to
+/// The RideBack application as a node: add it to the scene tree, call its commands and listen to
 /// its signals. It advances rides in `_process`.
 #[derive(GodotClass)]
 #[class(base = Node)]
@@ -306,7 +306,7 @@ impl INode for OrqwaApp {
                 }
             })
             .inspect_err(|error| {
-                godot_error!("ORQWA: {error}");
+                godot_error!("RideBack: {error}");
                 startup_failure = Some(Failure::new(Kind::Runtime, error));
             })
             .ok()
@@ -322,7 +322,7 @@ impl INode for OrqwaApp {
     }
 
     fn ready(&mut self) {
-        // Courses from before ORQWA knew countries, or prepared offline, learn them (#230).
+        // Courses from before RideBack knew countries, or prepared offline, learn them (#230).
         if let Some(app) = self.app.as_mut() {
             app.set_calendar_year(current_calendar_year());
             app.fill_in_countries(false);
@@ -467,12 +467,12 @@ impl OrqwaApp {
     #[signal]
     fn open_url(url: GString);
 
-    /// ORQWA `version` was released, its notes at `page` (R99); `installable` when
+    /// RideBack `version` was released, its notes at `page` (R99); `installable` when
     /// `download_update` and `install_update` can put it in place, else the rider gets the page.
     #[signal]
     fn update_available(version: GString, page: GString, installable: bool);
 
-    /// The rider asked, and ORQWA is the newest version.
+    /// The rider asked, and RideBack is the newest version.
     #[signal]
     fn up_to_date();
 
@@ -946,7 +946,7 @@ impl OrqwaApp {
         self.app.as_mut().is_some_and(App::check_world_memory)
     }
 
-    /// Builds the loaded course's world again with this ORQWA, in place of the one kept from an
+    /// Builds the loaded course's world again with this RideBack, in place of the one kept from an
     /// older one (R101); emits `world_ready` like `build_world`. False if no library course is
     /// loaded.
     #[func]
@@ -958,7 +958,7 @@ impl OrqwaApp {
         }) && regenerating
     }
 
-    /// Whether the course at `path` has a world kept that an older ORQWA built, which
+    /// Whether the course at `path` has a world kept that an older RideBack built, which
     /// `regenerate_world` builds again (R101).
     #[func]
     #[allow(clippy::needless_pass_by_value)] // #[func] parameters are passed by value from Godot
@@ -2156,13 +2156,13 @@ impl OrqwaApp {
         saved && chosen
     }
 
-    /// Whether this computer looks for a newer ORQWA at start-up (R99).
+    /// Whether this computer looks for a newer RideBack at start-up (R99).
     #[func]
     fn checks_for_updates(&self) -> bool {
         self.app.as_ref().is_some_and(App::checks_for_updates)
     }
 
-    /// Turns looking for a newer ORQWA at start-up on or off for this computer.
+    /// Turns looking for a newer RideBack at start-up on or off for this computer.
     #[func]
     fn set_checks_for_updates(&mut self, on: bool) {
         self.command(|app| app.set_checks_for_updates(on));
@@ -2334,7 +2334,7 @@ impl OrqwaApp {
         self.command(|app| app.delete_region(&id))
     }
 
-    /// Looks for a newer ORQWA in the background (R99): at start-up (`asked` false) only if
+    /// Looks for a newer RideBack in the background (R99): at start-up (`asked` false) only if
     /// this computer does, telling only a newer version; when the rider `asked`, also
     /// `up_to_date` or `update_failed`. Never during a ride. Whether it looks.
     #[func]
@@ -2358,7 +2358,7 @@ impl OrqwaApp {
         self.command(App::install_update)
     }
 
-    /// The downloaded update's path, "" before one is: on Android, ORQWA's Android plugin
+    /// The downloaded update's path, "" before one is: on Android, RideBack's Android plugin
     /// installs it (ADR 0024).
     #[func]
     fn downloaded_update(&self) -> GString {
@@ -2425,7 +2425,7 @@ impl OrqwaApp {
         self.command(|app| app.group_open((!text.is_empty()).then_some(text), options))
     }
     /// Inspects a lobby invitation offline, before showing connection choices. One it cannot
-    /// read from another ORQWA version gives only `version`, "newer" or "older" (#536).
+    /// read from another RideBack version gives only `version`, "newer" or "older" (#536).
     #[func]
     #[allow(clippy::needless_pass_by_value)] // Godot binding parameters are passed by value
     fn group_invitation(&mut self, invite: GString) -> VarDictionary {
@@ -2488,7 +2488,7 @@ impl OrqwaApp {
         self.command(|app| app.group_join(&text))
     }
     /// The address lookup servers named for this computer's group rides (R192), each as
-    /// `host:port`; empty while ORQWA asks its own, [`Self::default_stun_servers`].
+    /// `host:port`; empty while RideBack asks its own, [`Self::default_stun_servers`].
     #[func]
     fn stun_servers(&self) -> PackedStringArray {
         self.app
@@ -2500,7 +2500,7 @@ impl OrqwaApp {
             .collect()
     }
     /// Names the address lookup servers for this computer's group rides from the rider's
-    /// text: up to four, as host or host:port, separated by commas; empty for ORQWA's own.
+    /// text: up to four, as host or host:port, separated by commas; empty for RideBack's own.
     /// False if they cannot be asked or saved, keeping those named before.
     #[func]
     #[allow(clippy::needless_pass_by_value)] // Godot binding parameters are passed by value
@@ -4338,7 +4338,7 @@ impl OrqwaApp {
     }
 
     /// The world file the loaded route runs through (R282, ADR 0042), as `authored::description`
-    /// gives it; empty for a course ORQWA builds the world of.
+    /// gives it; empty for a course RideBack builds the world of.
     #[func]
     fn authored_world(&self) -> VarDictionary {
         self.app
@@ -6129,7 +6129,7 @@ mod sample_course_tests {
     }
 }
 
-/// Android loads ORQWA's library from Java first (ADR 0024: the APK's plugin does, before Godot
+/// Android loads RideBack's library from Java first (ADR 0024: the APK's plugin does, before Godot
 /// opens it as an extension), on a thread with the app's class loader: the one moment Bluetooth
 /// can find btleplug's Java classes.
 #[cfg(target_os = "android")]
@@ -6147,7 +6147,7 @@ pub extern "system" fn JNI_OnLoad(
     orqwa_devices::android::sys::JNI_VERSION_1_6
 }
 
-/// ORQWA's data directory: on Android in shared storage once the APK's plugin has named it
+/// RideBack's data directory: on Android in shared storage once the APK's plugin has named it
 /// (R148, ADR 0024), which it does before Godot opens this extension.
 fn data_dir() -> PathBuf {
     #[cfg(target_os = "android")]
@@ -6206,11 +6206,11 @@ mod android_storage {
     }
 }
 
-/// ORQWA's own folder in Android's shared storage, from the APK's plugin.
+/// RideBack's own folder in Android's shared storage, from the APK's plugin.
 #[cfg(target_os = "android")]
 static ANDROID_SHARED: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
-/// Called once by the APK's plugin with ORQWA's own folder in shared storage
+/// Called once by the APK's plugin with RideBack's own folder in shared storage
 /// (`Android/media/<app>`, R148), or null where Android has no shared storage ready.
 #[cfg(target_os = "android")]
 #[unsafe(no_mangle)]

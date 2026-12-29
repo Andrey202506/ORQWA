@@ -216,7 +216,7 @@ impl KeyPair {
     pub fn unprotect(text: &str, password: &str) -> Result<Self, LicenceError> {
         let file: ProtectedKey = serde_json::from_str(text)?;
         if file.format != KEY_FILE {
-            return Err(LicenceError::Invalid("not an ORQWA key file".into()));
+            return Err(LicenceError::Invalid("not a RideBack key file".into()));
         }
         let seeds: [u8; SEEDS] = file
             .secret

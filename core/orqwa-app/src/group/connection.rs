@@ -107,7 +107,7 @@ pub fn invitation(text: &str) -> Result<InvitationPreview, AppError> {
     })
 }
 
-/// Whether `text` is an invitation from another ORQWA version, `Greater` for a newer one:
+/// Whether `text` is an invitation from another RideBack version, `Greater` for a newer one:
 /// everyone in a group needs the same version, so one side must update (#536).
 #[must_use]
 pub fn invitation_version(text: &str) -> Option<std::cmp::Ordering> {
@@ -134,7 +134,7 @@ fn lobby_invitation(text: &str) -> Result<(&str, Invite), AppError> {
 
 impl App {
     /// The address lookup servers named for this computer's group rides (R192), each as
-    /// discovery resolves it; empty while ORQWA asks its own. Entries of a hand-edited file
+    /// discovery resolves it; empty while RideBack asks its own. Entries of a hand-edited file
     /// that cannot be asked are left out, and a fifth onwards, as discovery refuses them.
     #[must_use]
     pub fn stun_servers(&self) -> Vec<String> {
@@ -151,7 +151,7 @@ impl App {
     }
 
     /// Names the address lookup servers this computer's group rides ask from now on, read
-    /// from `text` as [`stun::servers`] reads it; empty text goes back to ORQWA's own.
+    /// from `text` as [`stun::servers`] reads it; empty text goes back to RideBack's own.
     ///
     /// # Errors
     /// [`AppError`] if an address cannot be asked or more than four are named, keeping the

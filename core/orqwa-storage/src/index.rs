@@ -4,7 +4,7 @@
 //! which a sync client may fetch on demand (R30). The ride files stay the source of truth: the
 //! index knows each metadata file and segment times file by its size and modification time,
 //! reads a ride again when either changed (a rename, an upload, a rebuild, times synced in), forgets rides whose files are gone, and is built
-//! afresh when it is missing or from another version of ORQWA. What it has read in this
+//! afresh when it is missing or from another version of RideBack. What it has read in this
 //! session it keeps in memory, so a second look costs one `stat` per ride.
 
 use std::collections::{HashMap, HashSet};
@@ -156,7 +156,7 @@ impl HistoryIndex {
     }
 
     /// The record the index holds for `fit`, if its files are still as indexed. A
-    /// record this ORQWA cannot read (a newer format) counts as unknown.
+    /// record this RideBack cannot read (a newer format) counts as unknown.
     fn stored(&self, fit: &Path, state: RideState) -> Result<Option<RideRecord>, IndexError> {
         let text: Option<String> = self
             .connection

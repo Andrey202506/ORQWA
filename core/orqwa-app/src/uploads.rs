@@ -196,7 +196,7 @@ impl App {
     }
 
     /// Forgets rider `rider`'s account on `platform` and, in the background, withdraws
-    /// ORQWA's access where the platform keeps a grant for it.
+    /// RideBack's access where the platform keeps a grant for it.
     ///
     /// # Errors
     /// [`AppError::Reported`] if the accounts cannot be read or written.
@@ -214,7 +214,7 @@ impl App {
         Ok(())
     }
 
-    /// Withdraws ORQWA's access to all of rider `rider`'s accounts in the background, as the
+    /// Withdraws RideBack's access to all of rider `rider`'s accounts in the background, as the
     /// rider is deleted.
     pub(crate) fn revoke_accounts(&mut self, rider: &str) {
         let stored = accounts::load(&self.data_dir, rider).unwrap_or_default();
@@ -416,7 +416,7 @@ impl App {
             .collect()
     }
 
-    /// The platform's name for the rider; its id if ORQWA does not know it.
+    /// The platform's name for the rider; its id if RideBack does not know it.
     fn platform_name<'a>(&self, platform: &'a str) -> &'a str {
         self.uploader(platform)
             .map_or(platform, |uploader| uploader.name())
@@ -1469,7 +1469,7 @@ mod failure_tests {
         let failure = upload_failure(&key, "intervals.icu", false);
         assert_eq!(failure.kind, Kind::ConnectAccount);
         assert_eq!(failure.args, ["intervals.icu", "copy the API key again."]);
-        let cancelled = UploadError::Rejected("You did not let ORQWA in.".to_owned());
+        let cancelled = UploadError::Rejected("You did not let RideBack in.".to_owned());
         assert_eq!(
             upload_failure(&cancelled, "Strava", false).kind,
             Kind::ConnectAccount

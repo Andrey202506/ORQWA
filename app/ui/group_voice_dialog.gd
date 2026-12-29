@@ -89,7 +89,7 @@ func _build_choice() -> void:
 	_choice.add_child(tiles)
 
 
-## A large choice: its name, what it means, and whether ORQWA recommends it.
+## A large choice: its name, what it means, and whether RideBack recommends it.
 func _tile(title_text: String, meaning: String, headphones: bool) -> Button:
 	var tile: Button = Button.new()
 	tile.custom_minimum_size = Vector2(280, 128)

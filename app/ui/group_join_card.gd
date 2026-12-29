@@ -68,19 +68,24 @@ func _submit() -> void:
 			invitation_entered.emit(text)
 
 
-## Says why the invitation joined nobody: from another ORQWA `version`, "newer" or "older",
+## Says why the invitation joined nobody: from another RideBack `version`, "newer" or "older",
 ## who must update, as everyone in a group needs the same version (#536).
 func show_refused(version: String) -> void:
 	var problems: Dictionary[String, String] = {
-		"newer": tr("This invitation is from a newer ORQWA version. Update ORQWA to join."),
+		"newer": tr("This invitation is from a newer RideBack version. Update RideBack to join."),
 		"older":
 		tr(
-			"This invitation is from an older ORQWA version. Ask the organizer to update ORQWA and send a new invitation."
+			"This invitation is from an older RideBack version. Ask the organizer to update RideBack and send a new invitation."
 		),
 	}
-	var message: String = problems.get(
-		version,
-		tr("ORQWA could not join with this invitation. See Technical details for more information.")
+	var message: String = (
+		problems
+		. get(
+			version,
+			tr(
+				"RideBack could not join with this invitation. See Technical details for more information."
+			)
+		)
 	)
 	show_error(message)
 

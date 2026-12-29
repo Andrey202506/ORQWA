@@ -50,7 +50,7 @@ pub enum CourseKind {
     ThreeD,
     /// Ridden along a video, with or without a place (Tacx RLV).
     Video,
-    /// Ridden in a world authored outside ORQWA (R282).
+    /// Ridden in a world authored outside RideBack (R282).
     World,
 }
 
@@ -619,7 +619,7 @@ mod tests {
                 path: PathBuf::from(format!("/courses/{name}.oqc")),
                 manifest: Manifest {
                     format: 1,
-                    generator: "ORQWA test".to_owned(),
+                    generator: "RideBack test".to_owned(),
                     name: name.to_owned(),
                     length_m: km * KM,
                     elevation_gain_m: gain_m,

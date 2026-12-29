@@ -14,7 +14,7 @@ use crate::{App, AppError, Failure, JobResult, Kind, profiles};
 /// How many places a route's page remembers: a rider opens a few routes in a row.
 const PAGE_PLACES: usize = 8;
 /// A good forecast is kept while it is younger than this, even when a later call fails.
-const GOOD_FOR: Duration = Duration::from_secs(3 * 60 * 60);
+const GOOD_FOR: Duration = Duration::from_hours(3);
 /// A failed call is retried after this long: a minute, two, five, then every ten.
 #[allow(clippy::duration_suboptimal_units)]
 const RETRY_WAITS: [Duration; 4] = [
@@ -203,8 +203,9 @@ impl App {
             .ride
             .as_ref()
             .zip(self.route.as_ref())
-            .map(|(active, route)| route.position(active.ride.state().distance).heading)
-            .unwrap_or(0.0);
+            .map_or(0.0, |(active, route)| {
+                route.position(active.ride.state().distance).heading
+            });
         let target = self.wind.forecast.as_ref().map_or(0.0, |forecast| {
             orqwa_weather::headwind_ms(forecast, heading)
         });
@@ -221,22 +222,19 @@ impl App {
         self.wind.place = Some(place);
         let now = Instant::now();
         self.wind.answered = Some(now);
-        match result {
-            Ok(forecast) => {
-                self.wind.forecast = Some(forecast);
-                self.wind.forecast_at = Some(now);
+        if let Ok(forecast) = result {
+            self.wind.forecast = Some(forecast);
+            self.wind.forecast_at = Some(now);
+            self.wind.failed = false;
+            self.wind.failures = 0;
+        } else {
+            self.wind.failures = self.wind.failures.saturating_add(1);
+            if forecast_usable(self.wind.forecast_at, now) {
+                // The old wind still stands while it is younger than three hours.
                 self.wind.failed = false;
-                self.wind.failures = 0;
-            }
-            Err(_) => {
-                self.wind.failures = self.wind.failures.saturating_add(1);
-                if forecast_usable(self.wind.forecast_at, now) {
-                    // The old wind still stands while it is younger than three hours.
-                    self.wind.failed = false;
-                } else {
-                    self.wind.forecast = None;
-                    self.wind.failed = true;
-                }
+            } else {
+                self.wind.forecast = None;
+                self.wind.failed = true;
             }
         }
     }
@@ -308,10 +306,7 @@ mod tests {
             Some(now),
             now + Duration::from_secs(3 * 60 * 60 - 1)
         ));
-        assert!(!forecast_usable(
-            Some(now),
-            now + Duration::from_secs(3 * 60 * 60)
-        ));
+        assert!(!forecast_usable(Some(now), now + Duration::from_hours(3)));
         assert!(!forecast_usable(None, now));
     }
 
@@ -329,7 +324,7 @@ mod tests {
             answer: None,
             ..page
         };
-        assert!(page_fresh(&good, base + Duration::from_secs(14 * 60)));
-        assert!(!page_fresh(&good, base + Duration::from_secs(15 * 60)));
+        assert!(page_fresh(&good, base + Duration::from_mins(14)));
+        assert!(!page_fresh(&good, base + Duration::from_mins(15)));
     }
 }

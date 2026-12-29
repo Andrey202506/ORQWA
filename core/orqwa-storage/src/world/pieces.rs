@@ -1,6 +1,6 @@
 //! World files delivered in pieces (`docs/world-files.md`, R333): a shop that takes files only
 //! up to a size delivers a larger world as plain byte pieces, `<name>.<i>of<n>.oqxpart`, which
-//! ORQWA joins in order on import. Joined, they are the sealed file byte for byte, so the
+//! RideBack joins in order on import. Joined, they are the sealed file byte for byte, so the
 //! signature holds as for the whole file, and the joined file is checked as any world file is.
 //!
 //! The pieces are checked by name and size before anything is copied: a rider who picked only

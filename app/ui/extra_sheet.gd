@@ -15,7 +15,7 @@ func _init() -> void:
 	add_theme_constant_override("separation", UiTheme.NEAR)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.add_theme_constant_override("v_separation", UiTheme.MIDDLE)
-	_about_button.text = tr("About ORQWA")
+	_about_button.text = tr("About RideBack")
 	_about_button.tooltip_text = tr("The version, the licence and the licence notices of its parts")
 	_about_button.pressed.connect(_open_about)
 	(
@@ -50,7 +50,7 @@ func _open_about() -> void:
 func _build_about() -> void:
 	_about_window = AcceptDialog.new()
 	_about_window.theme = UiTheme.build()
-	_about_window.title = tr("About ORQWA")
+	_about_window.title = tr("About RideBack")
 	_about_window.ok_button_text = tr("OK")
 	UiTheme.paint_primary(_about_window.get_ok_button())
 	if _orqwa != null:

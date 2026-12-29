@@ -99,7 +99,7 @@ fn scaled(value: f64, scale: f64, max: u16) -> u16 {
 }
 
 fn frame(page: [u8; 8]) -> Vec<u8> {
-    // Channel 5 is Tacx's tunnel, not an ANT radio channel opened by ORQWA.
+    // Channel 5 is Tacx's tunnel, not an ANT radio channel opened by RideBack.
     let mut bytes = vec![0xa4, 9, 0x4f, 5];
     bytes.extend(page);
     bytes.push(bytes.iter().fold(0, |checksum, byte| checksum ^ byte));

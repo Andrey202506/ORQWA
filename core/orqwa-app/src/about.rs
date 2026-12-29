@@ -6,8 +6,8 @@ use std::fmt::Write as _;
 
 use crate::ATTRIBUTION;
 
-/// Where ORQWA's source code is, as the GPL offers it to everyone who has the app.
-pub const SOURCE: &str = "https://github.com/ORQWA/ORQWA";
+/// Where RideBack's source code is, as the GPL offers it to everyone who has the app.
+pub const SOURCE: &str = "https://github.com/Andrey202506/rideback";
 
 /// Between the licences in a notice, as in the crates' notices (`core/about.hbs`).
 const RULE: &str = "────────────────────────────────────────";
@@ -21,7 +21,7 @@ const GPL: &str = include_str!("../../../LICENSE");
 /// A part of the app that a notice covers, in the order the About tab lists them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Part {
-    /// ORQWA itself.
+    /// RideBack itself.
     Orqwa,
     /// The Godot engine and the components it is built from.
     Godot,
@@ -80,7 +80,7 @@ pub struct Component {
     pub licence: String,
 }
 
-/// The notices of ORQWA and of everything built into it, in the order they are listed;
+/// The notices of RideBack and of everything built into it, in the order they are listed;
 /// `engine` is what the Godot engine reports of itself.
 #[must_use]
 pub fn notices(engine: &EngineCredits) -> Vec<Notice> {
@@ -88,8 +88,9 @@ pub fn notices(engine: &EngineCredits) -> Vec<Notice> {
         Notice {
             part: Part::Orqwa,
             text: format!(
-                "ORQWA {}\n\nORQWA is free software under the GNU General Public License, \
-                 version 3. Its source code: {SOURCE}\n\n{GPL}",
+                "RideBack {}\n\nRideBack is free software under the GNU General Public License, \
+                 version 3, based on ORQWA (https://github.com/ORQWA/ORQWA). \
+                 Its source code: {SOURCE}\n\n{GPL}",
                 orqwa_domain::version()
             ),
         },
@@ -103,8 +104,8 @@ pub fn notices(engine: &EngineCredits) -> Vec<Notice> {
                 "FFmpeg's libavcodec, libavformat, libavutil and libswscale, © the FFmpeg \
                  developers (https://ffmpeg.org).\n\nBuilt without FFmpeg's optional GPL parts, \
                  under the GNU Lesser General Public License, version 2.1 or later. Its source \
-                 code: https://ffmpeg.org/download.html; ORQWA builds it with \
-                 scripts/build-ffmpeg.sh in ORQWA's source code.\n\n{LGPL}"
+                 code: https://ffmpeg.org/download.html; RideBack builds it with \
+                 scripts/build-ffmpeg.sh in RideBack's source code.\n\n{LGPL}"
             ),
         },
         Notice {
@@ -214,7 +215,8 @@ mod tests {
     fn orqwa_comes_with_the_gpl_and_where_its_source_is() {
         let notices = notices(&EngineCredits::default());
         let orqwa = text_of(&notices, Part::Orqwa);
-        assert!(orqwa.starts_with(&format!("ORQWA {}", orqwa_domain::version())));
+        assert!(orqwa.starts_with(&format!("RideBack {}", orqwa_domain::version())));
+        assert!(orqwa.contains("based on ORQWA (https://github.com/ORQWA/ORQWA)"));
         assert!(orqwa.contains("GNU GENERAL PUBLIC LICENSE"));
         assert!(orqwa.contains("Version 3, 29 June 2007"));
         assert!(orqwa.contains(SOURCE));

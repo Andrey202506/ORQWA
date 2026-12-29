@@ -123,7 +123,7 @@ impl IntervalsIcu {
     }
 
     /// The rides on the calendar for `day`, each with its steps as a ZWO file where it has
-    /// any (R81). Planned runs, swims and the like are not ORQWA's.
+    /// any (R81). Planned runs, swims and the like are not RideBack's.
     async fn planned_on(&self, key: &str, day: &str) -> Result<Vec<PlannedWorkout>, UploadError> {
         let answer = client()?
             .get(format!(
@@ -395,7 +395,7 @@ mod tests {
             .await
             .unwrap();
 
-        // The run is not ORQWA's; the ride planned by feel is listed without steps.
+        // The run is not RideBack's; the ride planned by feel is listed without steps.
         assert_eq!(
             planned,
             [

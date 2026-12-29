@@ -1,5 +1,5 @@
 //! A world file's `manifest.json` lists every other entry with its SHA-512, and
-//! `signature.json` signs the manifest's exact bytes with a certified world key. ORQWA checks
+//! `signature.json` signs the manifest's exact bytes with a certified world key. RideBack checks
 //! the signature before it reads anything else, then each entry against its hash as it reads it.
 
 use std::collections::BTreeMap;
@@ -98,7 +98,7 @@ pub fn verify(manifest: &[u8], signature: &[u8], trust: &Trust) -> Result<Verifi
     let manifest: Manifest = serde_json::from_slice(manifest)?;
     if manifest.suite != SUITE {
         return Err(LicenceError::Invalid(format!(
-            "signed with suite {}, which this ORQWA does not know",
+            "signed with suite {}, which this RideBack does not know",
             manifest.suite
         )));
     }

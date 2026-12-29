@@ -1,7 +1,7 @@
 class_name PerformanceMeter
 extends PanelContainer
 ## The frame rate and memory in use, over a ride on a computer that shows them (R323): recent
-## frame times as a graph, the frames per second, the memory ORQWA holds and the graphics card's.
+## frame times as a graph, the frames per second, the memory RideBack holds and the graphics card's.
 ## It measures only while it is seen.
 
 ## Frame times in the graph: about two seconds at 60 fps.

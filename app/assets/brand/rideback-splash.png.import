@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jilh7htoumik"
-path="res://.godot/imported/orqwa-splash.png-02686d2bd57f17ee331c8f3da33c4103.ctex"
+uid="uid://wfy4cbu0h8ap"
+path="res://.godot/imported/rideback-splash.png-734fd2c99d645a1d9923934d37bd3b72.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/brand/orqwa-splash.png"
-dest_files=["res://.godot/imported/orqwa-splash.png-02686d2bd57f17ee331c8f3da33c4103.ctex"]
+source_file="res://assets/brand/rideback-splash.png"
+dest_files=["res://.godot/imported/rideback-splash.png-734fd2c99d645a1d9923934d37bd3b72.ctex"]
 
 [params]
 

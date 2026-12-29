@@ -1,6 +1,6 @@
 class_name RideWorld
 extends Node3D
-## The 3D world: terrain and road from ORQWA, a rider following the ride state and cameras.
+## The 3D world: terrain and road from RideBack, a rider following the ride state and cameras.
 
 enum CameraMode { CHASE, FIRST_PERSON, DRONE }
 
@@ -266,7 +266,7 @@ var _rail_material: ShaderMaterial = ShaderMaterial.new()
 ## The railways near the route, on their own lines like the road (#85).
 var _railways: MeshInstance3D
 var _ground_lods: GroundLods = GroundLods.new()
-## A world file's world, when the course is one (R282); ORQWA's own world stays empty then.
+## A world file's world, when the course is one (R282); RideBack's own world stays empty then.
 var _authored: AuthoredWorld
 
 @onready var _terrain: Node3D = $Terrain

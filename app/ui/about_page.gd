@@ -1,16 +1,16 @@
 class_name AboutPage
 extends VBoxContainer
-## What ORQWA is, on the settings' About tab (R83): its version and the branch and commit it
+## What RideBack is, on the settings' About tab (R83): its version and the branch and commit it
 ## is built from (R130), whether a newer one is out (R99), its licence and where its source
 ## code is, and the licence notices of everything built into the app, each with its full text.
 
 const LOGO: Texture2D = preload("res://assets/brand/orqwa-logo-dark.svg")
-const WORDMARK: Texture2D = preload("res://assets/brand/orqwa-wordmark-dark.svg")
+const WORDMARK: Texture2D = preload("res://assets/brand/rideback-wordmark-dark.svg")
 
 var _version: Label = Label.new()
 var _copy: Button = Button.new()
 var _orqwa: OrqwaApp
-## Looking for a newer ORQWA at start-up, on this computer (R99), and right now.
+## Looking for a newer RideBack at start-up, on this computer (R99), and right now.
 var _check_at_start: CheckBox = CheckBox.new()
 var _check_now: Button = Button.new()
 var _update_status: Label = Label.new()
@@ -96,11 +96,11 @@ func _init() -> void:
 func bind(orqwa: OrqwaApp) -> void:
 	_orqwa = orqwa
 	_check_at_start.set_pressed_no_signal(orqwa.checks_for_updates())
-	orqwa.up_to_date.connect(func() -> void: _update_status.text = tr("ORQWA is up to date."))
+	orqwa.up_to_date.connect(func() -> void: _update_status.text = tr("RideBack is up to date."))
 	orqwa.update_failed.connect(func(message: String) -> void: _update_status.text = message)
 	orqwa.update_available.connect(
 		func(version: String, _page: String, _installable: bool) -> void:
-			_update_status.text = tr("ORQWA %s is available.") % version
+			_update_status.text = tr("RideBack %s is available.") % version
 	)
 
 
@@ -126,9 +126,9 @@ func _translate() -> void:
 		_version.text = tr("Version %s, branch %s, commit %s") % [version, branch, commit]
 	_copy.text = tr("Copy")
 	_copy.tooltip_text = tr("Copy the version, e.g. for a bug report")
-	_check_at_start.text = tr("Look for updates when ORQWA starts")
+	_check_at_start.text = tr("Look for updates when RideBack starts")
 	_check_now.text = tr("Check for updates")
-	_free.text = tr("ORQWA is free software under the GNU General Public License, version 3:")
+	_free.text = tr("RideBack is free software under the GNU General Public License, version 3:")
 	var selected: PackedInt32Array = _parts.get_selected_items()
 	_parts.clear()
 	for notice: Dictionary in _notices:
@@ -141,7 +141,7 @@ func _translate() -> void:
 func _title(part: String) -> String:
 	match part:
 		"orqwa":
-			return "ORQWA"
+			return "RideBack"
 		"godot":
 			return "Godot Engine"
 		"ffmpeg":
@@ -160,12 +160,12 @@ func _show_notice(index: int) -> void:
 	_notice.scroll_vertical = 0
 
 
-## What the Copy button puts on the clipboard: ORQWA's version, branch and commit, Godot's and
+## What the Copy button puts on the clipboard: RideBack's version, branch and commit, Godot's and
 ## the system's, as a bug report asks for them.
 func _version_report() -> String:
 	var build: String = OrqwaCore.build()
 	var orqwa: String = OrqwaCore.version() + ("" if build.is_empty() else " (%s)" % build)
 	return (
-		"ORQWA %s, Godot %s, %s %s"
+		"RideBack %s, Godot %s, %s %s"
 		% [orqwa, Engine.get_version_info()["string"], OS.get_name(), OS.get_version()]
 	)

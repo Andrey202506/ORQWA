@@ -181,7 +181,7 @@ func _program(window: SettingsWindow, orqwa: OrqwaApp) -> void:
 	_room(window, SettingsWindow.Sheet.MORE)
 	var more: ExtraSheet = window.get("_more")
 	var about: Button = more.get("_about_button")
-	_check(about.text == "About ORQWA", "the About row is back (ZADANIE.md, раздел Д)")
+	_check(about.text == "About RideBack", "the About row is back (ZADANIE.md, раздел Д)")
 	about.pressed.emit()
 	await process_frame
 	var about_window: AcceptDialog = more.get("_about_window")

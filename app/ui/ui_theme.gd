@@ -106,7 +106,7 @@ const HEART_RATE_ZONES: Array[Array] = [
 	["Hard", Color("ffd333")],
 	["Maximum", Color("fc5b16")],
 ]
-## Climb categories as labelled by ORQWA, easiest first.
+## Climb categories as labelled by RideBack, easiest first.
 const CLIMB_COLORS: Dictionary[String, Color] = {
 	"Climb": Color("9a9ca5"),
 	"Cat 4": Color("00bc4f"),

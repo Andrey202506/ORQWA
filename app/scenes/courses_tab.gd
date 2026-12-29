@@ -291,7 +291,7 @@ func _init() -> void:
 	scroll.add_child(_gallery)
 	add_child(scroll)
 
-	_file_dialog.title = tr("Open a GPX route, video, ORQWA course or world")
+	_file_dialog.title = tr("Open a GPX route, video, RideBack course or world")
 	# Several at once: a world's pieces (R333).
 	_file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILES
 	_file_dialog.access = FileDialog.ACCESS_FILESYSTEM
@@ -312,8 +312,8 @@ func _init() -> void:
 					tr("Videos with GPS, route videos (Incyclist .xml, Tacx .rlv)")
 				]
 			),
-			"*.oqc ; " + tr("ORQWA courses"),
-			"*.oqx, *.oqxpart ; " + tr("ORQWA worlds"),
+			"*.oqc ; " + tr("RideBack courses"),
+			"*.oqx, *.oqxpart ; " + tr("RideBack worlds"),
 		]
 	)
 	_file_dialog.filters = PickedFile.open_filters(filters)

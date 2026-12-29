@@ -100,7 +100,7 @@ fn thin(points: &[[f32; 2]]) -> Vec<[f32; 2]> {
 
 /// The map picture `png` at half its size when it is wider than [`FULL_WIDTH`]: a quarter of
 /// the pixels, as drawn for the gallery's cards at twice their size. `None` if it is no
-/// picture ORQWA can read.
+/// picture RideBack can read.
 fn smaller(png: &[u8]) -> Option<Vec<u8>> {
     let mut decoder = png::Decoder::new(Cursor::new(png));
     decoder.set_transformations(png::Transformations::normalize_to_color8());

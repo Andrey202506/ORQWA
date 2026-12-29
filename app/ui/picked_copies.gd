@@ -1,7 +1,7 @@
 class_name PickedCopies
 extends RefCounted
-## Files the rider picked, as ORQWA's core can read them: Android's content addresses are copied
-## into ORQWA's folder one after another with [PickedCopy] (ADR 0024), paths elsewhere stay as
+## Files the rider picked, as RideBack's core can read them: Android's content addresses are copied
+## into RideBack's folder one after another with [PickedCopy] (ADR 0024), paths elsewhere stay as
 ## they are. Several files picked together are the pieces of a world delivered in pieces (R333,
 ## docs/world-files.md), which the core joins.
 
@@ -19,7 +19,7 @@ var _count: int = 0
 var _copy: PickedCopy
 
 
-## Why ORQWA does not open `picked`: one file that is none of `extensions` (see
+## Why RideBack does not open `picked`: one file that is none of `extensions` (see
 ## [method PickedFile.refusal]), or several that are not all pieces of a world; "" if it does.
 ## The core checks which world and which of its pieces they are.
 static func refusal(picked: PackedStringArray, extensions: PackedStringArray) -> String:

@@ -16,7 +16,7 @@
 //! its [chunks](Chunks) are read one at a time, never all held (ADR 0040).
 //!
 //! A course's world is found by the [fingerprint](crate::course::fingerprint) of what it is
-//! built from. It stays kept across updates of ORQWA: one of another
+//! built from. It stays kept across updates of RideBack: one of another
 //! [format](orqwa_world::stored::FORMAT) cannot be read and is built again, one of an older
 //! [generator](orqwa_world::GENERATOR) is ridden as it is until the rider has it built again.
 
@@ -40,7 +40,7 @@ const BUILDING: &str = "building";
 const WHOLE: &str = "whole";
 const CHUNKS: &str = "chunks/";
 /// The file in a store that its build holds locked as long as the store is in use, which tells
-/// any ORQWA running that it is (ADR 0040).
+/// any RideBack running that it is (ADR 0040).
 const LOCK: &str = "lock";
 /// The quickest deflate: a third of the size, at a fraction of the time the next levels take.
 const LEVEL: i64 = 1;
@@ -49,11 +49,11 @@ const LEVEL: i64 = 1;
 const ABANDONED: Duration = Duration::from_secs(600);
 /// Numbers the writes, so two of the same world at once do not write into one file.
 static WRITES: AtomicU64 = AtomicU64::new(0);
-/// The stores of this ORQWA's builds, never tidied however long they stay unchanged: a world
+/// The stores of this RideBack's builds, never tidied however long they stay unchanged: a world
 /// is ridden from its store long after its last chunk was written.
 static LIVE: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
 
-/// Whether `path` is the store of one of this ORQWA's builds.
+/// Whether `path` is the store of one of this RideBack's builds.
 fn ours(path: &Path) -> bool {
     LIVE.lock()
         .unwrap_or_else(PoisonError::into_inner)
@@ -62,7 +62,7 @@ fn ours(path: &Path) -> bool {
 }
 
 /// Whether the world being written or built at `path` is still in use: a store this or
-/// another ORQWA running holds, or a write or build that went on lately. A store is ridden
+/// another RideBack running holds, or a write or build that went on lately. A store is ridden
 /// from for hours after its last chunk was written, so its age alone tells nothing; its lock
 /// is taken just after it is made, so a young one counts too.
 fn in_use(path: &Path) -> bool {
@@ -121,7 +121,7 @@ impl KeptWorlds {
     }
 
     /// The version of the [generator](orqwa_world::GENERATOR) that built the kept world of the
-    /// course with `fingerprint`; `None` if none is kept that this ORQWA can read.
+    /// course with `fingerprint`; `None` if none is kept that this RideBack can read.
     #[must_use]
     pub fn generator(&self, fingerprint: &str) -> Option<u32> {
         let file = File::open(self.file(fingerprint)).ok()?;
@@ -216,7 +216,7 @@ impl KeptWorlds {
         };
         let lock = File::create(store.dir.join(LOCK))?;
         // Some filesystems have no file locks (network shares, FUSE mounts): that costs only
-        // the protection from another ORQWA's tidy, which this build's own and the store's
+        // the protection from another RideBack's tidy, which this build's own and the store's
         // age still give for a while, not the store.
         store.lock = lock.lock().is_ok().then_some(lock);
         std::fs::create_dir(store.dir.join(CHUNKS))?;
@@ -232,7 +232,7 @@ impl KeptWorlds {
     }
 
     /// Drops the worlds of courses not among `fingerprints`, e.g. the library's: a course
-    /// deleted or replaced, also on another computer sharing the data. Worlds this ORQWA cannot
+    /// deleted or replaced, also on another computer sharing the data. Worlds this RideBack cannot
     /// read go too: they would only be built again.
     ///
     /// # Errors
@@ -253,7 +253,7 @@ impl KeptWorlds {
         Ok(())
     }
 
-    /// Drops every kept world. The stores in use stay, this ORQWA's and another's running:
+    /// Drops every kept world. The stores in use stay, this RideBack's and another's running:
     /// worlds are ridden from them.
     ///
     /// # Errors
@@ -267,7 +267,7 @@ impl KeptWorlds {
         Ok(())
     }
 
-    /// How many bytes the kept worlds take on disk, without the worlds this ORQWA is building
+    /// How many bytes the kept worlds take on disk, without the worlds this RideBack is building
     /// or riding that are not kept.
     #[must_use]
     pub fn size(&self) -> u64 {
@@ -305,8 +305,8 @@ pub struct Building {
 }
 
 impl Building {
-    /// Whether the store is locked, so that no other ORQWA running tidies it away (ADR 0040).
-    /// Not on a filesystem without file locks: another ORQWA then leaves it only while it is
+    /// Whether the store is locked, so that no other RideBack running tidies it away (ADR 0040).
+    /// Not on a filesystem without file locks: another RideBack then leaves it only while it is
     /// young.
     #[must_use]
     pub fn locked(&self) -> bool {
@@ -626,7 +626,7 @@ fn read_kept(zip: &mut ZipArchive<BufReader<File>>, index: usize) -> io::Result<
     stored::read_chunk(&mut BufReader::new(entry))
 }
 
-/// A name no other write of this ORQWA, or of another running, uses.
+/// A name no other write of this RideBack, or of another running, uses.
 fn write_name() -> String {
     format!(
         "{}-{}",
@@ -1157,7 +1157,7 @@ mod tests {
     fn a_build_never_takes_a_store_already_there() {
         let cache = temp_dir("store-taken");
         let kept = KeptWorlds::new(&cache);
-        // Left by an ORQWA that had this process's id, e.g. before a crash, or in another
+        // Left by a RideBack that had this process's id, e.g. before a crash, or in another
         // sandbox: the next names this process would take.
         let next = WRITES.load(Ordering::Relaxed);
         for write in next..next + 64 {
@@ -1177,8 +1177,8 @@ mod tests {
         std::fs::remove_dir_all(cache).unwrap();
     }
 
-    /// A store left by an ORQWA that stopped, e.g. killed for memory, is deleted by the next
-    /// tidy, while this ORQWA's own stay however long ago they were written: worlds are ridden
+    /// A store left by a RideBack that stopped, e.g. killed for memory, is deleted by the next
+    /// tidy, while this RideBack's own stay however long ago they were written: worlds are ridden
     /// from them.
     #[test]
     fn a_store_left_long_ago_is_deleted() {
@@ -1197,7 +1197,7 @@ mod tests {
         }
         kept.keep_only(&HashSet::from(["f".to_owned()])).unwrap();
         assert!(!left.exists(), "the store left is gone");
-        assert!(live.read(0).is_ok(), "this ORQWA's own stays");
+        assert!(live.read(0).is_ok(), "this RideBack's own stays");
         std::fs::create_dir_all(&left).unwrap();
         age(&left, long_ago);
         kept.clear().unwrap();
@@ -1211,7 +1211,7 @@ mod tests {
         std::fs::remove_dir_all(cache).unwrap();
     }
 
-    /// A store another ORQWA running rides from is never tidied, however long ago it was
+    /// A store another RideBack running rides from is never tidied, however long ago it was
     /// written: its lock tells.
     #[test]
     fn a_store_another_orqwa_holds_stays() {
@@ -1230,7 +1230,7 @@ mod tests {
         kept.keep_only(&HashSet::new()).unwrap();
         kept.clear().unwrap();
         assert!(theirs.exists(), "held, so in use");
-        // That ORQWA stopped: its lock went with it.
+        // That RideBack stopped: its lock went with it.
         drop(lock);
         kept.keep_only(&HashSet::new()).unwrap();
         assert!(!theirs.exists(), "left long ago");
@@ -1269,7 +1269,7 @@ mod tests {
         // A world being built, of a course that is not yet or no longer in the library.
         let building = kept.building("f6").unwrap();
         building.write(0, &world(1).chunks[0]).unwrap();
-        // One this ORQWA cannot read, e.g. of another format: it would only be built again.
+        // One this RideBack cannot read, e.g. of another format: it would only be built again.
         std::fs::write(kept.file("f5"), b"unreadable").unwrap();
 
         // f2's course was deleted.
@@ -1286,7 +1286,7 @@ mod tests {
         assert!(!kept.has("f1"));
         assert!(
             writing.exists(),
-            "another ORQWA's write goes on, also when cleared"
+            "another RideBack's write goes on, also when cleared"
         );
         assert_eq!(kept.size(), 4, "only that is left");
         std::fs::remove_file(&writing).unwrap();

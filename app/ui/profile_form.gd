@@ -91,7 +91,7 @@ func _init() -> void:
 	_voice.add_item(tr("Plain facts"))
 	_voice.add_item(tr("Off"))
 	_voice.tooltip_text = tr(
-		"How ORQWA tells you of climbs topped, milestones and records during the ride"
+		"How RideBack tells you of climbs topped, milestones and records during the ride"
 	)
 	# In the order of BIKE_TYPES.
 	_bike_type.add_item(tr("Road bike"))
@@ -123,7 +123,7 @@ func _init() -> void:
 	_drivetrain.add_item(tr("Cassette: shift on the bike"))
 	_drivetrain.add_item(tr("Single cog: virtual gears"))
 	_drivetrain.tooltip_text = tr(
-		"On a single cog such as the Zwift Cog, ORQWA shifts 24 virtual gears: ↑ and ↓ while riding"
+		"On a single cog such as the Zwift Cog, RideBack shifts 24 virtual gears: ↑ and ↓ while riding"
 	)
 	_drivetrain.item_selected.connect(func(_index: int) -> void: _show_teeth())
 	_calorie_age.tooltip_text = tr(

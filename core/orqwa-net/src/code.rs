@@ -370,11 +370,11 @@ pub enum CodeError {
     /// The format is malformed, truncated, padded, duplicated or semantically invalid.
     #[error("The group code is incomplete or invalid.")]
     Invalid,
-    /// A newer ORQWA made the code: this one must update to use it.
-    #[error("The group code comes from a newer ORQWA version. Update ORQWA to use it.")]
+    /// A newer RideBack made the code: this one must update to use it.
+    #[error("The group code comes from a newer RideBack version. Update RideBack to use it.")]
     Newer,
-    /// An older ORQWA made the code: whoever made it must update.
-    #[error("The group code comes from an older ORQWA version, which must be updated.")]
+    /// An older RideBack made the code: whoever made it must update.
+    #[error("The group code comes from an older RideBack version, which must be updated.")]
     Older,
     /// An invite was supplied where a reply belongs, or vice versa.
     #[error("An invite and a reply were mixed up.")]

@@ -35,7 +35,7 @@ pub struct SegmentBest {
     /// The average power on the ride that set the best time, if it had power.
     pub best_power: Option<Watts>,
     /// Its ends were set or checked on the course as it is prepared now. One that is not, as
-    /// when a newer ORQWA prepares the course differently, may lie elsewhere along it: it is
+    /// when a newer RideBack prepares the course differently, may lie elsewhere along it: it is
     /// not timed until the rider checks its ends.
     pub confirmed: bool,
 }

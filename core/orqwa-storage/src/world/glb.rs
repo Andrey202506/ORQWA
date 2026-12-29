@@ -10,7 +10,7 @@ use serde_json::{Map, Value};
 
 use super::{WorldError, invalid};
 
-/// Extensions ORQWA knows in a world's glTF. Others may be used, never required: this ORQWA
+/// Extensions RideBack knows in a world's glTF. Others may be used, never required: this RideBack
 /// leaves them and their data aside, and draws the file as glTF without them.
 pub const ALLOWED: [&str; 6] = [
     "KHR_texture_transform",
@@ -20,7 +20,7 @@ pub const ALLOWED: [&str; 6] = [
     "EXT_texture_webp",
     TERRAIN_LAYERS,
 ];
-/// ORQWA's material extension for detailed ground; never required.
+/// RideBack's material extension for detailed ground; never required.
 pub const TERRAIN_LAYERS: &str = "ORQWA_terrain_layers";
 const MAX_JSON_BYTES: u64 = 64 * 1024 * 1024;
 const JSON: u32 = 0x4E4F_534A;
@@ -34,7 +34,7 @@ pub struct Checked {
     pub read: u64,
     /// The `uri` of every image outside the file that a texture draws.
     pub shared: Vec<String>,
-    /// The `uri` of images outside the file only extensions use, of any type: those this ORQWA
+    /// The `uri` of images outside the file only extensions use, of any type: those this RideBack
     /// does not know are never read.
     pub foreign: Vec<String>,
 }
@@ -170,7 +170,7 @@ fn check(gltf: &Value, bin: Option<u64>) -> Result<(Vec<String>, Vec<String>), W
     Ok((shared, foreign))
 }
 
-/// glTF 2.0 and static; extensions it requires are ones ORQWA knows. Returns those used.
+/// glTF 2.0 and static; extensions it requires are ones RideBack knows. Returns those used.
 fn extensions(gltf: &Map<String, Value>) -> Result<BTreeSet<String>, WorldError> {
     let asset = object(gltf.get("asset").unwrap_or(&Value::Null), "asset")?;
     if asset.get("version").and_then(Value::as_str) != Some("2.0")
@@ -190,7 +190,7 @@ fn extensions(gltf: &Map<String, Value>) -> Result<BTreeSet<String>, WorldError>
             "required extensions must be used, and {TERRAIN_LAYERS} never required"
         )));
     }
-    // A newer extension the file cannot be drawn without: the rider needs a newer ORQWA.
+    // A newer extension the file cannot be drawn without: the rider needs a newer RideBack.
     if let Some(unknown) = required.iter().find(|e| !ALLOWED.contains(&e.as_str())) {
         return Err(WorldError::NeedsExtension(unknown.clone()));
     }
@@ -458,7 +458,7 @@ fn texture_references(value: &Value, textures: usize) -> Result<(), WorldError> 
     match value {
         Value::Object(map) => {
             for (key, child) in map {
-                // An extension this ORQWA does not know is its own to define.
+                // An extension this RideBack does not know is its own to define.
                 if key == "extensions"
                     && let Value::Object(extensions) = child
                 {

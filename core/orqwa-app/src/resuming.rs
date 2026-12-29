@@ -3,9 +3,9 @@
 //! building is deterministic, so only the chunks not yet written are finished, and the world
 //! comes out the same. The cost is preparing the route again.
 //!
-//! ORQWA holds on to one such store, the last stopped: another stopped replaces it, and it
+//! RideBack holds on to one such store, the last stopped: another stopped replaces it, and it
 //! goes with its course, when a world to be built needs its room (the course's own then built
-//! afresh), or when ORQWA closes.
+//! afresh), or when RideBack closes.
 //! Only builds made offline, from the course's own data, leave one: a build that downloads
 //! could find a tile the stopped one had to do without, and the two halves would not meet.
 

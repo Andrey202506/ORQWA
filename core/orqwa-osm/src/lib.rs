@@ -1,4 +1,4 @@
-//! OpenStreetMap data for ORQWA: buildings, land cover, water, roads, bridges and tunnels around
+//! OpenStreetMap data for RideBack: buildings, land cover, water, roads, bridges and tunnels around
 //! a route, and the countries it passes (#230), from [`OpenFreeMap`](https://openfreemap.org)
 //! vector tiles (`OpenMapTiles` schema), cached on disk for offline rides (R3); and the
 //! [`detail`] those tiles leave out, from regions a rider downloads.
@@ -633,9 +633,9 @@ impl Osm {
     pub fn new(cache_dir: PathBuf) -> Self {
         let client = reqwest::Client::builder()
             .user_agent(concat!(
-                "ORQWA/",
+                "RideBack/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/ORQWA/ORQWA)"
+                " (+https://github.com/Andrey202506/rideback)"
             ))
             .timeout(Duration::from_secs(30))
             .build()

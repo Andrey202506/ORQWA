@@ -34,7 +34,7 @@ var _ride_when_loaded: bool = false
 ## That ride continues the route from the saved point instead of starting afresh.
 var _continue_when_loaded: bool = false
 var _preparing_scene: bool = false
-## Building the world again in place of one kept from an older ORQWA (R101), not to ride yet.
+## Building the world again in place of one kept from an older RideBack (R101), not to ride yet.
 var _regenerating: bool = false
 var _regenerate: Button = Button.new()
 var _title: EditableTitle = EditableTitle.new(tr("Edit the course's name and video"), false)
@@ -69,7 +69,7 @@ var _wind_clock: float = 0.0
 var _loading_bar: ProgressBar = ProgressBar.new()
 var _log: PreparationLog = PreparationLog.new()
 var _status: Label = Label.new()
-## Asks Android to let ORQWA read a synced course video (R149), where it may not yet.
+## Asks Android to let RideBack read a synced course video (R149), where it may not yet.
 var _videos_button: Button = Button.new()
 ## Ridden the other way, from its finish to its start (R316), as chosen in the ride options.
 var _reversed: bool = false
@@ -234,7 +234,7 @@ func cancel_preparation() -> void:
 		finish_preparation()
 
 
-## Builds the world kept from an older ORQWA again with this one (R101); the rider rides after.
+## Builds the world kept from an older RideBack again with this one (R101); the rider rides after.
 func _regenerate_world() -> void:
 	# Set first: a refusal is reported during the call, and shown like a failed build.
 	_regenerating = true
@@ -338,10 +338,10 @@ func _init() -> void:
 	_loading_bar.show_percentage = false
 	_loading_bar.custom_minimum_size = Vector2(0, 8)
 	_loading_bar.hide()
-	# A world kept from an older ORQWA is ridden as it is until the rider has it built again.
+	# A world kept from an older RideBack is ridden as it is until the rider has it built again.
 	_regenerate.text = tr("Regenerate world")
 	_regenerate.tooltip_text = tr(
-		"Its 3D world was kept from an older ORQWA: build it with this one"
+		"Its 3D world was kept from an older version: build it with this one"
 	)
 	_regenerate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_regenerate.pressed.connect(_regenerate_world)
@@ -778,7 +778,7 @@ func _on_failed(message: String) -> void:
 		_videos_button.visible = _video_refused()
 
 
-## Whether opening failed because Android lets ORQWA read only the videos it wrote itself in
+## Whether opening failed because Android lets RideBack read only the videos it wrote itself in
 ## its folder (Android 16, R149): a sync app put this one there.
 func _video_refused() -> bool:
 	if not Engine.has_singleton(ANDROID):
@@ -800,7 +800,7 @@ func _on_videos_pressed() -> void:
 func _on_videos_allowed(allowed: bool) -> void:
 	if not allowed:
 		_status.text = tr(
-			"Not allowed. In Android's settings for ORQWA, set Photos and videos to Allow all."
+			"Not allowed. In Android's settings for RideBack, set Photos and videos to Allow all."
 		)
 		return
 	_load_route()

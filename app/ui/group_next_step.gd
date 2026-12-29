@@ -10,7 +10,7 @@ signal devices_requested
 
 var _orqwa: OrqwaApp
 var _line: Label = Label.new()
-## Turns while ORQWA connects, receives or prepares the ride and the rider can only wait (#420).
+## Turns while RideBack connects, receives or prepares the ride and the rider can only wait (#420).
 var _working: Spinner = Spinner.new(18.0)
 var _progress: ProgressBar = ProgressBar.new()
 var _bytes: Label = Label.new()

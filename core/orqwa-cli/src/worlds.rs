@@ -28,7 +28,7 @@ pub struct SealArgs {
     /// Seal with the development world key, which only development builds trust.
     #[arg(long, conflicts_with_all = ["key", "certificate"])]
     dev: bool,
-    /// Also trust this root (`*.pub.json`), for roots not yet built into ORQWA.
+    /// Also trust this root (`*.pub.json`), for roots not yet built into RideBack.
     #[arg(long)]
     trust: Option<PathBuf>,
 }
@@ -70,7 +70,7 @@ fn public_path(key: &Path) -> PathBuf {
     key.with_file_name(name)
 }
 
-/// The trust ORQWA builds in, plus `extra` if given.
+/// The trust RideBack builds in, plus `extra` if given.
 fn trust(extra: Option<&Path>) -> Result<Trust> {
     let builtin = Trust::builtin();
     let Some(extra) = extra else {

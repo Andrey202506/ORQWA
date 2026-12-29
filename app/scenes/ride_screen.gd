@@ -99,7 +99,7 @@ func bind(orqwa: OrqwaApp, world: RideWorld) -> void:
 	_orqwa.device_connected.connect(_on_device_connected)
 	_orqwa.device_disconnected.connect(_on_device_disconnected)
 	_orqwa.remembered_missing.connect(_on_remembered_missing)
-	# Deferred: the handler calls back into ORQWA, which is still busy emitting the signal.
+	# Deferred: the handler calls back into RideBack, which is still busy emitting the signal.
 	_orqwa.ride_finished.connect(_on_ride_finished, CONNECT_DEFERRED)
 	_orqwa.ride_saved.connect(_on_ride_saved)
 	_orqwa.moment.connect(_on_moment)

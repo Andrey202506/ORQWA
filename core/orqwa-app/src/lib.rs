@@ -1,4 +1,4 @@
-//! The ORQWA application layer: devices, routes, the ride engine and storage behind a simple,
+//! The RideBack application layer: devices, routes, the ride engine and storage behind a simple,
 //! frame-driven API. Front ends (the Godot app, tests) call commands and [`App::update`] once per
 //! frame; all asynchronous work runs on an internal runtime, so callers never block or await.
 
@@ -440,16 +440,16 @@ pub enum AppEvent {
     },
     /// A page to show the rider in their browser, e.g. a platform's login.
     OpenUrl(String),
-    /// A newer ORQWA was released (R99).
+    /// A newer RideBack was released (R99).
     UpdateAvailable {
         /// Its version, e.g. `0.5.0`.
         version: String,
         /// Its release page, with what changed.
         page: String,
-        /// Whether ORQWA can download and install it itself; else the rider gets the page.
+        /// Whether RideBack can download and install it itself; else the rider gets the page.
         installable: bool,
     },
-    /// The rider asked, and ORQWA is the newest version.
+    /// The rider asked, and RideBack is the newest version.
     UpToDate,
     /// The update's installer is downloaded, ready to install.
     UpdateDownloaded,
@@ -1173,7 +1173,7 @@ impl App {
         Ok(id)
     }
 
-    /// Deletes a rider with their rides, withdrawing ORQWA's access to their accounts on
+    /// Deletes a rider with their rides, withdrawing RideBack's access to their accounts on
     /// training platforms (R29); deleting the active one switches to the first rider left.
     ///
     /// # Errors
@@ -1791,7 +1791,7 @@ impl App {
             .map_or_else(|| name.clone(), |n| n.name.clone());
         let manifest = Manifest {
             format: course::FORMAT_VERSION,
-            generator: format!("ORQWA {}", orqwa_domain::version()),
+            generator: format!("RideBack {}", orqwa_domain::version()),
             name: name.clone(),
             length_m: route.length().0,
             elevation_gain_m: route.elevation_gain().0,
@@ -2293,7 +2293,7 @@ impl App {
     }
 
     /// Looks up in the background the countries of the courses that do not know them yet
-    /// (#230): those prepared before ORQWA knew countries, offline, or while the map tiles were
+    /// (#230): those prepared before RideBack knew countries, offline, or while the map tiles were
     /// out of reach. Each course's file learns its countries as they are found, and
     /// [`AppEvent::CoursesChanged`] follows once all were looked up. `offline` uses cached map
     /// tiles only. Does nothing while a lookup is under way.
@@ -3806,7 +3806,7 @@ impl App {
     /// Adds a workout file (ZWO, ERG, MRC or FIT) to the library; returns its id.
     ///
     /// # Errors
-    /// [`AppError::Reported`] if it is no workout ORQWA understands or cannot be copied.
+    /// [`AppError::Reported`] if it is no workout RideBack understands or cannot be copied.
     pub fn import_workout(&mut self, file: &Path) -> Result<String, AppError> {
         orqwa_workouts::import(&orqwa_workouts::library_dir(&self.data_dir), file)
             .map(|path| path.display().to_string())
@@ -3917,7 +3917,7 @@ impl App {
 
     /// The active rider on their bike: mass from the profile, and the rolling resistance and
     /// drag area of the rider's bike type, riding position and the surface the current ride
-    /// rolls on (R13). Road on tarmac in the hoods gives exactly the setup ORQWA always used.
+    /// rolls on (R13). Road on tarmac in the hoods gives exactly the setup RideBack always used.
     fn rider_setup(&self) -> RiderSetup {
         let profile = &self.profile.profile;
         RiderSetup::for_bike(
@@ -4241,7 +4241,7 @@ impl App {
     /// where it knows them as their files are now (R79), else read from the files. Rides
     /// without metadata, e.g. FIT files copied in by hand, are analysed once and get it
     /// written; so do rides without the data the analysis across rides needs (R62), e.g. saved
-    /// by an older ORQWA.
+    /// by an older RideBack.
     fn ride_records(&self) -> Vec<(PathBuf, RideRecord)> {
         let mut load = |fit: &Path| {
             let record = rides::load(fit)
@@ -4837,9 +4837,7 @@ impl App {
         self.report_growth(&mut events);
         self.pace_build();
 
-        // The wind of the forecast: asked at the start of a ride and again every hour; its
-        // head wind of the last moments eases into the ride's effort (VETER-I-SINHRONIZACIYA.md,
-        // 1). A group ride goes without wind for now.
+        // Forecast wind: asked at the start and hourly, eased into the drag (VETER-I-SINHRONIZACIYA.md, 1).
         let wind = self.wind_step(dt);
 
         if let Some(active) = &mut self.ride
@@ -6950,7 +6948,7 @@ mod tests {
             .collect();
         let fit = rides_dir.join(paths::activity_file_name(start));
         std::fs::write(&fit, orqwa_storage::encode_fit(start, &samples).unwrap()).unwrap();
-        // As an older ORQWA saved it: named, on a known course, without the analysis.
+        // As an older RideBack saved it: named, on a known course, without the analysis.
         let saved = RideRecord {
             route: "Gurten".to_owned(),
             start,
@@ -7112,7 +7110,7 @@ mod tests {
     fn sample_course(dir: &Path) -> Vec<u8> {
         let manifest = Manifest {
             format: course::FORMAT_VERSION,
-            generator: "ORQWA test".to_owned(),
+            generator: "RideBack test".to_owned(),
             name: "Sample climb".to_owned(),
             length_m: 20_000.0,
             elevation_gain_m: 1_150.0,
@@ -7361,7 +7359,7 @@ mod tests {
         app.set_courses_view(view).unwrap();
         assert_eq!(app.courses_view(), view);
 
-        // A choice only a newer ORQWA knows.
+        // A choice only a newer RideBack knows.
         let newer = profiles::CoursesView {
             sort: "colour".to_owned(),
             descending: true,

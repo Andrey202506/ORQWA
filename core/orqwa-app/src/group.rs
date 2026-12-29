@@ -843,7 +843,7 @@ impl App {
             .unwrap_or_default()
     }
     /// Joins the group again with the invitation this friend joined with, without leaving
-    /// first (#536): ORQWA makes a fresh reply for the organizer to add, with the same
+    /// first (#536): RideBack makes a fresh reply for the organizer to add, with the same
     /// certificate, so the organizer gives this rider their old seat back. A ride going on
     /// keeps its place and recording, and rides on with the group if the group still rides
     /// the same activity; otherwise the group waits until it ends.

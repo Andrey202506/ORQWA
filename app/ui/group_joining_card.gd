@@ -2,7 +2,7 @@ class_name GroupJoiningCard
 extends VBoxContainer
 # gdlint: disable=max-line-length
 ## Joining a friend's ride (R195), in two steps: send the reply to the organizer outside
-## ORQWA, then wait while the reply's ten minutes run out to be added. Not added in time, or
+## RideBack, then wait while the reply's ten minutes run out to be added. Not added in time, or
 ## blocked on the way, the rider reads why and makes a new reply from the same invitation
 ## instead of asking for another (#574). Below the title, where everyone rides, as the
 ## organizer chose for the whole group (R197).

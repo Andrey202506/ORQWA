@@ -26,7 +26,7 @@ pub const MAX_NAME_CHARS: usize = 60;
 pub const MAX_SEGMENTS: usize = 100;
 /// The shortest segment, in metres: below a few seconds of riding, a time says nothing.
 pub const MIN_LENGTH_M: f64 = 50.0;
-/// The longest id, in characters; ORQWA's own are 32.
+/// The longest id, in characters; RideBack's own are 32.
 const MAX_ID_CHARS: usize = 64;
 
 /// Where a segment lies on one revision of the prepared route, to the centimetre: times with
@@ -162,7 +162,7 @@ fn dir(data: &Path, rider: &str, route: &str) -> io::Result<PathBuf> {
 }
 
 /// The segment files in `dir` with what they hold, by file name; files that are not segments
-/// this ORQWA can read (from a newer one, half-written, something else) left out.
+/// this RideBack can read (from a newer one, half-written, something else) left out.
 fn files(dir: &Path) -> io::Result<Vec<(PathBuf, Segment)>> {
     let entries = match std::fs::read_dir(dir) {
         Ok(entries) => entries,

@@ -110,7 +110,7 @@ msgid "%s not found"
 msgstr "%s nicht gefunden"
 
 msgid "About"
-msgstr "Über ORQWA"
+msgstr "Über RideBack"
 
 msgid "Below 60 fps: a lower graphics quality (Settings → Graphics) runs smoother."
 msgstr "Unter 60 fps: Eine niedrigere Grafikqualität (Einstellungen → Grafik) läuft flüssiger."
@@ -218,8 +218,8 @@ msgstr "Video hinzufügen …"
 msgid "Added to your workouts."
 msgstr "Zu deinen Trainings hinzugefügt."
 
-msgid "ORQWA keeps each rendered world on this computer after it is built, so rides on that course start right away. A saved world uses about 10 MB per kilometre. If an update changes how the world looks, regenerate it from the course page."
-msgstr "ORQWA behält jede gerenderte Welt nach dem Erstellen auf diesem Computer, damit Fahrten auf dieser Route sofort starten. Eine gespeicherte Welt belegt etwa 10 MB pro Kilometer. Ändert ein Update das Aussehen, erstelle die Welt auf ihrer Routenseite neu."
+msgid "RideBack keeps each rendered world on this computer after it is built, so rides on that course start right away. A saved world uses about 10 MB per kilometre. If an update changes how the world looks, regenerate it from the course page."
+msgstr "RideBack behält jede gerenderte Welt nach dem Erstellen auf diesem Computer, damit Fahrten auf dieser Route sofort starten. Eine gespeicherte Welt belegt etwa 10 MB pro Kilometer. Ändert ein Update das Aussehen, erstelle die Welt auf ihrer Routenseite neu."
 
 msgid "For more detailed 3D worlds, download the regions you ride in, then open a course to save that map detail in its .oqc file. Share the file, and the other rider can use the detail offline without downloading the region."
 msgstr "Möchtest du detailreichere 3D-Welten? Lade die Regionen herunter, in denen du fährst, und öffne dann eine Route, um die Kartendetails in ihrer .oqc-Datei zu speichern. Teile die Datei, damit andere offline mit diesen Details fahren können, ohne die Region erneut herunterzuladen."
@@ -281,8 +281,8 @@ msgstr "Rust-Bibliotheken"
 msgid "Settings"
 msgstr "Einstellungen"
 
-msgid "ORQWA is free software under the GNU General Public License, version 3:"
-msgstr "ORQWA ist freie Software unter der GNU General Public License, Version 3:"
+msgid "RideBack is free software under the GNU General Public License, version 3:"
+msgstr "RideBack ist freie Software unter der GNU General Public License, Version 3:"
 
 msgid "Version %s"
 msgstr "Version %s"
@@ -1100,8 +1100,8 @@ msgstr "Intensitätsfaktor"
 msgid "Intervals"
 msgstr "Intervalle"
 
-msgid "Its 3D world was kept from an older ORQWA: build it with this one"
-msgstr "Die 3D-Welt stammt von einer älteren ORQWA-Version: Erstelle sie mit dieser neu"
+msgid "Its 3D world was kept from an older version: build it with this one"
+msgstr "Die 3D-Welt stammt von einer älteren Version: Erstelle sie mit dieser neu"
 
 msgid "Its file is deleted from your workouts."
 msgstr "Die Trainingsdatei wird aus deiner Bibliothek gelöscht."
@@ -1166,8 +1166,8 @@ msgstr "Wähle eine Datei oder alle Teile einer Welt zusammen aus."
 msgid "Loading the course"
 msgstr "Route wird geladen"
 
-msgid "Log in to %s in your browser and let ORQWA upload your rides. Then come back here."
-msgstr "Melde dich im Browser bei %s an und erlaube ORQWA, deine Aktivitäten hochzuladen. Komm dann hierher zurück."
+msgid "Log in to %s in your browser and let RideBack upload your rides. Then come back here."
+msgstr "Melde dich im Browser bei %s an und erlaube RideBack, deine Aktivitäten hochzuladen. Komm dann hierher zurück."
 
 msgid "Looking for your devices… wake them by pedalling or putting on the strap."
 msgstr "Deine Geräte werden gesucht … aktiviere sie durch Treten oder Anlegen des Brustgurts."
@@ -1322,8 +1322,8 @@ msgstr "Normalisiert"
 msgid "Normalized power"
 msgstr "Normalisierte Leistung"
 
-msgid "Not allowed. In Android's settings for ORQWA, set Photos and videos to Allow all."
-msgstr "Nicht erlaubt. Setze in den Android-Einstellungen für ORQWA Fotos und Videos auf Alle zulassen."
+msgid "Not allowed. In Android's settings for RideBack, set Photos and videos to Allow all."
+msgstr "Nicht erlaubt. Setze in den Android-Einstellungen für RideBack Fotos und Videos auf Alle zulassen."
 
 msgid "Not connected"
 msgstr "Nicht verbunden"
@@ -1346,8 +1346,8 @@ msgstr "Okt."
 msgid "On a course, the trainer holds the workout's power while you ride through its 3D world"
 msgstr "Auf einer Route hält der Trainer die Trainingsleistung, während du durch ihre 3D-Welt fährst"
 
-msgid "On a single cog such as the Zwift Cog, ORQWA shifts 24 virtual gears: ↑ and ↓ while riding"
-msgstr "Mit einem einzelnen Ritzel wie dem Zwift Cog schaltest du in ORQWA 24 virtuelle Gänge: ↑ und ↓ während der Fahrt"
+msgid "On a single cog such as the Zwift Cog, RideBack shifts 24 virtual gears: ↑ and ↓ while riding"
+msgstr "Mit einem einzelnen Ritzel wie dem Zwift Cog schaltest du in RideBack 24 virtuelle Gänge: ↑ und ↓ während der Fahrt"
 
 msgid "On its own (HUD only)"
 msgstr "Ohne Route (nur HUD)"
@@ -1361,8 +1361,8 @@ msgstr "Nur das HUD, über anderen Fenstern, z. B. über einem Video"
 msgid "Only the HUD, on top of other windows, e.g. over a video (O)"
 msgstr "Nur das HUD, über anderen Fenstern, z. B. über einem Video (O)"
 
-msgid "Open a GPX route, video, ORQWA course or world"
-msgstr "GPX-Datei, Video, ORQWA-Strecke oder -Welt öffnen"
+msgid "Open a GPX route, video, RideBack course or world"
+msgstr "GPX-Datei, Video, RideBack-Strecke oder -Welt öffnen"
 
 msgid "Open a course first."
 msgstr "Wähle zuerst eine Route aus."
@@ -1469,8 +1469,8 @@ msgstr "Qualität"
 msgid "Quit the application"
 msgstr "Anwendung beenden"
 
-msgid "Quit ORQWA?"
-msgstr "ORQWA beenden?"
+msgid "Quit RideBack?"
+msgstr "RideBack beenden?"
 
 msgid "Quit without saving"
 msgstr "Ohne Speichern beenden"
@@ -1590,7 +1590,7 @@ msgid "Est. time"
 msgstr "Gesch. Zeit"
 
 msgid "Routes, videos, courses and worlds"
-msgstr "GPX-Routen, Videos, ORQWA-Routen und -Welten"
+msgstr "GPX-Routen, Videos, RideBack-Routen und -Welten"
 
 msgid "Sat"
 msgstr "Sa"
@@ -1794,8 +1794,8 @@ msgstr "Die ausgewählte Plattform wird nicht unterstützt."
 msgid "The video and the route do not match."
 msgstr "Video und Route passen nicht zusammen."
 
-msgid "This device lets no app install apps, so ORQWA cannot update itself."
-msgstr "Dieses Gerät lässt keine App Apps installieren, darum kann sich ORQWA nicht selbst aktualisieren."
+msgid "This device lets no app install apps, so RideBack cannot update itself."
+msgstr "Dieses Gerät lässt keine App Apps installieren, darum kann sich RideBack nicht selbst aktualisieren."
 
 msgid "If Advanced Protection is on, turn it off in Android's settings."
 msgstr "Ist das erweiterte Sicherheitsprogramm an, schalte es in den Android-Einstellungen aus."
@@ -1851,17 +1851,17 @@ msgstr "Zeiten"
 msgid "To go"
 msgstr "Distanz übrig"
 
-msgid "ORQWA could not connect. Go back to ORQWA to try again."
-msgstr "Die Verbindung mit ORQWA ist fehlgeschlagen. Kehre zu ORQWA zurück und versuche es erneut."
+msgid "RideBack could not connect. Go back to RideBack to try again."
+msgstr "Die Verbindung mit RideBack ist fehlgeschlagen. Kehre zu RideBack zurück und versuche es erneut."
 
-msgid "ORQWA could not start."
-msgstr "Beim Starten von ORQWA ist ein Fehler aufgetreten."
+msgid "RideBack could not start."
+msgstr "Beim Starten von RideBack ist ein Fehler aufgetreten."
 
-msgid "ORQWA courses"
-msgstr "ORQWA-Routen"
+msgid "RideBack courses"
+msgstr "RideBack-Routen"
 
-msgid "ORQWA worlds"
-msgstr "ORQWA-Welten"
+msgid "RideBack worlds"
+msgstr "RideBack-Welten"
 
 msgid "World: %s"
 msgstr "Welt: %s"
@@ -1878,8 +1878,8 @@ msgstr "Damit wird die Welt %s mit allen ihren Routen gelöscht: %s. Deine Aktiv
 msgid "Delete world?"
 msgstr "Welt löschen?"
 
-msgid "ORQWA is connected. You can close this page."
-msgstr "ORQWA ist verbunden. Du kannst diese Seite schliessen."
+msgid "RideBack is connected. You can close this page."
+msgstr "RideBack ist verbunden. Du kannst diese Seite schliessen."
 
 msgid "Trainer"
 msgstr "Trainer"
@@ -2275,8 +2275,8 @@ msgstr "Smartphones und Tablets mit der alten Adresse können die Fahrt nicht me
 msgid "Port"
 msgstr "Port"
 
-msgid "Reconnecting to ORQWA…"
-msgstr "Verbinde erneut mit ORQWA…"
+msgid "Reconnecting to RideBack…"
+msgstr "Verbinde erneut mit RideBack…"
 
 msgid "Scan the code with a phone or tablet on the same Wi-Fi, or open the address in its browser."
 msgstr "Scanne den Code mit einem Smartphone oder Tablet im selben WLAN oder öffne die Adresse in seinem Browser."
@@ -2287,17 +2287,17 @@ msgstr "Lass seinen Bildschirm während der Fahrt an."
 msgid "Shift from a phone or tablet"
 msgstr "Mit Smartphone oder Tablet schalten"
 
-msgid "Start a ride in ORQWA"
-msgstr "Starte eine Fahrt in ORQWA"
+msgid "Start a ride in RideBack"
+msgstr "Starte eine Fahrt in RideBack"
 
-msgid "This address no longer works: scan the new code in ORQWA."
-msgstr "Diese Adresse gilt nicht mehr: Scanne den neuen Code in ORQWA."
+msgid "This address no longer works: scan the new code in RideBack."
+msgstr "Diese Adresse gilt nicht mehr: Scanne den neuen Code in RideBack."
 
 msgid "This computer has no network: connect it to the same Wi-Fi as the phone or tablet."
 msgstr "Dieser Computer hat kein Netzwerk: Verbinde ihn mit demselben WLAN wie Smartphone oder Tablet."
 
-msgid "ORQWA remote"
-msgstr "ORQWA-Fernbedienung"
+msgid "RideBack remote"
+msgstr "RideBack-Fernbedienung"
 
 msgid "Waiting for a phone or tablet…"
 msgstr "Warte auf ein Smartphone oder Tablet…"
@@ -2353,23 +2353,23 @@ msgstr "Nach Updates suchen"
 msgid "Could not download the update."
 msgstr "Das Update konnte nicht heruntergeladen werden."
 
-msgid "Could not look for a newer version of ORQWA."
-msgstr "Es konnte nicht nach einer neueren Version von ORQWA gesucht werden."
+msgid "Could not look for a newer version of RideBack."
+msgstr "Es konnte nicht nach einer neueren Version von RideBack gesucht werden."
 
 msgid "Could not start the update's installer."
 msgstr "Das Installationsprogramm des Updates konnte nicht gestartet werden."
 
-msgid "Downloading ORQWA %s…"
-msgstr "ORQWA %s wird heruntergeladen …"
+msgid "Downloading RideBack %s…"
+msgstr "RideBack %s wird heruntergeladen …"
 
-msgid "Installing ORQWA %s…"
-msgstr "ORQWA %s wird installiert …"
+msgid "Installing RideBack %s…"
+msgstr "RideBack %s wird installiert …"
 
 msgid "Later"
 msgstr "Später"
 
-msgid "Look for updates when ORQWA starts"
-msgstr "Beim Start von ORQWA nach Updates suchen"
+msgid "Look for updates when RideBack starts"
+msgstr "Beim Start von RideBack nach Updates suchen"
 
 msgid "Looking for updates…"
 msgstr "Suche nach Updates …"
@@ -2377,18 +2377,18 @@ msgstr "Suche nach Updates …"
 msgid "Open the release page"
 msgstr "Release-Seite öffnen"
 
-msgid "ORQWA %s is available."
-msgstr "ORQWA %s ist verfügbar."
+msgid "RideBack %s is available."
+msgstr "RideBack %s ist verfügbar."
 
 #: app/ui/picked_file.gd
-msgid "ORQWA cannot open %s: it opens %s files."
-msgstr "ORQWA kann %s nicht öffnen: Es öffnet Dateien vom Typ %s."
+msgid "RideBack cannot open %s: it opens %s files."
+msgstr "RideBack kann %s nicht öffnen: Es öffnet Dateien vom Typ %s."
 
 msgid "Your rides and settings are kept."
 msgstr "Deine Fahrten und Einstellungen bleiben erhalten."
 
-msgid "ORQWA is up to date."
-msgstr "ORQWA ist auf dem neuesten Stand."
+msgid "RideBack is up to date."
+msgstr "RideBack ist auf dem neuesten Stand."
 
 msgid "Update available"
 msgstr "Update verfügbar"
@@ -2483,8 +2483,8 @@ msgstr "Sachlich"
 msgid "Voice"
 msgstr "Tonfall"
 
-msgid "How ORQWA tells you of climbs topped, milestones and records during the ride"
-msgstr "Wie ORQWA dir während der Fahrt von geschafften Anstiegen, Meilensteinen und Rekorden erzählt"
+msgid "How RideBack tells you of climbs topped, milestones and records during the ride"
+msgstr "Wie RideBack dir während der Fahrt von geschafften Anstiegen, Meilensteinen und Rekorden erzählt"
 
 msgid "{power} for {duration} is a new best for you!"
 msgstr "{power} über {duration}, das ist eine neue Bestleistung für dich!"
@@ -2700,7 +2700,7 @@ msgid "Connection lost. Reconnecting… Your local ride continues."
 msgstr "Verbindung unterbrochen. Verbinde erneut… Deine lokale Fahrt läuft weiter."
 
 msgid "Trying for another %s. You keep your place in the group."
-msgstr "ORQWA versucht es noch %s lang. Dein Platz in der Gruppe bleibt reserviert."
+msgstr "RideBack versucht es noch %s lang. Dein Platz in der Gruppe bleibt reserviert."
 
 msgid "Reconnect now"
 msgstr "Jetzt erneut verbinden"
@@ -2723,11 +2723,11 @@ msgstr "Der Organisator hat dich aus der Gruppe entfernt. Deine lokale Fahrt lä
 msgid "The organizer ended the group. Your local ride continues."
 msgstr "Der Organisator hat die Gruppe beendet. Deine lokale Fahrt läuft weiter."
 
-msgid "This invitation is from a newer ORQWA version. Update ORQWA to join."
-msgstr "Diese Einladung stammt aus einer neueren ORQWA-Version. Aktualisiere ORQWA, um beizutreten."
+msgid "This invitation is from a newer RideBack version. Update RideBack to join."
+msgstr "Diese Einladung stammt aus einer neueren RideBack-Version. Aktualisiere RideBack, um beizutreten."
 
-msgid "This invitation is from an older ORQWA version. Ask the organizer to update ORQWA and send a new invitation."
-msgstr "Diese Einladung stammt aus einer älteren ORQWA-Version. Bitte den Organisator, ORQWA zu aktualisieren und eine neue Einladung zu senden."
+msgid "This invitation is from an older RideBack version. Ask the organizer to update RideBack and send a new invitation."
+msgstr "Diese Einladung stammt aus einer älteren RideBack-Version. Bitte den Organisator, RideBack zu aktualisieren und eine neue Einladung zu senden."
 
 msgid "%s ft"
 msgstr "%s ft"
@@ -2865,8 +2865,8 @@ msgid "%s chose Some together, some elsewhere"
 msgstr "Gewählt von %s: Einige zusammen, andere woanders"
 
 #: app/scenes/group_rides_tab.gd
-msgid "ORQWA could not join with this invitation. See Technical details for more information."
-msgstr "ORQWA konnte mit dieser Einladung nicht beitreten. Mehr Informationen findest du unter Technische Details."
+msgid "RideBack could not join with this invitation. See Technical details for more information."
+msgstr "RideBack konnte mit dieser Einladung nicht beitreten. Mehr Informationen findest du unter Technische Details."
 
 msgid "Send this reply to %s by chat, email or text message"
 msgstr "Sende diese Antwort per Chat, E-Mail oder SMS an %s"
@@ -3148,8 +3148,8 @@ msgstr "%s hat noch nicht zugesagt, als Vertretung einzuspringen."
 msgid "Choose a fallback now to ask for their consent."
 msgstr "Wähle jetzt eine Vertretung, um sie um ihre Zustimmung zu bitten."
 
-msgid "Stand in as organizer if the organizer's connection is lost during a ride? Your agreement lasts while you stay in this group. Accepting allows ORQWA to share connection addresses with everyone in this group when preparing the fallback, using your connection settings."
-msgstr "Möchtest du als Organisator einspringen, falls während einer Fahrt die Verbindung des Organisators abbricht? Deine Zusage gilt, solange du in dieser Gruppe bleibst. Mit deiner Zustimmung darf ORQWA beim Vorbereiten der Vertretung Verbindungsadressen mit allen in dieser Gruppe teilen. Dabei gelten deine Verbindungseinstellungen."
+msgid "Stand in as organizer if the organizer's connection is lost during a ride? Your agreement lasts while you stay in this group. Accepting allows RideBack to share connection addresses with everyone in this group when preparing the fallback, using your connection settings."
+msgstr "Möchtest du als Organisator einspringen, falls während einer Fahrt die Verbindung des Organisators abbricht? Deine Zusage gilt, solange du in dieser Gruppe bleibst. Mit deiner Zustimmung darf RideBack beim Vorbereiten der Vertretung Verbindungsadressen mit allen in dieser Gruppe teilen. Dabei gelten deine Verbindungseinstellungen."
 
 msgid "A friend must join before you can choose a fallback organizer."
 msgstr "Ein Freund muss der Gruppe beitreten, bevor du eine Vertretung wählen kannst."
@@ -3255,16 +3255,16 @@ msgid "Choose where your group will ride before inviting friends. Friends who jo
 msgstr "Wähle vor dem Einladen, wo eure Gruppe fährt. Wer beitritt, verbindet sich genauso."
 
 #: app/ui/group_connection_dialog.gd
-msgid "ORQWA could not create the ride. See Technical details for more information."
-msgstr "ORQWA konnte die Fahrt nicht erstellen. Mehr Informationen findest du unter Technische Details."
+msgid "RideBack could not create the ride. See Technical details for more information."
+msgstr "RideBack konnte die Fahrt nicht erstellen. Mehr Informationen findest du unter Technische Details."
 
 #: app/ui/group_connection_dialog.gd
 msgid "STUN servers"
 msgstr "STUN-Server"
 
 #: app/ui/group_connection_dialog.gd
-msgid "The services that find your internet address. Leave this empty for the public ones shown, or enter up to four of your own as name:port, separated by commas. With two or more, ORQWA can tell whether friends can reach you."
-msgstr "Die Dienste, die deine Internetadresse ermitteln. Lass das Feld leer für die angezeigten öffentlichen oder gib bis zu vier eigene als Name:Port ein, durch Kommas getrennt. Mit zwei oder mehr erkennt ORQWA, ob dich Personen an anderen Orten erreichen können."
+msgid "The services that find your internet address. Leave this empty for the public ones shown, or enter up to four of your own as name:port, separated by commas. With two or more, RideBack can tell whether friends can reach you."
+msgstr "Die Dienste, die deine Internetadresse ermitteln. Lass das Feld leer für die angezeigten öffentlichen oder gib bis zu vier eigene als Name:Port ein, durch Kommas getrennt. Mit zwei oder mehr erkennt RideBack, ob dich Personen an anderen Orten erreichen können."
 
 #: app/ui/group_connection_dialog.gd
 msgid "Enter up to four servers, each as name or name:port, separated by commas."
@@ -3295,12 +3295,12 @@ msgid "How to check"
 msgstr "So prüfst du es"
 
 #: app/scenes/group_rides_tab.gd
-msgid "ORQWA could not tell whether friends at other homes can reach you. If nobody can join, let a friend at another home create the ride."
-msgstr "ORQWA konnte nicht feststellen, ob Freunde in anderen Haushalten dich erreichen. Wenn niemand beitreten kann, lass eine Person aus einem anderen Haushalt die Fahrt erstellen."
+msgid "RideBack could not tell whether friends at other homes can reach you. If nobody can join, let a friend at another home create the ride."
+msgstr "RideBack konnte nicht feststellen, ob Freunde in anderen Haushalten dich erreichen. Wenn niemand beitreten kann, lass eine Person aus einem anderen Haushalt die Fahrt erstellen."
 
 #: app/scenes/group_rides_tab.gd
-msgid "ORQWA could not tell whether friends at other homes could reach you as organizer."
-msgstr "ORQWA konnte nicht feststellen, ob Freunde in anderen Haushalten dich als organisierende Person erreichen würden."
+msgid "RideBack could not tell whether friends at other homes could reach you as organizer."
+msgstr "RideBack konnte nicht feststellen, ob Freunde in anderen Haushalten dich als organisierende Person erreichen würden."
 msgid "Microphone level"
 msgstr "Mikrofonpegel"
 
@@ -3316,14 +3316,14 @@ msgstr "Erlaube den Mikrofonzugriff im macOS-Dialog und versuche es dann erneut.
 msgid "Microphone access allowed. Try the microphone again when ready."
 msgstr "Mikrofonzugriff erlaubt. Starte den Test oder aktiviere das Mikrofon erneut, wenn du bereit bist."
 
-msgid "Allow ORQWA in macOS System Settings → Privacy & Security → Microphone, then restart ORQWA."
-msgstr "Erlaube ORQWA unter macOS-Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon und starte ORQWA neu."
+msgid "Allow RideBack in macOS System Settings → Privacy & Security → Microphone, then restart RideBack."
+msgstr "Erlaube RideBack unter macOS-Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon und starte RideBack neu."
 
 msgid "Microphone access is restricted by macOS. Check your device's privacy policy."
 msgstr "macOS schränkt den Mikrofonzugriff ein. Prüfe die Datenschutzvorgaben deines Geräts."
 
-msgid "Run the downloaded ORQWA app to request microphone access on macOS."
-msgstr "Starte die heruntergeladene ORQWA-App, um unter macOS den Mikrofonzugriff anzufragen."
+msgid "Run the downloaded RideBack app to request microphone access on macOS."
+msgstr "Starte die heruntergeladene RideBack-App, um unter macOS den Mikrofonzugriff anzufragen."
 
 msgid "Age"
 msgstr "Alter"
@@ -3542,8 +3542,8 @@ msgstr "Die Vorbereitung dieser Strecke benötigt etwa %s zusätzlichen Arbeitss
 msgid "World"
 msgstr "Welt"
 
-msgid "Could not check Android's available memory. Reopen ORQWA and try again."
-msgstr "Der verfügbare Arbeitsspeicher von Android konnte nicht geprüft werden. Öffne ORQWA erneut und versuche es noch einmal."
+msgid "Could not check Android's available memory. Reopen RideBack and try again."
+msgstr "Der verfügbare Arbeitsspeicher von Android konnte nicht geprüft werden. Öffne RideBack erneut und versuche es noch einmal."
 
 msgid "Android reports low memory (%s available). Close other apps or lower View distance, then reopen the course."
 msgstr "Android meldet zu wenig Arbeitsspeicher (%s verfügbar). Schließe andere Apps oder reduziere die Sichtweite und öffne die Strecke erneut."
@@ -4145,8 +4145,8 @@ msgid "Chime sound"
 msgstr "Signalton"
 
 
-msgid "About ORQWA"
-msgstr "Über ORQWA"
+msgid "About RideBack"
+msgstr "Über RideBack"
 
 msgid "The version, the licence and the licence notices of its parts"
 msgstr "Die Version, die Lizenz und die Lizenzhinweise seiner Teile"

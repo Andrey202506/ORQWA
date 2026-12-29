@@ -1,4 +1,4 @@
-//! Cycling physics for ORQWA (R13–R15): how fast the virtual rider moves for a given power,
+//! Cycling physics for RideBack (R13–R15): how fast the virtual rider moves for a given power,
 //! and which gradient the trainer should simulate.
 //!
 //! Forces on the rider: `P·η / v = m·g·sin θ + m·g·Crr·cos θ + ½·ρ·CdA·v_air² + m·a`.
@@ -136,7 +136,7 @@ impl RiderSetup {
     }
 }
 
-/// `Crr` of the surface under a road tyre. Tarmac is the baseline ORQWA has always used (0.004).
+/// `Crr` of the surface under a road tyre. Tarmac is the baseline RideBack has always used (0.004).
 /// The loose surfaces come from measured tyre data: Chung's *Rolling Resistance* field
 /// measurements put a road tyre at 0.004–0.005 on smooth tarmac, 0.008–0.010 on coarse chip and
 /// gravel, and 0.010–0.020 on hardpack to soft dirt; Bini, Palmer & Meredith (2014, *Proc.
@@ -171,7 +171,7 @@ pub fn rolling_resistance(bike: BikeType, surface: Surface) -> f64 {
 }
 
 /// Drag area of the bike with the rider sitting upright-ish on it, before the position factor.
-/// Road quotes the 0.32 m² ORQWA has always used (a road rider on the hoods). The wider bars,
+/// Road quotes the 0.32 m² RideBack has always used (a road rider on the hoods). The wider bars,
 /// bags and tyres of the other bikes raise it; wind-tunnel reviews (Mangus & Bini 2018;
 /// Blacker, Fanning & Foelcker 2017) put a hybrid/MTB rider upright at 0.45–0.55 m² and a
 /// gravel rider at 0.35–0.45 m².
@@ -205,7 +205,7 @@ pub fn drag_area(bike: BikeType, position: RidingPosition) -> SquareMeters {
 }
 
 /// A sensible bike mass for the type, for the rider to accept or overrule in the profile:
-/// the road figure is the 8 kg ORQWA has always assumed.
+/// the road figure is the 8 kg RideBack has always assumed.
 #[must_use]
 pub fn bike_mass(bike: BikeType) -> Kilograms {
     match bike {

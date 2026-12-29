@@ -1,4 +1,4 @@
-//! Which keys ORQWA trusts. Roots are built in; a root certifies the working keys that seal
+//! Which keys RideBack trusts. Roots are built in; a root certifies the working keys that seal
 //! worlds, so those can be replaced without an update. Withdrawn keys and world versions are
 //! listed in `revocations.json`, built into each release.
 
@@ -92,7 +92,7 @@ pub struct WithdrawnWorld {
 }
 
 /// Withdrawn keys and worlds, as `revocations.json` lists them for each release. Fields a later
-/// ORQWA adds are ignored, not a reason to drop the list.
+/// RideBack adds are ignored, not a reason to drop the list.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Revocations {
     /// Withdrawn keys, roots included.
@@ -142,7 +142,7 @@ impl Revocations {
     }
 }
 
-/// The roots ORQWA trusts and the newest withdrawals it knows.
+/// The roots RideBack trusts and the newest withdrawals it knows.
 #[derive(Debug, Clone)]
 pub struct Trust {
     roots: Vec<PublicKey>,
@@ -150,7 +150,7 @@ pub struct Trust {
 }
 
 impl Trust {
-    /// The roots and withdrawals built into this ORQWA, with the development root when built
+    /// The roots and withdrawals built into this RideBack, with the development root when built
     /// with `dev-keys`.
     ///
     /// # Panics
@@ -174,7 +174,7 @@ impl Trust {
         Self { roots, revocations }
     }
 
-    /// Trusts `root` as well, for a root not yet built into ORQWA (the maintainers' tools).
+    /// Trusts `root` as well, for a root not yet built into RideBack (the maintainers' tools).
     #[must_use]
     pub fn with_root(mut self, root: PublicKey) -> Self {
         if !self.roots.contains(&root) {

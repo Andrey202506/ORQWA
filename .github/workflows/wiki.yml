@@ -86,7 +86,9 @@ jobs:
             "$IMAGE" sh -c 'python3 scripts/wiki/check.py && python3 -m unittest discover -s scripts/wiki -p "test_*.py"'
 
   publish:
-    if: github.event_name != 'pull_request'
+    # The wiki belongs to the upstream repository ORQWA/ORQWA; a fork validates it but does not
+    # push to it or open sync pull requests there.
+    if: github.event_name != 'pull_request' && github.repository == 'ORQWA/ORQWA'
     needs: [scope, validate]
     runs-on: ubuntu-latest
     timeout-minutes: 45

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/orqwa-lockup-dark.svg">
-    <img src="docs/brand/orqwa-lockup-light.svg" alt="ORQWA" width="220">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/rideback-wordmark-dark.svg">
+    <img src="docs/brand/rideback-wordmark-light.svg" alt="RideBack" width="320">
   </picture>
 </p>
 
@@ -10,12 +10,73 @@
 <p align="center">Open-source · Free · Local-first · Indoor cycling</p>
 
 <p align="center">
-  <a href="https://github.com/ORQWA/ORQWA/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/ORQWA/ORQWA/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ORQWA/ORQWA" alt="License: GPL-3.0"></a>
+  <a href="https://github.com/Andrey202506/rideback/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/Andrey202506/rideback/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Andrey202506/rideback" alt="License: GPL-3.0"></a>
   <a href="docs/development.md#builds"><img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-blue" alt="Platforms: macOS, Windows, Linux, Android"></a>
   <img src="https://img.shields.io/badge/Rust-000000?logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/Godot-4-478CBF?logo=godotengine&logoColor=white" alt="Godot 4">
 </p>
+
+## RideBack
+
+**RideBack** is our fork of [ORQWA](https://github.com/ORQWA/ORQWA), the free, open-source,
+local-first indoor cycling app. It rides GPX routes and videos on a smart trainer, through a 3D
+world or along the video, alone or with friends — and carries our own additions:
+
+- **Wind.** Each route can show the wind forecast; a round wind rose sits on the ride screen;
+  headwind reaches the ride's drag and the trainer's slope simulation.
+- **A reworked ride HUD.** A zoomable map («−» / «+», from ±10 m up to the whole route), an
+  elevation profile tied to the map's scale, smaller map and profile panels, and the wind dial
+  on the right.
+- **Refreshed menus and settings**, including the reworked Analysis tab and settings sheets.
+- **Video rides from the route page:** «Add video…» next to the edit pencil turns a recorded
+  ride into a video course.
+- Smaller fixes and refinements along the way.
+
+### Releases and version numbers
+
+RideBack builds are published on the [Releases page](https://github.com/Andrey202506/rideback/releases).
+Each release has its own tag `v<version>`, and every asset carries the version in its name:
+`RideBack-<version>-<platform>` (for example `RideBack-0.8.0-windows-x86_64.msi`). The app's
+updater looks for the latest RideBack release in this repository and expects those names.
+
+The version lives in `core/Cargo.toml` (`[workspace.package]`) and `app/export_presets.cfg`;
+`scripts/release/version.py` checks that they agree with the tag. RideBack's numbering starts
+at **0.8.0** — just above the upstream 0.7.2 it forked from, so that the Windows installer
+replaces an installed ORQWA in place — and grows with every change:
+
+- **0.8.0 → 0.8.1 → 0.8.2 …** — fixes and small changes;
+- **0.8.x → 0.9.0** — larger features or changes to how the app behaves.
+
+No release reuses a version number. To prepare one, set the version (for example
+`python scripts/release/version.py --set 0.8.1`, then update `core/Cargo.lock` and
+`core/fuzz/Cargo.lock` as `make release-version` does), commit and push to `main`, then tag
+`v0.8.1` and push the tag. CI builds every platform and publishes the release when all jobs
+are green.
+
+### Where your data lives
+
+RideBack keeps its data where ORQWA did: `%APPDATA%\ORQWA` and `%LOCALAPPDATA%\ORQWA` on
+Windows (the `orqwa` folders on Linux and Android). This is deliberate: profiles, courses,
+rides, settings and built worlds stay where they are, and the installer keeps ORQWA's
+UpgradeCode, so installing RideBack replaces an installed ORQWA in place without touching them.
+
+### Licence and credits
+
+RideBack is free software under the [GNU GPL v3](LICENSE), like ORQWA. It is a fork of
+[ORQWA](https://github.com/ORQWA/ORQWA); the upstream copyright, the GPL-3.0 licence, the
+upstream wiki and the credits in the app's About page stay. The app icon and the whale/crank
+mark are ORQWA's artwork; the RideBack wordmark is ours. The About page names RideBack, says it
+is based on ORQWA and links to this repository as the source.
+
+---
+
+The rest of this README is the upstream ORQWA README, kept as it was. Links there to releases,
+downloads and the wiki point to the upstream project; RideBack's builds are on
+[our Releases page](https://github.com/Andrey202506/rideback/releases) and the upstream wiki's
+guides apply to RideBack as well.
+
+## ORQWA (upstream)
 
 ORQWA is a free, open-source indoor cycling app. Import a GPX route or a ride video and ride it
 on your smart trainer, through a 3D world or along the video, alone or with friends.

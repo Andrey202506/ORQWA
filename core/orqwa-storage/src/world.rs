@@ -1,4 +1,4 @@
-//! ORQWA World files (`.oqx`, ADR 0042): worlds an author built outside ORQWA, ridden as they
+//! RideBack World files (`.oqx`, ADR 0042): worlds an author built outside RideBack, ridden as they
 //! are (R282). The format is specified in `docs/world-files.md`.
 //!
 //! [`validate`] checks a whole file before it enters the library. [`WorldFile`] reads one that
@@ -46,7 +46,7 @@ pub use orqwa_licence::trust::{Revocations, Trust, WithdrawnLicenceKey};
 
 /// File extension of world files.
 pub const EXTENSION: &str = "oqx";
-/// The world file format this ORQWA reads.
+/// The world file format this RideBack reads.
 pub const FORMAT: u32 = 1;
 /// The description inside every world file.
 pub const DESCRIPTION: &str = "world.json";
@@ -86,17 +86,17 @@ pub enum WorldError {
     /// A JSON part does not parse.
     #[error("{0}: {1}")]
     Json(String, serde_json::Error),
-    /// The file was written for a newer ORQWA.
-    #[error("world format {0} is newer than this ORQWA supports ({FORMAT}); please update")]
+    /// The file was written for a newer RideBack.
+    #[error("world format {0} is newer than this RideBack supports ({FORMAT}); please update")]
     NewerFormat(u32),
-    /// The world needs an extension this ORQWA does not know.
-    #[error("this world needs {0}, which this ORQWA does not have; please update")]
+    /// The world needs an extension this RideBack does not know.
+    #[error("this world needs {0}, which this RideBack does not have; please update")]
     NeedsExtension(String),
     /// The file breaks a rule of the format: which, and where.
     #[error("{0}")]
     Invalid(String),
     /// The file has no signature (R295).
-    #[error("this world is not signed by ORQWA")]
+    #[error("this world is not signed by RideBack")]
     Unsigned,
     /// The signature, its key or the world was refused (R295, R297).
     #[error("{0}")]
@@ -153,11 +153,11 @@ pub struct Description {
     pub preview: Option<String>,
     /// The routes through the world.
     pub routes: Vec<RouteEntry>,
-    /// Extensions the world uses, as glTF names them: an ORQWA that does not know one ignores
+    /// Extensions the world uses, as glTF names them: a RideBack that does not know one ignores
     /// it, unless it is also in `extensions_required`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub extensions_used: Vec<String>,
-    /// Extensions the world cannot be ridden without: an ORQWA that does not know one asks
+    /// Extensions the world cannot be ridden without: a RideBack that does not know one asks
     /// for an update instead of opening the world.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub extensions_required: Vec<String>,
@@ -231,7 +231,7 @@ pub struct Ambient {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "lowercase", deny_unknown_fields)]
 pub enum Sky {
-    /// ORQWA's sky: the atmosphere lit by the world's sun, with clouds.
+    /// RideBack's sky: the atmosphere lit by the world's sun, with clouds.
     Atmosphere {
         /// Cloud cover, 0 (none) to 1 (closed).
         clouds: f64,
@@ -355,7 +355,7 @@ enum Part {
     Sky,
     Preview,
     Texture,
-    /// A file of an extension the world uses, under `ext/<extension>/`: read only by an ORQWA
+    /// A file of an extension the world uses, under `ext/<extension>/`: read only by a RideBack
     /// that knows the extension.
     Extension,
 }
@@ -375,7 +375,7 @@ impl Part {
 /// An extension's data, as `world.json` and its files hold it.
 pub use serde_json::Value;
 
-/// The world extensions this ORQWA knows; an optional one it does not know is ignored.
+/// The world extensions this RideBack knows; an optional one it does not know is ignored.
 pub const KNOWN_EXTENSIONS: &[&str] = &[ASSET_FADE, MAP_EXTENSION, ROUTE_PREVIEWS, LICENCE_KEYS];
 
 /// Optional distance fades for sets of authored cutout instances.
@@ -392,7 +392,7 @@ const MAX_EXTENSIONS: usize = 64;
 
 impl Description {
     /// Whether `name` is a file of an extension the world uses: `ext/<extension>/…`. An
-    /// extension brings files of its own this way; an ORQWA that does not know it leaves them
+    /// extension brings files of its own this way; a RideBack that does not know it leaves them
     /// unread, and the signature covers them all the same.
     #[must_use]
     pub fn extension_file(&self, name: &str) -> bool {
@@ -444,7 +444,7 @@ impl Description {
             }
         }
         if self.needs_licence_key() {
-            // Optional, an ORQWA that does not know it would open the world without a key.
+            // Optional, a RideBack that does not know it would open the world without a key.
             if !self.extensions_required.iter().any(|r| r == LICENCE_KEYS) {
                 return Err(invalid(format!("extension {LICENCE_KEYS}: not required")));
             }
@@ -1162,7 +1162,7 @@ impl WorldFile {
                 },
             );
         }
-        // An extension's files, signed like the rest: readable for the extensions this ORQWA
+        // An extension's files, signed like the rest: readable for the extensions this RideBack
         // knows (`WorldFile::extension`).
         for (name, signed) in manifest.entries {
             if description.extension_file(&name) {

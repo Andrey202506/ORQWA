@@ -110,7 +110,7 @@ impl Default for ConnectOptions {
 
 impl ConnectOptions {
     /// Connects as `setup` says: home-network addresses unless friends ride at separate
-    /// homes, and a lookup asking `servers`, or ORQWA's own while that is empty (R192).
+    /// homes, and a lookup asking `servers`, or RideBack's own while that is empty (R192).
     #[must_use]
     pub fn new(setup: Setup, servers: &[String]) -> Self {
         let mut options = Self {

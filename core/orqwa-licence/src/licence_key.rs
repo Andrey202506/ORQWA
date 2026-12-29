@@ -2,7 +2,7 @@
 //!
 //! The maintainers make far more random keys for a world than they sell, keep them offline and
 //! hand them to the shop a batch at a time; the shop gives one to each buyer. The world carries
-//! only the keys' hashes, so ORQWA checks a key without a server, and a hash gives no key away.
+//! only the keys' hashes, so RideBack checks a key without a server, and a hash gives no key away.
 //! A key opens its world on any number of devices: the only limit is in group rides, where two
 //! riders cannot use the same key ([`KeyHash::in_ride`]).
 
@@ -106,7 +106,7 @@ impl LicenceKey {
 pub struct KeyHash(pub [u8; HASH_BYTES]);
 
 impl KeyHash {
-    /// What a rider's ORQWA tells the group of their key for the ride `ride`: the same for two
+    /// What a rider's RideBack tells the group of their key for the ride `ride`: the same for two
     /// riders with the same key, so the organizer refuses the second, and nothing that could be
     /// used outside this ride or traced back to the key.
     #[must_use]

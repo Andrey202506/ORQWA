@@ -1,4 +1,4 @@
-//! Core domain types and plugin interfaces of ORQWA.
+//! Core domain types and plugin interfaces of RideBack.
 
 pub mod battery;
 pub mod calendar;
@@ -14,9 +14,9 @@ pub mod voice;
 pub mod workout;
 
 /// Human-readable application name.
-pub const APP_NAME: &str = "ORQWA";
+pub const APP_NAME: &str = "RideBack";
 
-/// Version of the ORQWA core.
+/// Version of the RideBack core.
 #[must_use]
 pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")

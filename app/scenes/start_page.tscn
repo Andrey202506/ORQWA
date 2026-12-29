@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/start_page.gd" id="1_start"]
 [ext_resource type="Texture2D" path="res://assets/brand/orqwa-logo-dark.svg" id="2_logo"]
-[ext_resource type="Texture2D" path="res://assets/brand/orqwa-wordmark-dark.svg" id="3_wordmark"]
+[ext_resource type="Texture2D" path="res://assets/brand/rideback-wordmark-dark.svg" id="3_wordmark"]
 
 [node name="StartPage" type="Control"]
 layout_mode = 3

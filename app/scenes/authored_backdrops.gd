@@ -1,7 +1,7 @@
 class_name AuthoredBackdrops
 extends RefCounted
 ## The far landscape's backdrops (docs/world-files.md, `ORQWA_section`) of the sections the
-## chosen route never comes near. ORQWA hides a backdrop while its section is shown, so each
+## chosen route never comes near. RideBack hides a backdrop while its section is shown, so each
 ## is a node of its own: a draw, and a switch at every plan. A section further from the
 ## route's line than the farthest any preset sees is never shown, so its backdrop never needs
 ## hiding: those are merged, one mesh a block, their pictures in one atlas. A world of several

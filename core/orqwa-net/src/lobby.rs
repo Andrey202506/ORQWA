@@ -4370,7 +4370,7 @@ mod tests {
         host.close().await;
     }
 
-    /// #698, R303: a friend's ORQWA that stops for a while, frozen, briefly asleep or
+    /// #698, R303: a friend's RideBack that stops for a while, frozen, briefly asleep or
     /// overloaded, rides on over the same connection, though the organizer's controls from
     /// all that time arrive at once. Anna runs on a runtime of her own, which a blocked thread
     /// stops as a frozen process stops, while the organizer's runtime goes on.
@@ -4475,7 +4475,7 @@ mod tests {
         std::fs::remove_dir_all(path).unwrap();
     }
 
-    /// #705, R341: the mirror case of #698. The organizer's ORQWA stops for a while in the
+    /// #705, R341: the mirror case of #698. The organizer's RideBack stops for a while in the
     /// lobby while a friend prepares the selected workout, and keeps that friend, though the
     /// friend's reports from all that time arrive at once. The organizer runs on a runtime of
     /// its own, which a blocked thread stops as a frozen process stops, while Anna's goes on.
@@ -4558,7 +4558,7 @@ mod tests {
         seat_sender.send(anna.me()).unwrap();
         client_event(&mut anna, |e| matches!(e, LobbyEvent::Selection(_))).await;
         shown_sender.send(()).unwrap();
-        // A report a second throughout the stall, more than a preparing ORQWA sends, then ready.
+        // A report a second throughout the stall, more than a preparing RideBack sends, then ready.
         let mut endings = Vec::new();
         let mut reports = 0_u8;
         let mut every = interval(Duration::from_secs(1));

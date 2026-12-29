@@ -122,7 +122,7 @@ static func mesh(name: String, detailed: bool = false) -> Mesh:
 	if cache.has(name):
 		return cache[name]
 	var path: String = DIRECTORY + ("detail/" if detailed else "") + name + ".glb"
-	# A world kept from an older ORQWA may name a model this one no longer has (R101): it is
+	# A world kept from an older RideBack may name a model this one no longer has (R101): it is
 	# left out rather than breaking its chunk.
 	if not ResourceLoader.exists(path):
 		return mesh(name) if detailed else null

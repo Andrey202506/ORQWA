@@ -3,7 +3,7 @@
 //! stays the source of truth; a missing or outdated JSON file can be rebuilt from it.
 //!
 //! The times on the rider's own segments (R304) are in a third file, `<ride>.segments.json`
-//! (ADR 0044): they cannot be rebuilt from the FIT file, and an ORQWA from before them rewrites
+//! (ADR 0044): they cannot be rebuilt from the FIT file, and a RideBack from before them rewrites
 //! the metadata without the fields it does not know, as when it renames a ride.
 
 use std::collections::BTreeMap;
@@ -23,7 +23,7 @@ pub const FORMAT_VERSION: u32 = 2;
 
 /// The analysis data written by this version (R62, ADR 0014). It has its own version, so it can
 /// grow and be computed again from the FIT file without a new [`FORMAT_VERSION`], which an older
-/// ORQWA would answer by rebuilding the metadata and losing the ride's name and times. Later
+/// RideBack would answer by rebuilding the metadata and losing the ride's name and times. Later
 /// versions only add to it, so a newer one still reads as this one. Version 1 held the power
 /// curve, version 2 added the power and heart-rate histograms (R64).
 pub const ANALYSIS_VERSION: u32 = 2;
@@ -41,8 +41,8 @@ pub enum RideError {
     /// The file is not valid ride metadata.
     #[error("invalid ride metadata: {0}")]
     Json(#[from] serde_json::Error),
-    /// Written by a newer ORQWA.
-    #[error("ride metadata format {0} is newer than this ORQWA supports")]
+    /// Written by a newer RideBack.
+    #[error("ride metadata format {0} is newer than this RideBack supports")]
     NewerFormat(u32),
 }
 
@@ -69,7 +69,7 @@ pub struct RideRecord {
     /// The FTP an FTP test showed (R22), if the ride was one.
     pub ftp_estimate: Option<Watts>,
     /// The rider's body mass on the ride, for power per kilogram (R62); `None` for rides saved
-    /// before ORQWA kept it.
+    /// before RideBack kept it.
     pub rider_mass: Option<Kilograms>,
     /// Sped up or moved along in simulation (#53): not the rider's own effort, so it counts
     /// towards no records and no analysis.
@@ -77,7 +77,7 @@ pub struct RideRecord {
     /// Drafting or keep together was enabled; speed records are excluded, measured power is real.
     pub assisted: bool,
     /// What the analysis across rides keeps of the ride (R62); `None` until it is computed
-    /// from the FIT file, or if an older ORQWA computed less than this one keeps.
+    /// from the FIT file, or if an older RideBack computed less than this one keeps.
     pub analysis: Option<RideAnalysis>,
     /// Where the ride was uploaded (R29), by platform id.
     pub uploads: BTreeMap<String, Upload>,
@@ -449,7 +449,7 @@ pub fn save_segments(fit: &Path, times: &[SegmentTime]) -> Result<(), RideError>
 /// The segment times of the ride stored in `fit`: none without the file.
 ///
 /// # Errors
-/// If the file is unreadable, malformed or from a newer ORQWA.
+/// If the file is unreadable, malformed or from a newer RideBack.
 pub fn load_segments(fit: &Path) -> Result<Vec<SegmentTime>, RideError> {
     let text = match std::fs::read_to_string(segments_path(fit)) {
         Ok(text) => text,
@@ -465,10 +465,10 @@ pub fn load_segments(fit: &Path) -> Result<Vec<SegmentTime>, RideError> {
 }
 
 /// Reads the metadata of the ride stored in `fit`, with its segment times. Times that cannot
-/// be read (from a newer ORQWA, say) are left out rather than costing the ride.
+/// be read (from a newer RideBack, say) are left out rather than costing the ride.
 ///
 /// # Errors
-/// If the metadata is missing, malformed or from a newer ORQWA.
+/// If the metadata is missing, malformed or from a newer RideBack.
 pub fn load(fit: &Path) -> Result<RideRecord, RideError> {
     let mut record = metadata_from_json(&std::fs::read_to_string(metadata_path(fit))?)?;
     record.segments = load_segments(fit).unwrap_or_default();
@@ -489,7 +489,7 @@ pub fn to_json(record: &RideRecord) -> Result<String, RideError> {
 /// A ride from the text [`to_json`] made of it.
 ///
 /// # Errors
-/// If it is malformed or from a newer ORQWA.
+/// If it is malformed or from a newer RideBack.
 pub fn from_json(text: &str) -> Result<RideRecord, RideError> {
     let indexed: IndexedRide = serde_json::from_str(text)?;
     if indexed.metadata.format > FORMAT_VERSION {

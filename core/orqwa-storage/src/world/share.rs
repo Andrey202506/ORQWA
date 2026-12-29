@@ -1,7 +1,7 @@
 //! Stores the images several of a world's glTF files embed once, under `textures/`, for those
 //! files to name by `uri` (`docs/world-files.md`, "Shared textures"). A world repeats its
 //! materials' images in every section: Twann – Chasseral carried 2.5 GB of images, 0.4 GB of
-//! them distinct, and ORQWA read and decoded each copy again.
+//! them distinct, and RideBack read and decoded each copy again.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::hash::{DefaultHasher, Hasher};

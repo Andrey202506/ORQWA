@@ -239,16 +239,16 @@ jobs:
           # (godotengine/godot#123723), but only after .godot/ has been seeded; warm runs work.
           "$godot" --headless --path app --import || echo "Cold import crashed (known 4.7.2 issue), continuing"
           test -d app/.godot
-          "$godot" --headless --path app --export-release "macOS" "$PWD/dist/ORQWA-macos-arm64.zip"
-          test -s dist/ORQWA-macos-arm64.zip
+          "$godot" --headless --path app --export-release "macOS" "$PWD/dist/RideBack-macos-arm64.zip"
+          test -s dist/RideBack-macos-arm64.zip
       - name: Check exported microphone privacy metadata
         run: |
-          ditto -x -k dist/ORQWA-macos-arm64.zip "$RUNNER_TEMP/macos-privacy"
-          python3 scripts/release/macos_privacy.py "$RUNNER_TEMP/macos-privacy/ORQWA.app"
+          ditto -x -k dist/RideBack-macos-arm64.zip "$RUNNER_TEMP/macos-privacy"
+          python3 scripts/release/macos_privacy.py "$RUNNER_TEMP/macos-privacy/RideBack.app"
       # Both files are archives already; upload them as-is instead of zipping them again.
       - uses: actions/upload-artifact@v7
         with:
-          path: dist/ORQWA-macos-arm64.zip
+          path: dist/RideBack-macos-arm64.zip
           archive: false
       - uses: actions/upload-artifact@v7
         with:
@@ -363,23 +363,23 @@ jobs:
         run: |
           $godot = "$PWD\godot\Godot_v$env:GODOT_VERSION-stable_win64_console.exe"
           & $godot --headless --path app --import
-          New-Item -ItemType Directory -Force dist\ORQWA | Out-Null
-          & $godot --headless --path app --export-release "Windows Desktop" "$PWD\dist\ORQWA\ORQWA.exe"
-          if (-not (Test-Path dist\ORQWA\ORQWA.exe) -or -not (Test-Path dist\ORQWA\orqwa_gd.dll)) {
-            Get-ChildItem dist\ORQWA
-            throw "export is missing ORQWA.exe or orqwa_gd.dll"
+          New-Item -ItemType Directory -Force dist\RideBack | Out-Null
+          & $godot --headless --path app --export-release "Windows Desktop" "$PWD\dist\RideBack\RideBack.exe"
+          if (-not (Test-Path dist\RideBack\RideBack.exe) -or -not (Test-Path dist\RideBack\orqwa_gd.dll)) {
+            Get-ChildItem dist\RideBack
+            throw "export is missing RideBack.exe or orqwa_gd.dll"
           }
           # The icon and these details are written together; without them the .exe keeps the
           # template's, which Windows shows on the taskbar and in Explorer.
-          $info = (Get-Item dist\ORQWA\ORQWA.exe).VersionInfo
-          if ($info.ProductName -ne 'ORQWA') {
+          $info = (Get-Item dist\RideBack\RideBack.exe).VersionInfo
+          if ($info.ProductName -ne 'RideBack') {
             $info | Format-List
-            throw "ORQWA.exe kept the template's icon and details"
+            throw "RideBack.exe kept the template's icon and details"
           }
-          Compress-Archive dist\ORQWA\* dist\ORQWA-windows-x86_64.zip
+          Compress-Archive dist\RideBack\* dist\RideBack-windows-x86_64.zip
       # The installer (ADR 0023), from the same export. WiX v7 asks each build to accept its
       # Open Source Maintenance Fee EULA; the fee applies only to users earning at least
-      # US$10,000 a year, which ORQWA does not.
+          # US$10,000 a year, which RideBack does not.
       - name: Build installer
         run: |
           $wixVersion = '7.0.1'
@@ -391,30 +391,30 @@ jobs:
             wix extension add $extension -acceptEula wix7
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
-          $version = (Get-Item dist\ORQWA\ORQWA.exe).VersionInfo.ProductVersion
+          $version = (Get-Item dist\RideBack\RideBack.exe).VersionInfo.ProductVersion
           wix build -acceptEula wix7 -arch x64 -ext $uiExtension -ext $utilExtension `
-            -d "Version=$version" -d "AppDir=dist\ORQWA" `
-            scripts\release\ORQWA.wxs -o dist\ORQWA-windows-x86_64.msi
+            -d "Version=$version" -d "AppDir=dist\RideBack" `
+            scripts\release\RideBack.wxs -o dist\RideBack-windows-x86_64.msi
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       # Installs, checks what a rider gets and uninstalls again: a broken installer fails here,
       # not on a rider's computer.
       - name: Check installer
         run: |
-          $msi = "$PWD\dist\ORQWA-windows-x86_64.msi"
-          $installed = "$env:ProgramFiles\ORQWA"
-          $shortcut = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\ORQWA.lnk"
+          $msi = "$PWD\dist\RideBack-windows-x86_64.msi"
+          $installed = "$env:ProgramFiles\RideBack"
+          $shortcut = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\RideBack.lnk"
           $run = Start-Process msiexec -Wait -PassThru -ArgumentList '/i', "`"$msi`"", '/qn', '/l*v', 'install.log'
           if ($run.ExitCode) { Get-Content install.log -Tail 40; throw "install failed: $($run.ExitCode)" }
-          if (Select-String -Path install.log -SimpleMatch 'Doing action: LaunchOrqwa' -Quiet) {
-            throw "Silent installation attempted to launch ORQWA"
+          if (Select-String -Path install.log -SimpleMatch 'Doing action: LaunchRideBack' -Quiet) {
+            throw "Silent installation attempted to launch RideBack"
           }
-          foreach ($path in "$installed\ORQWA.exe", "$installed\orqwa_gd.dll", $shortcut) {
+          foreach ($path in "$installed\RideBack.exe", "$installed\orqwa_gd.dll", $shortcut) {
             if (-not (Test-Path $path)) { throw "not installed: $path" }
           }
           $run = Start-Process msiexec -Wait -PassThru -ArgumentList '/x', "`"$msi`"", '/qn'
           if ($run.ExitCode) { throw "uninstall failed: $($run.ExitCode)" }
-          if (Test-Path "$installed\ORQWA.exe") { throw "uninstall left ORQWA.exe" }
-      # Keep the installer identity stable so an installed ORQWA upgrades in place.
+          if (Test-Path "$installed\RideBack.exe") { throw "uninstall left RideBack.exe" }
+      # Keep the installer identity stable so an installed ORQWA upgrades to RideBack in place.
       - name: Check the upgrade from ORQWA 0.5.3
         env:
           GH_TOKEN: ${{ github.token }}
@@ -423,28 +423,31 @@ jobs:
           # over comes from ORQWA/ORQWA.
           gh release download v0.5.3 --repo ORQWA/ORQWA --pattern ORQWA-0.5.3-windows-x86_64.msi --dir previous
           $old = "$PWD\previous\ORQWA-0.5.3-windows-x86_64.msi"
-          $msi = "$PWD\dist\ORQWA-windows-x86_64.msi"
+          $msi = "$PWD\dist\RideBack-windows-x86_64.msi"
           $menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs"
           $run = Start-Process msiexec -Wait -PassThru -ArgumentList '/i', "`"$old`"", '/qn'
           if ($run.ExitCode) { throw "Previous ORQWA install failed: $($run.ExitCode)" }
           if (-not (Test-Path "$env:ProgramFiles\ORQWA\ORQWA.exe")) { throw "Previous ORQWA not installed" }
           $run = Start-Process msiexec -Wait -PassThru -ArgumentList '/i', "`"$msi`"", '/passive', '/norestart', '/l*v', 'upgrade.log'
           if ($run.ExitCode) { Get-Content upgrade.log -Tail 40; throw "upgrade failed: $($run.ExitCode)" }
-          if (Select-String -Path upgrade.log -SimpleMatch 'Doing action: LaunchOrqwa' -Quiet) {
-            throw "Passive upgrade attempted to launch ORQWA"
+          if (Select-String -Path upgrade.log -SimpleMatch 'Doing action: LaunchRideBack' -Quiet) {
+            throw "Passive upgrade attempted to launch RideBack"
           }
-          foreach ($path in "$env:ProgramFiles\ORQWA\ORQWA.exe", "$menu\ORQWA.lnk") {
+          foreach ($path in "$env:ProgramFiles\RideBack\RideBack.exe", "$menu\RideBack.lnk") {
             if (-not (Test-Path $path)) { throw "not installed by the upgrade: $path" }
+          }
+          foreach ($old in "$env:ProgramFiles\ORQWA\ORQWA.exe", "$menu\ORQWA.lnk") {
+            if (Test-Path $old) { throw "the upgrade left the old file: $old" }
           }
           $run = Start-Process msiexec -Wait -PassThru -ArgumentList '/x', "`"$msi`"", '/qn'
           if ($run.ExitCode) { throw "uninstall failed: $($run.ExitCode)" }
       - uses: actions/upload-artifact@v7
         with:
-          path: dist/ORQWA-windows-x86_64.zip
+          path: dist/RideBack-windows-x86_64.zip
           archive: false
       - uses: actions/upload-artifact@v7
         with:
-          path: dist/ORQWA-windows-x86_64.msi
+          path: dist/RideBack-windows-x86_64.msi
           archive: false
       - uses: actions/upload-artifact@v7
         with:
@@ -528,12 +531,12 @@ jobs:
       - name: Export app
         run: |
           ./godot --headless --path app --import
-          mkdir -p dist/ORQWA
+          mkdir -p dist/RideBack
           ./godot --headless --path app --export-release "${{ matrix.preset }}" \
-            "$PWD/dist/ORQWA/ORQWA.${{ matrix.arch }}"
-          test -x "dist/ORQWA/ORQWA.${{ matrix.arch }}"
-          test -s dist/ORQWA/liborqwa_gd.so
-          tar -czf "dist/ORQWA-linux-${{ matrix.arch }}.tar.gz" -C dist ORQWA
+            "$PWD/dist/RideBack/RideBack.${{ matrix.arch }}"
+          test -x "dist/RideBack/RideBack.${{ matrix.arch }}"
+          test -s dist/RideBack/liborqwa_gd.so
+          tar -czf "dist/RideBack-linux-${{ matrix.arch }}.tar.gz" -C dist RideBack
       # The exported app itself, not the editor: it must start, load the extension and run the
       # main scene without errors on the oldest glibc it is built for.
       - name: Smoke test the exported app
@@ -541,32 +544,33 @@ jobs:
           # Captured first, shown whatever happens: with `set -e` a crash would otherwise end
           # the step before its output, and its cause, is seen.
           set +e
-          output="$(dist/ORQWA/ORQWA.${{ matrix.arch }} --headless --quit-after 10 2>&1)"
+          output="$(dist/RideBack/RideBack.${{ matrix.arch }} --headless --quit-after 10 2>&1)"
           status=$?
           set -e
           echo "$output"
           if [ "$status" -ne 0 ]; then
-            echo "ORQWA exited with status $status" >&2
+            echo "RideBack exited with status $status" >&2
             if [ "$status" -gt 128 ]; then
               # A signal: run it again under gdb for the backtrace.
               sudo apt-get install -y --no-install-recommends gdb >/dev/null
-              gdb -q -batch -ex run -ex bt -ex 'info sharedlibrary'                 --args "dist/ORQWA/ORQWA.${{ matrix.arch }}" --headless --quit-after 10 2>&1                 | tail -n 80
+              gdb -q -batch -ex run -ex bt -ex 'info sharedlibrary'                 --args "dist/RideBack/RideBack.${{ matrix.arch }}" --headless --quit-after 10 2>&1                 | tail -n 80
             fi
             exit 1
           fi
           # Godot 4.7's headless exit audit runs before its text server frees the fonts and the
           # shaped strings of the UI: its own RIDs report as leaked at exit (upstream, seen on
-          # TextServerAdvanced ShapedTextData/Font and the dummy renderer's DummyTexture). The
-          # app's own failures — script errors, shader errors, resource load errors — stay fatal.
-          if echo "$output" | grep -v "leaked at exit" | grep -q "SCRIPT ERROR\|SHADER ERROR\|^ERROR:"; then
-            echo "ORQWA reported errors" >&2
+          # TextServerAdvanced ShapedTextData/Font and the dummy renderer's DummyTexture), and the
+          # same audit then prints "N resources still in use at exit". The app's own failures —
+          # script errors, shader errors, resource load errors — stay fatal.
+          if echo "$output" | grep -v "leaked at exit" | grep -v "resources still in use at exit" | grep -q "SCRIPT ERROR\|SHADER ERROR\|^ERROR:"; then
+            echo "RideBack reported errors" >&2
             exit 1
           fi
-          echo "$output" | grep -q "^ORQWA "
+          echo "$output" | grep -q "^RideBack "
           core/target/release/orqwa-cli --help >/dev/null
       - uses: actions/upload-artifact@v7
         with:
-          path: dist/ORQWA-linux-${{ matrix.arch }}.tar.gz
+          path: dist/RideBack-linux-${{ matrix.arch }}.tar.gz
           archive: false
       - uses: actions/upload-artifact@v7
         with:
@@ -641,7 +645,7 @@ jobs:
         run: sudo chown -R "$(id -u):$(id -g)" core/target ~/.cargo/registry ~/.gradle dist
       - uses: actions/upload-artifact@v7
         with:
-          path: dist/ORQWA-android-arm64-unsigned.apk
+          path: dist/RideBack-android-arm64-unsigned.apk
           archive: false
 
   android-sign:
@@ -659,7 +663,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: ORQWA-android-arm64-unsigned.apk
+          name: RideBack-android-arm64-unsigned.apk
           path: dist
           skip-decompress: true
       - name: Restore the debug key
@@ -688,10 +692,10 @@ jobs:
             mkdir -p "$HOME/.android-debug-key"
             export ORQWA_DEBUG_KEYSTORE="$HOME/.android-debug-key/orqwa-debug.keystore"
           fi
-          scripts/sign-android.sh dist/ORQWA-android-arm64-unsigned.apk dist/ORQWA-android-arm64.apk
+          scripts/sign-android.sh dist/RideBack-android-arm64-unsigned.apk dist/RideBack-android-arm64.apk
       - uses: actions/upload-artifact@v7
         with:
-          path: dist/ORQWA-android-arm64.apk
+          path: dist/RideBack-android-arm64.apk
           archive: false
 
   # A tag changes no version: the release must come from a commit already naming the tag's.

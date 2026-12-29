@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
-# Builds the Android APK (ADR 0024) in the Android container: ORQWA's core for 64-bit ARM, the
-# project copied to a build folder with what only Android needs (its export preset, ORQWA's
+# Builds the Android APK (ADR 0024) in the Android container: RideBack's core for 64-bit ARM, the
+# project copied to a build folder with what only Android needs (its export preset, RideBack's
 # Android plugin and Godot's Android build), exported unsigned to
-# dist/ORQWA-android-arm64-unsigned.apk and signed with the debug key to
-# dist/ORQWA-android-arm64.apk. ORQWA_ANDROID_UNSIGNED=1 stops before signing, as CI does: it
+# dist/RideBack-android-arm64-unsigned.apk and signed with the debug key to
+# dist/RideBack-android-arm64.apk. ORQWA_ANDROID_UNSIGNED=1 stops before signing, as CI does: it
 # signs in a job of its own (scripts/sign-android.sh), so the release key is never present while
 # a build runs third-party code. ORQWA_ANDROID_EXPORT=release exports Godot's release build
 # rather than its debug build, for releases.
@@ -34,7 +34,7 @@ case "${ORQWA_ANDROID_EXPORT:-debug}" in
     *) echo "ORQWA_ANDROID_EXPORT must be debug or release" >&2; exit 1 ;;
 esac
 
-# ORQWA's core, with FFmpeg as the image builds it for Android and bindgen reading Android's
+# RideBack's core, with FFmpeg as the image builds it for Android and bindgen reading Android's
 # headers. Match ORQWA's Android 10 minimum: API 24 has no AAudio for group voice.
 # shellcheck disable=SC2086 # cargo_flags is intentionally empty or a single flag
 FFMPEG_DIR=/opt/ffmpeg-android \
@@ -60,7 +60,7 @@ cp -r "$root/android/godot/addons" "$stage/app/"
 python3 "$root/android/stage.py" "$stage/app" "$root/android/godot/export_preset.cfg" \
     "$root/core/Cargo.lock" "$root/core/Cargo.toml"
 
-# Godot's Android build, then ORQWA's plugin built with its Gradle, btleplug's Java sources
+# Godot's Android build, then RideBack's plugin built with its Gradle, btleplug's Java sources
 # taken from the crate cargo built.
 # What the editor's "Install Android Build Template" does, without the editor that stays open.
 mkdir -p "$stage/app/android/build"
@@ -82,8 +82,8 @@ cp "$stage/plugin/build/outputs/aar/orqwa-android-release.aar" \
 
 godot --headless --path "$stage/app" --import >/dev/null 2>&1 || true
 mkdir -p "$root/dist"
-unsigned="$root/dist/ORQWA-android-arm64-unsigned.apk"
-apk="$root/dist/ORQWA-android-arm64.apk"
+unsigned="$root/dist/RideBack-android-arm64-unsigned.apk"
+apk="$root/dist/RideBack-android-arm64.apk"
 rm -f "$unsigned" "$apk"
 # The export preset leaves the APK unsigned (package/signed=false).
 godot --headless --path "$stage/app" "--export-$export_kind" "Android" "$unsigned"

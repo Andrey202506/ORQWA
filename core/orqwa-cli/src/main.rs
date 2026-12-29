@@ -1,4 +1,4 @@
-//! Headless command-line interface to the ORQWA core.
+//! Headless command-line interface to the RideBack core.
 
 mod devices;
 mod free_ride;
@@ -39,7 +39,7 @@ const _: () = assert!(
 #[command(
     name = "orqwa-cli",
     version,
-    about = "Headless ORQWA: find and ride smart trainers"
+    about = "Headless RideBack: find and ride smart trainers"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -104,7 +104,7 @@ enum Command {
     WorldCheck {
         /// The world file.
         file: PathBuf,
-        /// Also trust this root (`*.pub.json`), for roots not yet built into ORQWA.
+        /// Also trust this root (`*.pub.json`), for roots not yet built into RideBack.
         #[arg(long)]
         trust: Option<PathBuf>,
         /// Also check whether this licence key opens the world.

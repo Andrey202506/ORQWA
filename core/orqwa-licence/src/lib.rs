@@ -1,12 +1,12 @@
 //! Signed world files (ADR 0043, R295–R298).
 //!
-//! ORQWA opens only world files the maintainers signed; sold ones are bought as downloads and
+//! RideBack opens only world files the maintainers signed; sold ones are bought as downloads and
 //! work on all of the buyer's own devices, with no activation and no server. Everything comes
-//! from aws-lc-rs, which ORQWA already builds for TLS:
+//! from aws-lc-rs, which RideBack already builds for TLS:
 //!
 //! - signatures: Ed25519 **and** ML-DSA-65 over the same bytes ([`keys`]), so a signature
 //!   holds while either scheme does;
-//! - trust: root keys built into ORQWA certify working keys, which can be replaced without an
+//! - trust: root keys built into RideBack certify working keys, which can be replaced without an
 //!   update, and a root-signed list withdraws keys and world versions ([`trust`]);
 //! - files: a signed manifest of every entry's SHA-512 ([`manifest`]);
 //! - the maintainers' key files, encrypted with a password ([`keys`], [`files`]);
@@ -22,7 +22,7 @@ pub mod manifest;
 pub mod trust;
 
 /// Whether this build trusts the development root, whose private key is in this source. The
-/// programs ORQWA ships refuse to compile a release build that does; tests and examples may.
+/// programs RideBack ships refuse to compile a release build that does; tests and examples may.
 pub const DEV_KEYS: bool = cfg!(feature = "dev-keys");
 
 /// The name of this set of algorithms, carried by every manifest. A later set gets a new name.
@@ -32,10 +32,10 @@ pub const SUITE: &str = "orqwa-1";
 #[derive(Debug, thiserror::Error)]
 pub enum LicenceError {
     /// A signature does not hold for the bytes it covers.
-    #[error("The signature does not match: the file was changed or not signed by ORQWA.")]
+    #[error("The signature does not match: the file was changed or not signed by RideBack.")]
     BadSignature,
-    /// Signed by a key no root of this ORQWA vouches for.
-    #[error("Signed by key {0}, which this ORQWA does not trust.")]
+    /// Signed by a key no root of this RideBack vouches for.
+    #[error("Signed by key {0}, which this RideBack does not trust.")]
     Untrusted(String),
     /// Signed by a withdrawn key.
     #[error("Signed by key {0}, which has been withdrawn.")]

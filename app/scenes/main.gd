@@ -1,8 +1,8 @@
 extends Control
-## Root scene: owns the ORQWA node and switches between the start page, the ride, the overlay
+## Root scene: owns the RideBack node and switches between the start page, the ride, the overlay
 ## (R55) and the ride summary.
 
-## ORQWA's Android plugin (ADR 0024), for picture-in-picture, which Godot's Android activity
+## RideBack's Android plugin (ADR 0024), for picture-in-picture, which Godot's Android activity
 ## already allows.
 const ANDROID: StringName = &"OrqwaAndroid"
 
@@ -17,7 +17,7 @@ var _failures: FailureDetails = FailureDetails.new()
 var _update: UpdateDialog = UpdateDialog.new()
 var _fallback_consent: GroupFallbackConsentDialog = GroupFallbackConsentDialog.new()
 var _quick_summary: RideSummaryDialog = RideSummaryDialog.new()
-## A newer ORQWA found during a ride, offered once back on the start page (R99).
+## A newer RideBack found during a ride, offered once back on the start page (R99).
 var _pending_update: Array = []
 ## On Android: the ride's HUD shows in a small window on top of other apps.
 var _picture_in_picture: bool = false
@@ -34,7 +34,7 @@ var _quit_dialog: AcceptDialog
 
 func _ready() -> void:
 	var build: String = OrqwaCore.build()
-	print("ORQWA %s" % OrqwaCore.version() + ("" if build.is_empty() else " (%s)" % build))
+	print("RideBack %s" % OrqwaCore.version() + ("" if build.is_empty() else " (%s)" % build))
 	UiScale.apply(get_window())
 	UiScale.size_new(get_window())
 	add_child(_idle_pointer)
@@ -234,7 +234,7 @@ func _on_window_resized() -> void:
 
 
 ## Escape, or the remote's Back (#228), leaves a course for the gallery and the summary for
-## the start page; dialogs close by themselves. In full screen, Escape first puts ORQWA back in
+## the start page; dialogs close by themselves. In full screen, Escape first puts RideBack back in
 ## a window (#439), as browsers and video players do. The remote's Back only goes back: a TV
 ## by the trainer stays full screen.
 func _unhandled_input(event: InputEvent) -> void:
@@ -250,7 +250,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## F11, or Alt+Enter, fills the screen or puts ORQWA back in a window (#218), from any page.
+## F11, or Alt+Enter, fills the screen or puts RideBack back in a window (#218), from any page.
 func _shortcut_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
 	if key == null or not key.pressed or key.echo:
@@ -296,7 +296,7 @@ func _request_window_close() -> void:
 	var dialog: AcceptDialog = AcceptDialog.new()
 	_quit_dialog = dialog
 	dialog.theme = theme
-	dialog.title = tr("Quit ORQWA?")
+	dialog.title = tr("Quit RideBack?")
 	dialog.dialog_text = tr("This ride hasn't been saved.")
 	dialog.ok_button_text = tr("Cancel")
 	# Closing the window in the middle of a ride keeps what was recorded: saving is the way out
@@ -329,7 +329,7 @@ func _on_close_action(action: StringName) -> void:
 
 
 ## The window closed over a ride: it is saved as the ride menu's "Finish ride" saves it, and the
-## point of a course not ridden to its end is kept wherever ORQWA would have offered to keep it
+## point of a course not ridden to its end is kept wherever RideBack would have offered to keep it
 ## (R220), so the rider picks the course up where they left it. The ride screen shows its summary
 ## as the core saves, which is what quitting lets it do.
 func _quit_saving() -> void:
@@ -413,7 +413,7 @@ func _return_to_group() -> void:
 	_start.show_group_lobby()
 
 
-## A newer ORQWA: offered on the start page, or after the ride (R99).
+## A newer RideBack: offered on the start page, or after the ride (R99).
 func _on_update_available(version: String, page: String, installable: bool) -> void:
 	if _start.visible:
 		_offer_update(version, page, installable)

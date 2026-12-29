@@ -17,7 +17,7 @@ use orqwa_session::ghost::Ghost;
 use orqwa_video::audio::{Audio, Stereo, Stretcher};
 use orqwa_video::{Frame, Video, gps_track, gpx_from_track, incyclist, tacx};
 
-/// File extensions of the videos ORQWA reads directly (GoPro and similar, and AVI as Tacx
+/// File extensions of the videos RideBack reads directly (GoPro and similar, and AVI as Tacx
 /// courses come with).
 pub const VIDEO_EXTENSIONS: [&str; 5] = ["mp4", "mov", "m4v", "mkv", "avi"];
 

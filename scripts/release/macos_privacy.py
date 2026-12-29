@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject a macOS artifact that cannot request microphone access as ORQWA."""
+"""Reject a macOS artifact that cannot request microphone access as RideBack."""
 
 import pathlib
 import plistlib
@@ -10,7 +10,7 @@ import sys
 def problems(info: dict, entitlements: dict) -> list[str]:
     found = []
     if info.get("CFBundleIdentifier") != "org.orqwa.bike":
-        found.append("macOS app must use ORQWA's bundle identifier")
+        found.append("macOS app must use RideBack's bundle identifier")
     description = info.get("NSMicrophoneUsageDescription")
     if not isinstance(description, str) or not description.strip():
         found.append("macOS app needs a non-empty microphone usage description")

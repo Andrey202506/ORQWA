@@ -1,7 +1,7 @@
 class_name AuthoredMaterials
 extends RefCounted
 ## The materials of a world file's glTF (ADR 0042), drawn as the author made them: textures get
-## mipmaps, which glTF loaded at runtime lacks, and ground carrying ORQWA's terrain layers
+## mipmaps, which glTF loaded at runtime lacks, and ground carrying RideBack's terrain layers
 ## (`ORQWA_terrain_layers`, docs/world-files.md) gets its detail near the camera. Both run on
 ## the worker thread that makes the scene.
 
@@ -12,9 +12,9 @@ const MAX_LAYERS: int = 8
 const DARKEST_MEAN: float = 0.02
 ## Set on a cut-out texture once its mipmaps keep its cover: a shared one is finished once.
 const CUTOUT_FINISHED: StringName = &"orqwa_cutout_finished"
-## The glTF extensions this ORQWA draws, as the core knows them (`glb::ALLOWED`). A world may
+## The glTF extensions this RideBack draws, as the core knows them (`glb::ALLOWED`). A world may
 ## use newer ones, never require them: they are left out before Godot reads a file, so it draws
-## what this ORQWA understands, whatever Godot itself knows.
+## what this RideBack understands, whatever Godot itself knows.
 const KNOWN_EXTENSIONS: Array[String] = [
 	"KHR_texture_transform",
 	"KHR_materials_emissive_strength",
@@ -107,7 +107,7 @@ static func glb_json(bytes: PackedByteArray) -> Dictionary:
 	return parsed if parsed is Dictionary else {}
 
 
-## `bytes`, a `.glb`, as Godot can read it for this ORQWA: without the extensions it does not
+## `bytes`, a `.glb`, as Godot can read it for this RideBack: without the extensions it does not
 ## know, and with a pixel stored in the file for each image `provided` stands in for (shared by
 ## `uri`) and each image only those extensions used. Godot reads glTF from memory only with
 ## every image inside it; [method prepare] puts the shared textures in their place. A file with
@@ -134,7 +134,7 @@ static func readable(
 	return _rewritten(bytes, gltf, swapped)
 
 
-## The images textures draw, by index: those an extension this ORQWA does not know uses are
+## The images textures draw, by index: those an extension this RideBack does not know uses are
 ## not among them.
 static func drawn_images(gltf: Dictionary) -> Dictionary[int, bool]:
 	var drawn: Dictionary[int, bool] = {}
@@ -155,7 +155,7 @@ static func drawn_images(gltf: Dictionary) -> Dictionary[int, bool]:
 	return drawn
 
 
-## Takes the extensions this ORQWA does not know out of `value`, a glTF's JSON or a part of it;
+## Takes the extensions this RideBack does not know out of `value`, a glTF's JSON or a part of it;
 ## whether there were any.
 static func _strip_unknown(value: Variant) -> bool:
 	var stripped: bool = false
@@ -394,7 +394,7 @@ static func use_vertex_colours(root: Node) -> void:
 			mesh.surface_set_material(surface, material)
 
 
-## Replaces the materials of `root` that carry terrain layers by ORQWA's terrain material.
+## Replaces the materials of `root` that carry terrain layers by RideBack's terrain material.
 static func apply_terrain_layers(state: GLTFState, root: Node) -> void:
 	var described: Array = state.json.get("materials", [])
 	var materials: Array[Material] = state.get_materials()

@@ -32,8 +32,8 @@ pub enum VideoError {
     /// FFmpeg could not read the file or decode it.
     #[error("cannot read video: {0}")]
     Ffmpeg(#[from] ffmpeg::Error),
-    /// The file's extension names no container ORQWA reads.
-    #[error("ORQWA does not read .{0} videos")]
+    /// The file's extension names no container RideBack reads.
+    #[error("RideBack does not read .{0} videos")]
     Unsupported(String),
     /// The file has no video stream.
     #[error("the file contains no video")]
@@ -535,7 +535,7 @@ pub fn gpx_from_track(name: &str, track: &[TimedGps]) -> String {
         .replace('<', "&lt;")
         .replace('>', "&gt;");
     let mut gpx = format!(
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"ORQWA\" \
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"RideBack\" \
          xmlns=\"http://www.topografix.com/GPX/1/1\">\n<trk><name>{escaped}</name><trkseg>\n"
     );
     for sample in track {

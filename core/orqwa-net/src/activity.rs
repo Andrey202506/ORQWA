@@ -155,7 +155,7 @@ pub struct WorldChoice {
     pub route: CourseKey,
 }
 
-/// What a rider's ORQWA tells the organizer of the licence key they ride a paid world with:
+/// What a rider's RideBack tells the organizer of the licence key they ride a paid world with:
 /// the same for two riders with the same key in one ride, so the second is refused, and
 /// meaningless outside it.
 pub type LicenceTag = [u8; 32];

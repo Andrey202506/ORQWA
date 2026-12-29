@@ -10,7 +10,7 @@ extends Node3D
 const REPLAN_M: float = 20.0
 ## Scenes made at once on worker threads.
 const PARSING: int = 3
-## How far the camera sees in a world file's world: its horizon may reach far beyond ORQWA's.
+## How far the camera sees in a world file's world: its horizon may reach far beyond RideBack's.
 const FAR_M: float = 200000.0
 ## Per graphics preset: the share of its author's reach a section's finer levels of detail are
 ## shown to, and the side of the square whose pixels a texture may hold (0: the author's own).
@@ -210,7 +210,7 @@ func _finish_parsing() -> void:
 
 
 ## Starts the loaded course's world file in `world`, with its own light, or stops the one
-## before when the course has none: ORQWA's own sky and conditions come back then.
+## before when the course has none: RideBack's own sky and conditions come back then.
 func follow(world: RideWorld, orqwa: OrqwaApp) -> void:
 	var info: Dictionary = orqwa.authored_world()
 	if not info.is_empty():
@@ -444,7 +444,7 @@ func _start_scene(
 
 
 ## Runs on a worker thread: the scene of a `.glb`, its textures with mipmaps and its ground
-## with ORQWA's terrain layers.
+## with RideBack's terrain layers.
 static func _make_scene(
 	file: String,
 	bytes: PackedByteArray,

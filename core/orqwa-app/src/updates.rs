@@ -1,6 +1,6 @@
-//! Newer versions of ORQWA (R99, ADR 0023): looked for at start-up unless this computer turned
+//! Newer versions of RideBack (R99, ADR 0023): looked for at start-up unless this computer turned
 //! that off, or when the rider asks; never during a ride. On Windows, Android and Linux the new
-//! installer is downloaded and installed over ORQWA when the rider agrees (on Linux where ORQWA
+//! installer is downloaded and installed over RideBack when the rider agrees (on Linux where RideBack
 //! may replace its own folder, R268); elsewhere the rider gets its page.
 
 use std::path::PathBuf;
@@ -47,13 +47,13 @@ pub(crate) enum Done {
 }
 
 impl App {
-    /// Whether this computer looks for a newer ORQWA at start-up (R99); yes unless turned off.
+    /// Whether this computer looks for a newer RideBack at start-up (R99); yes unless turned off.
     #[must_use]
     pub fn checks_for_updates(&self) -> bool {
         computer::check_updates(&self.computer)
     }
 
-    /// Turns looking for a newer ORQWA at start-up on or off for this computer.
+    /// Turns looking for a newer RideBack at start-up on or off for this computer.
     ///
     /// # Errors
     /// [`AppError::Reported`] if it cannot be saved.
@@ -110,8 +110,8 @@ impl App {
         true
     }
 
-    /// Starts installing the downloaded update over ORQWA, which then starts again; the front
-    /// end quits at once after this succeeds, so the installer can replace ORQWA's files.
+    /// Starts installing the downloaded update over RideBack, which then starts again; the front
+    /// end quits at once after this succeeds, so the installer can replace RideBack's files.
     ///
     /// # Errors
     /// [`AppError::Reported`] without a downloaded update, during a ride, or if the installer
@@ -134,13 +134,13 @@ impl App {
         Ok(())
     }
 
-    /// Removes what an update left beside the running ORQWA once it started again: on Linux
+    /// Removes what an update left beside the running RideBack once it started again: on Linux
     /// the replaced release's folder (R268).
     pub fn clean_up_update() {
         orqwa_update::clean_up();
     }
 
-    /// The downloaded update, for the front end that installs it itself: on Android, ORQWA's
+    /// The downloaded update, for the front end that installs it itself: on Android, RideBack's
     /// Android plugin hands the APK to Android's installer (ADR 0024).
     #[must_use]
     pub fn downloaded_update(&self) -> Option<&std::path::Path> {

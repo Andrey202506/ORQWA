@@ -52,7 +52,7 @@ func build(host: Control) -> void:
 		var series: String = entry[0]
 		var key_name: String = entry[1]
 		var key_color: Color = entry[2]
-		# The choice holds for later rides until ORQWA closes.
+		# The choice holds for later rides until RideBack closes.
 		var key: Button = chart.legend_key(series, key_name, key_color)
 		legend[series] = key
 		keys.add_child(key)

@@ -1,7 +1,7 @@
 class_name GroupInviteCard
 extends VBoxContainer
 # gdlint: disable=max-line-length
-## The organizer's invitation (R195): one for every friend, sent outside ORQWA by chat, email
+## The organizer's invitation (R195): one for every friend, sent outside RideBack by chat, email
 ## or text message; with a warning when friends at other homes probably cannot reach them.
 
 const HOSTING_GUIDE: String = "https://github.com/ORQWA/ORQWA/wiki/Group-rides#who-should-create-the-ride"

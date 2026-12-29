@@ -38,7 +38,7 @@ struct ComputerFile {
     window_height: Option<u16>,
     /// The phone remote (#228).
     remote: PhoneRemote,
-    /// Whether ORQWA looks for a newer version at start-up (R99); on unless turned off.
+    /// Whether RideBack looks for a newer version at start-up (R99); on unless turned off.
     check_updates: Option<bool>,
     /// Whether the courses' built worlds are kept (R101); off unless turned on.
     keep_worlds: Option<bool>,
@@ -46,7 +46,7 @@ struct ComputerFile {
     map_detail: Option<bool>,
     /// Whether rides show the frame rate and memory (R323); off unless turned on.
     show_performance: Option<bool>,
-    /// The address lookup (STUN) servers group rides ask (R192); ORQWA's own when empty.
+    /// The address lookup (STUN) servers group rides ask (R192); RideBack's own when empty.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     stun_servers: Vec<String>,
 }
@@ -267,13 +267,13 @@ pub fn set_window_size(file: &Path, size: Option<(u16, u16)>) -> Result<bool, Pr
     Ok(true)
 }
 
-/// Whether this computer looks for a newer ORQWA at start-up (R99): yes until turned off.
+/// Whether this computer looks for a newer RideBack at start-up (R99): yes until turned off.
 #[must_use]
 pub fn check_updates(file: &Path) -> bool {
     read(file).check_updates.unwrap_or(true)
 }
 
-/// Turns looking for a newer ORQWA at start-up on or off.
+/// Turns looking for a newer RideBack at start-up on or off.
 ///
 /// # Errors
 /// [`ProfileError`] if the file cannot be written.
@@ -335,14 +335,14 @@ pub fn set_show_performance(file: &Path, on: bool) -> Result<(), ProfileError> {
 }
 
 /// The address lookup (STUN) servers the rider named for group rides on this computer (R192),
-/// as they were saved; empty when ORQWA asks its own. Lookups depend on the network the
+/// as they were saved; empty when RideBack asks its own. Lookups depend on the network the
 /// computer is on, so they are kept with it.
 #[must_use]
 pub fn stun_servers(file: &Path) -> Vec<String> {
     read(file).stun_servers
 }
 
-/// Remembers the address lookup servers for group rides; empty for ORQWA's own.
+/// Remembers the address lookup servers for group rides; empty for RideBack's own.
 ///
 /// # Errors
 /// [`ProfileError`] if the file cannot be written.
@@ -487,7 +487,7 @@ mod tests {
         assert_eq!(
             stun_servers(&file),
             Vec::<String>::new(),
-            "ORQWA's own for a new computer"
+            "RideBack's own for a new computer"
         );
         let named = vec![
             "stun.example.org:3478".to_owned(),

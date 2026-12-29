@@ -1,6 +1,6 @@
 class_name LogoSpinner
 extends Control
-## ORQWA's mark pedalling: its crank turns round the chainring while ORQWA prepares something
+## RideBack's mark pedalling: its crank turns round the chainring while RideBack prepares something
 ## that takes a while, such as importing a route or building a course's world. It keeps turning
 ## through the stretches where no count moves, so the wait does not look frozen. It only turns
 ## while it is on screen.
