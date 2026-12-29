@@ -464,14 +464,8 @@ msgstr "Filter löschen"
 msgid "Click the map or profile to jump · + / − speed · C: free camera, Shift + arrows or mouse to look"
 msgstr "Karte oder Höhenprofil anklicken, um an den Ort zu springen · + / − Geschwindigkeit · C: Kamera, Shift + Pfeiltasten oder Maus zum Umsehen"
 
-msgid "Click: close view / whole route"
-msgstr "Klick: Nahansicht / ganze Strecke"
-
 msgid "Click: jump there"
 msgstr "Klicken: dorthin springen"
-
-msgid "Click: jump there · corner: close view / whole route"
-msgstr "Klicken: dorthin springen · Ecke: Nahansicht / ganze Route"
 
 msgid "Client ID"
 msgstr "Client ID"
@@ -4015,8 +4009,6 @@ msgstr "Über Fenstern"
 
 msgid "Plan power"
 msgstr "Leistung des Plans"
-msgid "Follow me"
-msgstr "Folgen"
 
 msgid "Finish and save"
 msgstr "Beenden und speichern"
@@ -4190,3 +4182,10 @@ msgstr "Datei speichern"
 
 msgid "Edit the course's name"
 msgstr "Routennamen bearbeiten"
+
+
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+msgid "Zoom out"
+msgstr "Verkleinern"

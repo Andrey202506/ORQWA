@@ -1,7 +1,8 @@
 class_name Minimap
 extends Control
-## The map around the rider. The close view turns with the direction of travel (heading up);
-## clicking switches to the whole route, north up.
+## The map around the rider, heading up. "+" and "−" zoom it in and out: from the nearest view,
+## a few tens of metres of road ahead, through wider ones, to the whole route, north up
+## (Андрей, 29.12). The profile beside it shows the same stretch of road ahead.
 ##
 ## The map itself (land, rivers, roads and the route) is drawn once at the view's scale and then
 ## only moved and turned as the rider goes: drawing a city's thousands of lines anew every frame
@@ -12,29 +13,27 @@ extends Control
 
 ## A simulated ride's rider should jump to `position_m` (metres east/north of the start, #53).
 signal jump_requested(position_m: Vector2)
+## The view was zoomed: the profile beside the map shows the same stretch of road ahead.
+signal view_changed
 
 const PADDING: float = 24.0
-## Half the width of the close view.
-const CLOSE_RADIUS_M: float = 450.0
+## How far ahead of the rider the map shows, in metres, from the nearest view (±10 m, as Андрей
+## asked) to the widest; the step past the widest fits the whole route, north up (29.12).
+const ZOOMS: Array[float] = [10.0, 25.0, 50.0, 100.0, 200.0, 400.0, 800.0, 1600.0, 3200.0]
+## The zoom a ride starts with: 400 m of road ahead.
+const DEFAULT_ZOOM: int = 5
+const ZOOM_BUTTON: float = 30.0
+const ZOOM_GAP: float = 6.0
+const ZOOM_MARGIN: float = 8.0
 const TRACK_COLOR: Color = Color(1.0, 0.56, 0.2)
 const START_COLOR: Color = Color(0.3, 0.8, 0.45)
 const FINISH_COLOR: Color = Color(0.92, 0.3, 0.3)
-
-## The corner caption of the map: it says what the click will do - the whole route, or the
-## riding followed - and not the mode the map is in (22.12, п. 9: the word «ЗАКРЫТЬ» in caps read
-## as a request to shut the map down).
-const CAPTION_WIDTH: float = 90.0
-const CAPTION_HEIGHT: float = 28.0
 
 ## Clicks jump the rider there (simulated rides).
 var jumpable: bool = false:
 	set(value):
 		jumpable = value
-		tooltip_text = (
-			tr("Click: jump there · corner: close view / whole route")
-			if value
-			else tr("Click: close view / whole route")
-		)
+		tooltip_text = tr("Click: jump there") if value else ""
 
 ## Metres east/north of the route start.
 var _ghost: Vector2 = Vector2.ZERO
@@ -55,13 +54,17 @@ var _lines: Array[Dictionary] = []
 var _line_mesh: ArrayMesh
 var _corridor: ArrayMesh
 var _background: Color = Color(0.15, 0.17, 0.16)
-var _follow: bool = true
+## The zoom shown: an index into [constant ZOOMS]; `_whole` fits the whole route instead.
+var _zoom: int = DEFAULT_ZOOM
+var _whole: bool = false
 ## The map, drawn in metres scaled by `_map_scale`: scaled when drawn rather than by the layer,
 ## so lines keep their widths in pixels. Each frame only moves and turns the layer.
 var _map: Node2D = Node2D.new()
 var _map_scale: Transform2D = Transform2D(Vector2.ZERO, Vector2.ZERO, Vector2.ZERO)
 ## The rider, ghost, north mark and caption over the map.
 var _marks: Node2D = Node2D.new()
+var _zoom_in: Button = Button.new()
+var _zoom_out: Button = Button.new()
 
 
 func set_track(track: PackedVector2Array) -> void:
@@ -126,20 +129,120 @@ func _ready() -> void:
 	_map.draw.connect(_draw_map)
 	_marks.draw.connect(_draw_marks)
 	resized.connect(_redraw_map)
+	_build_zoom()
 
 
 func _gui_input(event: InputEvent) -> void:
 	var click: InputEventMouseButton = event as InputEventMouseButton
 	if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
 		return
-	# In a simulated ride a click jumps there; the corner caption still switches the view.
-	var caption: Rect2 = Rect2(0, size.y - CAPTION_HEIGHT, CAPTION_WIDTH, CAPTION_HEIGHT)
-	if jumpable and not caption.has_point(click.position):
+	# In a simulated ride a click jumps there.
+	if jumpable:
 		jump_requested.emit(_view().affine_inverse() * click.position)
-	else:
-		_follow = not _follow
-		_redraw_map()
 	accept_event()
+
+
+## The map's "+" and "−" (Андрей, 29.12): in its corner, white marks on the dark of the ride.
+func _build_zoom() -> void:
+	var size_px: float = ZOOM_BUTTON
+	var out_left: float = -(ZOOM_MARGIN + size_px * 2.0 + ZOOM_GAP)
+	_zoom_out = _zoom_button(
+		"minus",
+		tr("Zoom out"),
+		Vector2(out_left, -(ZOOM_MARGIN + size_px)),
+		Vector2(out_left + size_px, -ZOOM_MARGIN)
+	)
+	_zoom_out.pressed.connect(zoom_out)
+	_zoom_in = _zoom_button(
+		"plus",
+		tr("Zoom in"),
+		Vector2(-(ZOOM_MARGIN + size_px), -(ZOOM_MARGIN + size_px)),
+		Vector2(-ZOOM_MARGIN, -ZOOM_MARGIN)
+	)
+	_zoom_in.pressed.connect(zoom_in)
+	_refresh_zoom()
+
+
+func _zoom_button(icon: String, tooltip: String, from: Vector2, to: Vector2) -> Button:
+	var button: Button = Button.new()
+	button.focus_mode = Control.FOCUS_NONE
+	button.tooltip_text = tooltip
+	button.icon = UiIcons.texture(icon, 16, UiTheme.RIDE_TEXT)
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.add_theme_color_override("icon_disabled_color", Color(UiTheme.RIDE_TEXT, 0.35))
+	var plate: StyleBoxFlat = UiTheme.box(Color(UiTheme.PANEL, 0.85), 9, 0, 0)
+	plate.set_border_width_all(1)
+	plate.border_color = Color(1, 1, 1, 0.12)
+	var hover: StyleBoxFlat = plate.duplicate()
+	hover.bg_color = Color(UiTheme.PANEL.lightened(0.25), 0.9)
+	var pressed: StyleBoxFlat = plate.duplicate()
+	pressed.bg_color = Color(UiTheme.INFO, 0.85)
+	var off: StyleBoxFlat = plate.duplicate()
+	off.bg_color = Color(UiTheme.PANEL, 0.4)
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var style: StyleBoxFlat = plate
+		if state == "hover":
+			style = hover
+		elif state in ["pressed", "hover_pressed"]:
+			style = pressed
+		elif state == "disabled":
+			style = off
+		button.add_theme_stylebox_override(state, style)
+	button.anchor_left = 1.0
+	button.anchor_top = 1.0
+	button.anchor_right = 1.0
+	button.anchor_bottom = 1.0
+	button.offset_left = from.x
+	button.offset_top = from.y
+	button.offset_right = to.x
+	button.offset_bottom = to.y
+	add_child(button)
+	return button
+
+
+## One step closer: from the whole route back to the widest view, then each nearer one.
+func zoom_in() -> void:
+	if _whole:
+		_whole = false
+	elif _zoom > 0:
+		_zoom -= 1
+	else:
+		return
+	_zoom_changed()
+
+
+## One step wider: each zoom out to the widest, then the whole route.
+func zoom_out() -> void:
+	if _whole:
+		return
+	if _zoom < ZOOMS.size() - 1:
+		_zoom += 1
+	else:
+		_whole = true
+	_zoom_changed()
+
+
+## The "+" stops at the nearest view, the "−" at the whole route.
+func _refresh_zoom() -> void:
+	_zoom_out.disabled = _whole
+	_zoom_in.disabled = not _whole and _zoom == 0
+
+
+func _zoom_changed() -> void:
+	_refresh_zoom()
+	_redraw_map()
+	view_changed.emit()
+
+
+## Whether the map shows the whole route, north up; false for the zooms that follow the rider.
+func whole() -> bool:
+	return _whole
+
+
+## How much road ahead of the rider the map shows now, in metres; negative for the whole route.
+func ahead_m() -> float:
+	return -1.0 if _whole else ZOOMS[_zoom]
 
 
 func _draw() -> void:
@@ -242,16 +345,9 @@ func _draw_marks() -> void:
 	if _ghost_shown:
 		_marks.draw_circle(view * _ghost, 6.0, Color(0, 0, 0, 0.35))
 		_marks.draw_circle(view * _ghost, 4.5, UiTheme.GHOST_COLOR)
-	_draw_rider(view * _rider, _heading if not _follow else 0.0)
-	if _follow:
+	_draw_rider(view * _rider, _heading if _whole else 0.0)
+	if not _whole:
 		_draw_north(view)
-	var font: Font = get_theme_default_font()
-	# The theme's small type, no caps, and the word of the ask: «Whole route» where the map
-	# follows the rider, «Follow me» where it shows the whole route (22.12, п. 9).
-	var label: String = tr("Whole route") if _follow else tr("Follow me")
-	_marks.draw_string(
-		font, Vector2(14, size.y - 12), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiTheme.RIDE_MUTED
-	)
 
 
 ## Coloured triangles `{vertices, colors}` as a mesh; null without any.
@@ -294,9 +390,11 @@ func _draw_north(view: Transform2D) -> void:
 	)
 
 
-## Map metres to control pixels: heading up around the rider, or the whole route north up.
+## Map metres to control pixels: heading up around the rider with `ahead_m()` of road above them
+## (the rider stands a little below the middle, so more of the road ahead shows), or the whole
+## route north up.
 func _view() -> Transform2D:
-	if not _follow and _track.size() >= 2:
+	if _whole and _track.size() >= 2:
 		var extent: Vector2 = _bounds.size.max(Vector2(1, 1))
 		var available: Vector2 = size - Vector2(PADDING, PADDING) * 2.0
 		var fit: float = minf(available.x / extent.x, available.y / extent.y)
@@ -306,7 +404,8 @@ func _view() -> Transform2D:
 			. scaled(Vector2(fit, -fit))
 			. translated(size / 2.0)
 		)
-	var scale_px: float = (minf(size.x, size.y) / 2.0) / CLOSE_RADIUS_M
+	var ahead_px: float = size.y / 2.0 + size.y * 0.15
+	var scale_px: float = ahead_px / maxf(ZOOMS[_zoom], 1.0)
 	# Turning the map by the heading (counter-clockwise in map space) puts travel at the top.
 	return (
 		Transform2D()

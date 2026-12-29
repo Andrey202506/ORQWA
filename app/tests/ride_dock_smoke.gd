@@ -392,12 +392,17 @@ func _stand_clear(
 			continue
 		room.append(box.get_global_rect())
 		names.append(str(block[1]))
-	# The wind rose stands under the block of power: it keeps out of the dock and the menu too
-	# (VETER-I-SINHRONIZACIYA.md, 24.12: «в окне 1176×660 не заходит на кнопку „Меню“»).
+	# The wind dial stands at the right, under the map and the profile (Андрей, 29.12): it keeps
+	# out of the dock and the menu too (VETER-I-SINHRONIZACIYA.md, 24.12: «в окне 1176×660 не
+	# заходит на кнопку „Меню“»).
 	var rose: Control = ride.get("_wind_rose")
 	if rose != null and rose.is_visible_in_tree():
 		room.append(rose.get_global_rect())
 		names.append("wind rose")
+		_check(
+			rose.get_parent() == ride.get_node("%RightColumn"),
+			"the wind dial stands at the right, under the map and the profile"
+		)
 	# The group's cards stand in a dialog window of their own (`AcceptDialog`, a window, not a
 	# block laid out on the ride screen), and a dialog is meant to cover the ride: its room is
 	# asked in the group's suites, not here (24.12, запись Claude 14:50).

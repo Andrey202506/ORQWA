@@ -68,12 +68,20 @@ const DIMMED: float = 0.4
 ## course, so neighbouring points do not flicker between colours on a few metres of noise.
 const SMOOTHING_M: float = 50.0
 const SMOOTHING_SHARE: float = 1.0 / 300.0
+## During a ride the profile shows the road around the rider, as the map's own zoom does
+## (Андрей, 29.12): a minimum range and a little headroom, so a short stretch shows its rise.
+const MIN_WINDOW_RANGE_M: float = 4.0
+const WINDOW_HEADROOM: float = 0.2
+## A few seconds of road behind the rider stay inside the graph during a ride (Андрей, 29.12).
+const BEHIND_SECONDS: float = 4.0
+const BEHIND_MIN_M: float = 4.0
 
 ## With gradient colours, during a ride the part still ahead is translucent; a course view shows
 ## all of it solid. The ride screen's scene turns it on.
 @export var shows_progress: bool = false:
 	set(value):
 		shows_progress = value
+		_update_view()
 		queue_redraw()
 
 ## The rider's choice to colour the area by gradient (R242, the profile's `gradient_colours`).
@@ -136,6 +144,20 @@ var _min_elevation: float = 0.0
 var _max_elevation: float = 0.0
 ## The gradient colour at each profile point; the area blends between them.
 var _colors: PackedColorArray = PackedColorArray()
+## During a ride: how much road ahead of the rider and back the profile shows, in metres; a
+## negative `_ahead_m` shows the whole route. The ride screen sets it from the map's zoom.
+var _ahead_m: float = -1.0
+var _behind_m: float = 0.0
+## The stretch of road drawn now, in metres from the route's start: the window around the
+## rider, or the whole route.
+var _view_from: float = 0.0
+var _view_to: float = 0.0
+## The map whose zoom the profile follows during a ride, and how fast the rider is going, for
+## the few seconds of road behind them that keep them inside the graph.
+var _map: Minimap
+var _last_distance: float = -1.0
+var _last_ms: int = 0
+var _speed_mps: float = 0.0
 
 
 func set_profile(profile: PackedVector2Array) -> void:
@@ -147,7 +169,49 @@ func set_profile(profile: PackedVector2Array) -> void:
 		var window: float = maxf(SMOOTHING_M, length * SMOOTHING_SHARE)
 		for grade: float in point_grades(_profile, window):
 			_colors.append(grade_color(grade))
-	if not _profile.is_empty():
+	_update_view()
+	queue_redraw()
+
+
+## During a ride: the road the profile shows, `ahead_m` ahead of the rider and `behind_m` behind,
+## as the map's own zoom shows it (Андрей, 29.12); a negative `ahead_m` shows the whole route.
+func set_ride_window(ahead_m: float, behind_m: float) -> void:
+	_ahead_m = ahead_m
+	_behind_m = behind_m
+	_update_view()
+	queue_redraw()
+
+
+## During a ride: the profile shows the road the `map` shows (Андрей, 29.12). The map's own zoom
+## sets how far ahead the profile goes — its `ahead_m()`, negative for the whole route — and a
+## few seconds of road behind the rider keep them inside the graph.
+func follow_map(map: Minimap) -> void:
+	_map = map
+	_last_distance = -1.0
+	_ahead_m = map.ahead_m() if map != null else -1.0
+	_behind_m = 0.0
+	_update_view()
+	queue_redraw()
+
+
+## Whether the profile shows the road around the rider instead of the whole route: during a ride
+## with a window set.
+func _windowed() -> bool:
+	return shows_progress and _ahead_m >= 0.0
+
+
+## Works out the stretch of road drawn and its elevation range: the whole route, or, during a
+## ride with a window, the road around the rider.
+func _update_view() -> void:
+	if _profile.size() < 2:
+		_view_from = 0.0
+		_view_to = 0.0
+		return
+	var start: float = _profile[0].x
+	var finish: float = _profile[_profile.size() - 1].x
+	if not _windowed():
+		_view_from = start
+		_view_to = finish
 		_min_elevation = _profile[0].y
 		_max_elevation = _profile[0].y
 		for point: Vector2 in _profile:
@@ -157,7 +221,24 @@ func set_profile(profile: PackedVector2Array) -> void:
 		if missing > 0.0:
 			_min_elevation -= missing / 2.0
 			_max_elevation += missing / 2.0
-	queue_redraw()
+		return
+	_view_from = clampf(_rider_distance - _behind_m, start, finish)
+	_view_to = clampf(_rider_distance + _ahead_m, start, finish)
+	if _view_to - _view_from < 1.0:
+		_view_to = minf(finish, _view_from + 1.0)
+	var low: float = _elevation_at(_view_from)
+	var high: float = low
+	for point: Vector2 in _profile:
+		if point.x > _view_from and point.x < _view_to:
+			low = minf(low, point.y)
+			high = maxf(high, point.y)
+	var end: float = _elevation_at(_view_to)
+	low = minf(low, end)
+	high = maxf(high, end)
+	var span: float = maxf(high - low, MIN_WINDOW_RANGE_M) * (1.0 + WINDOW_HEADROOM)
+	var middle: float = (low + high) / 2.0
+	_min_elevation = middle - span / 2.0
+	_max_elevation = middle + span / 2.0
 
 
 ## Marks the route's climbs (`OrqwaApp.climbs()["climbs"]`) with a band in their category colour.
@@ -196,6 +277,19 @@ func set_ghost_distance(distance_m: float) -> void:
 
 func set_rider_distance(distance_m: float) -> void:
 	_rider_distance = distance_m
+	if _map != null:
+		var now: int = Time.get_ticks_msec()
+		if _last_distance >= 0.0 and now > _last_ms:
+			var moved: float = (distance_m - _last_distance) / (float(now - _last_ms) / 1000.0)
+			_speed_mps = lerpf(_speed_mps, clampf(moved, 0.0, 30.0), 0.25)
+		_last_distance = distance_m
+		_last_ms = now
+		_ahead_m = _map.ahead_m()
+		_behind_m = 0.0
+		if _ahead_m > 0.0:
+			_behind_m = clampf(_speed_mps * BEHIND_SECONDS, BEHIND_MIN_M, _ahead_m)
+	if _map != null or _windowed():
+		_update_view()
 	queue_redraw()
 
 
@@ -209,15 +303,19 @@ func _draw() -> void:
 	if _profile.size() < 2:
 		return
 	var bottom: float = size.y
+	var points: PackedVector2Array = _stretch(_view_from, _view_to)
+	if points.size() < 2:
+		return
+	var colours: PackedColorArray = _view_colours(points)
 	var outline: PackedVector2Array = PackedVector2Array()
-	for i: int in range(_profile.size()):
-		outline.append(_to_screen(_profile[i]))
+	for point: Vector2 in points:
+		outline.append(_to_screen(point))
 	var ridden_color: Color = Color(UiTheme.INFO, 0.55)
 	var solid: float = OVERLAY_RIDDEN_ALPHA if shows_progress else RIDDEN_ALPHA
 	var fade: float = OVERLAY_FILL_FADE if shows_progress else FILL_FADE
-	for i: int in range(_profile.size() - 1):
-		var from: Vector2 = _profile[i]
-		var to: Vector2 = _profile[i + 1]
+	for i: int in range(points.size() - 1):
+		var from: Vector2 = points[i]
+		var to: Vector2 = points[i + 1]
 		if not gradient_colours:
 			var plain: Color = ridden_color if from.x < _rider_distance else AHEAD
 			_fill(outline[i], outline[i + 1], bottom, plain, plain)
@@ -226,23 +324,27 @@ func _draw() -> void:
 		var ridden: float = _rider_distance if shows_progress else to.x
 		var t: float = (clampf(ridden, from.x, to.x) - from.x) / maxf(to.x - from.x, 0.001)
 		var at: Vector2 = _to_screen(from.lerp(to, t))
-		var middle: Color = _colors[i].lerp(_colors[i + 1], t)
-		_fill(outline[i], at, bottom, Color(_colors[i], solid), Color(middle, solid), fade)
+		var middle: Color = colours[i].lerp(colours[i + 1], t)
+		_fill(outline[i], at, bottom, Color(colours[i], solid), Color(middle, solid), fade)
 		_fill(
 			at,
 			outline[i + 1],
 			bottom,
 			Color(middle, AHEAD_ALPHA),
-			Color(_colors[i + 1], AHEAD_ALPHA),
+			Color(colours[i + 1], AHEAD_ALPHA),
 			fade
 		)
 	if gradient_colours:
-		_draw_gradient_line(outline)
+		_draw_gradient_line(outline, points, colours)
 	else:
 		draw_polyline(outline, outline_color(), 1.5, true)
 	for climb: Array in _climbs:
-		var start_m: float = climb[0]
-		var end_m: float = climb[1]
+		var climb_from: float = climb[0]
+		var climb_to: float = climb[1]
+		var start_m: float = clampf(climb_from, _view_from, _view_to)
+		var end_m: float = clampf(climb_to, _view_from, _view_to)
+		if end_m - start_m < 0.01:
+			continue
 		var color: Color = climb[2]
 		var from: float = _to_screen(Vector2(start_m, 0.0)).x
 		var to: float = _to_screen(Vector2(end_m, 0.0)).x
@@ -261,6 +363,8 @@ func _draw() -> void:
 		var top: PackedVector2Array = _draw_stretch(
 			start_m, end_m, bottom, fill * strength, strength
 		)
+		if top.size() < 2:
+			continue
 		for end: Vector2 in [top[0], top[top.size() - 1]]:
 			draw_line(end, Vector2(end.x, bottom), Color(ends, ends.a * strength), 1.0)
 	if not _draft.is_empty():
@@ -269,15 +373,20 @@ func _draw() -> void:
 	for peer: Dictionary in _peers:
 		var id: int = peer["id"]
 		var distance: float = peer["distance_m"]
+		if distance < _view_from or distance > _view_to:
+			continue
 		var position: Vector2 = _to_screen(Vector2(distance, _elevation_at(distance)))
 		draw_circle(position, 4.0, UiTheme.group_color(id))
-	if _ghost_distance >= 0.0:
+	if _ghost_distance >= _view_from and _ghost_distance <= _view_to:
 		var ghost: Vector2 = _to_screen(Vector2(_ghost_distance, _elevation_at(_ghost_distance)))
 		draw_circle(ghost, 4.0, UiTheme.GHOST_COLOR)
 	var rider: Vector2 = _to_screen(Vector2(_rider_distance, _elevation_at(_rider_distance)))
-	draw_line(Vector2(rider.x, 0), Vector2(rider.x, bottom), Color(UiTheme.INFO, 0.9), 1.5)
-	draw_circle(rider, 5.0, Color.WHITE)
-	draw_circle(rider, 3.0, UiTheme.INFO)
+	var at_x: float = rider.x
+	if _windowed():
+		at_x = clampf(at_x, 5.0, maxf(size.x - 5.0, 5.0))
+	draw_line(Vector2(at_x, 0), Vector2(at_x, bottom), Color(UiTheme.INFO, 0.9), 1.5)
+	draw_circle(Vector2(at_x, rider.y), 5.0, Color.WHITE)
+	draw_circle(Vector2(at_x, rider.y), 3.0, UiTheme.INFO)
 
 
 ## The area colour for a gradient in percent (R241): yellow on the flat, through green to dark
@@ -340,17 +449,52 @@ func _fill(
 
 
 ## The outline in each point's gradient colour over a faint glow; dimmer ahead.
-func _draw_gradient_line(outline: PackedVector2Array) -> void:
+func _draw_gradient_line(
+	outline: PackedVector2Array, points: PackedVector2Array, colours: PackedColorArray
+) -> void:
 	var line: PackedColorArray = PackedColorArray()
 	var glow: PackedColorArray = PackedColorArray()
-	for i: int in range(_profile.size()):
-		var ahead: bool = shows_progress and _profile[i].x > _rider_distance
-		var color: Color = _colors[i].lightened(LINE_LIGHTEN)
+	for i: int in range(points.size()):
+		var ahead: bool = shows_progress and points[i].x > _rider_distance
+		var color: Color = colours[i].lightened(LINE_LIGHTEN)
 		var alpha: float = AHEAD_LINE_ALPHA if ahead else 1.0
 		line.append(Color(color, alpha))
 		glow.append(Color(color, GLOW_ALPHA * alpha))
 	draw_polyline_colors(outline, glow, GLOW_WIDTH, true)
 	draw_polyline_colors(outline, line, LINE_WIDTH, true)
+
+
+## The profile's points from `from_m` to `to_m`, cut at those distances: the stretch drawn.
+func _stretch(from_m: float, to_m: float) -> PackedVector2Array:
+	var points: PackedVector2Array = PackedVector2Array()
+	if _profile.size() < 2:
+		return points
+	var a: float = maxf(from_m, _profile[0].x)
+	var b: float = minf(to_m, _profile[_profile.size() - 1].x)
+	if b < a:
+		return points
+	points.append(Vector2(a, _elevation_at(a)))
+	for point: Vector2 in _profile:
+		if point.x > a and point.x < b:
+			points.append(point)
+	points.append(Vector2(b, _elevation_at(b)))
+	return points
+
+
+## Each shown point's gradient colour, blended from its neighbours for the cut ends.
+func _view_colours(points: PackedVector2Array) -> PackedColorArray:
+	var colours: PackedColorArray = PackedColorArray()
+	if _colors.size() != _profile.size():
+		return colours
+	var i: int = 0
+	for point: Vector2 in points:
+		while i < _profile.size() - 2 and _profile[i + 1].x < point.x:
+			i += 1
+		var a: Vector2 = _profile[i]
+		var b: Vector2 = _profile[i + 1]
+		var t: float = clampf((point.x - a.x) / maxf(b.x - a.x, 0.001), 0.0, 1.0)
+		colours.append(_colors[i].lerp(_colors[i + 1], t))
+	return colours
 
 
 func _elevation_at(distance_m: float) -> float:
@@ -374,6 +518,8 @@ func set_draft(start_m: float, end_m: float) -> void:
 ## to drag.
 func _draw_draft(bottom: float) -> void:
 	var top: PackedVector2Array = _draw_stretch(_draft[0], _draft[1], bottom, DRAFT_FILL_ALPHA)
+	if top.size() < 2:
+		return
 	for end: Vector2 in [top[0], top[top.size() - 1]]:
 		draw_line(end, Vector2(end.x, bottom), UiTheme.SEGMENT_COLOR, 2.0)
 		var grip: float = (end.y + bottom) / 2.0
@@ -387,6 +533,8 @@ func _draw_stretch(
 	start_m: float, end_m: float, bottom: float, alpha: float, strength: float = 1.0
 ) -> PackedVector2Array:
 	var top: PackedVector2Array = _outline_between(start_m, end_m)
+	if top.size() < 2:
+		return top
 	var shade: Color = Color(UiTheme.SEGMENT_COLOR, alpha)
 	for i: int in range(top.size() - 1):
 		_fill(top[i], top[i + 1], bottom, shade, shade, STRETCH_FILL_FADE)
@@ -398,11 +546,12 @@ func _draw_stretch(
 ## The profile on screen from `start_m` to `end_m`, cut at exactly those distances.
 func _outline_between(start_m: float, end_m: float) -> PackedVector2Array:
 	var outline: PackedVector2Array = PackedVector2Array()
-	outline.append(_to_screen(Vector2(start_m, _elevation_at(start_m))))
-	for point: Vector2 in _profile:
-		if point.x > start_m and point.x < end_m:
-			outline.append(_to_screen(point))
-	outline.append(_to_screen(Vector2(end_m, _elevation_at(end_m))))
+	var a: float = maxf(start_m, _view_from)
+	var b: float = minf(end_m, _view_to)
+	if b - a < 0.01:
+		return outline
+	for point: Vector2 in _stretch(a, b):
+		outline.append(_to_screen(point))
 	return outline
 
 
@@ -538,13 +687,13 @@ func _drag_to(x: float) -> void:
 
 
 func _distance_at(x: float) -> float:
-	return clampf(x / maxf(size.x, 1.0), 0.0, 1.0) * _profile[_profile.size() - 1].x
+	return _view_from + clampf(x / maxf(size.x, 1.0), 0.0, 1.0) * (_view_to - _view_from)
 
 
 func _to_screen(point: Vector2) -> Vector2:
-	var length: float = maxf(_profile[_profile.size() - 1].x, 1.0)
+	var length: float = maxf(_view_to - _view_from, 0.001)
 	var height: float = size.y - PADDING * 2.0
-	var x: float = point.x / length * size.x
+	var x: float = (point.x - _view_from) / length * size.x
 	var y: float = (
 		PADDING + (1.0 - (point.y - _min_elevation) / (_max_elevation - _min_elevation)) * height
 	)

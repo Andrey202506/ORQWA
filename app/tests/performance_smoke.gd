@@ -44,7 +44,10 @@ func _run() -> void:
 		await process_frame
 	_check(_meters(ride).is_empty(), "turned off, the next ride has none")
 	var column: Control = ride.get_node("RightColumnScroll")
-	_check(is_equal_approx(column.offset_bottom, -48.0), "and the column has its room back")
+	_check(
+		is_equal_approx(column.offset_bottom, -76.0),
+		"and the column has its room back above the credits"
+	)
 	orqwa.set_shows_performance(shown)
 	main.free()
 	if not _failed:

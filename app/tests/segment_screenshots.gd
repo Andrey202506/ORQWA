@@ -132,12 +132,13 @@ static func _rides(main: Control, out: String) -> void:
 			_save(main, out, name + "approach")
 			var screen: RideScreen = main.get_node("RideScreen")
 			var minimap: Minimap = screen.get("_minimap")
-			minimap.set("_follow", false)
-			minimap.call("_redraw_map")
+			minimap.call("zoom_out")
+			while not minimap.whole():
+				minimap.call("zoom_out")
 			await tree.create_timer(0.4).timeout
 			_save(main, out, name + "approach-route")
-			minimap.set("_follow", true)
-			minimap.call("_redraw_map")
+			while not is_equal_approx(minimap.ahead_m(), Minimap.ZOOMS[Minimap.DEFAULT_ZOOM]):
+				minimap.call("zoom_in")
 		await _reach(app, (SPRINT_START_M + SPRINT_END_M) / 2.0)
 		_save(main, out, name + "on-segment")
 		await _reach(app, SPRINT_END_M + 12.0)

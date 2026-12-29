@@ -987,16 +987,8 @@ msgstr ""
 msgid "Click the map or profile to jump · + / − speed · C: free camera, Shift + arrows or mouse to look"
 msgstr ""
 
-#: app/scenes/minimap.gd
-msgid "Click: close view / whole route"
-msgstr ""
-
-#: app/scenes/elevation_profile.gd
+#: app/scenes/elevation_profile.gd app/scenes/minimap.gd
 msgid "Click: jump there"
-msgstr ""
-
-#: app/scenes/minimap.gd
-msgid "Click: jump there · corner: close view / whole route"
 msgstr ""
 
 #: core/orqwa-upload/src/strava.rs
@@ -1949,10 +1941,6 @@ msgstr ""
 
 #: app/scenes/courses_tab.gd
 msgid "Flat"
-msgstr ""
-
-#: app/scenes/minimap.gd
-msgid "Follow me"
 msgstr ""
 
 #: app/translations/extra-msgids.txt
@@ -4971,7 +4959,7 @@ msgstr ""
 msgid "Where will everyone ride?"
 msgstr ""
 
-#: app/scenes/history_screen.gd app/scenes/minimap.gd
+#: app/scenes/history_screen.gd
 msgid "Whole route"
 msgstr ""
 
@@ -5253,6 +5241,14 @@ msgstr ""
 
 #: app/scenes/profile_dialog.gd
 msgid "Zones"
+msgstr ""
+
+#: app/scenes/minimap.gd
+msgid "Zoom in"
+msgstr ""
+
+#: app/scenes/minimap.gd
+msgid "Zoom out"
 msgstr ""
 
 #: app/scenes/devices_tab.gd

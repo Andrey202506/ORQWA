@@ -904,17 +904,9 @@ msgstr "Сбросить фильтры"
 msgid "Click the map or profile to jump · + / − speed · C: free camera, Shift + arrows or mouse to look"
 msgstr "Клик по карте или профилю — переместиться · + / − скорость · C: свободная камера, Shift + стрелки или мышь — осмотреться"
 
-#: app/scenes/minimap.gd
-msgid "Click: close view / whole route"
-msgstr "Клик: закрыть вид / весь маршрут"
-
 #: app/scenes/elevation_profile.gd
 msgid "Click: jump there"
 msgstr "Клик: переместиться туда"
-
-#: app/scenes/minimap.gd
-msgid "Click: jump there · corner: close view / whole route"
-msgstr "Клик: переместиться туда · угол: закрыть вид / весь маршрут"
 
 #: core/orqwa-upload/src/strava.rs
 msgid "Client ID"
@@ -5252,8 +5244,6 @@ msgstr "Поверх окон"
 
 msgid "Plan power"
 msgstr "Мощность плана"
-msgid "Follow me"
-msgstr "Следить"
 
 msgid "Finish and save"
 msgstr "Завершить и сохранить"
@@ -5427,3 +5417,10 @@ msgstr "Сохранить файл"
 
 msgid "Edit the course's name"
 msgstr "Изменить название маршрута"
+
+
+msgid "Zoom in"
+msgstr "Приблизить"
+
+msgid "Zoom out"
+msgstr "Отдалить"

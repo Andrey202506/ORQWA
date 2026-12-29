@@ -27,6 +27,7 @@ func _run() -> void:
 	await _session_layouts()
 	await _rider_hud_scrolling()
 	await _minimap()
+	_profile_window()
 	if not _failed:
 		print("HUD SMOKE TEST PASSED")
 	quit(1 if _failed else 0)
@@ -478,8 +479,9 @@ func _check(condition: bool, what: String) -> void:
 
 
 ## The minimap draws its map once and only moves and turns it as the rider goes: a city's
-## thousands of lines drawn anew every frame held whole courses to ten frames a second. Every
-## point of the map still lies where the view puts it, close up and over the whole route.
+## thousands of lines drawn anew every frame held whole courses to ten frames a second. "+" and
+## "−" zoom it (Андрей, 29.12): each step draws the map again at its own scale; every point of
+## the map still lies where the view puts it, at the nearest view and over the whole route.
 func _minimap() -> void:
 	var map: Minimap = Minimap.new()
 	map.size = Vector2(300, 300)
@@ -502,12 +504,30 @@ func _minimap() -> void:
 		map.set_rider(Vector2(step * 40.0, step * 25.0), step * 0.4)
 		await process_frame
 	_check(drawn[0] == first, "riding moves and turns the map without drawing it again")
-	_check(_map_where_viewed(map), "close up, the map lies where the view puts it")
-	map.set("_follow", false)
-	map.call("_redraw_map")
-	await process_frame
-	_check(drawn[0] == first + 1, "the whole route is drawn once more, at its own scale")
+	_check(_map_where_viewed(map), "at the ride's zoom, the map lies where the view puts it")
+	var zoom_in: Button = map.get("_zoom_in")
+	var zoom_out: Button = map.get("_zoom_out")
+	_check(zoom_in.icon != null and zoom_out.icon != null, "a + and a − on the map")
+	_check(not zoom_out.disabled and not zoom_in.disabled, "both work from the ride's zoom")
+	var steps: int = Minimap.ZOOMS.size() - Minimap.DEFAULT_ZOOM
+	for i: int in range(steps):
+		map.call("zoom_out")
+		await process_frame
+		_check(drawn[0] == first + i + 1, "zooming out draws the map again, at its new scale")
+		_check(_map_where_viewed(map), "zoomed out, the map lies where the view puts it")
+	_check(map.whole() and is_equal_approx(map.ahead_m(), -1.0), "at the end: the whole route")
+	_check(zoom_out.disabled and not zoom_in.disabled, "the − stops at the whole route")
 	_check(_map_where_viewed(map), "over the whole route, the map lies where the view puts it")
+	map.call("zoom_out")
+	await process_frame
+	_check(drawn[0] == first + steps, "a − at the whole route draws nothing again")
+	var closest: int = Minimap.ZOOMS.size() - 1
+	for i: int in range(steps + closest):
+		map.call("zoom_in")
+		await process_frame
+	_check(not map.whole() and is_equal_approx(map.ahead_m(), Minimap.ZOOMS[0]), "the nearest view")
+	_check(zoom_in.disabled and not zoom_out.disabled, "the + stops at the nearest view")
+	_check(_map_where_viewed(map), "at the nearest view, the map lies where the view puts it")
 	map.free()
 
 
@@ -652,6 +672,18 @@ func _wind_rose() -> void:
 		),
 		"the circle keeps to the shorter side of its box"
 	)
+	# A round dial of its own, not the ride's rectangular plate (Андрей, 29.12).
+	var dial: StyleBoxFlat = rose.get_theme_stylebox("panel") as StyleBoxFlat
+	_check(
+		(
+			rose.custom_minimum_size == Vector2(WindRose.DIAMETER, WindRose.DIAMETER)
+			and rose.size_flags_horizontal == Control.SIZE_SHRINK_END
+			and dial != null
+			and dial.corner_radius_top_left >= int(WindRose.DIAMETER / 2.0)
+			and dial.corner_radius_bottom_right >= int(WindRose.DIAMETER / 2.0)
+		),
+		"the wind is a round dial of its own, not the ride's rectangular plate"
+	)
 	_check(rose.arrow().is_equal_approx(Vector2(0, 1)), "north wind riding north: the arrow down")
 	_check(rose.point_name(0.0) == "N", "the wind comes from the north: %s" % rose.point_name(0.0))
 	_check(rose.kind_text() == tr("Headwind"), "a head wind: %s" % rose.kind_text())
@@ -737,6 +769,105 @@ func _ghost_card() -> void:
 	map.free()
 	profile.free()
 	column.free()
+
+
+## During a ride the profile shows the road the map shows (Андрей, 29.12): as far ahead as the
+## map's zoom reaches, a few seconds back, and cut at the route's own ends.
+func _profile_window() -> void:
+	var map: Minimap = Minimap.new()
+	map.size = Vector2(270, 290)
+	root.add_child(map)
+	map.set_track(PackedVector2Array([Vector2.ZERO, Vector2(800, 600)]))
+	var profile: ElevationProfile = ElevationProfile.new()
+	profile.size = Vector2(240, 60)
+	root.add_child(profile)
+	profile.shows_progress = true
+	var points: PackedVector2Array = PackedVector2Array()
+	for i: int in range(101):
+		points.append(Vector2(float(i) * 10.0, 200.0 + sin(float(i) * 0.3) * 20.0))
+	profile.set_profile(points)
+	profile.set_ride_window(100.0, 20.0)
+	profile.set_rider_distance(500.0)
+	var from_m: float = profile.get("_view_from")
+	var to_m: float = profile.get("_view_to")
+	_check(
+		is_equal_approx(from_m, 480.0) and is_equal_approx(to_m, 600.0),
+		"a hundred metres ahead, twenty back: %s..%s" % [from_m, to_m]
+	)
+	var from_at: Vector2 = profile.call("_to_screen", Vector2(from_m, 0.0))
+	var to_at: Vector2 = profile.call("_to_screen", Vector2(to_m, 0.0))
+	_check(
+		is_equal_approx(from_at.x, 0.0) and is_equal_approx(to_at.x, 240.0),
+		"the shown stretch fills the graph: %s..%s" % [from_at.x, to_at.x]
+	)
+	var rider: Vector2 = profile.call("_to_screen", Vector2(500.0, 0.0))
+	_check(is_equal_approx(rider.x, 40.0), "the rider stands a sixth in: %s" % rider.x)
+	profile.set_ride_window(40.0, 10.0)
+	profile.set_rider_distance(500.0)
+	var near_from: float = profile.get("_view_from")
+	var near_to: float = profile.get("_view_to")
+	_check(
+		is_equal_approx(near_from, 490.0) and is_equal_approx(near_to, 540.0),
+		"a nearer zoom: forty metres ahead, ten back: %s..%s" % [near_from, near_to]
+	)
+	var high: float = profile.get("_max_elevation")
+	var low: float = profile.get("_min_elevation")
+	var narrow: float = high - low
+	_check(
+		narrow >= ElevationProfile.MIN_WINDOW_RANGE_M - 0.001,
+		"a short stretch keeps a range of its own: %s" % narrow
+	)
+	profile.set_ride_window(100.0, 20.0)
+	profile.set_rider_distance(0.0)
+	var shown: Vector2 = _shown(profile)
+	_check(
+		is_equal_approx(shown.x, 0.0) and is_equal_approx(shown.y, 100.0),
+		"at the start: ahead only"
+	)
+	profile.set_rider_distance(1000.0)
+	shown = _shown(profile)
+	_check(is_equal_approx(shown.y, 1000.0), "at the finish: the road's end")
+	# The whole route: a map zoomed out to it, or a course's page, which shows no progress.
+	profile.set_ride_window(-1.0, 0.0)
+	profile.set_rider_distance(500.0)
+	shown = _shown(profile)
+	_check(is_equal_approx(shown.x, 0.0) and is_equal_approx(shown.y, 1000.0), "the whole route")
+	profile.set_ride_window(100.0, 20.0)
+	profile.shows_progress = false
+	profile.set_rider_distance(500.0)
+	shown = _shown(profile)
+	_check(
+		is_equal_approx(shown.x, 0.0) and is_equal_approx(shown.y, 1000.0),
+		"a course's page shows the whole route"
+	)
+	# The profile follows the map's zoom: 400 m ahead from the ride's own zoom, the whole route
+	# once the map is zoomed out to it.
+	profile.shows_progress = true
+	profile.follow_map(map)
+	profile.set_rider_distance(500.0)
+	var ahead_m: float = profile.get("_ahead_m")
+	_check(is_equal_approx(ahead_m, 400.0), "the ride's zoom: four hundred metres ahead")
+	map.call("zoom_out")
+	profile.set_rider_distance(500.0)
+	ahead_m = profile.get("_ahead_m")
+	_check(is_equal_approx(ahead_m, 800.0), "a wider zoom: more road ahead")
+	while not map.whole():
+		map.call("zoom_out")
+	profile.set_rider_distance(500.0)
+	shown = _shown(profile)
+	_check(
+		is_equal_approx(shown.x, 0.0) and is_equal_approx(shown.y, 1000.0),
+		"the whole route in the map: the whole route in the profile"
+	)
+	map.free()
+	profile.free()
+
+
+## The stretch of road the profile shows now: `_view_from`..`_view_to`.
+func _shown(profile: ElevationProfile) -> Vector2:
+	var from_m: float = profile.get("_view_from")
+	var to_m: float = profile.get("_view_to")
+	return Vector2(from_m, to_m)
 
 
 ## Whether the minimap's drawn map, placed by its layer, matches its view, and the layer only

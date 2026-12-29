@@ -39,7 +39,7 @@ var _segment_panel: SegmentPanel = SegmentPanel.new()
 var _top_line: RideTopLine = RideTopLine.new()
 ## The grade of the road, in the corner of the map (раздел В).
 var _map_grade: Label = Label.new()
-## The wind rose under the block of power (VETER-I-SINHRONIZACIYA.md, 24.12).
+## The wind dial at the right, under the map and the profile (Андрей, 29.12).
 var _wind_rose: WindRose = WindRose.new()
 var _group_riders: GroupRidersPanel = GroupRidersPanel.new()
 var _assistance: GroupAssistance = GroupAssistance.new()
@@ -155,7 +155,8 @@ func begin(options: Dictionary) -> void:
 	_minimap.set_track(_orqwa.track(2000))
 	_minimap.set_map(_orqwa.minimap_mesh())
 	_profile.gradient_colours = rider.get("gradient_colours", false)
-	_profile.set_profile(_orqwa.elevation_profile(600))
+	_profile.set_profile(_orqwa.elevation_profile(3000))
+	_profile.follow_map(_minimap)
 	var climb_info: Dictionary = _orqwa.climbs()
 	var climbs: Array = climb_info.get("climbs", [])
 	_profile.set_climbs(climbs)
@@ -222,12 +223,12 @@ func _ready() -> void:
 	_charts.build(self)
 	_workout_panel.hide()
 	($HudColumn as VBoxContainer).add_child(_workout_panel)
-	# The wind rose sits under the block of power in the left column (VETER-I-SINHRONIZACIYA.md,
-	# 24.12: «слева под блоком мощности, 8 px ниже»); the column's separation is 8 px.
-	($HudColumn as VBoxContainer).add_child(_wind_rose)
 	# The row of figures rides at the top centre, over the road (раздел В).
 	add_child(_top_line)
 	_top_line.hide()
+	# The round wind dial stands at the right, under the map and the profile (Андрей, 29.12).
+	(%RightColumn as VBoxContainer).add_child(_wind_rose)
+	(%RightColumn as VBoxContainer).move_child(_wind_rose, 2)
 	(%RightColumn as VBoxContainer).add_child(_climb_panel)
 	(%RightColumn as VBoxContainer).add_child(_segment_panel)
 	(%RightColumn as VBoxContainer).add_child(_group_riders)
@@ -404,7 +405,6 @@ func _process(delta: float) -> void:
 	_profile.set_rider_distance(distance_m)
 
 
-## The wind rose under the power block, turned by the wind (VETER-I-SINHRONIZACIYA.md, 24.12).
 func _show_wind(state: Dictionary, heading: float, dt: float) -> void:
 	if _wind_rose.follow(state, heading, dt, _wind_rose.shown):
 		_show_toast(tr("Forecast not received, riding without wind"))
@@ -706,7 +706,7 @@ func _fit_navigation() -> void:
 	_charts.panel.offset_right = -($RightColumnScroll as Control).size.x - 48.0
 	var column: VBoxContainer = %RightColumn
 	var map: Control = _minimap.get_parent()
-	var profile_height: float = 58.0 if size.y >= 720.0 else 36.0
+	var profile_height: float = 30.0 if size.y >= 720.0 else 20.0
 	_profile.custom_minimum_size.y = profile_height
 	var reserved: float = 0.0
 	var count: int = 0
@@ -717,12 +717,12 @@ func _fit_navigation() -> void:
 		if panel != map:
 			reserved += panel.get_combined_minimum_size().y
 	reserved += maxf(count - 1, 0) * 8.0
-	# Clear of the credits, and of the frame rate and memory (R323) above them.
-	var column_bottom: float = maxf(48.0, PerformanceMeter.reach(_performance))
+	# The column ends above the credits: the wind dial reaches down to them (Андрей, 29.12).
+	var column_bottom: float = maxf(76.0, PerformanceMeter.reach(_performance))
 	($RightColumnScroll as Control).offset_bottom = -column_bottom
 	var available: float = size.y - 24.0 - column_bottom - reserved
 	# Only visible panels need room below the map, so solo rides keep the larger view.
-	map.custom_minimum_size.y = clampf(available, 64.0, 300.0)
+	map.custom_minimum_size.y = clampf(available, 64.0, 290.0)
 
 
 ## Tells of a moment of the ride (R124) in the rider's voice; not at all with the voice off.

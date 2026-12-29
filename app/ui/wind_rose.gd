@@ -2,9 +2,13 @@ class_name WindRose
 extends PanelContainer
 ## The wind rose of the ride's screen (VETER-I-SINHRONIZACIYA.md, 24.12): a circle whose top is
 ## the course, the points of the compass turned with it, an arrow showing where the wind blows,
-## and the figures under it: «3,4 м/с СЗ», with the word «встречный», «попутный» or «боковой».
-## Nothing here is a picture: `_Face._draw` paints the circle, the letters and the arrow.
+## and the figures under it: «3,4 м/с СЗ», with the word «встречный», «попутный» или «боковой».
+## It is a round dial of its own, the compass and the words inside it, at the right of the ride
+## (Андрей, 29.12). Nothing here is a picture: `_Face._draw` paints the circle, the letters and
+## the arrow.
 
+## The dial's diameter, in pixels: the rounds of the compass and the words under it fit inside.
+const DIAMETER: float = 190.0
 ## The circle's diameter, in pixels.
 const FACE: float = 104.0
 ## The colours of the wind's face: against the rider, behind them, sideways.
@@ -42,8 +46,18 @@ var _told: bool = false
 
 
 func _init() -> void:
-	add_theme_stylebox_override("panel", RideStyle.panel())
+	# The round dial, not the ride's rectangular plate (Андрей, 29.12).
+	var disc: StyleBoxFlat = UiTheme.box(UiTheme.PANEL, int(DIAMETER / 2.0), 0, 0)
+	disc.border_color = Color(1, 1, 1, 0.07)
+	disc.set_border_width_all(1)
+	disc.shadow_color = Color(0, 0, 0, 0.22)
+	disc.shadow_size = 12
+	disc.anti_aliasing = true
+	add_theme_stylebox_override("panel", disc)
+	custom_minimum_size = Vector2(DIAMETER, DIAMETER)
+	size_flags_horizontal = Control.SIZE_SHRINK_END
 	var rows: VBoxContainer = VBoxContainer.new()
+	rows.alignment = BoxContainer.ALIGNMENT_CENTER
 	rows.add_theme_constant_override("separation", 4)
 	_face.custom_minimum_size = Vector2(FACE, FACE)
 	_face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
