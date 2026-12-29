@@ -54,6 +54,10 @@ No release reuses a version number. To prepare one, set the version (for example
 `v0.8.1` and push the tag. CI builds every platform and publishes the release when all jobs
 are green.
 
+Tagged Android builds are signed with the release key when the `ANDROID_KEYSTORE` and
+`ANDROID_KEYSTORE_PASSWORD` repository secrets are set; without them (as in this fork) the
+tagged APK is signed with the same debug key as the branch builds, so it installs normally.
+
 ### Where your data lives
 
 RideBack keeps its data where ORQWA did: `%APPDATA%\ORQWA` and `%LOCALAPPDATA%\ORQWA` on

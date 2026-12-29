@@ -667,7 +667,6 @@ jobs:
           path: dist
           skip-decompress: true
       - name: Restore the debug key
-        if: ${{ !(github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) }}
         uses: actions/cache@v6
         with:
           path: ~/.android-debug-key
@@ -678,17 +677,17 @@ jobs:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          if [ "$RELEASE" = true ]; then
-            if [ -z "$KEYSTORE" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-              echo "A release needs the ANDROID_KEYSTORE and ANDROID_KEYSTORE_PASSWORD secrets" >&2
-              exit 1
-            fi
+          if [ "$RELEASE" = true ] && [ -n "$KEYSTORE" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
             keys="$(mktemp -d)"
             trap 'rm -rf "$keys"' EXIT
             printf '%s' "$KEYSTORE" | base64 -d > "$keys/release.keystore"
             export ORQWA_RELEASE_KEYSTORE="$keys/release.keystore"
             export ORQWA_RELEASE_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD"
           else
+            if [ "$RELEASE" = true ]; then
+              # A fork has no upstream release key: its tagged APK is debug-signed like a branch build.
+              echo "::warning::No ANDROID_KEYSTORE/ANDROID_KEYSTORE_PASSWORD: signing the tagged APK with the debug key"
+            fi
             mkdir -p "$HOME/.android-debug-key"
             export ORQWA_DEBUG_KEYSTORE="$HOME/.android-debug-key/orqwa-debug.keystore"
           fi
