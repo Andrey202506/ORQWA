@@ -511,7 +511,7 @@ func _on_settings_closed() -> void:
 		and not _finished
 	):
 		_dock.show_dim(true)
-		_menu.open()
+		_menu.open.call_deferred()
 
 
 ## The one settings window of the ride (ZADANIE.md, раздел Д), built on first use and bound to

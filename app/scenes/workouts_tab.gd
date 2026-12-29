@@ -275,6 +275,8 @@ func _init() -> void:
 	# Course names are never translated.
 	_where.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	UiTheme.narrowable(_where)
+	# The choice exists before a refresh fills it, so the field has its height from the start.
+	_where.add_item(tr("On its own (HUD only)"))
 	_where.tooltip_text = tr(
 		"On a course, the trainer holds the workout's power while you ride through its 3D world"
 	)

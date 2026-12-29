@@ -17,6 +17,10 @@ ERROR = re.compile(r"SCRIPT ERROR|SHADER ERROR|^ERROR:", re.MULTILINE)
 ## (3b8bf27). Here they are dropped from the error scan only: SCRIPT/SHADER errors and every
 ## other "^ERROR:" line stay fatal, and the full text is printed on any real failure.
 AT_EXIT = re.compile(r"^ERROR:.*at exit.*\n?", re.MULTILINE)
+## Godot's embedded-window check calls a popup in a tiny headless test window an invalid
+## position (24, 80) and moves it to the centre, which logs one ERROR line; with a real display
+## the dialogs fit the window (dialog_smoke checks that). Only that engine line is dropped.
+HEADLESS_POPUP = re.compile(r"^ERROR: Window \d+ spawned at invalid position: .*\n?", re.MULTILINE)
 HEADLESS = """
 ride ui group_ui seasons touch summary workouts devices window dialog settings settings_window
 benchmark camera
@@ -55,7 +59,8 @@ def run_check(name, command, marker=None, seconds=180):
             return f"{name} timed out after {seconds}s"
     text = output.decode(errors="replace")
     completed = marker is None or re.search(marker, text, re.MULTILINE)
-    if process.returncode or ERROR.search(AT_EXIT.sub("", text)) or not completed:
+    cleaned = HEADLESS_POPUP.sub("", AT_EXIT.sub("", text))
+    if process.returncode or ERROR.search(cleaned) or not completed:
         print(text, flush=True)
         return f"{name} failed (exit {process.returncode}, expected {marker!r})"
     print(f"Passed {name} ({time.monotonic() - started:.1f}s)", flush=True)

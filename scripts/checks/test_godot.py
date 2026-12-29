@@ -48,6 +48,15 @@ class SmokeRunnerTests(unittest.TestCase):
             ),
         )
 
+    def test_headless_popup_position_note_passes_the_check(self):
+        # Embedded dialogs in a tiny headless test window: Godot moves them and logs this line.
+        self.assertEqual(
+            self.run_script(
+                'print("PASSED\\nERROR: Window 0 spawned at invalid position: (24, 80).")'
+            ),
+            "",
+        )
+
     def test_nonzero_exit_preserves_output(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):

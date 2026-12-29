@@ -106,7 +106,15 @@ func _layout() -> void:
 	for i: int in range(6):
 		await process_frame
 	var panel: PanelContainer = tab.get("_panel")
-	var left: Control = tab.get_child(0)
+	var left: Control = null
+	for child: Node in tab.get_children():
+		if child is ScrollContainer:
+			left = child as Control
+			break
+	if left == null:
+		_check(false, "the form stands in a scroll of its own")
+		tab.free()
+		return
 	_check(
 		absf(panel.size.y - panel.get_combined_minimum_size().y) <= 1.0,
 		(
