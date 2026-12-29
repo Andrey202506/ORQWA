@@ -4857,19 +4857,17 @@ impl App {
                 left -= step;
                 control = active.ride.tick(step).or(control);
             }
-            if let Some(control) = control
-                && let Some(trainer) = &self.trainer
+            if let (Some(control), Some(trainer)) = (control, &self.trainer)
                 && let Err(error) = trainer.try_control(control)
             {
                 warn!(%error, "cannot control trainer");
             }
             if active.refresh_estimates(&self.profile.profile, self.calendar_year) {
                 let samples = active.ride.samples();
-                let workout = active.ride.state().workout;
                 events.extend(
                     active
                         .steps
-                        .follow(samples, workout.as_ref())
+                        .follow(samples, active.ride.state().workout.as_ref())
                         .map(AppEvent::Moment),
                 );
                 // A simulated ride's powers are not real either.
@@ -4921,11 +4919,10 @@ impl App {
                 active.finished = true;
                 events.push(AppEvent::RideFinished);
             } else {
-                let distance = active.ride.state().distance;
                 events.extend(
                     active
                         .milestones
-                        .reach(distance)
+                        .reach(active.ride.state().distance)
                         .into_iter()
                         .map(AppEvent::Moment),
                 );
