@@ -53,7 +53,9 @@ pub struct Wind {
 impl Default for Wind {
     fn default() -> Self {
         Self {
-            with_forecast: true,
+            // Unit tests ride without the real forecast service: its wind would change the ride's
+            // physics from run to run. The app itself turns wind on when a ride takes its options.
+            with_forecast: !cfg!(test),
             forecast: None,
             forecast_at: None,
             place: None,
