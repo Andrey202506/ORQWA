@@ -66,6 +66,13 @@ func rename_action(text: String) -> void:
 	_button.text = text
 
 
+## Changes the words of the pencil's hover, e.g. when the title can be renamed and its video
+## aligned or taken off, or only renamed.
+func rename_tooltip(text: String) -> void:
+	_button.tooltip_text = text
+	_edit.tooltip_text = text
+
+
 ## Places `button` beside the pencil, on the title's own line, so the two align (#190).
 func add_action(button: Button) -> void:
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER

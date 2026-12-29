@@ -30,8 +30,8 @@ func _run() -> void:
 	quit(1 if _failed else 0)
 
 
-## The page's name has a pencil that asks for the dialog, and a bin beside it; the video's
-## controls are in the dialog, not on the page.
+## The page's name has a pencil that asks for the dialog and a bin beside it; "Add video…" is
+## the page's own button beside the pencil, not in the dialog (Андрей, 29.12).
 func _course_page() -> void:
 	var title: EditableTitle = EditableTitle.new("Edit it", false)
 	root.add_child(title)
@@ -82,8 +82,34 @@ func _course_page() -> void:
 	)
 	confirm.hide()
 	var dialog: CourseEditDialog = page.get("_edit_dialog")
-	var add_on_page: Button = _button_with_text(page, "Add video…")
-	_check(dialog.is_ancestor_of(add_on_page), "videos are added in the dialog, not on the page")
+	var video_add: CourseVideoAdd = page.get("_video_add")
+	var add_on_page: Button = video_add.button
+	_check(
+		(
+			add_on_page.get_parent() == page_title
+			and add_on_page.get_index() < bin.get_index()
+			and not dialog.is_ancestor_of(add_on_page)
+		),
+		"Add video… is the page's own button, beside the pencil on the title's line"
+	)
+	_check(
+		(
+			add_on_page.text == "Add video…"
+			and add_on_page.pressed.is_connected(Callable(video_add, "_choose"))
+			and _button_with_text(dialog, "Add video…") == null
+		),
+		"the pencil's dialog has no Add video: the page's picker does it"
+	)
+	var picker: FileDialog = video_add.get("_file_dialog")
+	var align_dialog: VideoAlignDialog = video_add.get("_align_dialog")
+	_check(
+		(
+			picker.file_mode == FileDialog.FILE_MODE_OPEN_FILE
+			and picker.file_selected.is_connected(Callable(video_add, "_on_chosen"))
+			and align_dialog.aligned.is_connected(Callable(video_add, "_on_aligned"))
+		),
+		"the page picks the video and places it on the route"
+	)
 	page.free()
 
 
@@ -97,14 +123,10 @@ func _edit_dialog() -> void:
 		func(course_name: String) -> void: events.append(["renamed", course_name])
 	)
 	dialog.video_removed.connect(func() -> void: events.append(["removed"]))
-	dialog.video_added.connect(
-		func(path: String, marks: PackedVector2Array) -> void: events.append(["added", path, marks])
-	)
 	dialog.video_aligned.connect(
 		func(marks: PackedVector2Array) -> void: events.append(["aligned", marks])
 	)
 	var name_edit: LineEdit = dialog.get("_name_edit")
-	var add: Button = dialog.get("_add_button")
 	var align: Button = dialog.get("_align_button")
 	var remove: Button = dialog.get("_remove_button")
 	var align_dialog: VideoAlignDialog = dialog.get("_align_dialog")
@@ -117,9 +139,10 @@ func _edit_dialog() -> void:
 		"located": true,
 		"marks": marks,
 	}
+	_check(_button_with_text(dialog, "Add video…") == null, "no Add video in the pencil's dialog")
 	dialog.edit(null, "Gurten", video)
 	_check(name_edit.text == "Gurten", "the dialog shows the course's name")
-	_check(not add.visible and align.visible and remove.visible, "a video placed by hand")
+	_check(align.visible and remove.visible, "a video placed by hand")
 	name_edit.text = "Gurten climb"
 	remove.pressed.emit()
 	dialog.canceled.emit()
@@ -143,31 +166,17 @@ func _edit_dialog() -> void:
 	events.clear()
 	dialog.edit(null, "Gurten", video)
 	remove.pressed.emit()
-	_check(add.visible and not align.visible and not remove.visible, "removed: one can be added")
+	_check(not align.visible and not remove.visible, "removed: no video left to align")
 	dialog.confirmed.emit()
 	_check(events == [["removed"]], "removed on Save: %s" % [events])
 
-	# Another video in its place: the old one goes first.
-	events.clear()
-	dialog.edit(null, "Gurten", video)
-	remove.pressed.emit()
-	dialog.set("_choosing", "/videos/new.mp4")
-	dialog.set("_choosing_duration_s", 90.0)
-	align_dialog.aligned.emit(other_marks)
-	_check(align.visible and remove.visible, "the new video shows")
-	dialog.confirmed.emit()
-	_check(
-		events == [["removed"], ["added", "/videos/new.mp4", other_marks]],
-		"replaced on Save: %s" % [events]
-	)
-
 	dialog.edit(null, "Gurten", {})
-	_check(add.visible and not align.visible and not remove.visible, "no video: add one")
+	_check(not align.visible and not remove.visible, "no video: nothing to align or take off")
 	var rlv: Dictionary = video.duplicate()
 	rlv["aligned_by_hand"] = false
 	rlv["located"] = false
 	dialog.edit(null, "Tour", rlv)
-	_check(not add.visible and not align.visible and not remove.visible, "an RLV keeps its video")
+	_check(not align.visible and not remove.visible, "an RLV keeps its video")
 	# While the route loads, its video is not known yet: only the name changes.
 	events.clear()
 	dialog.edit(null, "Gurten", {}, false)

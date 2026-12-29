@@ -254,7 +254,14 @@ func _along_video() -> void:
 	var video: String = ProjectSettings.globalize_path("res://../core/fixtures/av1-8bit.mp4")
 	var length: float = course["length_m"]
 	var marks: PackedVector2Array = PackedVector2Array([Vector2(0.0, 0.0), Vector2(length, 2.0)])
-	_check(_orqwa.add_video(video, marks), "the course gets a video")
+	# The page's own "Add video…" (Андрей, 29.12): the route placed in the video adds it there.
+	var video_add: CourseVideoAdd = _detail.get("_video_add")
+	_check(video_add.button.visible, "a course without a video offers Add video… on its page")
+	video_add.set("_adding", video)
+	var align_dialog: VideoAlignDialog = video_add.get("_align_dialog")
+	align_dialog.aligned.emit(marks)
+	_check(not _orqwa.video().is_empty(), "Add video… gives the course its video")
+	_check(not video_add.button.visible, "Add video… goes once the course has its video")
 	_world.set_process(false)
 	_detail.call("_ride", true)
 	await _wait_until(func() -> bool: return _starts == 6, "a ride along the video starts")

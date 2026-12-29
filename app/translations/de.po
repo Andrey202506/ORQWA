@@ -161,8 +161,8 @@ msgstr "20 Minuten mit vollem Einsatz: Beginne kontrolliert und gib in der zweit
 msgid "20-minute test"
 msgstr "20-Minuten-Test"
 
-msgid "3. Press the pencil beside its name, then Add video…, and place the route in the video."
-msgstr "3. Klicke auf den Stift neben dem Routennamen, dann auf \"Video hinzufügen …\", und synchronisiere das Video mit der Route."
+msgid "3. Press Add video… on the course's page, and place the route in the video."
+msgstr "3. Klicke auf der Routenseite auf \"Video hinzufügen …\" und synchronisiere das Video mit der Route."
 
 msgid "8 minutes all out: as hard as you can hold to the end"
 msgstr "8 Minuten mit vollem Einsatz: so intensiv, wie du es bis zum Schluss durchhalten kannst"
@@ -4186,3 +4186,7 @@ msgstr "Umbenennen"
 
 msgid "Save file"
 msgstr "Datei speichern"
+
+
+msgid "Edit the course's name"
+msgstr "Routennamen bearbeiten"

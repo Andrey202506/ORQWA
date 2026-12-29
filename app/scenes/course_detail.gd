@@ -3,9 +3,9 @@ extends HBoxContainer
 ## One course (R40): name, key figures with the rider's estimated time (R66), path card,
 ## elevation profile with climbs and the rider's records on it and their own segments (R304),
 ## next to the ride options (R48) and who to race (R20) → Ride. The pencil beside the name
-## renames the course and adds, aligns or removes its video (R17); the bin beside it deletes the
-## course. Opening the page loads only the route, a spinner turning until it is in; the 3D world
-## is built once Ride is pressed.
+## renames the course and aligns or removes its video (R17); "Add video…" is its own button
+## beside the pencil (Андрей, 29.12); the bin deletes the course. Opening the page loads only
+## the route, a spinner turning until it is in; the 3D world is built once Ride is pressed.
 
 signal back_requested
 ## Ride was pressed with `options` (`RideOptions.options()`) against `ghost` (`GhostPicker`).
@@ -87,6 +87,8 @@ var _world: Label = Label.new()
 ## is entered on the world's page (R324).
 var _locked: bool = false
 var _edit_dialog: CourseEditDialog = CourseEditDialog.new()
+## The page's own "Add video…", beside the pencil (Андрей, 29.12).
+var _video_add: CourseVideoAdd = CourseVideoAdd.new()
 ## Courses with a video are ridden along it or in 3D, as chosen when riding (#44).
 var _view_dialog: AcceptDialog = AcceptDialog.new()
 var _along_video: bool = false
@@ -98,6 +100,7 @@ func bind(orqwa: OrqwaApp) -> void:
 	_orqwa = orqwa
 	_options.bind(orqwa)
 	_segments.bind(orqwa)
+	_video_add.bind(orqwa)
 	_orqwa.route_loaded.connect(_on_route_loaded)
 	_orqwa.loading_progress.connect(_on_loading_progress)
 	_orqwa.world_ready.connect(_on_world_ready)
@@ -269,6 +272,7 @@ func _init() -> void:
 	back.pressed.connect(func() -> void: back_requested.emit())
 	_title.add_leading(back)
 	_title.edit_requested.connect(_open_editor)
+	_title.add_action(_video_add.button)
 	# The bin is red as the destructive action of the day's palette (24.12, запись
 	# Claude 19:32: «корзина должна быть DANGER»).
 	_delete_button.icon = UiIcons.texture("bin", 20, UiTheme.DANGER)
@@ -421,9 +425,10 @@ func _init() -> void:
 	add_child(_view_dialog)
 	_edit_dialog.course_renamed.connect(_rename)
 	_edit_dialog.video_removed.connect(_remove_video)
-	_edit_dialog.video_added.connect(_add_video)
 	_edit_dialog.video_aligned.connect(_align_video)
 	add_child(_edit_dialog)
+	_video_add.added.connect(_add_video)
+	add_child(_video_add)
 
 
 func _show_figures() -> void:
@@ -807,6 +812,7 @@ func _load_route() -> void:
 	_loading_route = true
 	_spinner.show()
 	_videos_button.hide()
+	_video_add.show_for(false)
 	_status.text = tr("Loading the course") + " …"
 	_orqwa.open_course_reversed(_path, _reversed)
 
@@ -895,6 +901,13 @@ func _show_option_groups() -> void:
 	_options.show_option_groups(located, not video.is_empty())
 	# A video plays forward: its course is ridden only along it.
 	_options.show_direction(video.is_empty())
+	# "Add video…" (Андрей, 29.12): a course of the rider's own, loaded the way it was made,
+	# with no video yet. A world's route is not the rider's to change.
+	_video_add.show_for(_is_loaded() and not _reversed and not _world.visible and video.is_empty())
+	# The pencil renames the course and, with a video, aligns or takes it off.
+	_title.rename_tooltip(
+		tr("Edit the course's name") if video.is_empty() else tr("Edit the course's name and video")
+	)
 
 
 func _on_ride_pressed() -> void:

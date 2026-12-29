@@ -307,8 +307,8 @@ Built in rideable steps:
 - [x] Distance↔video-time sync; video courses (`.oqc` referencing the video)
 - [x] Import Incyclist route videos (`.xml` + GPX + video, e.g. the free Van Gestel library)
 - [x] Video ride view: playback following the rider's speed, frame blending, HUD on top
-- [x] Videos without GPS added to a GPX course ("Add video…" in the course page's Edit course
-  dialog): route start and end marks in the video with frame previews; movable or removable later
+- [x] Videos without GPS added to a GPX course ("Add video…" on the course page, beside the
+  pencil): route start and end marks in the video with frame previews; movable or removable later
 - [x] More sync points between start and end (stops, speed changes in the footage)
 - [ ] Hardware decoding (VideoToolbox); transcode above 1080p on import; Insta360 GPS
 - [x] Video courses ridden along the video or in 3D, chosen when riding (#44); videos can be

@@ -257,8 +257,8 @@ msgid "20-minute test"
 msgstr "Тест на 20 минут"
 
 #: app/scenes/courses_tab.gd
-msgid "3. Press the pencil beside its name, then Add video…, and place the route in the video."
-msgstr "3. Нажмите карандаш рядом с названием, затем «Добавить видео…» и поместите маршрут в видео."
+msgid "3. Press Add video… on the course's page, and place the route in the video."
+msgstr "3. На странице маршрута нажмите «Добавить видео…» и поместите маршрут в видео."
 
 #: core/orqwa-session/src/workout.rs
 msgid "8 minutes all out: as hard as you can hold to the end"
@@ -5423,3 +5423,7 @@ msgstr "Переименовать"
 
 msgid "Save file"
 msgstr "Сохранить файл"
+
+
+msgid "Edit the course's name"
+msgstr "Изменить название маршрута"

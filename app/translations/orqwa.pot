@@ -264,7 +264,7 @@ msgid "20-minute test"
 msgstr ""
 
 #: app/scenes/courses_tab.gd
-msgid "3. Press the pencil beside its name, then Add video…, and place the route in the video."
+msgid "3. Press Add video… on the course's page, and place the route in the video."
 msgstr ""
 
 #: core/orqwa-session/src/workout.rs
@@ -395,7 +395,7 @@ msgstr ""
 msgid "Add segment"
 msgstr ""
 
-#: app/scenes/course_edit_dialog.gd
+#: app/ui/course_video_add.gd
 msgid "Add video…"
 msgstr ""
 
@@ -955,7 +955,7 @@ msgstr ""
 msgid "Choose a new organizer"
 msgstr ""
 
-#: app/scenes/course_edit_dialog.gd
+#: app/ui/course_video_add.gd
 msgid "Choose a video of this course"
 msgstr ""
 
@@ -1673,6 +1673,10 @@ msgstr ""
 
 #: app/scenes/course_edit_dialog.gd
 msgid "Edit course"
+msgstr ""
+
+#: app/scenes/course_detail.gd
+msgid "Edit the course's name"
 msgstr ""
 
 #: app/scenes/course_detail.gd
@@ -3667,7 +3671,7 @@ msgstr ""
 msgid "Ride summary"
 msgstr ""
 
-#: app/scenes/course_edit_dialog.gd
+#: app/ui/course_video_add.gd
 msgid "Ride this course along a video of it"
 msgstr ""
 
@@ -4803,7 +4807,7 @@ msgstr ""
 msgid "Video without GPS"
 msgstr ""
 
-#: app/scenes/course_edit_dialog.gd
+#: app/ui/course_video_add.gd
 msgid "Videos"
 msgstr ""
 

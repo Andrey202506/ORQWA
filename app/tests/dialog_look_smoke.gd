@@ -36,7 +36,15 @@ func _run() -> void:
 	replace_dialog.hide()
 	var edit: CourseEditDialog = CourseEditDialog.new()
 	main.add_child(edit)
-	edit.edit(orqwa, "Gurten", {}, true)
+	# A course with a video: the pencil's dialog shows the video it aligns or takes off.
+	var shown_video: Dictionary = {
+		"path": "/videos/gurten.mp4",
+		"duration_s": 60.0,
+		"aligned_by_hand": true,
+		"located": true,
+		"marks": PackedVector2Array([Vector2(0.0, 0.0), Vector2(2000.0, 60.0)]),
+	}
+	edit.edit(orqwa, "Gurten", shown_video, true)
 	await _settle()
 	_look("Edit course", edit, "Save", true)
 	var video_section: VBoxContainer = edit.get("_video_section")
