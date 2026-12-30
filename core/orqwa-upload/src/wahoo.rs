@@ -393,7 +393,8 @@ impl ActivityUploader for Wahoo {
         Box::pin(async move {
             let id = Self::application(&entered)?;
             let verifier = pkce::verifier();
-            let challenge = pkce::challenge(&verifier);
+            // The PKCE challenge and its method are added by `oauth::log_in_at`, which holds the
+            // verifier for the token exchange; the login carries each parameter once.
             let authorize = format!(
                 "{}/oauth/authorize?{}",
                 self.site,
@@ -401,8 +402,6 @@ impl ActivityUploader for Wahoo {
                     ("client_id", &id),
                     ("response_type", "code"),
                     ("scope", SCOPE),
-                    ("code_challenge", &challenge),
-                    ("code_challenge_method", "S256"),
                 ])
             );
             oauth::log_in_at(
@@ -613,6 +612,32 @@ mod tests {
         ] {
             assert!(login.contains(part), "{part} in {login}");
         }
+        // Each parameter of the login once: a repeated one is a reason for a server to refuse.
+        let (_, login_query) = login.split_once('?').expect("a query");
+        let parameters: Vec<String> = login_query
+            .split('&')
+            .filter_map(|pair| pair.split_once('='))
+            .map(|(name, _)| decode(name))
+            .collect();
+        for name in [
+            "client_id",
+            "response_type",
+            "scope",
+            "redirect_uri",
+            "state",
+            "code_challenge",
+            "code_challenge_method",
+        ] {
+            assert_eq!(
+                parameters
+                    .iter()
+                    .filter(|parameter| parameter.as_str() == name)
+                    .count(),
+                1,
+                "{name} once in {login}"
+            );
+        }
+        assert_eq!(parameters.len(), 7, "no other parameter in {login}");
         assert!(page.contains(CONNECTED), "{page}");
         let requests = served.await.unwrap();
         assert_eq!(
