@@ -64,6 +64,8 @@ var _export_status: Label = Label.new()
 var _exporting: bool = false
 ## Uploading the ride to the rider's training platforms (R29), each a menu entry.
 var _upload_button: MenuButton = MenuButton.new()
+## Upload, save and delete: the ride's own line under its title, so a long name keeps its width.
+var _title_actions: HBoxContainer = HBoxContainer.new()
 var _account_dialog: AccountDialog = AccountDialog.new()
 ## The platforms with the active rider's accounts, as `OrqwaApp.accounts()` gives them.
 var _accounts: Array = []
@@ -203,6 +205,8 @@ func _ready() -> void:
 	titles.add_child(_title)
 	_subtitle.add_theme_color_override("font_color", UiTheme.MUTED)
 	titles.add_child(_subtitle)
+	_title_actions.add_theme_constant_override("separation", 8)
+	titles.add_child(_title_actions)
 	# Shows a file path.
 	_export_status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_export_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -221,7 +225,7 @@ func _ready() -> void:
 	# Entries name the platform; they are translated as they are made.
 	menu.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	menu.id_pressed.connect(_on_upload_chosen)
-	_title.add_action(_upload_button)
+	_title_actions.add_child(_upload_button)
 	_account_dialog.account_connected.connect(_on_account_connected)
 	add_child(_account_dialog)
 	_export_button.icon = UiIcons.texture("download")
@@ -229,7 +233,7 @@ func _ready() -> void:
 	_export_button.tooltip_text = tr("Export FIT file")
 	_export_button.focus_mode = Control.FOCUS_NONE
 	_export_button.pressed.connect(_choose_export)
-	_title.add_action(_export_button)
+	_title_actions.add_child(_export_button)
 	_export_dialog.title = tr("Export the ride as a FIT file")
 	_export_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	_export_dialog.access = FileDialog.ACCESS_FILESYSTEM
@@ -245,8 +249,7 @@ func _ready() -> void:
 	_delete_button.focus_mode = Control.FOCUS_NONE
 	_delete_button.pressed.connect(_ask_delete)
 	UiTheme.danger_button(_delete_button)
-	# Beside the pencil, on the title's line, so the two align.
-	_title.add_action(_delete_button)
+	_title_actions.add_child(_delete_button)
 	_detail.add_child(title_row)
 	UiTheme.danger_button(_confirm_delete.get_ok_button())
 	_confirm_delete.confirmed.connect(_on_delete_confirmed)

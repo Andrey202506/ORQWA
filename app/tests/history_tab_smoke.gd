@@ -1,8 +1,8 @@
 extends SceneTree
 ## Headless checks of the history page (MENYU.md, этап 6, п. 1): the chosen ride stands on the
 ## blue of the choice with white words, the others are white with a rule under them; the
-## figures are equal columns; the buttons above the ride are words: Rename, Upload, Save file,
-## Delete.
+## figures are equal columns; the ride's buttons are words: Rename beside the title, Upload,
+## Save file and Delete on their own line under it.
 ## Run: godot --headless --path app -s res://tests/history_tab_smoke.gd
 
 const MAIN_SCENE: String = "res://scenes/main.tscn"
@@ -93,13 +93,17 @@ func _run() -> void:
 		delete_button.text == "Delete" and delete_button.icon != null,
 		"Delete is a word: %s" % delete_button.text
 	)
-	var buttons: Array[Button] = [pencil, upload, export_button, delete_button]
+	var buttons: Array[Button] = [upload, export_button, delete_button]
 	for button: Button in buttons:
 		_check(
 			is_equal_approx(
 				button.get_global_rect().position.y, buttons[0].get_global_rect().position.y
 			),
-			"%s stands on the buttons' line: %s" % [button.text, button.get_global_rect()]
+			"%s stands on the ride's buttons line: %s" % [button.text, button.get_global_rect()]
+		)
+		_check(
+			button.get_global_rect().position.y >= title.get_global_rect().end.y,
+			"%s stands under the title: %s" % [button.text, button.get_global_rect()]
 		)
 	var back: Button = history.get("_back")
 	var back_row: Control = history.get("_back_row")
