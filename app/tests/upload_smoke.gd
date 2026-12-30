@@ -43,12 +43,13 @@ func _uploads() -> void:
 			"Accounts" in texts
 			and "intervals.icu" in texts
 			and "Strava" in texts
-			and texts.count("Not connected") == 2
+			and "Wahoo" in texts
+			and texts.count("Not connected") == 3
 		),
 		"the rider's card lists the platforms: %s" % [texts]
 	)
 	var connects: Array[Button] = _buttons_with_text(cards, "Connect…")
-	_check(connects.size() == 2, "a platform not connected can be connected")
+	_check(connects.size() == 3, "a platform not connected can be connected")
 	if connects.is_empty():
 		return
 	connects[0].pressed.emit()
@@ -89,6 +90,36 @@ func _uploads() -> void:
 		"connecting Strava asks for the application's id and its secret, hidden, and where to make one"
 	)
 	dialog.hide()
+	if connects.size() > 2:
+		connects[2].pressed.emit()
+	edits = dialog.find_children("*", "LineEdit", true, false)
+	edits = edits.filter(func(edit: Node) -> bool: return not edit.is_queued_for_deletion())
+	var redirect_edit: LineEdit = dialog.get("_redirect_edit")
+	var redirect_copy: Button = dialog.get("_redirect_copy")
+	var help: Label = dialog.get("_help")
+	_check(
+		(
+			dialog.visible
+			and dialog.title == "Connect Wahoo"
+			and edits.size() == 2
+			and not (edits[0] as LineEdit).secret
+			and redirect_edit != null
+			and redirect_edit.text == "http://127.0.0.1:47821/orqwa"
+			and not redirect_edit.editable
+			and redirect_copy != null
+			and redirect_copy.text == "Copy"
+			and link.uri == "https://developers.wahooligan.com"
+			and help.text.contains("Confidential: No")
+		),
+		(
+			"connecting Wahoo asks only for the Client ID, says Confidential: No, and shows the"
+			+ " redirect URI to copy"
+		)
+	)
+	if redirect_copy != null:
+		redirect_copy.pressed.emit()
+		_check(redirect_copy.text == "Copied", "the redirect URI can be copied at a click")
+	dialog.hide()
 	# A connected account (R60): kept rides can go up by themselves.
 	var connected: Dictionary = {
 		"platform": "intervals",
@@ -128,9 +159,10 @@ func _uploads() -> void:
 	var menu: PopupMenu = upload.get_popup()
 	_check(
 		(
-			menu.item_count == 2
+			menu.item_count == 3
 			and menu.get_item_text(0) == "Connect intervals.icu and upload…"
 			and menu.get_item_text(1) == "Connect Strava and upload…"
+			and menu.get_item_text(2) == "Connect Wahoo and upload…"
 		),
 		"a platform not connected is connected first: %s" % menu.get_item_text(0)
 	)
@@ -140,6 +172,7 @@ func _uploads() -> void:
 		(
 			menu.get_item_text(0) == "View on intervals.icu"
 			and menu.get_item_text(1) == "Connect Strava and upload…"
+			and menu.get_item_text(2) == "Connect Wahoo and upload…"
 		),
 		"an uploaded ride leads to its page, per platform: %s" % menu.get_item_text(0)
 	)

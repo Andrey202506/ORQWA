@@ -63,6 +63,20 @@ func _run() -> void:
 		await process_frame
 	_check(summary.visible, "crossing the finish opens the summary automatically")
 	_check(ride.visible and not detail.visible, "the dialog stays over the ride")
+	var garmin: GarminHint = summary.get("_garmin")
+	var garmin_link: LinkButton = null
+	if garmin != null:
+		for node: Node in garmin.find_children("*", "LinkButton", true, false):
+			garmin_link = node
+	_check(
+		(
+			garmin != null
+			and garmin.is_visible_in_tree()
+			and garmin_link != null
+			and garmin_link.uri == "https://connect.garmin.com/modern/import-data"
+		),
+		"the summary says how to upload the saved FIT file to Garmin Connect"
+	)
 	_check(not orqwa.ambient_sound_active(), "finishing stops the core audio stream")
 	await process_frame
 	var sound: RideSound = ride.get("_sound")

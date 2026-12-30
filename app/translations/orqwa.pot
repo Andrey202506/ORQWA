@@ -991,7 +991,7 @@ msgstr ""
 msgid "Click: jump there"
 msgstr ""
 
-#: core/orqwa-upload/src/strava.rs
+#: core/orqwa-upload/src/strava.rs core/orqwa-upload/src/wahoo.rs
 msgid "Client ID"
 msgstr ""
 
@@ -1151,11 +1151,11 @@ msgstr ""
 msgid "Control"
 msgstr ""
 
-#: app/ui/group_code_row.gd
+#: app/scenes/account_dialog.gd app/ui/group_code_row.gd
 msgid "Copied"
 msgstr ""
 
-#: app/ui/about_page.gd app/ui/group_code_row.gd
+#: app/scenes/account_dialog.gd app/ui/about_page.gd app/ui/group_code_row.gd
 msgid "Copy"
 msgstr ""
 
@@ -1389,6 +1389,10 @@ msgstr ""
 
 #: app/scenes/group_rides_tab.gd
 msgid "Create a ride"
+msgstr ""
+
+#: core/orqwa-upload/src/wahoo.rs
+msgid "Create an application at developers.wahooligan.com with Confidential set to No, add the redirect URI shown below to it, then copy its Client ID here."
 msgstr ""
 
 #: app/ui/group_connection_dialog.gd
@@ -1941,6 +1945,10 @@ msgstr ""
 
 #: app/scenes/courses_tab.gd
 msgid "Flat"
+msgstr ""
+
+#: app/ui/garmin_hint.gd
+msgid "For Garmin Connect, upload the saved FIT file at"
 msgstr ""
 
 #: app/translations/extra-msgids.txt
@@ -3477,6 +3485,10 @@ msgstr ""
 
 #: app/ui/ui_theme.gd
 msgid "Recovery"
+msgstr ""
+
+#: app/scenes/account_dialog.gd
+msgid "Redirect URI"
 msgstr ""
 
 #: app/ui/graphics_settings.gd

@@ -138,7 +138,8 @@ Gestel, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
 - **[Ghosts and pacers](https://github.com/ORQWA/ORQWA/wiki/Ghosts-and-pacers):** Ride against
   a previous activity or follow a pacer.
 - **[Ride history](https://github.com/ORQWA/ORQWA/wiki/Ride-history):** Review your rides and
-  records, and [upload activities to Strava or intervals.icu](https://github.com/ORQWA/ORQWA/wiki/Uploading-rides).
+  records, and [upload activities to Strava, intervals.icu or Wahoo](https://github.com/ORQWA/ORQWA/wiki/Uploading-rides).
+  For Garmin Connect, save the ride as a FIT file and import it on Garmin's website.
 - **[Overlay](https://github.com/ORQWA/ORQWA/wiki/Overlay):** See your ride figures over
   other windows on macOS, Windows and Linux (X11), or in picture-in-picture on Android.
 - **[Offline riding](https://github.com/ORQWA/ORQWA/wiki/Getting-started#when-orqwa-needs-the-internet):**

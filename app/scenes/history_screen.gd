@@ -66,6 +66,8 @@ var _exporting: bool = false
 var _upload_button: MenuButton = MenuButton.new()
 ## Upload, save and delete: the ride's own line under its title, so a long name keeps its width.
 var _title_actions: HBoxContainer = HBoxContainer.new()
+## Garmin Connect takes the saved FIT file through its import page: a hint beside "Save file".
+var _garmin: GarminHint = GarminHint.new()
 var _account_dialog: AccountDialog = AccountDialog.new()
 ## The platforms with the active rider's accounts, as `OrqwaApp.accounts()` gives them.
 var _accounts: Array = []
@@ -207,6 +209,7 @@ func _ready() -> void:
 	titles.add_child(_subtitle)
 	_title_actions.add_theme_constant_override("separation", 8)
 	titles.add_child(_title_actions)
+	titles.add_child(_garmin)
 	# Shows a file path.
 	_export_status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_export_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

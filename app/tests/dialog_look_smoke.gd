@@ -94,6 +94,39 @@ func _run() -> void:
 	await _settle()
 	_look("Connect intervals.icu", account, "Connect", true)
 	account.hide()
+	(
+		account
+		. open(
+			"rider",
+			{
+				"platform": "wahoo",
+				"name": "Wahoo",
+				"fields": [{"key": "client_id", "label": "Client ID", "secret": false}],
+				"help":
+				(
+					"Create an application at developers.wahooligan.com with Confidential set to No, "
+					+ "add the redirect URI shown below to it, then copy its Client ID here."
+				),
+				"help_url": "https://developers.wahooligan.com",
+				"redirect_uri": "http://127.0.0.1:47821/orqwa",
+			}
+		)
+	)
+	await _settle()
+	_look("Connect Wahoo", account, "Connect", true)
+	var redirect_edit: LineEdit = account.get("_redirect_edit")
+	var redirect_copy: Button = account.get("_redirect_copy")
+	_check(
+		(
+			redirect_edit != null
+			and redirect_edit.text == "http://127.0.0.1:47821/orqwa"
+			and not redirect_edit.editable
+			and redirect_copy != null
+			and redirect_copy.text == "Copy"
+		),
+		"Connect Wahoo: the redirect URI is shown to copy, and the dialog keeps its look"
+	)
+	account.hide()
 	var update: UpdateDialog = UpdateDialog.new()
 	main.add_child(update)
 	update.bind(orqwa)

@@ -2,7 +2,9 @@ class_name AccountDialog
 extends ConfirmationDialog
 ## Connects a rider's account on a training platform (R29): asks for what the platform needs,
 ## e.g. an API key, says where to find it, and checks it with the platform before closing.
-## Platforms the rider logs in to (Strava) open their login in the browser meanwhile.
+## Platforms the rider logs in to (Strava, Wahoo) open their login in the browser meanwhile.
+## Where the platform's application settings fix the redirect address (Wahoo), it is shown as
+## text the rider can copy into those settings.
 ## What went wrong stays in the dialog, to correct and try again.
 
 ## The rider's account on `platform` is connected.
@@ -17,6 +19,10 @@ var _fields: VBoxContainer = VBoxContainer.new()
 var _edits: Dictionary[String, LineEdit] = {}
 var _help: Label = Label.new()
 var _link: LinkButton = LinkButton.new()
+## Where the platform sends the browser back after the login, when it fixes that address.
+var _redirect: VBoxContainer = VBoxContainer.new()
+var _redirect_edit: LineEdit
+var _redirect_copy: Button
 var _status: Label = Label.new()
 var _failure_details: FailureDetails = FailureDetails.new()
 ## The platform's login, to open again should the browser not have shown it.
@@ -62,6 +68,7 @@ func open(rider: String, account: Dictionary, why: String = "") -> void:
 	_link.text = url
 	_link.uri = url
 	_link.visible = not url.is_empty()
+	_show_redirect(str(account.get("redirect_uri", "")))
 	_status.hide()
 	_failure_details.clear()
 	if not why.is_empty():
@@ -94,6 +101,8 @@ func _init() -> void:
 	_link.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_link.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	rows.add_child(_link)
+	_redirect.add_theme_constant_override("separation", 8)
+	rows.add_child(_redirect)
 	# The platform's own words.
 	_status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_status.custom_minimum_size = Vector2(432, 0)
@@ -185,3 +194,43 @@ func _show_status(text: String, color: Color) -> void:
 	_status.text = text
 	_status.add_theme_color_override("font_color", color)
 	_status.show()
+
+
+## Shows `uri`, the address the platform's application settings expect, as read-only text that
+## can be selected and copied, with a button that copies it at once. Empty: nothing is shown.
+func _show_redirect(uri: String) -> void:
+	for child: Node in _redirect.get_children():
+		_redirect.remove_child(child)
+		child.queue_free()
+	_redirect_edit = null
+	_redirect_copy = null
+	if uri.is_empty():
+		return
+	_redirect.add_child(UiTheme.field_caption(tr("Redirect URI")))
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	var edit: LineEdit = LineEdit.new()
+	edit.text = uri
+	edit.editable = false
+	edit.selecting_enabled = true
+	edit.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	# Read-only text is the window's ink too: the rider has to be able to read the address.
+	edit.add_theme_color_override("font_uneditable_color", UiTheme.TEXT)
+	edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(edit)
+	var copy: Button = Button.new()
+	copy.text = tr("Copy")
+	copy.focus_mode = Control.FOCUS_NONE
+	copy.pressed.connect(_copy_redirect)
+	row.add_child(copy)
+	_redirect.add_child(row)
+	_redirect_edit = edit
+	_redirect_copy = copy
+
+
+func _copy_redirect() -> void:
+	if _redirect_edit == null:
+		return
+	DisplayServer.clipboard_set(_redirect_edit.text)
+	if _redirect_copy != null:
+		_redirect_copy.text = tr("Copied")

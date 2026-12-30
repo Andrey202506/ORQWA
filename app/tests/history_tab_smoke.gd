@@ -105,6 +105,22 @@ func _run() -> void:
 			button.get_global_rect().position.y >= title.get_global_rect().end.y,
 			"%s stands under the title: %s" % [button.text, button.get_global_rect()]
 		)
+	var garmin: GarminHint = history.get("_garmin")
+	var garmin_link: LinkButton = null
+	if garmin != null:
+		for node: Node in garmin.find_children("*", "LinkButton", true, false):
+			garmin_link = node
+	_check(
+		(
+			garmin != null
+			and garmin.is_visible_in_tree()
+			and garmin_link != null
+			and garmin_link.text == "https://connect.garmin.com/modern/import-data"
+			and garmin_link.uri == "https://connect.garmin.com/modern/import-data"
+			and garmin.get_global_rect().position.y >= export_button.get_global_rect().end.y - 0.5
+		),
+		"a Garmin Connect hint stands under Save file, with the import page"
+	)
 	var back: Button = history.get("_back")
 	var back_row: Control = history.get("_back_row")
 	_check(

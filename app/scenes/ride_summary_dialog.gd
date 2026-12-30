@@ -29,6 +29,8 @@ var _offer_text: Label = Label.new()
 var _offer_apply: Button = Button.new()
 var _estimates: Dictionary = {}
 var _rows: VBoxContainer = VBoxContainer.new()
+## Garmin Connect takes the saved FIT file through its import page: the same hint as History's.
+var _garmin: GarminHint = GarminHint.new()
 
 
 func bind(orqwa: OrqwaApp) -> void:
@@ -65,6 +67,7 @@ func _ready() -> void:
 	_segments.add_theme_constant_override("separation", UiTheme.NEAR)
 	_rows.add_child(_segments)
 	_rows.add_child(_power_records)
+	_rows.add_child(_garmin)
 	add_child(_rows)
 	add_button(tr("View details"), false, "details")
 	var discard: Button = add_button(tr("Delete ride"), false, "discard")
