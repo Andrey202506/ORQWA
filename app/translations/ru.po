@@ -5424,3 +5424,15 @@ msgstr "Приблизить"
 
 msgid "Zoom out"
 msgstr "Отдалить"
+
+msgid "lb"
+msgstr "фунт"
+
+msgid "s"
+msgstr "с"
+
+msgid "min"
+msgstr "мин"
+
+msgid "h"
+msgstr "ч"

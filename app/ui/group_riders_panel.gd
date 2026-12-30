@@ -68,7 +68,7 @@ func show_riders(peers: Array, imperial: bool) -> void:
 			_speaking[id] = speaking_icon()
 			heading.add_child(_speaking[id])
 			_rows.add_child(heading)
-			_efforts[id] = _column(43)
+			_efforts[id] = _column(52)
 			_per_kg[id] = _column(63)
 			_labels[id] = _column(80)
 	for peer: Dictionary in peers:
@@ -77,8 +77,8 @@ func show_riders(peers: Array, imperial: bool) -> void:
 		show_speaking(_speaking[id], speaking)
 		var watts: float = peer.get("power_w", 0.0)
 		var per_kg: float = peer.get("watts_per_kg", 0.0)
-		_efforts[id].text = "%dW" % roundi(watts)
-		_per_kg[id].text = "%.1f W/kg" % per_kg
+		_efforts[id].text = "%d %s" % [roundi(watts), Units.word("W")]
+		_per_kg[id].text = "%s %s" % [Units.number(per_kg, 1), Units.word("W/kg")]
 		var gap: float = peer["gap_m"]
 		var distance: String = (
 			tr("%sft") % roundi(absf(gap) / HudPanel.METERS_PER_FOOT)

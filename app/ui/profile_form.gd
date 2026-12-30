@@ -32,8 +32,8 @@ const LANGUAGES: Array[Array] = [
 	["ru", "Русский"],
 ]
 
-var _rider_mass: SpinBox = _spin(30.0, 200.0, 0.5, " kg")
-var _bike_mass: SpinBox = _spin(3.0, 40.0, 0.1, " kg")
+var _rider_mass: SpinBox = _spin(30.0, 200.0, 0.5, " " + Units.word("kg"))
+var _bike_mass: SpinBox = _spin(3.0, 40.0, 0.1, " " + Units.word("kg"))
 var _ftp: SpinBox = _spin(50.0, 600.0, 1.0, " " + Units.word("W"))
 var _max_heart_rate: SpinBox = _spin(100.0, 230.0, 1.0, " " + Units.word("bpm"))
 ## The rider's scale of the trainer's effort: 50 % to 150 %, in steps of ten (22.12, п. 7).

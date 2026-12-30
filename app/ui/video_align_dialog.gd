@@ -196,7 +196,7 @@ func _build_editor() -> Control:
 	steps.add_child(_time_label)
 	for step: float in STEPS:
 		var button: Button = Button.new()
-		button.text = "%+.1f s" % step if absf(step) < 1.0 else "%+d s" % roundi(step)
+		button.text = "%s %s" % [_step_text(step), Units.word("s")]
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.pressed.connect(func() -> void: _time_slider.value += step)
 		steps.add_child(button)
@@ -279,9 +279,19 @@ func _show_frame() -> void:
 	_picture.texture = ImageTexture.create_from_image(image) if image != null else null
 
 
+## A step's signed number: "+1", "-1", "+0.1" ("+0,1" in Russian).
+static func _step_text(step: float) -> String:
+	if absf(step) < 1.0:
+		return ("+" if step > 0.0 else "") + Units.number(step, 1)
+	return "%+d" % roundi(step)
+
+
 func _distance_text(meters: float) -> String:
 	if _imperial:
-		return "%.2f mi" % (meters / 1000.0 / HudPanel.KM_PER_MILE)
+		return (
+			"%s %s"
+			% [Units.number(meters / 1000.0 / HudPanel.KM_PER_MILE, 2), Units.distance(true)]
+		)
 	return "%s %s" % [Units.number(meters / 1000.0, 2), Units.distance(false)]
 
 

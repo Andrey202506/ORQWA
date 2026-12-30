@@ -38,6 +38,11 @@ static func elevation(imperial: bool) -> String:
 	return word("ft") if imperial else word("m")
 
 
+## A mass (раздел В: «кг»; pounds for a rider who rides miles).
+static func mass(imperial: bool) -> String:
+	return word("lb") if imperial else word("kg")
+
+
 ## How fast the road climbs.
 static func ascent_rate(imperial: bool) -> String:
 	return word("ft/h") if imperial else word("m/h")

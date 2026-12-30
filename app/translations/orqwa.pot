@@ -5319,6 +5319,10 @@ msgstr ""
 msgid "ft/h"
 msgstr ""
 
+#: app/translations/extra-msgids.txt
+msgid "h"
+msgstr ""
+
 #: app/scenes/history_screen.gd core/orqwa-app/src/hud.rs
 msgid "kJ"
 msgstr ""
@@ -5339,6 +5343,10 @@ msgstr ""
 msgid "km/h"
 msgstr ""
 
+#: app/translations/extra-msgids.txt
+msgid "lb"
+msgstr ""
+
 #: app/scenes/devices_tab.gd
 msgid "left %d %%"
 msgstr ""
@@ -5351,12 +5359,16 @@ msgstr ""
 msgid "m/h"
 msgstr ""
 
-#: app/scenes/course_detail.gd app/ui/wind_rose.gd
+#: app/ui/wind_rose.gd
 msgid "m/s"
 msgstr ""
 
 #: app/translations/extra-msgids.txt
 msgid "mi"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "min"
 msgstr ""
 
 #: app/translations/extra-msgids.txt
@@ -5377,6 +5389,10 @@ msgstr ""
 
 #: app/translations/extra-msgids.txt
 msgid "rpm"
+msgstr ""
+
+#: app/translations/extra-msgids.txt
+msgid "s"
 msgstr ""
 
 #: core/orqwa-devices/src/handle.rs

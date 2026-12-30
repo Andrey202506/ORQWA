@@ -239,9 +239,8 @@ static func distance(length_m: float, imperial: bool) -> String:
 
 
 static func ascent(gain_m: float, imperial: bool) -> String:
-	return (
-		"%d ft" % roundi(gain_m / HudPanel.METERS_PER_FOOT) if imperial else "%d m" % roundi(gain_m)
-	)
+	var amount: float = gain_m / HudPanel.METERS_PER_FOOT if imperial else gain_m
+	return "%d %s" % [roundi(amount), Units.elevation(imperial)]
 
 
 func _gui_input(event: InputEvent) -> void:

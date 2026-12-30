@@ -59,6 +59,6 @@ func show_profile(profile: Dictionary) -> void:
 	# Weighed the way the rider's own profile is weighed: pounds for a rider who rides miles.
 	var imperial: bool = profile.get("units", "metric") == "imperial"
 	var factor: float = 2.20462 if imperial else 1.0
-	var unit: String = "lb" if imperial else "kg"
+	var unit: String = Units.mass(imperial)
 	var weights: String = "%.0f + %.0f %s" % [rider * factor, wheels * factor, unit]
 	_line.text = tr("%s · %s · %s · %s") % [bike, surface, position, weights]

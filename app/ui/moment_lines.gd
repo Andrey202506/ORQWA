@@ -230,18 +230,21 @@ static func countdown(
 ## precision would only be wrong by the time it is read.
 static func approach(meters: float, imperial: bool) -> String:
 	if imperial:
-		return "%d ft" % maxi(10, roundi(meters / METERS_PER_FOOT / 10.0) * 10)
-	return "%d m" % maxi(10, roundi(meters / 10.0) * 10)
+		return (
+			"%d %s"
+			% [maxi(10, roundi(meters / METERS_PER_FOOT / 10.0) * 10), Units.elevation(true)]
+		)
+	return "%d %s" % [maxi(10, roundi(meters / 10.0) * 10), Units.elevation(false)]
 
 
 ## A power record's duration: "5 s", "20 min", "1 h".
 static func span(seconds: float) -> String:
 	var whole: int = roundi(seconds)
 	if whole < 60:
-		return "%d s" % whole
+		return "%d %s" % [whole, Units.word("s")]
 	if whole < 3600:
-		return "%d min" % (whole / 60)
-	return "%d h" % (whole / 3600)
+		return "%d %s" % [whole / 60, Units.word("min")]
+	return "%d %s" % [whole / 3600, Units.word("h")]
 
 
 ## `meters` of climbing in the rider's units.

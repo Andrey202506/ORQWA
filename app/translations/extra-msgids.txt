@@ -40,3 +40,8 @@ bpm
 kcal
 cm
 kg
+# Mass in pounds (Units.mass) and short spans of time (MomentLines.span, VideoAlignDialog).
+lb
+s
+min
+h

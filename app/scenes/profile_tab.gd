@@ -245,7 +245,8 @@ func _key_figures(rider: Dictionary) -> String:
 	var weight: float = rider.get("rider_mass_kg", 0.0)
 	var ftp: float = rider.get("ftp_w", 0.0)
 	var max_hr: float = rider.get("max_heart_rate_bpm", 0.0)
-	var mass: String = "%.1f lb" % (weight * 2.20462) if imperial else "%.1f kg" % weight
+	var haul: float = weight * 2.20462 if imperial else weight
+	var mass: String = "%s %s" % [Units.number(haul, 1), Units.mass(imperial)]
 	return (
 		"%d %s  ·  %s %s  ·  %s  ·  %d %s"
 		% [
@@ -268,7 +269,7 @@ func _setting_rows(rider: Dictionary) -> Array[Array]:
 	var bike: float = rider.get("bike_mass_kg", 0.0)
 	var ftp: float = rider.get("ftp_w", 0.0)
 	var max_hr: float = rider.get("max_heart_rate_bpm", 0.0)
-	var mass: String = "%.1f lb" if imperial else "%.1f kg"
+	var mass_unit: String = Units.mass(imperial)
 	var factor: float = 2.20462 if imperial else 1.0
 	var language: String = tr("System language")
 	var chosen: String = rider.get("language", "")
@@ -291,8 +292,8 @@ func _setting_rows(rider: Dictionary) -> Array[Array]:
 	var rides_per_week: int = rider.get("rides_per_week", 0)
 	# i18n-begin
 	var rows: Array[Array] = [
-		["Weight", mass % (weight * factor)],
-		["Bike weight", mass % (bike * factor)],
+		["Weight", "%s %s" % [Units.number(weight * factor, 1), mass_unit]],
+		["Bike weight", "%s %s" % [Units.number(bike * factor, 1), mass_unit]],
 		[
 			"FTP",
 			(

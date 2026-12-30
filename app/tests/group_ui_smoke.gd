@@ -826,7 +826,7 @@ func _group_motion() -> void:
 	)
 	_check(panel._labels[1].text == "12m ahead", "relative gap uses metric distance")
 	_check(first._avatar.rider == "male", "the rider's own avatar")
-	_check(panel._efforts[1].text == "252W", "power beside the name")
+	_check(panel._efforts[1].text == "252 W", "power beside the name")
 	_check(panel._per_kg[1].text == "3.4 W/kg", "W/kg has its own aligned column")
 	var speaker: TextureRect = panel._speaking[1]
 	_check(speaker.modulate.a == 0.0, "no speaker beside a quiet rider")

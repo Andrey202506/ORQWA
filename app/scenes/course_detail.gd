@@ -516,7 +516,7 @@ func _add_wind() -> void:
 		"%s %s %s %s"
 		% [
 			Units.number(shown, 1),
-			"mph" if imperial else tr("m/s"),
+			Units.speed(true) if imperial else Units.word("m/s"),
 			WindRose.point_name(from_deg),
 			_arrow(from_deg),
 		]
