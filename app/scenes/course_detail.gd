@@ -287,8 +287,7 @@ func _init() -> void:
 	_world.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_world.add_theme_color_override("font_color", UiTheme.MUTED)
 	left.add_child(_world)
-	# The figures in one row of tiles under the name, then the map, then the profile (MENYU.md,
-	# этап 5, п. 3).
+	# The figures stand in one row of tiles under the name, then the map, then the profile (MENYU.md).
 	_figures.add_theme_constant_override("separation", 12)
 	_figures.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.add_child(_figures)
@@ -443,8 +442,8 @@ func _show_figures() -> void:
 
 
 ## One figure in a tile of its own: its word (13 px, muted, not upper case) over the figure
-## (MENYU.md, этап 5, п. 3). Returns the value's label, for a tooltip.
-func _add_tile(caption: String, text: String) -> Label:
+## (MENYU.md, этап 5, п. 3). Returns the value's label, for a tooltip; `stretch` widens the tile.
+func _add_tile(caption: String, text: String, stretch: float = 1.0) -> Label:
 	var content: VBoxContainer = VBoxContainer.new()
 	content.add_theme_constant_override("separation", 0)
 	var word: Label = UiTheme.field_caption(caption)
@@ -461,6 +460,7 @@ func _add_tile(caption: String, text: String) -> Label:
 	plate.add_theme_stylebox_override("panel", box)
 	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	plate.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plate.size_flags_stretch_ratio = stretch
 	plate.add_child(content)
 	_figures.add_child(plate)
 	return value
@@ -513,7 +513,7 @@ func _add_wind() -> void:
 	var shown: float = speed_ms * MPS_TO_MPH if imperial else speed_ms
 	var from_deg: float = report.get("from_deg", 0.0)
 	var text: String = (
-		"%s %s %s %s"
+		"%s\u00a0%s\u00a0%s\u00a0%s"
 		% [
 			Units.number(shown, 1),
 			Units.speed(true) if imperial else Units.word("m/s"),
@@ -521,7 +521,7 @@ func _add_wind() -> void:
 			_arrow(from_deg),
 		]
 	)
-	var value: Label = _add_tile(caption, text)
+	var value: Label = _add_tile(caption, text, 1.45)
 	var gust: float = report.get("gust_ms", speed_ms)
 	if imperial:
 		gust *= MPS_TO_MPH
