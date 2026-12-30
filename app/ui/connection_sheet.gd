@@ -152,6 +152,7 @@ func _slot(role: String) -> Control:
 	row.custom_minimum_size.y = 64.0
 	var titles: VBoxContainer = VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	titles.custom_minimum_size.x = 140.0
 	titles.add_theme_constant_override("separation", 2)
 	var label: Label = Label.new()
@@ -183,16 +184,20 @@ func _slot(role: String) -> Control:
 	var option: OptionButton = OptionButton.new()
 	# Device names the riders know from their own sensors are never translated.
 	option.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	option.custom_minimum_size.x = 320.0
+	option.custom_minimum_size = Vector2(320.0, 48.0)
+	option.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	UiTheme.narrowable(option)
 	option.item_selected.connect(func(_index: int) -> void: _choose(role))
 	_options[role] = option
 	var search: Button = Button.new()
 	search.text = tr("Search")
+	search.custom_minimum_size.y = 48.0
+	search.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	search.focus_mode = Control.FOCUS_NONE
 	search.pressed.connect(func() -> void: _on_search(role))
 	var line: HBoxContainer = HBoxContainer.new()
 	line.add_theme_constant_override("separation", UiTheme.NEAR)
+	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(option)
 	line.add_child(search)
 	row.add_child(line)
