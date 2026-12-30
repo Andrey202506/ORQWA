@@ -12,7 +12,9 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 
-use crate::{Browser, UploadError, cannot_reach, client, decode, describe, query, random_text};
+use crate::{
+    Browser, UploadError, cannot_reach, client, decode, describe, pkce, query, random_text,
+};
 
 /// How long the rider has to log in.
 pub const LOGIN_TIME: Duration = Duration::from_mins(5);
@@ -71,23 +73,64 @@ pub async fn log_in<T, F>(
 where
     F: Future<Output = Result<T, UploadError>>,
 {
+    log_in_at(authorize, browser, within, 0, None, finish).await
+}
+
+/// The loopback address `port` receives the login's answer at: RideBack's callback path, on the
+/// IPv4 loopback as [`log_in_at`] listens.
+#[must_use]
+pub fn redirect_uri(port: u16) -> String {
+    format!("http://127.0.0.1:{port}{CALLBACK}")
+}
+
+/// [`log_in`], listening on `port` (`0` for any free port) and, with a PKCE `verifier`, sending
+/// its `S256` challenge with the login. Platforms that name the redirect address in their
+/// application settings (Wahoo) need a fixed port, and those that take no client secret need
+/// PKCE; the verifier is then traded with the code by `finish`.
+///
+/// # Errors
+/// [`UploadError::Rejected`] if the login was declined, came back for another request or not
+/// at all in time, or the port is taken; whatever `finish` fails with.
+pub async fn log_in_at<T, F>(
+    authorize: &str,
+    browser: &Browser,
+    within: Duration,
+    port: u16,
+    verifier: Option<&str>,
+    finish: impl FnOnce(Grant) -> F,
+) -> Result<T, UploadError>
+where
+    F: Future<Output = Result<T, UploadError>>,
+{
     let cannot_wait = |e: std::io::Error| {
         UploadError::Rejected(format!("Cannot wait for the login to come back: {e}"))
     };
-    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))
+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, port))
         .await
-        .map_err(cannot_wait)?;
+        .map_err(|e| {
+            if port == 0 {
+                cannot_wait(e)
+            } else {
+                UploadError::Rejected(format!(
+                    "Cannot wait for the login to come back: port {port} on 127.0.0.1 is already \
+                     in use by another program: close it and connect again ({e})."
+                ))
+            }
+        })?;
     // An address rather than `localhost`, which may lead the browser to IPv6 first.
-    let redirect_uri = format!(
-        "http://127.0.0.1:{}{CALLBACK}",
-        listener.local_addr().map_err(cannot_wait)?.port()
-    );
+    let redirect_uri = redirect_uri(listener.local_addr().map_err(cannot_wait)?.port());
     let state = random_text();
+    let challenge = verifier.map(pkce::challenge);
+    let mut parameters = vec![
+        ("redirect_uri", redirect_uri.as_str()),
+        ("state", state.as_str()),
+    ];
+    if let Some(challenge) = challenge.as_deref() {
+        parameters.push(("code_challenge", challenge));
+        parameters.push(("code_challenge_method", "S256"));
+    }
     let separator = if authorize.contains('?') { '&' } else { '?' };
-    (browser.open)(&format!(
-        "{authorize}{separator}{}",
-        query(&[("redirect_uri", &redirect_uri), ("state", &state)])
-    ));
+    (browser.open)(&format!("{authorize}{separator}{}", query(&parameters)));
     let (mut socket, answer) = tokio::time::timeout(within, come_back(&listener, &state))
         .await
         .map_err(|_| {

@@ -135,6 +135,13 @@ pub trait ActivityUploader: Send + Sync {
     /// The page [`Self::help`] refers to.
     fn help_url(&self) -> &'static str;
 
+    /// The address the platform sends the rider's browser back to after the login, where the
+    /// platform's application settings fix it (Wahoo). `None` where RideBack picks a free
+    /// loopback port itself (Strava).
+    fn redirect_uri(&self) -> Option<String> {
+        None
+    }
+
     /// Connects the rider's account with the fields they `entered`, checking them with the
     /// platform and logging in through `browser` where the platform asks for that.
     fn connect(

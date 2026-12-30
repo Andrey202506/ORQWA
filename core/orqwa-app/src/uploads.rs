@@ -37,6 +37,9 @@ pub struct AccountStatus {
     pub help: &'static str,
     /// The page the help refers to.
     pub help_url: &'static str,
+    /// Where the platform sends the browser back after the login, where its application
+    /// settings fix that address (Wahoo); `None` where RideBack picks a free port (Strava).
+    pub redirect_uri: Option<String>,
     /// Who is connected, if anyone.
     pub label: Option<String>,
     /// Rides the rider keeps go up without asking (R60).
@@ -143,6 +146,7 @@ impl App {
                     fields: uploader.fields(),
                     help: uploader.help(),
                     help_url: uploader.help_url(),
+                    redirect_uri: uploader.redirect_uri(),
                     label: account.map(|a| a.label.clone()),
                     auto_upload: account.is_some_and(|a| a.auto_upload),
                 }
@@ -1070,12 +1074,20 @@ mod tests {
         let fake = &accounts[0];
         assert_eq!((fake.platform, fake.name), ("fake", "Fake"));
         assert_eq!(fake.fields[0].key, "key");
+        assert_eq!(fake.redirect_uri, None);
         assert_eq!(fake.label, None);
         assert!(!fake.auto_upload);
+        let offered = platforms();
         assert_eq!(
-            platforms().iter().map(|p| p.id()).collect::<Vec<_>>(),
-            ["intervals", "strava"],
-            "intervals.icu and Strava are offered in the app"
+            offered.iter().map(|p| p.id()).collect::<Vec<_>>(),
+            ["intervals", "strava", "wahoo"],
+            "intervals.icu, Strava and Wahoo are offered in the app"
+        );
+        let wahoo = offered.iter().find(|p| p.id() == "wahoo").unwrap();
+        assert_eq!(
+            wahoo.redirect_uri().as_deref(),
+            Some("http://127.0.0.1:47821/orqwa"),
+            "Wahoo's application settings name its redirect address in advance"
         );
         std::fs::remove_dir_all(dir).unwrap();
     }

@@ -1650,10 +1650,11 @@ impl OrqwaApp {
     }
 
     /// Every platform rides can be uploaded to, with rider `rider`'s account on it (R29):
-    /// `[{platform, name, fields, help, help_url, label, auto_upload}]` in the order offered,
-    /// `fields` as `[{key, label, secret}]` to ask for when connecting (labels and help in
-    /// English, to translate), `label` who is connected, empty if nobody, `auto_upload` whether
-    /// kept rides go up without asking (R60).
+    /// `[{platform, name, fields, help, help_url, redirect_uri, label, auto_upload}]` in the
+    /// order offered, `fields` as `[{key, label, secret}]` to ask for when connecting (labels
+    /// and help in English, to translate), `redirect_uri` the address the platform's settings
+    /// fix for the login, empty where RideBack picks a free port, `label` who is connected,
+    /// empty if nobody, `auto_upload` whether kept rides go up without asking (R60).
     #[func]
     #[allow(clippy::needless_pass_by_value)] // #[func] parameters are passed by value from Godot
     fn accounts(&self, rider: GString) -> VarArray {
@@ -1680,6 +1681,7 @@ impl OrqwaApp {
                     "fields" => &fields,
                     "help" => account.help,
                     "help_url" => account.help_url,
+                    "redirect_uri" => account.redirect_uri.as_deref().unwrap_or_default(),
                     "label" => account.label.as_deref().unwrap_or_default(),
                     "auto_upload" => account.auto_upload,
                 }

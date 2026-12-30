@@ -1,11 +1,14 @@
 //! Uploading rides to training platforms (R29), each behind [`ActivityUploader`]:
-//! intervals.icu ([`intervals::IntervalsIcu`]) and Strava ([`strava::Strava`]). Platforms the
-//! rider logs in to in the browser share [`oauth`]. Adding a platform means an uploader and an
-//! entry in [`platforms`]; storage, the app layer and the interface take it as it is.
+//! intervals.icu ([`intervals::IntervalsIcu`]), Strava ([`strava::Strava`]) and Wahoo
+//! ([`wahoo::Wahoo`]). Platforms the rider logs in to in the browser share [`oauth`]; Wahoo's
+//! login also uses PKCE. Adding a platform means an uploader and an entry in [`platforms`];
+//! storage, the app layer and the interface take it as it is.
 
 pub mod intervals;
 pub mod oauth;
+mod pkce;
 pub mod strava;
+pub mod wahoo;
 
 use std::fmt::Write as _;
 use std::hash::{BuildHasher, Hasher, RandomState};
@@ -23,6 +26,7 @@ pub fn platforms() -> Vec<Arc<dyn ActivityUploader>> {
     vec![
         Arc::new(intervals::IntervalsIcu::new()),
         Arc::new(strava::Strava::new()),
+        Arc::new(wahoo::Wahoo::new()),
     ]
 }
 
@@ -99,6 +103,27 @@ fn multipart(fields: &[(&str, &str)], file: (&str, &str, &[u8])) -> (String, Vec
     body.extend_from_slice(bytes);
     body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
     (format!("multipart/form-data; boundary={boundary}"), body)
+}
+
+/// `bytes` in base64 (RFC 4648), as a `data:` address carries them. Written out here, as the
+/// remote's page is: a FIT file of a ride and a PKCE challenge need a few lines, no crate.
+fn base64(bytes: &[u8]) -> String {
+    const DIGITS: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut text = String::with_capacity(bytes.len().div_ceil(3) * 4);
+    for chunk in bytes.chunks(3) {
+        let group = chunk.iter().enumerate().fold(0, |group, (i, &byte)| {
+            group | usize::from(byte) << (16 - 8 * i)
+        });
+        // Three bytes make four digits; a short last group pads with `=` what it lacks.
+        for i in 0..4 {
+            if i <= chunk.len() {
+                text.push(char::from(DIGITS[group >> (18 - 6 * i) & 0x3f]));
+            } else {
+                text.push('=');
+            }
+        }
+    }
+    text
 }
 
 /// A URL query of `pairs`, percent-encoded; also an `application/x-www-form-urlencoded` body.
@@ -249,6 +274,15 @@ mod tests {
             query(&[("name", "Zone 2 & more/ä"), ("external_id", "orqwa-1")]),
             "name=Zone%202%20%26%20more%2F%C3%A4&external_id=orqwa-1"
         );
+    }
+
+    #[test]
+    fn bytes_are_base64_with_padding() {
+        assert_eq!(base64(b""), "");
+        assert_eq!(base64(b"f"), "Zg==");
+        assert_eq!(base64(b"fo"), "Zm8=");
+        assert_eq!(base64(b"foo"), "Zm9v");
+        assert_eq!(base64(b"FIT activity"), "RklUIGFjdGl2aXR5");
     }
 
     #[test]
