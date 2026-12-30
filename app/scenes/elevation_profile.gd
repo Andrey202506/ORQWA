@@ -69,10 +69,10 @@ const DIMMED: float = 0.4
 const SMOOTHING_M: float = 50.0
 const SMOOTHING_SHARE: float = 1.0 / 300.0
 ## During a ride the profile shows the road around the rider, as the map's own zoom does
-## (Андрей, 29.12): a minimum range and a little headroom, so a short stretch shows its rise.
+## (решение от 29.12): a minimum range and a little headroom, so a short stretch shows its rise.
 const MIN_WINDOW_RANGE_M: float = 4.0
 const WINDOW_HEADROOM: float = 0.2
-## A few seconds of road behind the rider stay inside the graph during a ride (Андрей, 29.12).
+## A few seconds of road behind the rider stay inside the graph during a ride (решение от 29.12).
 const BEHIND_SECONDS: float = 4.0
 const BEHIND_MIN_M: float = 4.0
 
@@ -174,7 +174,7 @@ func set_profile(profile: PackedVector2Array) -> void:
 
 
 ## During a ride: the road the profile shows, `ahead_m` ahead of the rider and `behind_m` behind,
-## as the map's own zoom shows it (Андрей, 29.12); a negative `ahead_m` shows the whole route.
+## as the map's own zoom shows it (решение от 29.12); a negative `ahead_m` shows the whole route.
 func set_ride_window(ahead_m: float, behind_m: float) -> void:
 	_ahead_m = ahead_m
 	_behind_m = behind_m
@@ -182,7 +182,7 @@ func set_ride_window(ahead_m: float, behind_m: float) -> void:
 	queue_redraw()
 
 
-## During a ride: the profile shows the road the `map` shows (Андрей, 29.12). The map's own zoom
+## During a ride: the profile shows the road the `map` shows (решение от 29.12). The map's own zoom
 ## sets how far ahead the profile goes — its `ahead_m()`, negative for the whole route — and a
 ## few seconds of road behind the rider keep them inside the graph.
 func follow_map(map: Minimap) -> void:

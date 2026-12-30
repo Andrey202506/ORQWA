@@ -39,7 +39,7 @@ var _segment_panel: SegmentPanel = SegmentPanel.new()
 var _top_line: RideTopLine = RideTopLine.new()
 ## The grade of the road, in the corner of the map (раздел В).
 var _map_grade: Label = Label.new()
-## The wind dial at the right, under the map and the profile (Андрей, 29.12).
+## The wind dial at the right, under the map and the profile (решение от 29.12).
 var _wind_rose: WindRose = WindRose.new()
 var _group_riders: GroupRidersPanel = GroupRidersPanel.new()
 var _assistance: GroupAssistance = GroupAssistance.new()
@@ -226,7 +226,7 @@ func _ready() -> void:
 	# The row of figures rides at the top centre, over the road (раздел В).
 	add_child(_top_line)
 	_top_line.hide()
-	# The round wind dial stands at the right, under the map and the profile (Андрей, 29.12).
+	# The round wind dial stands at the right, under the map and the profile (решение от 29.12).
 	(%RightColumn as VBoxContainer).add_child(_wind_rose)
 	(%RightColumn as VBoxContainer).move_child(_wind_rose, 2)
 	(%RightColumn as VBoxContainer).add_child(_climb_panel)
@@ -717,7 +717,7 @@ func _fit_navigation() -> void:
 		if panel != map:
 			reserved += panel.get_combined_minimum_size().y
 	reserved += maxf(count - 1, 0) * 8.0
-	# The column ends above the credits: the wind dial reaches down to them (Андрей, 29.12).
+	# The column ends above the credits: the wind dial reaches down to them (решение от 29.12).
 	var column_bottom: float = maxf(76.0, PerformanceMeter.reach(_performance))
 	($RightColumnScroll as Control).offset_bottom = -column_bottom
 	var available: float = size.y - 24.0 - column_bottom - reserved

@@ -2,7 +2,7 @@ class_name CourseEditDialog
 extends ConfirmationDialog
 ## A course's name and video (R17, R40), opened by the pencil on its page: rename it, align
 ## its video again, or take it off. A video is added by the page's own "Add video…" button,
-## not from here (Андрей, 29.12). Nothing changes until Save; applying the changes is left to
+## not from here (решение от 29.12). Nothing changes until Save; applying the changes is left to
 ## the caller, in the order the signals come.
 
 ## The course is to be called `course_name`; never blank.

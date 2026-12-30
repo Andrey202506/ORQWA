@@ -254,7 +254,7 @@ func _along_video() -> void:
 	var video: String = ProjectSettings.globalize_path("res://../core/fixtures/av1-8bit.mp4")
 	var length: float = course["length_m"]
 	var marks: PackedVector2Array = PackedVector2Array([Vector2(0.0, 0.0), Vector2(length, 2.0)])
-	# The page's own "Add video…" (Андрей, 29.12): the route placed in the video adds it there.
+	# The page's own "Add video…" (решение от 29.12): the route placed in the video adds it there.
 	var video_add: CourseVideoAdd = _detail.get("_video_add")
 	_check(video_add.button.visible, "a course without a video offers Add video… on its page")
 	video_add.set("_adding", video)

@@ -4701,8 +4701,8 @@ impl App {
         let profile = &self.profile.profile;
         // Only a figure above the rider's own is a finding, and by at least a few watts or
         // beats: a ride does not lower the FTP a rider trained to, and a figure near their own
-        // is the same rider, not a discovery (Андрей, 26.12: «они должны обновляться только на
-        // повышение»; в настройках руками можно любое).
+        // is the same rider, not a discovery (решение от 26.12: только на повышение; в
+        // настройках руками можно любое).
         let ftp = ride_ftp(&samples).filter(|estimate| raises(f64::from(*estimate), profile.ftp.0));
         let heart = ride_max_heart_rate(&samples)
             .filter(|peak| raises(f64::from(*peak), profile.max_heart_rate.0));
@@ -5595,8 +5595,8 @@ fn best_climb_time(records: &[&RideRecord], climb: &ClimbTime) -> Option<Duratio
 /// Whether an estimate of the FTP or the maximum heart rate is worth offering the rider: only a
 /// figure above their own, and by at least a few watts or beats. A ride lowers neither the FTP a
 /// rider trained to nor the heart rate they were given, and a figure near their own is the same
-/// rider, not a discovery (Андрей, 26.12: «они должны обновляться только на повышение»; в
-/// настройках руками можно любое значение).
+/// rider, not a discovery (решение от 26.12: только на повышение; в настройках руками
+/// можно любое значение).
 fn raises(estimate: f64, current: f64) -> bool {
     estimate - current >= 3.0
 }
@@ -5842,7 +5842,7 @@ mod tests {
     }
 
     /// A ride raises the FTP and the maximum heart rate it offers, it never lowers them; the
-    /// rider sets a lower figure by hand in the settings (Андрей, 26.12, 19:30).
+    /// rider sets a lower figure by hand in the settings (решение от 26.12, 19:30).
     #[test]
     fn an_estimate_is_offered_only_when_it_is_higher_by_a_few() {
         assert!(raises(260.0, 250.0), "a stronger ride raises the FTP");

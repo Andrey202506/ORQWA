@@ -31,7 +31,7 @@ func _run() -> void:
 
 
 ## The page's name has a pencil that asks for the dialog and a bin beside it; "Add video…" is
-## the page's own button beside the pencil, not in the dialog (Андрей, 29.12).
+## the page's own button beside the pencil, not in the dialog (решение от 29.12).
 func _course_page() -> void:
 	var title: EditableTitle = EditableTitle.new("Edit it", false)
 	root.add_child(title)

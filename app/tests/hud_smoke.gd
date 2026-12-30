@@ -480,7 +480,7 @@ func _check(condition: bool, what: String) -> void:
 
 ## The minimap draws its map once and only moves and turns it as the rider goes: a city's
 ## thousands of lines drawn anew every frame held whole courses to ten frames a second. "+" and
-## "−" zoom it (Андрей, 29.12): each step draws the map again at its own scale; every point of
+## "−" zoom it (решение от 29.12): each step draws the map again at its own scale; every point of
 ## the map still lies where the view puts it, at the nearest view and over the whole route.
 func _minimap() -> void:
 	var map: Minimap = Minimap.new()
@@ -672,7 +672,7 @@ func _wind_rose() -> void:
 		),
 		"the circle keeps to the shorter side of its box"
 	)
-	# A round dial of its own, not the ride's rectangular plate (Андрей, 29.12).
+	# A round dial of its own, not the ride's rectangular plate (решение от 29.12).
 	var dial: StyleBoxFlat = rose.get_theme_stylebox("panel") as StyleBoxFlat
 	_check(
 		(
@@ -771,7 +771,7 @@ func _ghost_card() -> void:
 	column.free()
 
 
-## During a ride the profile shows the road the map shows (Андрей, 29.12): as far ahead as the
+## During a ride the profile shows the road the map shows (решение от 29.12): as far ahead as the
 ## map's zoom reaches, a few seconds back, and cut at the route's own ends.
 func _profile_window() -> void:
 	var map: Minimap = Minimap.new()

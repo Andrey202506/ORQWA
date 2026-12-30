@@ -539,7 +539,7 @@ func _show_estimate(estimate: Dictionary) -> void:
 		)
 	_estimate_button.text = tr("Use %d W") % roundi(ftp_w)
 	# Only a higher FTP is offered, as everywhere: a rider sets a lower one by hand in settings
-	# (Андрей, 26.12: «они должны обновляться только на повышение»).
+	# (решение от 26.12: обновлять только на повышение).
 	_estimate_button.visible = roundi(ftp_w) > roundi(current_w)
 	_estimate_button.set_meta("watts", ftp_w)
 

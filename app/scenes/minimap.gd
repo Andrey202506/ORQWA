@@ -2,7 +2,7 @@ class_name Minimap
 extends Control
 ## The map around the rider, heading up. "+" and "−" zoom it in and out: from the nearest view,
 ## a few tens of metres of road ahead, through wider ones, to the whole route, north up
-## (Андрей, 29.12). The profile beside it shows the same stretch of road ahead.
+## (решение от 29.12). The profile beside it shows the same stretch of road ahead.
 ##
 ## The map itself (land, rivers, roads and the route) is drawn once at the view's scale and then
 ## only moved and turned as the rider goes: drawing a city's thousands of lines anew every frame
@@ -17,8 +17,8 @@ signal jump_requested(position_m: Vector2)
 signal view_changed
 
 const PADDING: float = 24.0
-## How far ahead of the rider the map shows, in metres, from the nearest view (±10 m, as Андрей
-## asked) to the widest; the step past the widest fits the whole route, north up (29.12).
+## How far ahead of the rider the map shows, in metres, from the nearest view (±10 m, as decided
+## on 29.12) to the widest; the step past the widest fits the whole route, north up (29.12).
 const ZOOMS: Array[float] = [10.0, 25.0, 50.0, 100.0, 200.0, 400.0, 800.0, 1600.0, 3200.0]
 ## The zoom a ride starts with: 400 m of road ahead.
 const DEFAULT_ZOOM: int = 5
@@ -142,7 +142,7 @@ func _gui_input(event: InputEvent) -> void:
 	accept_event()
 
 
-## The map's "+" and "−" (Андрей, 29.12): in its corner, white marks on the dark of the ride.
+## The map's "+" and "−" (решение от 29.12): in its corner, white marks on the dark of the ride.
 func _build_zoom() -> void:
 	var size_px: float = ZOOM_BUTTON
 	var out_left: float = -(ZOOM_MARGIN + size_px * 2.0 + ZOOM_GAP)

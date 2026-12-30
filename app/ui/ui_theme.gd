@@ -8,7 +8,7 @@ extends RefCounted
 ## carry the prefix `RIDE_`. One accent for the one main action: #FA6618 with white SemiBold;
 ## #0196D1 marks the chosen thing; #E72815 destroys, #00A848 worked. Inter carries every word.
 ## The layout, the fonts and the distances of (А) stand; its palette and пп. 1 и 4 are cancelled
-## by the day's wish (Andrey, 24.12 16:10).
+## by the decision of 24.12 16:10.
 
 ## The field every window, page and dialog stands on: #F4F4F4.
 const BACKGROUND: Color = Color("f4f4f4")

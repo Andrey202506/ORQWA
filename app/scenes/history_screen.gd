@@ -451,8 +451,8 @@ func _show_ftp(ride: Dictionary) -> void:
 		tr("FTP test: your FTP is about %d W (now %d W).") % [roundi(estimate_w), roundi(current_w)]
 	)
 	_ftp_button.text = tr("Use %d W") % roundi(estimate_w)
-	# Only a higher figure is offered: a ride never lowers the FTP a rider trained to (Андрей,
-	# 26.12: «они должны обновляться только на повышение»; в настройках руками можно любое).
+	# Only a higher figure is offered: a ride never lowers the FTP a rider trained to (решение
+	# от 26.12: только на повышение; в настройках руками можно любое).
 	_ftp_button.visible = roundi(estimate_w) > roundi(current_w)
 	_ftp_button.set_meta("watts", estimate_w)
 

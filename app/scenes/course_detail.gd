@@ -4,7 +4,7 @@ extends HBoxContainer
 ## elevation profile with climbs and the rider's records on it and their own segments (R304),
 ## next to the ride options (R48) and who to race (R20) → Ride. The pencil beside the name
 ## renames the course and aligns or removes its video (R17); "Add video…" is its own button
-## beside the pencil (Андрей, 29.12); the bin deletes the course. Opening the page loads only
+## beside the pencil (решение от 29.12); the bin deletes the course. Opening the page loads only
 ## the route, a spinner turning until it is in; the 3D world is built once Ride is pressed.
 
 signal back_requested
@@ -87,7 +87,7 @@ var _world: Label = Label.new()
 ## is entered on the world's page (R324).
 var _locked: bool = false
 var _edit_dialog: CourseEditDialog = CourseEditDialog.new()
-## The page's own "Add video…", beside the pencil (Андрей, 29.12).
+## The page's own "Add video…", beside the pencil (решение от 29.12).
 var _video_add: CourseVideoAdd = CourseVideoAdd.new()
 ## Courses with a video are ridden along it or in 3D, as chosen when riding (#44).
 var _view_dialog: AcceptDialog = AcceptDialog.new()
@@ -901,7 +901,7 @@ func _show_option_groups() -> void:
 	_options.show_option_groups(located, not video.is_empty())
 	# A video plays forward: its course is ridden only along it.
 	_options.show_direction(video.is_empty())
-	# "Add video…" (Андрей, 29.12): a course of the rider's own, loaded the way it was made,
+	# "Add video…" (решение от 29.12): a course of the rider's own, loaded the way it was made,
 	# with no video yet. A world's route is not the rider's to change.
 	_video_add.show_for(_is_loaded() and not _reversed and not _world.visible and video.is_empty())
 	# The pencil renames the course and, with a video, aligns or takes it off.

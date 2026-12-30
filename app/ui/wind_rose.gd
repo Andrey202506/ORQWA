@@ -4,7 +4,7 @@ extends PanelContainer
 ## the course, the points of the compass turned with it, an arrow showing where the wind blows,
 ## and the figures under it: «3,4 м/с СЗ», with the word «встречный», «попутный» или «боковой».
 ## It is a round dial of its own, the compass and the words inside it, at the right of the ride
-## (Андрей, 29.12). Nothing here is a picture: `_Face._draw` paints the circle, the letters and
+## (решение от 29.12). Nothing here is a picture: `_Face._draw` paints the circle, the letters and
 ## the arrow.
 
 ## The dial's diameter, in pixels: the rounds of the compass and the words under it fit inside.
@@ -46,7 +46,7 @@ var _told: bool = false
 
 
 func _init() -> void:
-	# The round dial, not the ride's rectangular plate (Андрей, 29.12).
+	# The round dial, not the ride's rectangular plate (решение от 29.12).
 	var disc: StyleBoxFlat = UiTheme.box(UiTheme.PANEL, int(DIAMETER / 2.0), 0, 0)
 	disc.border_color = Color(1, 1, 1, 0.07)
 	disc.set_border_width_all(1)

@@ -1,6 +1,6 @@
 class_name CourseVideoAdd
 extends Node
-## The course page's own "Add video…" (Андрей, 29.12): the button beside the pencil, the video
+## The course page's own "Add video…" (решение от 29.12): the button beside the pencil, the video
 ## picked for the course, and its route placed in the video. The page adds the video on
 ## [signal added]; the pencil's CourseEditDialog only renames, aligns or removes it.
 

@@ -392,7 +392,7 @@ func _stand_clear(
 			continue
 		room.append(box.get_global_rect())
 		names.append(str(block[1]))
-	# The wind dial stands at the right, under the map and the profile (Андрей, 29.12): it keeps
+	# The wind dial stands at the right, under the map and the profile (решение от 29.12): it keeps
 	# out of the dock and the menu too (VETER-I-SINHRONIZACIYA.md, 24.12: «в окне 1176×660 не
 	# заходит на кнопку „Меню“»).
 	var rose: Control = ride.get("_wind_rose")
