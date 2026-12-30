@@ -342,11 +342,36 @@ func _connection(window: SettingsWindow) -> void:
 	)
 	var dots: Dictionary = sheet.get("_state_dots")
 	var labels: Dictionary = sheet.get("_state_labels")
+	var rows: Dictionary = sheet.get("_state_rows")
 	for role: String in ConnectionSheet.ROLES:
 		var dot: Control = dots[role]
 		var state_label: Label = labels[role]
 		var wanted_visible: bool = not state_label.text.is_empty()
 		_check(dot.visible == wanted_visible, "a state point shows only with a word: %s" % role)
+		# An empty state line takes no room: the name stands in the middle of its row.
+		var state_row: HBoxContainer = rows[role]
+		_check(
+			state_row.visible == wanted_visible, "a state line shows only with a word: %s" % role
+		)
+		if not wanted_visible:
+			var titles: VBoxContainer = state_row.get_parent()
+			var name_label: Label = titles.get_child(0)
+			var row: HBoxContainer = titles.get_parent()
+			_check(
+				(
+					absf(
+						(
+							name_label.get_global_rect().get_center().y
+							- row.get_global_rect().get_center().y
+						)
+					)
+					<= 2.0
+				),
+				(
+					"%s's name stands in the middle of the row: %s in %s"
+					% [role, name_label.get_global_rect(), row.get_global_rect()]
+				)
+			)
 	_check(
 		not _shows(sheet, "Fake trainer (200 W, for testing)"),
 		"the fake trainer stays out of the window (R345)"

@@ -69,13 +69,6 @@ msgstr "%d Schritte  ·  %s"
 
 msgid "%s  ·  climb %d of %d"
 msgstr "%s  ·  Anstieg %d von %d"
-
-msgid "%s %.1f km at %.1f %%"
-msgstr "%s %.1f km bei %.1f %% Steigung"
-
-msgid "%s %.1f mi at %.1f %%"
-msgstr "%s %.1f mi bei %.1f %% Steigung"
-
 msgid "%s (copy)"
 msgstr "%s (Kopie)"
 
@@ -129,7 +122,6 @@ msgstr "Modelle und Daten"
 
 msgid "No devices connected yet: connect them under Devices on the start page."
 msgstr "Noch keine Geräte verbunden. Verbinde sie auf der Startseite unter Geräte."
-
 
 msgid "Not found: %s. Wake the devices, then scan again."
 msgstr "Nicht gefunden: %s. Wecke die Geräte auf und suche erneut."
@@ -1618,7 +1610,6 @@ msgstr "Sept."
 
 msgid "Set a start and an end point for the video on the route."
 msgstr "Lege für das Video einen Start- und einen Endpunkt auf der Route fest."
-
 
 msgid "Shift down"
 msgstr "Runterschalten"
@@ -3973,7 +3964,6 @@ msgstr "Leichter: der Trainer schiebt weniger (E)"
 msgid "Harder: the trainer pushes more (H)"
 msgstr "Schwerer: der Trainer schiebt mehr (H)"
 
-
 msgid "The trainer and the sensors: five slots and a scan"
 msgstr "Trainer und Sensoren: fünf Plätze und ein Scan"
 
@@ -4061,7 +4051,6 @@ msgstr "kcal"
 msgid "Left: %s · %s"
 msgstr "%s · %s verbleibend"
 
-
 msgid "To go: %s · %s · %s"
 msgstr "noch %s · %s · %s"
 
@@ -4070,7 +4059,6 @@ msgstr "Letzte Fahrt"
 
 msgid "Rival"
 msgstr "Konkurrent"
-
 
 msgid "Shown on top on a course"
 msgstr "Auf einer Route oben sichtbar"
@@ -4123,10 +4111,8 @@ msgstr "Windrose"
 msgid "m/s"
 msgstr "m/s"
 
-
 msgid "%s this week"
 msgstr "%s diese Woche"
-
 
 msgid "Metric"
 msgstr "Metrisch"
@@ -4140,10 +4126,8 @@ msgstr "Kassette"
 msgid "Virtual"
 msgstr "Virtuell"
 
-
 msgid "Chime sound"
 msgstr "Signalton"
-
 
 msgid "About RideBack"
 msgstr "Über RideBack"
@@ -4154,10 +4138,8 @@ msgstr "Die Version, die Lizenz und die Lizenzhinweise seiner Teile"
 msgid "More"
 msgstr "Mehr"
 
-
 msgid "Bike"
 msgstr "Fahrrad"
-
 
 msgid "Wind"
 msgstr "Wind"
@@ -4168,10 +4150,8 @@ msgstr "cm"
 msgid "kg"
 msgstr "kg"
 
-
 msgid "Exit"
 msgstr "Beenden"
-
 
 msgid "Rename"
 msgstr "Umbenennen"
@@ -4179,10 +4159,8 @@ msgstr "Umbenennen"
 msgid "Save file"
 msgstr "Datei speichern"
 
-
 msgid "Edit the course's name"
 msgstr "Routennamen bearbeiten"
-
 
 msgid "Zoom in"
 msgstr "Vergrößern"
@@ -4210,3 +4188,6 @@ msgstr "Für Garmin Connect lade die gespeicherte FIT-Datei hoch unter"
 
 msgid "Create an application at developers.wahooligan.com with Confidential: No, add the redirect URI shown below to it, then copy its Client ID here."
 msgstr "Erstelle eine Anwendung auf developers.wahooligan.com mit Confidential: No, füge die unten gezeigte Weiterleitungsadresse hinzu und kopiere ihre Client ID hierher."
+
+msgid "%s · %s %s at %s %%"
+msgstr "%s · %s %s bei %s %% Steigung"

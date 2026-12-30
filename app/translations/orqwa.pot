@@ -63,14 +63,6 @@ msgstr ""
 msgid "%s %%"
 msgstr ""
 
-#: app/scenes/course_detail.gd
-msgid "%s %.1f km at %.1f %%"
-msgstr ""
-
-#: app/scenes/course_detail.gd
-msgid "%s %.1f mi at %.1f %%"
-msgstr ""
-
 #: app/ui/workout_editor.gd
 msgid "%s (copy)"
 msgstr ""
@@ -197,6 +189,10 @@ msgstr ""
 
 #: core/orqwa-app/src/failure.rs
 msgid "%s was not found. It holds the course's slopes: put it next to the RLV file."
+msgstr ""
+
+#: app/ui/units.gd
+msgid "%s · %s %s at %s %%"
 msgstr ""
 
 #: app/ui/segment_panel.gd

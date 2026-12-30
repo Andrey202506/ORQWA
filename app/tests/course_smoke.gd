@@ -110,6 +110,30 @@ func _course_page() -> void:
 		),
 		"the page picks the video and places it on the route"
 	)
+	# A climb's line on the route's page: category, then distance and gradient in the rider's
+	# units and numbers, with the middle dot after the category (0.8.1).
+	var locale: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("en")
+	_check(
+		Units.climb_line("Cat 4", 2100.0, 7.1, false) == "Cat 4 · 2.1 km at 7.1 %",
+		(
+			"a climb's line names its category, length and gradient: %s"
+			% Units.climb_line("Cat 4", 2100.0, 7.1, false)
+		)
+	)
+	_check(
+		Units.climb_line("Cat 4", 2100.0, 7.1, true) == "Cat 4 · 1.3 mi at 7.1 %",
+		"and follows the rider's miles: %s" % Units.climb_line("Cat 4", 2100.0, 7.1, true)
+	)
+	TranslationServer.set_locale("ru")
+	_check(
+		Units.climb_line("Cat 4", 2100.0, 7.1, false) == "Кат. 4 · 2,1 км с уклоном 7,1 %",
+		(
+			"in Russian with its comma and its middle dot: %s"
+			% Units.climb_line("Cat 4", 2100.0, 7.1, false)
+		)
+	)
+	TranslationServer.set_locale(locale)
 	page.free()
 
 

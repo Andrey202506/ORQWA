@@ -78,6 +78,9 @@ var _scan_note: Label = Label.new()
 var _options: Dictionary[String, OptionButton] = {}
 var _states: Dictionary[String, String] = {}
 var _state_labels: Dictionary[String, Label] = {}
+## Each slot's line with the point and the state: hidden while it has no word, so an empty line
+## does not push the name above the middle of the row.
+var _state_rows: Dictionary[String, HBoxContainer] = {}
 var _state_dots: Dictionary[String, Panel] = {}
 var _expected: Dictionary[String, String] = {}
 var _names: Dictionary[int, String] = {}
@@ -179,6 +182,7 @@ func _slot(role: String) -> Control:
 	seen.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	seen.add_child(point)
 	seen.add_child(state)
+	_state_rows[role] = seen
 	titles.add_child(seen)
 	row.add_child(titles)
 	var option: OptionButton = OptionButton.new()
@@ -538,6 +542,8 @@ func _show_state(role: String, state: String, reason: String = "") -> void:
 	if not reason.is_empty():
 		text += ": " + tr(reason)
 	label.text = text
+	if _state_rows.has(role):
+		_state_rows[role].visible = not text.is_empty()
 	if _state_dots.has(role):
 		WindowNotes.recolour(_state_dots[role], _state_color(state))
 		# A point without a word under the name says nothing: hide it (Claude 16:30, п. 12).

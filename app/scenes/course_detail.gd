@@ -691,11 +691,7 @@ func _show_route() -> void:
 		var category: String = climb["category"]
 		var length_m: float = climb["length_m"]
 		var grade: float = climb["grade"]
-		var line: String = (
-			tr("%s %.1f mi at %.1f %%") % [tr(category), length_m / 1609.344, grade]
-			if imperial
-			else tr("%s %.1f km at %.1f %%") % [tr(category), length_m / 1000.0, grade]
-		)
+		var line: String = Units.climb_line(category, length_m, grade, imperial)
 		if climb["best_s"] != null:
 			var climb_best: float = climb["best_s"]
 			line += " " + tr("(best %s)") % UiTheme.duration(climb_best)

@@ -63,15 +63,6 @@ msgstr "%s  ·  подъём %d из %d"
 #: app/ui/graphics_settings.gd
 msgid "%s %%"
 msgstr "%s %%"
-
-#: app/scenes/course_detail.gd
-msgid "%s %.1f km at %.1f %%"
-msgstr "%s %.1f км с уклоном %.1f %%"
-
-#: app/scenes/course_detail.gd
-msgid "%s %.1f mi at %.1f %%"
-msgstr "%s %.1f мили с уклоном %.1f %%"
-
 #: app/ui/workout_editor.gd
 msgid "%s (copy)"
 msgstr "%s (копия)"
@@ -2170,7 +2161,6 @@ msgstr "Если включена «Расширенная защита», от�
 msgid "Imperial (mi, lb)"
 msgstr "Имперские (мили, фунты)"
 
-
 #: app/ui/bike_line.gd
 msgid "Change"
 msgstr "Изменить"
@@ -2728,7 +2718,6 @@ msgstr "Маршрут не загружен."
 #: app/scenes/group_rides_tab.gd
 msgid "No signal"
 msgstr "Нет сигнала"
-
 
 #: core/orqwa-app/src/failure.rs
 msgid "No trainer is connected."
@@ -3486,7 +3475,6 @@ msgstr "Модель дороги"
 msgid "Rolling"
 msgstr "Равнинный с холмами"
 
-
 #: core/orqwa-gd/src/lib.rs
 msgid "Rough calorie estimate based on your assumed effort and weight."
 msgstr "Грубая оценка калорий по предполагаемому усилию и весу."
@@ -3670,7 +3658,6 @@ msgstr "Пол"
 #: app/ui/graphics_settings.gd
 msgid "Shadows"
 msgstr "Тени"
-
 
 #: app/ui/group_activity_picker.gd
 msgid "Share with the group"
@@ -5208,7 +5195,6 @@ msgstr "Легче: тренажёр давит слабее (E)"
 msgid "Harder: the trainer pushes more (H)"
 msgstr "Тяжелее: тренажёр давит сильнее (H)"
 
-
 msgid "The trainer and the sensors: five slots and a scan"
 msgstr "Тренажёр и датчики: пять слотов и скан"
 
@@ -5296,7 +5282,6 @@ msgstr "ккал"
 msgid "Left: %s · %s"
 msgstr "осталось %s · %s"
 
-
 msgid "To go: %s · %s · %s"
 msgstr "осталось %s · %s · %s"
 
@@ -5305,7 +5290,6 @@ msgstr "Прошлый заезд"
 
 msgid "Rival"
 msgstr "Соперник"
-
 
 msgid "Shown on top on a course"
 msgstr "на маршруте видно сверху"
@@ -5358,10 +5342,8 @@ msgstr "Роза ветров"
 msgid "m/s"
 msgstr "м/с"
 
-
 msgid "%s this week"
 msgstr "%s на неделе"
-
 
 msgid "Metric"
 msgstr "Метрические"
@@ -5375,10 +5357,8 @@ msgstr "Кассета"
 msgid "Virtual"
 msgstr "Виртуальные"
 
-
 msgid "Chime sound"
 msgstr "Звук сигнала"
-
 
 msgid "About RideBack"
 msgstr "О программе"
@@ -5389,10 +5369,8 @@ msgstr "Версия, лицензия и уведомления о лиценз
 msgid "More"
 msgstr "Дополнительно"
 
-
 msgid "Bike"
 msgstr "Велосипед"
-
 
 msgid "Wind"
 msgstr "Ветер"
@@ -5403,10 +5381,8 @@ msgstr "см"
 msgid "kg"
 msgstr "кг"
 
-
 msgid "Exit"
 msgstr "Выход"
-
 
 msgid "Rename"
 msgstr "Переименовать"
@@ -5414,10 +5390,8 @@ msgstr "Переименовать"
 msgid "Save file"
 msgstr "Сохранить файл"
 
-
 msgid "Edit the course's name"
 msgstr "Изменить название маршрута"
-
 
 msgid "Zoom in"
 msgstr "Приблизить"
@@ -5445,3 +5419,6 @@ msgstr "Для Garmin Connect загрузите сохранённый FIT-фа
 
 msgid "Create an application at developers.wahooligan.com with Confidential: No, add the redirect URI shown below to it, then copy its Client ID here."
 msgstr "Создайте приложение на developers.wahooligan.com, указав Confidential: No, добавьте в него адрес возврата, показанный ниже, и скопируйте сюда его Client ID."
+
+msgid "%s · %s %s at %s %%"
+msgstr "%s · %s %s с уклоном %s %%"

@@ -43,6 +43,20 @@ static func mass(imperial: bool) -> String:
 	return word("lb") if imperial else word("kg")
 
 
+## A climb as the route's page names it: "Cat 4 · 2.1 km at 7.1 %" ("Кат. 4 · 2,1 км с уклоном
+## 7,1 %"): its category, length and average gradient, in the rider's units and numbers.
+static func climb_line(category: String, length_m: float, grade: float, imperial: bool) -> String:
+	return (
+		TranslationServer.translate("%s · %s %s at %s %%")
+		% [
+			word(category),
+			number(length_m / 1609.344 if imperial else length_m / 1000.0, 1),
+			distance(imperial),
+			number(grade, 1),
+		]
+	)
+
+
 ## How fast the road climbs.
 static func ascent_rate(imperial: bool) -> String:
 	return word("ft/h") if imperial else word("m/h")
