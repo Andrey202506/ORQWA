@@ -99,6 +99,9 @@ func _init() -> void:
 	_no_network.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# The words stay the window's ink; the warning's colour lives in the sign (этап 0, п. 10).
 	rows.add_child(WindowNotes.warn(_no_network))
+	# Shown by refresh() only when the remote is on without an address: hidden until then, so a
+	# wrapping warning with no width yet cannot set a page-high minimum for the window.
+	_no_network.visible = false
 	var port_row: HBoxContainer = HBoxContainer.new()
 	port_row.add_theme_constant_override("separation", 12)
 	var port_label: Label = Label.new()
