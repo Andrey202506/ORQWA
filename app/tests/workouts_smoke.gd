@@ -79,7 +79,6 @@ func _course_choice() -> void:
 	var tab: WorkoutsTab = WorkoutsTab.new()
 	root.add_child(tab)
 	var where: OptionButton = tab._where
-	where.add_item("On its own (HUD only)")
 	where.add_item("Alps")
 	where.add_item("Coast")
 	var log: PreparationLog = tab._log

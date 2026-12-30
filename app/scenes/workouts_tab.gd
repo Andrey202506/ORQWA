@@ -101,6 +101,7 @@ func refresh() -> void:
 		_course_paths.append(path)
 	var index: int = _course_paths.find(chosen)
 	_where.select(index + 1 if index >= 0 else 0)
+	_update_where_tooltip()
 
 
 ## The chosen course's file, or "" to ride on its own.
@@ -277,9 +278,7 @@ func _init() -> void:
 	UiTheme.narrowable(_where)
 	# The choice exists before a refresh fills it, so the field has its height from the start.
 	_where.add_item(tr("On its own (HUD only)"))
-	_where.tooltip_text = tr(
-		"On a course, the trainer holds the workout's power while you ride through its 3D world"
-	)
+	_update_where_tooltip()
 	_where.item_selected.connect(_on_where_selected)
 	# Both cards' fields are the settings' rows: 320 wide, as tall as each other (MENYU.md,
 	# этап 5, п. 4).
@@ -460,7 +459,23 @@ func _import(picked: String) -> void:
 
 
 ## The log of an earlier course's world is not this course's; one being built stays.
+## The full choice in the tooltip: a course's name can be longer than the 320 px field.
+func _update_where_tooltip() -> void:
+	if _where.selected < 0:
+		return
+	_where.tooltip_text = (
+		"%s\n%s"
+		% [
+			_where.get_item_text(_where.selected),
+			tr(
+				"On a course, the trainer holds the workout's power while you ride through its 3D world"
+			),
+		]
+	)
+
+
 func _on_where_selected(_index: int) -> void:
+	_update_where_tooltip()
 	if not _loading_route and not _building and not _preparing_scene:
 		_log.clear()
 

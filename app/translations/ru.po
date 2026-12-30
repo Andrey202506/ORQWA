@@ -2908,7 +2908,7 @@ msgstr "На одной звезде, например Zwift Cog, RideBack пе�
 
 #: app/scenes/workouts_tab.gd
 msgid "On its own (HUD only)"
-msgstr "Отдельно (только цифры на экране)"
+msgstr "Только цифры на экране"
 
 #: app/scenes/profile_tab.gd app/ui/bike_line.gd app/ui/profile_form.gd
 msgid "On the drops"
