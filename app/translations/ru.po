@@ -5443,5 +5443,5 @@ msgstr "Адрес возврата"
 msgid "For Garmin Connect, upload the saved FIT file at"
 msgstr "Для Garmin Connect загрузите сохранённый FIT-файл по адресу"
 
-msgid "Create an application at developers.wahooligan.com with Confidential set to No, add the redirect URI shown below to it, then copy its Client ID here."
+msgid "Create an application at developers.wahooligan.com with Confidential: No, add the redirect URI shown below to it, then copy its Client ID here."
 msgstr "Создайте приложение на developers.wahooligan.com, указав Confidential: No, добавьте в него адрес возврата, показанный ниже, и скопируйте сюда его Client ID."

@@ -50,7 +50,7 @@ const FIELDS: &[Field] = &[Field {
     secret: false,
 }];
 // One line: the translation template takes texts line by line.
-const HELP: &str = "Create an application at developers.wahooligan.com with Confidential set to No, add the redirect URI shown below to it, then copy its Client ID here.";
+const HELP: &str = "Create an application at developers.wahooligan.com with Confidential: No, add the redirect URI shown below to it, then copy its Client ID here.";
 // i18n-end
 
 /// Uploads to Wahoo.

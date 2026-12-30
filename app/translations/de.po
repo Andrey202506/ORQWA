@@ -4208,5 +4208,5 @@ msgstr "Weiterleitungsadresse"
 msgid "For Garmin Connect, upload the saved FIT file at"
 msgstr "Für Garmin Connect lade die gespeicherte FIT-Datei hoch unter"
 
-msgid "Create an application at developers.wahooligan.com with Confidential set to No, add the redirect URI shown below to it, then copy its Client ID here."
+msgid "Create an application at developers.wahooligan.com with Confidential: No, add the redirect URI shown below to it, then copy its Client ID here."
 msgstr "Erstelle eine Anwendung auf developers.wahooligan.com mit Confidential: No, füge die unten gezeigte Weiterleitungsadresse hinzu und kopiere ihre Client ID hierher."

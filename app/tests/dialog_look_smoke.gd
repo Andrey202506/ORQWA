@@ -104,7 +104,7 @@ func _run() -> void:
 				"fields": [{"key": "client_id", "label": "Client ID", "secret": false}],
 				"help":
 				(
-					"Create an application at developers.wahooligan.com with Confidential set to No, "
+					"Create an application at developers.wahooligan.com with Confidential: No, "
 					+ "add the redirect URI shown below to it, then copy its Client ID here."
 				),
 				"help_url": "https://developers.wahooligan.com",

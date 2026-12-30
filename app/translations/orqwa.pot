@@ -1392,7 +1392,7 @@ msgid "Create a ride"
 msgstr ""
 
 #: core/orqwa-upload/src/wahoo.rs
-msgid "Create an application at developers.wahooligan.com with Confidential set to No, add the redirect URI shown below to it, then copy its Client ID here."
+msgid "Create an application at developers.wahooligan.com with Confidential: No, add the redirect URI shown below to it, then copy its Client ID here."
 msgstr ""
 
 #: app/ui/group_connection_dialog.gd
