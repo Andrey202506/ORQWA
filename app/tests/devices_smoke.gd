@@ -346,6 +346,8 @@ func _phone_remote() -> void:
 	await process_frame
 	var tab: DevicesTab = DevicesTab.new()
 	root.add_child(tab)
+	# The app's theme reaches the tab through the start page; here it is given straight.
+	tab.theme = UiTheme.build()
 	tab.bind(orqwa)
 	var toggle: CheckButton = tab.find_children("*", "CheckButton", true, false)[0]
 	var dialog: RemoteDialog = tab.find_children("*", "RemoteDialog", true, false)[0]
@@ -355,6 +357,18 @@ func _phone_remote() -> void:
 	var on: bool = remote["on"]
 	_check(on, "on")
 	_check(dialog.visible, "its code shows at once")
+	var address_field: LineEdit = dialog.get("_address")
+	var read_only_box: StyleBoxFlat = address_field.get_theme_stylebox("read_only") as StyleBoxFlat
+	_check(
+		(
+			not address_field.editable
+			and read_only_box != null
+			and read_only_box.corner_radius_top_left == 8
+			and read_only_box.bg_color.is_equal_approx(UiTheme.BACKGROUND)
+			and address_field.get_theme_color("font_uneditable_color").is_equal_approx(UiTheme.TEXT)
+		),
+		"the phone remote's address is a rounded grey field with dark words"
+	)
 	var address: String = remote["address"]
 	var code: TextureRect = dialog.find_children("*", "TextureRect", true, false)[0]
 	_check(address.is_empty() or code.texture != null, "a code to scan for %s" % address)

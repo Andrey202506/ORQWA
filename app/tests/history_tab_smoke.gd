@@ -117,6 +117,8 @@ func _run() -> void:
 			and garmin_link != null
 			and garmin_link.text == "https://connect.garmin.com/modern/import-data"
 			and garmin_link.uri == "https://connect.garmin.com/modern/import-data"
+			and not garmin_link.has_theme_color_override("font_color")
+			and garmin_link.get_theme_color("font_color") == UiTheme.LINK
 			and garmin.get_global_rect().position.y >= export_button.get_global_rect().end.y - 0.5
 		),
 		"a Garmin Connect hint stands under Save file, with the import page"

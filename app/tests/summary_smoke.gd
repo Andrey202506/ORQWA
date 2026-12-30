@@ -74,6 +74,7 @@ func _run() -> void:
 			and garmin.is_visible_in_tree()
 			and garmin_link != null
 			and garmin_link.uri == "https://connect.garmin.com/modern/import-data"
+			and garmin_link.get_theme_color("font_color") == UiTheme.LINK
 		),
 		"the summary says how to upload the saved FIT file to Garmin Connect"
 	)

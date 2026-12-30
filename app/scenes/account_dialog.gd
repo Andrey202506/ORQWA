@@ -214,8 +214,6 @@ func _show_redirect(uri: String) -> void:
 	edit.editable = false
 	edit.selecting_enabled = true
 	edit.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	# Read-only text is the window's ink too: the rider has to be able to read the address.
-	edit.add_theme_color_override("font_uneditable_color", UiTheme.TEXT)
 	edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(edit)
 	var copy: Button = Button.new()

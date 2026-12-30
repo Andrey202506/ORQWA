@@ -48,7 +48,6 @@ func _ready() -> void:
 	_check.text = tr("How to check")
 	_check.uri = GroupInviteCard.HOSTING_GUIDE
 	_check.underline = LinkButton.UNDERLINE_MODE_ON_HOVER
-	_check.add_theme_color_override("font_color", UiTheme.INFO)
 	_check.add_theme_font_size_override("font_size", UiTheme.HINT)
 	_check.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_check.hide()

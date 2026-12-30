@@ -116,6 +116,8 @@ func _run() -> void:
 	_look("Connect Wahoo", account, "Connect", true)
 	var redirect_edit: LineEdit = account.get("_redirect_edit")
 	var redirect_copy: Button = account.get("_redirect_copy")
+	var help_link: LinkButton = account.get("_link")
+	var read_only_box: StyleBoxFlat = redirect_edit.get_theme_stylebox("read_only") as StyleBoxFlat
 	_check(
 		(
 			redirect_edit != null
@@ -126,6 +128,37 @@ func _run() -> void:
 		),
 		"Connect Wahoo: the redirect URI is shown to copy, and the dialog keeps its look"
 	)
+	_check(
+		(
+			read_only_box != null
+			and read_only_box.corner_radius_top_left == 8
+			and read_only_box.bg_color.is_equal_approx(UiTheme.BACKGROUND)
+			and read_only_box.border_width_top == 1
+			and not redirect_edit.has_theme_color_override("font_uneditable_color")
+			and redirect_edit.get_theme_color("font_uneditable_color").is_equal_approx(UiTheme.TEXT)
+		),
+		"the read-only address is a rounded grey field with dark words"
+	)
+	# A link is the theme's dark blue: it reads on the white card in every state, at least 4.5:1.
+	_check(
+		not help_link.has_theme_color_override("font_color"),
+		"the help link takes its colour from the theme"
+	)
+	for state: String in [
+		"font_color",
+		"font_hover_color",
+		"font_focus_color",
+		"font_pressed_color",
+		"font_hover_pressed_color"
+	]:
+		var ink: Color = help_link.get_theme_color(state)
+		_check(
+			_contrast(ink, UiTheme.CARD) >= 4.5,
+			(
+				"the link's %s reads on white: %s, %.1f:1"
+				% [state, ink.to_html(false), _contrast(ink, UiTheme.CARD)]
+			)
+		)
 	account.hide()
 	var update: UpdateDialog = UpdateDialog.new()
 	main.add_child(update)
@@ -241,6 +274,23 @@ func _look(what: String, dialog: ConfirmationDialog, main_action: String, fixed:
 func _settle() -> void:
 	for i: int in range(6):
 		await process_frame
+
+
+## The WCAG relative luminance of `color` (sRGB, as the theme writes it).
+static func _luminance(color: Color) -> float:
+	var linear: Array[float] = []
+	for channel: float in [color.r, color.g, color.b]:
+		linear.append(
+			channel / 12.92 if channel <= 0.04045 else pow((channel + 0.055) / 1.055, 2.4)
+		)
+	return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+## The WCAG contrast of two colours: 1 for the same, 21 for black on white.
+static func _contrast(one: Color, other: Color) -> float:
+	var first: float = _luminance(one)
+	var second: float = _luminance(other)
+	return (maxf(first, second) + 0.05) / (minf(first, second) + 0.05)
 
 
 func _check(condition: bool, what: String) -> void:

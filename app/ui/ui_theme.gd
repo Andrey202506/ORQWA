@@ -1,14 +1,12 @@
 class_name UiTheme
 extends RefCounted
-## The app's one visual style (А, and the colors of 24.12, `TSVETA.md`): TWO surfaces, so that
-## white never stands on white. The windows, the pages and the dialogs are LIGHT (#F4F4F4 field,
-## #FFFFFF cards, #171723 words, #5A5C68 aside, #C8C9D0 rules, #535461 frames, the band of tabs
-## #2C2C33 with white words). What rides over the road is DARK and translucent (#373D4C blocks,
-## the bottom panel denser, #2C2C33 plates, white figures, #C8C9D0 labels): the names of that set
-## carry the prefix `RIDE_`. One accent for the one main action: #FA6618 with white SemiBold;
-## #0196D1 marks the chosen thing; #E72815 destroys, #00A848 worked. Inter carries every word.
-## The layout, the fonts and the distances of (А) stand; its palette and пп. 1 и 4 are cancelled
-## by the decision of 24.12 16:10.
+## The app's one visual style (А, and the colors of 24.12, `TSVETA.md`): TWO surfaces — the
+## windows, pages and dialogs LIGHT (#F4F4F4 field, #FFFFFF cards, #171723 words, #5A5C68 aside,
+## #C8C9D0 rules, #535461 frames, the band of tabs #2C2C33 with white words) and what rides over
+## the road DARK and translucent (#373D4C blocks, white figures, #C8C9D0 labels; the names carry
+## `RIDE_`). One accent for the one main action: #FA6618 with white SemiBold; #0196D1 marks the
+## chosen thing; #E72815 destroys, #00A848 worked. Inter carries every word; the layout, fonts
+## and distances of (А) stand, its palette cancelled by the decision of 24.12 16:10.
 
 ## The field every window, page and dialog stands on: #F4F4F4.
 const BACKGROUND: Color = Color("f4f4f4")
@@ -125,12 +123,15 @@ const SEGMENT_COLOR: Color = Color(0.6, 0.84, 0.99)
 const POWER_COLOR: Color = Color(0.04, 0.61, 0.96)
 const HEART_RATE_COLOR: Color = Color(0.95, 0.33, 0.38)
 const CADENCE_COLOR: Color = Color(0.36, 0.82, 0.56)
-## The program's blue, the colour of what is shown and not of what is asked: the bars of a chart
-## and the week's distance, the profile of heights, the map and its arrow, a word that is a way,
-## the spinner of a wait, the ring of the focus, the edges of panels, the marks of a drag. А, п. 4
-## leaves zones, charts and climb categories outside the palette; and п. 4 of the day's task gives
-## the orange to the one action of a screen and to the chosen thing only.
+## The program's blue, the colour of what is shown and not of what is asked: the bars of a chart,
+## the map and its arrow, the spinner of a wait, the ring of the focus. А, п. 4 leaves zones,
+## charts and climb categories outside the palette, and the orange stays for the one action.
 const INFO: Color = Color("0196d1")
+## A link's words on the light cards: a blue dark enough to read on white (at least 4.5:1),
+## darker under the pointer, focus and press; a link on a dark plate takes its own light colour.
+const LINK: Color = Color("0072a6")
+const LINK_HOVER: Color = Color("005a82")
+const LINK_PRESSED: Color = Color("00405e")
 ## The app's face carrying those figures, made once and kept: a dynamic font caches its own
 ## glyphs, and the ride asks for its numbers on every frame (А, п. 3).
 static var _figures: Font = null
@@ -140,15 +141,12 @@ static func build() -> Theme:
 	var theme: Theme = Theme.new()
 	theme.default_font = font_regular()
 	theme.default_font_size = BODY
-
 	# The windows' panels are white cards; the dark plate of `panel()` belongs to the ride and is
 	# asked for there by name (24.12, запись Claude 17:35, п. 6).
 	theme.set_stylebox("panel", "PanelContainer", window_panel())
 	theme.set_stylebox("panel", "Panel", window_panel())
-
 	theme.set_color("font_color", "Label", TEXT)
 	theme.set_color("font_disabled_color", "Label", MUTED)  # a greyed word stays a word (этап 0)
-
 	for type: String in ["Button", "OptionButton", "CheckBox"]:
 		theme.set_color("font_color", type, TEXT)
 		theme.set_color("font_hover_color", type, TEXT)
@@ -163,6 +161,13 @@ static func build() -> Theme:
 		theme.set_stylebox("hover", type, button_box(Color(TEXT, 0.07)))
 		theme.set_stylebox("pressed", type, button_box(Color(INFO, 0.85)))
 		theme.set_stylebox("disabled", type, button_box(Color(TEXT, 0.04)))
+	# Links: the words of a way (a help page, the import page) in a blue that reads on the white
+	# cards; the hover, the focus and the press are darker still.
+	theme.set_color("font_color", "LinkButton", LINK)
+	for state: String in ["font_hover_color", "font_focus_color"]:
+		theme.set_color(state, "LinkButton", LINK_HOVER)
+	for state: String in ["font_pressed_color", "font_hover_pressed_color"]:
+		theme.set_color(state, "LinkButton", LINK_PRESSED)
 	# The focus a keyboard or the remote moves (#228); a click shows none (the project's
 	# gui/common/show_focus_state_on_pointer_event).
 	for type: String in ["Button", "OptionButton", "CheckBox", "CheckButton"]:
@@ -185,7 +190,13 @@ static func build() -> Theme:
 	field.border_color = FIELD_EDGE
 	theme.set_stylebox("normal", "LineEdit", field)
 	theme.set_stylebox("focus", "LineEdit", box(Color(INFO, 0.12), 10, 12, 8))
+	# A field that only shows its value (a fixed address): the same rounded field, a shade greyer.
+	var read_only: StyleBoxFlat = box(BACKGROUND, 8, 12, 8)
+	read_only.set_border_width_all(1)
+	read_only.border_color = FIELD_EDGE
+	theme.set_stylebox("read_only", "LineEdit", read_only)
 	theme.set_color("font_color", "LineEdit", TEXT)
+	theme.set_color("font_uneditable_color", "LineEdit", TEXT)
 	# The word that says what to type is a word said aside, not a smudge (п. 8).
 	theme.set_color("font_placeholder_color", "LineEdit", MUTED)
 	theme.set_color("font_placeholder_color", "TextEdit", MUTED)
@@ -193,20 +204,10 @@ static func build() -> Theme:
 	theme.set_icon("arrow", "OptionButton", UiIcons.texture("down", 12, TEXT))
 	# The counter's two arrows, each in its state, so both are seen and pressed (24.12, запись
 	# Claude 19:30, п. 2: «видна одна стрелка вверх, потому что updown это один значок»).
-	for state: String in [
-		"up",
-		"down",
-		"up_hover",
-		"down_hover",
-		"up_pressed",
-		"down_pressed",
-		"up_disabled",
-		"down_disabled",
-	]:
-		var ink: Color = TEXT if not state.ends_with("_disabled") else Color(TEXT, 0.35)
-		theme.set_icon(
-			state, "SpinBox", UiIcons.texture("up" if state.begins_with("up") else "down", 12, ink)
-		)
+	for side: String in ["up", "down"]:
+		for look: String in ["", "_hover", "_pressed", "_disabled"]:
+			var ink: Color = TEXT if look != "_disabled" else Color(TEXT, 0.35)
+			theme.set_icon(side + look, "SpinBox", UiIcons.texture(side, 12, ink))
 	# The switch of two choices: chosen an info plate, the rest the white card (24.12, 19:30, п. 2).
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		theme.set_stylebox(state, "CheckButton", chip(false))
@@ -240,10 +241,8 @@ static func build() -> Theme:
 	theme.set_color("font_selected_color", "ItemList", TEXT)
 	theme.set_constant("v_separation", "ItemList", 6)
 	theme.set_color("guide_color", "ItemList", Color(0, 0, 0, 0))
-
 	theme.set_stylebox("background", "ProgressBar", box(Color(TEXT, 0.1), 6, 0, 4))
 	theme.set_stylebox("fill", "ProgressBar", box(INFO, 6, 0, 4))
-
 	theme.set_stylebox("slider", "HSlider", box(Color(TEXT, 0.14), 4, 0, 3))
 	theme.set_stylebox("grabber_area", "HSlider", box(INFO, 4, 0, 3))
 	theme.set_stylebox("grabber_area_highlight", "HSlider", box(INFO, 4, 0, 3))

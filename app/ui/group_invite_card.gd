@@ -31,7 +31,11 @@ func _ready() -> void:
 	var check: Button = Button.new()
 	check.text = tr("How to check")
 	check.flat = true
-	check.add_theme_color_override("font_color", UiTheme.INFO)
+	# A link's words on a white card: the theme's link blue and its darker states.
+	check.add_theme_color_override("font_color", UiTheme.LINK)
+	check.add_theme_color_override("font_hover_color", UiTheme.LINK_HOVER)
+	check.add_theme_color_override("font_pressed_color", UiTheme.LINK_PRESSED)
+	check.add_theme_color_override("font_hover_pressed_color", UiTheme.LINK_PRESSED)
 	check.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	check.pressed.connect(func() -> void: OS.shell_open(HOSTING_GUIDE))
 	_reach.add_child(check)
